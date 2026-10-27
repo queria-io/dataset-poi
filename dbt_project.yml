@@ -1,0 +1,27 @@
+name: "poi"
+version: "1.0.0"
+
+profile: "poi"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros", "shared/macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  poi:
+    +database: poi
+    places:
+      raw:
+        +materialized: table
+      # 突き合わせの途中の表。候補の組は数百万行になるので、使い回すものだけ実体化する
+      intermediate:
+        +materialized: table
+      mart:
+        +materialized: table

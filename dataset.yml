@@ -1,0 +1,76 @@
+spec_version: "0.1"
+name: poi
+title: 営業中の店（統合 POI）
+description: |-
+  保健所の営業許可台帳と Overture Maps の施設データを突き合わせ、今営業している店を 1 行 1 店で持つ表。
+  有効な営業許可を営業中の根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
+  AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
+  範囲は東京都の飲食店営業で、台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
+  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。
+
+  出典:
+  - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
+    取得元ごとの出典は各行の registry_sources 列にある
+  - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
+  - AllThePlaces（https://www.alltheplaces.xyz/）
+  Queria が上の材料を突き合わせて作成した。
+
+  Overture Maps 由来の列は、提供元ごとにライセンスが違う。各行の overture_source_licenses 列が、その行に適用されるライセンスを示す。
+  Foursquare 由来のデータ（Apache-2.0）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
+
+  © 2026 Foursquare Labs, Inc. All rights reserved.
+  The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+  As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は東京都のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+keywords:
+  - POI
+  - 店舗
+  - 飲食店
+  - 営業許可
+  - 保健所
+  - 名寄せ
+  - Overture Maps
+homepage: https://github.com/queria-io/dataset-poi
+language: ja
+
+licenses:
+  - CC-BY-4.0
+  - CDLA-Permissive-2.0
+  - Apache-2.0
+  - CC0-1.0
+
+sources:
+  - title: Japan Food Facilities
+    path: https://food.japan-facilities.com/
+  - title: 東京都（保健医療局）食品関係営業許可台帳
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - title: Overture Maps places
+    path: https://docs.overturemaps.org/guides/places/
+  - title: AllThePlaces
+    path: https://www.alltheplaces.xyz/
+
+contributors:
+  - title: Japan Food Facilities
+    path: https://food.japan-facilities.com/
+    roles: [rightsHolder]
+  - title: 東京都保健医療局
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/
+    roles: [rightsHolder]
+  - title: Overture Maps Foundation
+    path: https://overturemaps.org/
+    roles: [rightsHolder]
+  - title: Foursquare Labs, Inc.
+    path: https://opensource.foursquare.com/os-places/
+    roles: [rightsHolder]
+
+# 東京都の全国地方公共団体コード
+spatial_coverage: ["130001"]
+update_frequency: monthly
+cover: 🍽️
+
+schemas:
+  - name: places
+    title: 店
