@@ -1,0 +1,32 @@
+version: 2
+
+models:
+- name: place
+  description: 1 行 1 店。飲食店営業の許可と Overture の行を突き合わせた結果。
+  access: public
+  columns:
+  - name: poi_id
+    data_tests: [not_null, unique]
+  - name: status
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [confirmed, registry_only, closed, unverified]
+  - name: city_code
+    data_tests: [not_null]
+  - name: overture_id
+    data_tests: [unique]
+- name: match_candidate
+  description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
+  access: public
+  columns:
+  - name: registry_poi_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('place')
+          field: poi_id
+  - name: overture_id
+    data_tests: [not_null]

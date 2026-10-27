@@ -1,0 +1,104 @@
+schema: places
+name: place
+title: 営業中の店（東京都の飲食店）
+description: 1 行が 1 店。保健所の飲食店営業の許可台帳と Overture Maps の施設を突き合わせ、状態（status）を付けたもの。confirmed は有効な許可があり Overture と対応が付いた店、registry_only は有効な許可があり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、unverified は台帳と対応の付かない Overture の飲食店。営業中とみなすのは confirmed と registry_only で、is_open が真になる。範囲は台帳のある区市町村（23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ）。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。江東区と品川区の台帳は一部の期間の許可しか載せていないので、registry_only と confirmed が少なく、unverified が多い。
+keywords:
+- POI
+- 店舗
+- 飲食店
+- 営業許可
+- 名寄せ
+published: true
+themes: [commerce_services]
+fields:
+- name: poi_id
+  title: ID
+  description: この表の中で一意の ID。台帳の店は台帳の名称と住所から、unverified の行は Overture の ID から作る
+- name: status
+  title: 状態
+  description: confirmed / registry_only / closed / unverified
+- name: is_open
+  title: 営業中とみなすか
+  description: status が confirmed か registry_only なら真
+- name: city_code
+  title: 市区町村コード
+  description: 5 桁（検査数字なし）。台帳の店は台帳の所在地の、unverified の行は Overture の位置の市区町村
+  semantic: { role: entity, name: city }
+- name: local_government_code
+  title: 全国地方公共団体コード
+  description: 6 桁（検査数字つき）。city_code に検査数字を付けたもの
+  semantic: { role: entity, name: city }
+- name: name
+  title: 名称
+  description: 台帳の屋号。台帳に無い行は Overture の名称（日本語があればそれ）
+- name: name_romaji
+  title: 名称（ローマ字）
+  description: 名称から法人格・記号・空白と語尾の駅名を外し、ヘボン式のローマ字にしたもの。長音の書き分けを潰してあるので、表示ではなく検索に使う
+- name: address
+  title: 住所
+  description: 台帳の所在地。台帳に無い行は Overture の住所
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: location_source
+  title: 位置の出典
+  description: overture（Overture の位置）か registry（台帳の座標）。Overture と対応の付いた行は Overture の位置を採る
+- name: phone
+  title: 電話番号
+  description: 台帳の電話番号。台帳に無ければ Overture の 1 件目
+- name: websites
+  title: Web サイト
+  description: Overture の Web サイト。複数ある場合は半角スペース区切り
+- name: basic_category
+  title: Overture の基本カテゴリ
+- name: industry_code
+  title: 産業分類（中分類）
+  description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.category による。76 が飲食店、77 が持ち帰り・配達飲食サービス業
+- name: business_types
+  title: 許可の業種
+  description: 台帳の業種。1 店が複数の許可を持つときは「 / 」区切り
+- name: permit_count
+  title: 許可の数
+  description: この店にまとめた台帳の許可の数
+- name: permit_date_latest
+  title: 最新の許可日
+  description: 許可日（届出は届出日）のうち最も新しいもの。台帳に許可日の無い区市町村は NULL
+- name: permit_expire_date
+  title: 有効期限
+  description: 許可の有効期限のうち最も遅いもの。台帳に有効期限の無い区市町村（世田谷区・品川区・多摩・島しょ）は NULL
+- name: registry_sources
+  title: 台帳の出典
+  description: 台帳の取得元。複数あるときは「 / 」区切り
+- name: registry_license_ids
+  title: 台帳のライセンス
+- name: overture_id
+  title: Overture の GERS ID
+  description: 対応の付いた Overture の行の ID（overturemaps.places.place の id）。この表の中で一意
+- name: overture_name
+  title: Overture の名称
+- name: overture_confidence
+  title: Overture の確からしさ
+  description: その施設が実在する確からしさを Overture が 0〜1 で推定した値
+- name: overture_operating_status
+  title: Overture の営業状態
+  description: open / permanently_closed / temporarily_closed。ほとんどの行で NULL
+- name: overture_source_licenses
+  title: Overture のライセンス
+  description: Overture の行に適用されるライセンス。「, 」区切り。Apache-2.0 を含む行は Foursquare 由来で、データセットの説明にある NOTICE が適用される
+- name: overture_release
+  title: Overture のリリース
+- name: alltheplaces_id
+  title: AllThePlaces の ID
+  description: Overture の行と同じ店とみなした AllThePlaces の店（alltheplaces.places.place の place_id）。各社の公式サイトの店舗検索に載っている店
+- name: alltheplaces_brand
+  title: AllThePlaces のブランド
+- name: match_rule
+  title: 対応の付け方
+  description: phone（電話番号）/ name（名称）/ romaji（名称のローマ字）。対応の付いていない行は NULL
+- name: match_distance_m
+  title: 対応の距離（m）
+  description: 台帳の座標と Overture の位置の距離。台帳に座標の無い店は NULL
+- name: geometry
+  title: ジオメトリ
+  description: latitude / longitude の POINT

@@ -1,0 +1,45 @@
+{# AI に同じ店かを判定させる組の候補。1 行が組 1 つ。
+   電話番号・名称・読みのどれでも対応の付かなかった台帳の店（place の registry_only）と、50m 以内にある、
+   どの台帳の店とも対応の付かない Overture の行の組。Overture の行は、飲食店（産業分類の中分類 76・77）・
+   飲食料品小売（58）と分類の無いものに限り、台帳の店ごとに近い順に 3 件までとする。
+   都心では 50m 以内に数十の点があり、絞らないと 1 店あたり 30 組を超える。
+   名称・住所・分類を並べてあるので、このまま判定に渡せる。判定の結果はまだ持たない。 #}
+
+with registry_only as (
+    select p.poi_id, r.*
+    from {{ ref('place') }} as p
+    join {{ ref('int_registry_establishment') }} as r on md5('registry:' || r.establishment_id) = p.poi_id
+    where p.status = 'registry_only' and r.lat is not null
+),
+
+ov as (
+    select *
+    from {{ ref('int_overture_place') }}
+    where id not in (select overture_id from {{ ref('int_registry_match') }})
+      and (industry_code in ('76', '77', '58') or industry_code is null)
+),
+
+reg_cell as (
+    select r.poi_id, floor(r.lat / 0.002)::int + dy as cell_y, floor(r.lon / 0.0025)::int + dx as cell_x
+    from registry_only as r, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+)
+
+select
+    r.poi_id as registry_poi_id,
+    o.id as overture_id,
+    r.city_code,
+    r.name as registry_name,
+    r.address as registry_address,
+    r.business_types as registry_business_types,
+    r.is_coarse_location as registry_location_is_coarse,
+    coalesce(o.name_ja, o.name) as overture_name,
+    o.address as overture_address,
+    o.basic_category as overture_basic_category,
+    o.industry_code as overture_industry_code,
+    round({{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }}, 1) as distance_m
+from reg_cell as c
+join registry_only as r using (poi_id)
+join ov as o on o.cell_y = c.cell_y and o.cell_x = c.cell_x
+where {{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }} <= 50
+qualify row_number() over (partition by r.poi_id order by distance_m, o.id) <= 3
+order by r.poi_id, distance_m
