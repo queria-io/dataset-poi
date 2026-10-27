@@ -1,8 +1,10 @@
 {# AI に同じ店かを判定させる組の候補。1 行が組 1 つ。
-   電話番号・名称・読みのどれでも対応の付かなかった有効な台帳の店と、50m 以内にある、
+   電話番号・名称・読みのどれでも対応の付かなかった有効な台帳の店と、近くにある、
    どの台帳の店とも対応の付かない Overture の行の組。Overture の行は、飲食店（産業分類の中分類 76・77）・
-   飲食料品小売（58）と分類の無いものに限り、台帳の店ごとに近い順に 3 件までとする。
-   都心では 50m 以内に数十の点があり、絞らないと 1 店あたり 30 組を超える。
+   飲食料品小売（58）と分類の無いものに限る。
+   - 23 区（japan_facilities の台帳）: 50m 以内で、台帳の店ごとに近い順に 3 件まで。都心では 50m 以内に数十の点がある
+   - 多摩・島しょ（都の台帳）: 300m 以内で、近い順に 10 件まで。都の台帳の座標は住所から求めたもので、
+     Overture の位置から 150〜300m ずれていることが多い
    名称・住所・分類を並べてあるので、このまま判定に渡せる。判定は scripts/ai_judge.py が行い、結果は
    int_ai_match が読む。判定の結果で place の registry_only が confirmed になっても、この表の組は残る。 #}
 
@@ -22,7 +24,7 @@ ov as (
 
 reg_cell as (
     select r.poi_id, floor(r.lat / 0.002)::int + dy as cell_y, floor(r.lon / 0.0025)::int + dx as cell_x
-    from registry_only as r, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+    from registry_only as r, range(-2, 3) as y(dy), range(-2, 3) as x(dx)
 )
 
 select
@@ -41,6 +43,8 @@ select
 from reg_cell as c
 join registry_only as r using (poi_id)
 join ov as o on o.cell_y = c.cell_y and o.cell_x = c.cell_x
-where {{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }} <= 50
-qualify row_number() over (partition by r.poi_id order by distance_m, o.id) <= 3
+where {{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }}
+    <= case when r.registry_source = 'metro_tokyo' then 300 else 50 end
+qualify row_number() over (partition by r.poi_id order by distance_m, o.id)
+    <= case when r.registry_source = 'metro_tokyo' then 10 else 3 end
 order by r.poi_id, distance_m
