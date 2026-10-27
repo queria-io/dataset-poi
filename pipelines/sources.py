@@ -12,6 +12,9 @@
 - AllThePlaces（alltheplaces.parquet）: alltheplaces.places.place のうち、位置が東京都の区市町村
   （overturemaps.divisions.division_area）に入る行。島しょは範囲の外
 
+- Overture の過去のリリース（overture_history.parquet）: 配布元に残っている前のリリースの東京都の点。
+  閉店の手がかりに使う。取り方は pipelines/overture_history.py にある
+
 正規化の中身は pipelines/normalize.py にある。
 """
 
@@ -26,6 +29,8 @@ import queria
 from queria.auth import resolve_token
 
 from pipelines import normalize
+from pipelines.overture_history import OUTPUT_DIR as HISTORY_DIR
+from pipelines.overture_history import download_overture_history
 
 logger = logging.getLogger("pipelines")
 
@@ -108,6 +113,12 @@ left join overturemaps.places.category as c1
 left join overturemaps.places.category as c0
     on c0.basic_category = p.basic_category and c0.taxonomy_primary is null
 where p.prefecture_code = '13'
+"""
+
+TOKYO_AREA = """
+select left(local_government_code, 5) as city_code, geometry
+from overturemaps.divisions.division_area
+where prefecture_code = '13' and is_municipality and is_land
 """
 
 ALLTHEPLACES = """
@@ -218,12 +229,15 @@ def download_sources() -> None:
             "registry_tama": REGISTRY_TAMA,
             "overture": OVERTURE,
             "alltheplaces": ALLTHEPLACES,
+            "tokyo_area": TOKYO_AREA,
         }
         for name, query in extracts.items():
             path = OUTPUT_DIR / f"_{name}.parquet"
             conn.execute(f"copy ({query}) to '{path}' (format parquet, compression zstd)")
             logger.info("%s: fetched", name)
 
+    current_release = duckdb.sql(f"select max(release) from '{OUTPUT_DIR}/_overture.parquet'").fetchone()[0]
+    download_overture_history(current_release, OUTPUT_DIR / "_tokyo_area.parquet")
     normalize_sources(municipalities)
 
 
@@ -235,6 +249,11 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     con.executemany("insert into municipality values (?, ?)", municipalities)
     for name in ("registry_wards", "registry_tama", "overture", "alltheplaces"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
+    history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
+    if history:
+        con.execute(f"create view overture_history as select * from read_parquet({[str(p) for p in history]})")
+    else:
+        con.execute("create view overture_history as select * from overture limit 0")
 
     def distinct(query: str) -> list:
         return [r[0] for r in con.execute(query).fetchall() if r[0]]
@@ -245,6 +264,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
         union select coalesce(name_ja, name) from overture union select name from overture
         union select coalesce(brand, name) from alltheplaces
         union select coalesce(brand, name) || coalesce(branch, '') from alltheplaces
+        union select name from overture_history
         """
     )
     write_lookup(con, "name_lookup", [{"name": n, **normalize.name_features(n)} for n in names])
@@ -344,3 +364,14 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
         OUTPUT_DIR / "alltheplaces.parquet",
     )
     logger.info("alltheplaces: %d rows", rows)
+
+    rows = write(
+        con,
+        f"""
+        select h.id, h.name, h.basic_category, h.latitude, h.longitude, h.release, {name_columns("n")}
+        from overture_history as h
+        left join name_lookup as n using (name)
+        """,
+        OUTPUT_DIR / "overture_history.parquet",
+    )
+    logger.info("overture history: %d rows", rows)
