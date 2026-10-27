@@ -72,7 +72,7 @@ same_phone as (
     join (select id, unnest(phone_keys) as phone_key from ov) as p using (phone_key)
 ),
 
--- 2 つ以上の Overture の点か台帳の店が持つ番号。百貨店・駅ビルの代表番号や本部の番号で、電話番号だけでは店を決められない
+-- Overture の点と台帳の店を合わせて 3 つ以上が持つ番号。百貨店・駅ビルの代表番号や本部の番号で、電話番号だけでは店を決められない
 shared_phone as (
     select phone_key
     from (

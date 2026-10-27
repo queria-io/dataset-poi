@@ -90,7 +90,8 @@ def has_brand(norm: str | None) -> bool:
     """語尾と改札口の名前を外しても 2 文字以上残る。残らない名前（「南口店」）は完全一致でしか比べない"""
     if not norm:
         return False
-    return len(GENERIC_GATE.sub("", norm)) >= 2 and len(GENERIC.sub("", norm)) >= 2
+    # GENERIC_GATE は GENERIC の当たる語尾を必ず含めて外すので、こちらだけ見れば足りる
+    return len(GENERIC_GATE.sub("", norm)) >= 2
 
 
 def bigrams(s: str | None) -> list[str] | None:
@@ -155,8 +156,9 @@ def address_numbers(address: str | None) -> list[str] | None:
     return list(key[1]) if key and key[1] else None
 
 
-# チェーンの代表番号・ナビダイヤル・携帯電話の番号の頭。店の固定電話ではないので突き合わせに使わない
-_SHARED_PHONE = re.compile(r"^(0120|0570|0800|0180|050)")
+# チェーンの代表番号（0120・0800 と、事業者の着信課金の 0066・0077・0088 など 00 で始まる番号）・
+# ナビダイヤル・IP 電話の番号の頭。店の固定電話ではないので突き合わせに使わない
+_SHARED_PHONE = re.compile(r"^(00|0120|0570|0800|0180|050)")
 
 
 def phone_key(phone: str | None, default_area_code: str | None = None) -> str | None:
@@ -168,7 +170,8 @@ def phone_key(phone: str | None, default_area_code: str | None = None) -> str | 
     international = s.startswith("+")
     digits = re.sub(r"\D", "", s)
     if international and digits.startswith("81"):
-        digits = "0" + digits[2:]
+        # 「+81 (0)3-…」「+810077…」のように国番号の後に 0 を残した番号もある
+        digits = digits[2:] if digits[2:].startswith("0") else "0" + digits[2:]
     elif len(digits) == 8 and default_area_code:
         digits = default_area_code + digits
     if not (10 <= len(digits) <= 11) or not digits.startswith("0") or _SHARED_PHONE.match(digits):

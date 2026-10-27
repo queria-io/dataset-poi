@@ -18,12 +18,16 @@ match as (
     select * from {{ ref('int_registry_match') }}
 ),
 
--- まとめた店（同じ店の別の許可）の許可の数を、取った店に足す
+-- まとめた店（同じ店の別の許可）の許可の数・業種・日付・出典を、取った店に足す
 merged as (
     select
         m.merged_into as establishment_id,
         sum(r.permit_count) as permit_count,
-        string_agg(r.business_types, ' / ') as business_types
+        string_agg(r.business_types, ' / ') as business_types,
+        max(r.permit_date_latest) as permit_date_latest,
+        max(r.expire_date_latest) as expire_date_latest,
+        string_agg(r.registry_sources, ' / ') as registry_sources,
+        string_agg(r.registry_license_ids, ', ') as registry_license_ids
     from match as m
     join reg as r using (establishment_id)
     where m.role = 'merged'
@@ -38,7 +42,11 @@ registry_row as (
         m.distance_m as match_distance_m,
         case when m.overture_id is not null then 'confirmed' else 'registry_only' end as status,
         r.permit_count + coalesce(g.permit_count, 0) as total_permit_count,
-        concat_ws(' / ', r.business_types, g.business_types) as all_business_types
+        {{ distinct_join("concat_ws(' / ', r.business_types, g.business_types)", ' / ') }} as all_business_types,
+        greatest(r.permit_date_latest, g.permit_date_latest) as all_permit_date_latest,
+        greatest(r.expire_date_latest, g.expire_date_latest) as all_expire_date_latest,
+        {{ distinct_join("concat_ws(' / ', r.registry_sources, g.registry_sources)", ' / ') }} as all_registry_sources,
+        {{ distinct_join("concat_ws(', ', r.registry_license_ids, g.registry_license_ids)", ', ') }} as all_registry_license_ids
     from reg as r
     left join match as m on m.establishment_id = r.establishment_id and m.role = 'matched'
     left join merged as g on g.establishment_id = r.establishment_id
@@ -48,7 +56,9 @@ registry_row as (
 
 closed_row as (
     select r.*, m.overture_id, m.match_rule, m.distance_m as match_distance_m, 'closed' as status,
-        r.permit_count as total_permit_count, r.business_types as all_business_types
+        r.permit_count as total_permit_count, r.business_types as all_business_types,
+        r.permit_date_latest as all_permit_date_latest, r.expire_date_latest as all_expire_date_latest,
+        r.registry_sources as all_registry_sources, r.registry_license_ids as all_registry_license_ids
     from match as m
     join reg as r using (establishment_id)
     where m.role = 'expired'
@@ -81,10 +91,10 @@ place as (
         x.is_coarse_location as registry_location_is_coarse,
         x.all_business_types as business_types,
         x.total_permit_count as permit_count,
-        x.permit_date_latest,
-        x.expire_date_latest as permit_expire_date,
-        x.registry_sources,
-        x.registry_license_ids,
+        x.all_permit_date_latest as permit_date_latest,
+        x.all_expire_date_latest as permit_expire_date,
+        x.all_registry_sources as registry_sources,
+        x.all_registry_license_ids as registry_license_ids,
         x.overture_id,
         x.match_rule,
         x.match_distance_m

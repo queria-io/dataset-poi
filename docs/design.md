@@ -9,8 +9,8 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 ## 範囲（v0）
 
 - 地域: 東京都。台帳があるところから
-  - 多摩（八王子市・町田市を除く）: metro_tokyo.food_establishment（都の台帳、電話番号あり）
-  - 23 区のうち japan_facilities.food.permit に区の台帳があるところ（中央区・新宿区・港区・世田谷区・品川区・江東区・渋谷区）
+  - 多摩（八王子市・町田市を除く）: metro_tokyo.hokenjo.food_establishment（都の台帳、電話番号あり）
+  - 23 区のうち japan_facilities.food.permit に区の台帳があるところ（中央区・新宿区・港区・台東区・世田谷区・品川区・江東区・渋谷区）
 - 業種: 飲食店営業（産業分類の中分類 76・77 に当たるもの）。理美容・クリーニングは次の段階
 
 ## 材料とライセンス

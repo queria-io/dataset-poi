@@ -19,6 +19,8 @@ atp_cell as (
 pair as (
     select
         a.place_id,
+        a.brand,
+        a.spider,
         o.id as overture_id,
         {{ distance_m('a.lat', 'a.lon', 'o.latitude', 'o.longitude') }} as distance_m,
         {{ name_same('a.', 'o.') }} or {{ name_same('a.', 'o.alt_') }}
@@ -30,8 +32,7 @@ pair as (
     join {{ ref('int_overture_place') }} as o on o.cell_y = c.cell_y and o.cell_x = c.cell_x
 )
 
-select p.overture_id, p.place_id as alltheplaces_id, a.brand as alltheplaces_brand, a.spider, p.distance_m
+select p.overture_id, p.place_id as alltheplaces_id, p.brand as alltheplaces_brand, p.spider, p.distance_m
 from pair as p
-join atp as a using (place_id)
 where p.name_same and p.distance_m <= 150
 qualify row_number() over (partition by p.overture_id order by p.distance_m, p.place_id) = 1
