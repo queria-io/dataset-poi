@@ -1,27 +1,14 @@
 {# 台帳の許可を店ごとにまとめる。同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ行を 1 店とする。
    同じ店が業種ごと・更新ごとに複数の許可を持つので、許可の数ではなく店の数で数えるため。
-   飲食店営業（旧法の喫茶店営業を含む）の許可だけを残し、集団給食と自動車（キッチンカー）を除く。
-   渋谷区は業種が空なので、届出を除いた許可をすべて残す（菓子製造業などの許可が混ざる）。
-   有効期限の列が無い台帳（世田谷区・品川区・多摩）は、載っている許可を有効とみなす。 #}
+   飲食店営業の許可だけを残す（どの許可を残すか、有効とみなすかは int_registry_permit にある）。 #}
 
 with permit as (
-    select
-        *,
-        case
-            when business_type is null then permit_type = '許可'
-            else (business_type like '飲食店営業%' or business_type like '喫茶店営業%')
-                and business_type not like '%集団給食%'
-                and business_type not like '%自動車%'
-        end as is_food_service,
-        expire_date is null or expire_date >= current_date as is_valid,
-        coalesce(address_town || ':' || array_to_string(address_numbers, '-'), address, '') as address_key
-    from {{ ref('raw_registry') }}
-    where city_code is not null and name_norm is not null
+    select * from {{ ref('int_registry_permit') }}
 ),
 
 establishment as (
     select
-        md5(concat_ws('|', city_code, name_norm, address_key)) as establishment_id,
+        establishment_id,
         city_code,
         any_value(city_name) as city_name,
         mode(name) as name,
@@ -51,7 +38,7 @@ establishment as (
         mode(address_text) as address_text
     from permit
     where is_food_service
-    group by city_code, name_norm, address_key
+    group by establishment_id, city_code, name_norm
 )
 
 select
