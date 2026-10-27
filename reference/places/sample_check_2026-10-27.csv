@@ -1,0 +1,98 @@
+poi_id,city_code,status,name,verdict,evidence_url,note
+0f4b787a31f9d452f713e7308896a684,13102,closed,Ｂｅｅａｔ　八重洲　ＮｏＥ,unknown,,期間限定(2022年3月末終了予定)の屋外フードコート。公式サイトは表示されず、閉鎖の公式告知は未確認
+d1e8457b7240dfcc848359ea76213b3e,13102,closed,㈱冨士ハム商会,unknown,,公式サイト・公式SNSが見つからない
+10c68da3d48f741dc1ea568d9475525f,13102,confirmed,まる金　八重洲店,unknown,,八重洲店の公式情報が見つからない
+12f6e59d4597c8d843b6bfc696c225c3,13102,confirmed,鮨　大河原,unknown,,公式情報が見つからない
+178e41518950bff49ac799e6b4be2f85,13102,confirmed,ふたば製麺コレド室町テラス,open,https://stores.toridoll.com/111439,運営会社の店舗ページに現在の営業時間を掲載
+37967fc1e84a2df446923fef88312074,13102,confirmed,エルチャテオ　銀座店,unknown,,公式サイトのドメインが名前解決できず、他に公式情報なし
+44d0aed169283562af5e578bbdc2c581,13102,confirmed,有限会社菊寿司,open,http://www.kiku-sushi.com,公式サイトに同住所・営業時間・献立を掲載(更新日は不明)
+736c5ec159eadb259b9eb2578c2f4605,13102,confirmed,銀座ＫＵＳＨＩＭＡ,unknown,,公式サイト(jimdo)に接続できず、他に公式情報なし
+7c2a1d26bde5720c3c4c5fc861ef9afd,13102,confirmed,幸せのパンケーキ銀座店,open,https://magia.tokyo/shop,運営会社の店舗ページに同住所・現在の営業時間を掲載
+a0c6a36963062d3c34dadfba9c5235f9,13102,confirmed,Ｃａｆe ｅｉｇｈｔ,unknown,,公式情報が見つからない
+a0cbcf0e61579b3b232ead5e8a83914c,13102,confirmed,ＰＡＳＴＡＶＯＬＡ日本橋,open,https://pastavola.com,運営会社サイトの店舗一覧に同住所・営業時間を掲載
+a23a760a052082a13960a8af38c8bea3,13102,confirmed,イタリア創作小料理　Ｚｏｌａ,unknown,,口コミサイトの掲載のみで公式情報なし
+a4f026e35f0992c53587f875a105a717,13102,confirmed,魚や　上なり,unknown,,公式情報が見つからない
+a5c44a2ab09d4bd7e53f6a9afb1e2b47,13102,confirmed,ＩＳＨＩＹＡ　ＮＩＨＯＮＢＡＳＨＩ,open,http://www.ishiya.co.jp/shop/,公式店舗一覧に掲載、2026年9月版メニューあり
+a9fb58e03f5d4d549ae8b3a59989e77a,13102,confirmed,ローソンパークタワー勝どきミッド店,unknown,,公式店舗検索で確認できず(不動産サイトの周辺情報のみ)
+b0d4446877cc6470c66d828bdac3f83b,13102,confirmed,山本山　ふじヱ茶房,open,https://fujie.yamamotoyama.co.jp,公式サイトにメニュー・予約電話を掲載
+d2b23137fa926d1b1aa2b5a493fc146a,13102,confirmed,Ｂａｒ＆Ｆｏｏｄ　石,unknown,,運営会社サイトのドメインが名前解決できない
+d2f773cda64ec0ec29e549dc5021fdb6,13102,confirmed,串屋横丁　月島店,unknown,,口コミサイトの掲載のみで公式情報なし
+d65ac025a95c5a3a849fbc9637aab04f,13102,confirmed,Ｍｏｍｉｊｉ（もみじ酒場）,unknown,,公式ページ(owst)が404、閉店告知は見つからない
+db13870ec0ab47b4a21f2135d475a629,13102,confirmed,Ｂｏｏｋ　Ｌｏｕｎｇｅ　Ｋａｂｌｅ,open,https://kabutoone.tokyo/bookloungekable/,施設公式ページに営業時間・料金を掲載
+e03bcf754e04a2d8496b2f7259d29122,13102,confirmed,パパスバル,unknown,,公式ページ(favy)の更新が10年以上前で他に公式情報なし
+f80c1e37c9ed27cbd0ba51c1f1c8a742,13102,confirmed,Ｂａｒ　Ｅｓｐａｎｏｌ　ＬＥＯＮ,unknown,,公式サイトは残るが営業時間・更新日なし、公式ブログ最終更新2020年
+632f4d7587dddb0b4fc0fbd240fdb13a,13102,registry_only,株式会社三越銀座店１３階食堂,unknown,,公式情報が見つからない(従業員食堂の可能性)
+6593f17d451ee9bf3090668f5928d993,13102,registry_only,エンポリオ アルマーニ カフェ 銀座,unknown,,2025年6月開業の報道はあるが公式ページは未確認
+74fb2c870b8014d400cdcd2f73d87d13,13102,registry_only,繁花　５F,unknown,,公式情報が見つからない
+84090d2256c01da9729652a8a635bb43,13102,registry_only,ＥＳＴＡＤＯ,unknown,,予約・口コミサイトの掲載のみで公式情報なし
+84afc0ec93b0768a46807bf4d5add431,13102,registry_only,ペッパーランチ　ららテラス　ＨＡＲＵＭＩ　ＦＬＡＧ,open,https://mitsui-shopping-park.com/lalat-harumiflag/shopguide/2656976.html,ららテラスHARUMI FLAG公式ショップガイドに2Fで掲載
+ab15e58dc9353cc9cf6a0a6e0c175495,13102,registry_only,三越日本橋本店「フードコレクション①」,open,https://www.mistore.jp/content/mitsukoshi/mistore/nihombashi/shops/mainfloorB1.html,日本橋三越公式の本館B1ページに催事スペースとして掲載、10月の催事告知あり
+b3dd5b6367008efc377c06396728a710,13102,registry_only,本館Ｂ１　いづもや,open,https://www.mistore.jp/content/mitsukoshi/mistore/nihombashi/shops/mainfloorB1.html,日本橋三越公式の本館B1ページに日本橋いづもや(レストラン)を掲載
+bdda0fe333071498746def6ad8fe78e8,13102,registry_only,ｏｎｅ　ｂｙ　ｏｎｅ　ｃａｆｅ,unknown,,公式情報が見つからない
+cc24cd7337cccdaf1f3da9167d62e312,13102,registry_only,Ｔｈｅ　ＢＡＧＵＳ　ＰＬＡＣＥ,open,https://mitsui-shopping-park.com/urban/velviakan/store/600043.html,銀座ベルビア館の公式店舗ページに営業時間を掲載
+e4d116d93d421dfcba5600319b7c06e0,13102,registry_only,和膳坊　鳥籠　肉のまるよし　日本橋店,unknown,,公式情報が見つからない
+230b010f2f8924552cecd7d0a667e761,13113,closed,２．５　ｓｐｉｎｎｓ,unknown,,公式店舗ページは404、スイーツパラダイス公式店舗一覧にも無いが閉店告知は見つからず
+26e212e1c5f554595719bba53374a8ce,13113,closed,みのや,unknown,,公式の情報が見つからず
+5bbc70c627aae7e71145f2fc857eab95,13113,closed,東急プラザ表参道「オモカド」,unknown,,ラックラック公式の店舗ページは404で店舗一覧にも無いが閉店告知は見つからず
+a4fe068e3fb78a0f111a5af50d1488f9,13113,closed,Ａｔｈａ,unknown,,公式サイト(favy)は削除済み、閉店告知は見つからず
+dc895b65eb970df003ad25dba1db2948,13113,closed,アップルストア表参道,open,https://www.apple.com/jp/retail/omotesando/,公式店舗ページに神宮前4-2-13と今週の営業時間を掲載（飲食店ではなく家電店）
+0707e22d080757ad219cc86aa4f4243d,13113,confirmed,焼魚と家庭料理　つばき食堂,unknown,,公式ブログの更新は2018年が最後で現況を確認できない
+10f9d62fd6ede92fc9495b67cbb5e327,13113,confirmed,日高屋　笹塚観音通店,open,https://hidakaya.hiday.co.jp/hits/ja/shop/1/detail/212.html,公式店舗ページに笹塚1-22-5と営業時間を掲載
+25be278061611b6fcc73b8861bd71504,13113,confirmed,牛乳食パン専門店みるく,unknown,,公式店舗一覧(2026年8月更新)に渋谷店が無いが閉店告知は見つからず
+3a19fbe27632dc3cb7b369667375d3db,13113,confirmed,いしがまやＧＯＫＵ　ＢＵＲＧＥＲ,open,http://www.kichiri.co.jp/shop/ishigamaya/%e3%81%84%e3%81%97%e3%81%8c%e3%81%be%e3%82%84-goku-burger/,運営会社の店舗ページに神宮前5-8-5と営業時間を掲載
+4dd7ef1ddc5e38561088569a08424121,13113,confirmed,ターリー屋　南新宿店,open,http://www.thali-ya.com/shop/minami.html,公式店舗ページに代々木2-11-18と営業時間・決済手段を掲載
+516171868f4c505de3aa1ae88160bb43,13113,confirmed,Ｂｉｓｔｒｏ　ａｐｒéｓ,unknown,,公式Instagramを取得できず確認できない
+5d3557ef7149f25a438bef7f6cbb7df7,13113,confirmed,お料理とお酒　五万米,unknown,,運営会社サイトの店舗一覧に掲載はあるが営業時間の記載なく更新も2024年4月が最新
+5d91343c666d07f485a007e8f7b04c86,13113,confirmed,ホルモン倶楽部　あじくら,unknown,,公式サイトに接続できず、他の公式情報も見つからず
+611cd16b7b739c27ad07ab8fa37b4661,13113,confirmed,季節料理　仲や,unknown,,公式の情報が見つからず（地図データのURLは食べログ）
+70ed16a1f035df0965fc914730ac7814,13113,confirmed,ＬＩＶＥ　ＳＴＵＤＩＯ　ＬＯＤＧＥ,open,https://live-lodge.jp/schedule,公式サイトに2026年10月の公演スケジュールを掲載
+71247fe4415143fdc70dcac954ed3f4d,13113,confirmed,えんらい,open,https://sakaba.co.jp/enrai/,運営会社サイト(2025年8月改装)に店舗紹介とお品書きを掲載
+7a7206febe1ade0822903b3bdec76180,13113,confirmed,麺屋こころ　幡ヶ谷店,open,https://kokoro-mazesoba.com/shop_jp/hatagaya/,公式店舗ページに幡ヶ谷2-13-4と営業時間を掲載、サイトは2026年10月更新
+7bb33c1793c7678f420cb18c222f3871,13113,confirmed,魚宗,unknown,,公式の情報が見つからず
+810b3da54fe1c16537a7d84f07f1bfbf,13113,confirmed,モスバーガー原宿表参道店,open,https://netorder.mos.co.jp/pc/shop_detail/02404/,公式ネット注文の店舗ページに神宮前1-13-21と現在の営業時間を掲載
+87e4548a1e15687357ae2debd5b0a01c,13113,confirmed,マイルストーン,unknown,,公式の情報が見つからず
+8b2cf5b5492d9410c60d224b24254493,13113,confirmed,ＶＡＬＬＥＹ　ＰＡＲＫ　ＳＴＡＮＤ,open,https://www.sequencehotels.com/miyashita-park,入居するホテルの公式ページに現行の施設として紹介
+9b29af3890ea7223d9fbd43bd0ced461,13113,confirmed,ＰＡＤＤＬＥＲＳ　ＣＯＦＦＥＥ（パドラーズ　コーヒー）,open,http://paddlerscoffee.com/locations/paddlers-coffee/,公式サイトの店舗ページに西原2-26-5を掲載、2026年5月に更新
+c802df7d4061f3a15a743a461ce508ab,13113,confirmed,奥渋谷　もつ焼のんき,open,https://next-gf.com/store/,運営会社の店舗一覧に神山町4-18で営業時間を掲載、サイトは2026年更新
+e4fd9b251da1117164c53b47d195893a,13113,confirmed,Ｙｉｎ,unknown,,入居先の裏参道ガーデン公式ではYinの紹介欄が非表示（コメントアウト）、閉店告知は見つからず。地図データのGraffity Inc.は別事業者
+f6362a4c727b964817ee343a2e2b05ec,13113,confirmed,ナッツレコード,unknown,,公式の情報が見つからず
+0824b1bbd7b8f019188685383d2e7f72,13113,registry_only,タン治郎×ナイストミートチーズ×牛若丸,unknown,,公式の情報が見つからず
+19c1ff073586448d09af32e4af043ba5,13113,registry_only,魚力　海鮮寿司,unknown,,魚力公式店舗一覧の道玄坂2丁目は「かげん渋谷店」(渋谷地下街)で電話番号が異なり同一店か判断できず
+1c75cc547ee14ee42148384bf6e0ef62,13113,registry_only,株式会社マーボードウフ渋谷店,unknown,,公式の情報が見つからず
+33a6e180ad056ffb37541a0ba78ca306,13113,registry_only,ＨＥＡＬＩＮＧ　＆　ＳＣＡＬＰ　ＣＡＲＥ　ＳＴＵＤＩＯ「Ｈａｒｍｏｎｙ」,unknown,,公式の情報が見つからず
+3467dcf9421b0b1ae956c4ef9c87d436,13113,registry_only,アイビーホール　カフェ＆ダイニング　「フィリア」,unknown,,アイビーホールの旧公式ドメインは別サイトになっており公式の情報が見つからず
+7e75f7f56ce70d84e0a1827b31c3d702,13113,registry_only,七婆串串香,unknown,,公式の情報が見つからず
+9a63099e21c9b8be091741ec1ed7194a,13113,registry_only,すギ留,unknown,,公式の情報が見つからず
+a221aa07571009d39015f1b79fa4f08a,13113,registry_only,渋谷黒虎,unknown,,公式の情報が見つからず
+d4ac91e7d2a8fef7f01a7ed5e81b0765,13113,registry_only,ＴＫ’ｓ　Ｋｉｔｃｈｅｎ（キッチンカー）,unknown,,キッチンカー。公式の情報が見つからず
+e48a307f5adfd00fc400c8ee21c64eea,13113,registry_only,Ｌａｕ　Ｌａｕ,unknown,,キッチンカー。公式の情報が見つからず
+08cdfc88091d03a9106de76004b3fda4,13212,confirmed,セブン－イレブン　日野本町７丁目店,open,https://ptj.sej.co.jp/arbeit/recruitment/jobfind-pc/job/All/187995/,セブン-イレブン公式採用サイトに同住所の店舗求人(2026-10-27更新)
+08d29b3fff2b21b585c4ebef0139d901,13212,confirmed,キッチンオリジン　高幡不動店,open,https://shop.toshu.co.jp/toshu/spot/detail?code=0000000965,オリジン東秀公式店舗ページに営業時間7-23時を掲載(2024/11/12オープン)
+0f0896fc3938f6df546a1b1340766530,13212,confirmed,京王百草園　松連庵,unknown,,京王百草園公式では松連庵は貸出施設としての記載のみで飲食提供を確認できず
+0f4252ed4869ca302ec22082a7e58d39,13212,confirmed,レストラン　木馬,unknown,,公式ブログ(Yahooブログ)は終了、他の公式情報なし
+255b510eaff53509142d250a88581652,13212,confirmed,居酒屋 ちゅらさい,unknown,,公式ブログの最終更新が2021年1月で現況不明
+25d884455f989b125a300a1a3094a620,13212,confirmed,しの,unknown,,公式Facebookページは存在するが内容を確認できず
+2b62bcda3ad5ad750caeefed39c42818,13212,confirmed,アナス　ドーサ　ビリヤニ,open,https://tamadairanomori.aeonmall.jp/shop/f9ca0397-42e8-4f53-81ff-58b171304122,イオンモール公式ショップページに営業時間10-21時を掲載
+2f135d24cec3e9e5b7dd935ba83e789e,13212,confirmed,ジョナサン　イオンモール多摩平の森,open,https://store-info.skylark.co.jp/skylark/map/020499/,すかいらーく公式店舗ページに営業時間9-22時を掲載、閉店告知なし
+33f640d743205ba4a4255295a333330e,13212,confirmed,旨唐揚げと居酒メシ　ミライザカ　高幡不動店,open,https://miraizaka.com/takahatafudo,公式店舗一覧に高幡不動店(高幡1008-9グラシア高幡不動2F)を掲載
+4550686459985f0441e3335f6f158391,13212,confirmed,サーティワンアイスクリーム　イオンモール多摩平の森店,open,https://store.31ice.co.jp/31ice/spot/detail?code=0000000768,公式店舗ページに同住所と営業時間10-21時を掲載。電話番号は050番号に変更
+713c6a53804c4cda2b562378a15ca3fc,13212,confirmed,Mexicali,open,http://mexicali-jp.com,公式サイトに同住所と営業時間18-23時を掲載、2026年2月の画像あり
+927ef33085c8ec398e8c0d5ebaa9cf7b,13212,confirmed,ファミリーマート　日野多摩平一丁目店,open,https://store.family.co.jp/points/26767,ファミリーマート公式店舗検索に24時間営業で掲載
+a7811bc01d7841c16f8b8cce28ba9688,13212,confirmed,ファミリーマート日野日野台,open,https://store.family.co.jp/points/24752,ファミリーマート公式店舗検索に日野日野台店(日野台1-7-6)を24時間営業で掲載
+c5fd5c7fca6763b0da4256e40839d13c,13212,confirmed,ボルサリーノ,unknown,,公式サイト(fc2)に接続できず、他の公式情報なし
+c919307699dcf04659a9b9490f695675,13212,confirmed,セブンーイレブン　日野栄町４丁目店,open,https://ptj.sej.co.jp/arbeit/recruitment/jobfind-pc/job/All/77535/,セブン-イレブン公式採用サイトに同住所の店舗求人(2026-09-14更新)
+ce83b1a47b5bc4993cbef863d603aeb0,13212,confirmed,リンガーハット　イオンモール多摩平の森店,open,https://shop.ringerhut.jp/detail/r0792/,リンガーハット公式店舗ページに営業時間10-21時を掲載、閉店告知なし
+d89be8c75efffcac7a16cd876d329738,13212,confirmed,どんたく 日野店,open,https://www.dontaku.net,公式サイトに現在の営業時間・定休日を掲載。公式の住所は日野1352-8で台帳(1352-6)と枝番違い
+e7a0be0d9515812202b9ac6cc480d2da,13212,confirmed,日高屋　日野駅前店,open,https://hidakaya.hiday.co.jp/hits/ja/shop/1/detail/419.html,日高屋公式店舗ページに営業時間と2026年11月の祝日営業時間を掲載
+eefa3d844eae58acb08d950e9a0acadd,13212,confirmed,くいもの屋わん　豊田北口店,open,https://search.oizumifoods.co.jp/detail/556/,オーイズミフーズ公式店舗ページに同住所と営業時間を掲載
+f48b037f198ec0f8ef0389e66b918e1a,13212,confirmed,やきとり千鳥,unknown,,公式サイト・SNSが見つからない
+144efb9adf7dddcadf4dfa53978c631f,13212,registry_only,セブン－イレブン　日野旭ヶ丘店,open,https://ptj.sej.co.jp/arbeit/recruitment/jobfind-pc/job/All/117275/,セブン-イレブン公式採用サイトに日野旭ケ丘店(旭が丘5-6-20)の求人(2026-09-14更新)
+5a083c13c01958321b59ce02313c13ba,13212,registry_only,笑みしみカフェ,unknown,,公式情報が見つからない
+5f1a5f13b233da73e3acea983a7cd373,13212,registry_only,たい焼き　橘屋（たちばなや）,unknown,,公式情報が見つからない
+77958afc2a6dc5daa0000802b1b9c39b,13212,registry_only,味縁,unknown,,公式情報が見つからない
+7d2832e6d26a7eb21911e43f99667539,13212,registry_only,大村庵,unknown,,日野市栄町の大村庵の公式情報が見つからない
+90062bbea202b982fc4f0b44a61ec969,13212,registry_only,浜焼太郎　日野店,unknown,,公式店舗情報が見つからない
+a4e32c753eef9ceca0737073b0d7d3b6,13212,registry_only,セントラルキッチン,unknown,,公式情報が見つからない
+b4c0a42dc6f055867360f63551b87de0,13212,registry_only,Ｋｉｔｃｈｅｎ　Ｃｏｆｆｅｅ,unknown,,公式情報が見つからない
+cd5488091b4677ea5a2e797330f377e1,13212,registry_only,みやみやｋｉｔｃｈｅｎ　日野旭が丘店,unknown,,公式情報が見つからない
+da6b02a9e297bcb0a7589ee683c924dc,13212,registry_only,カラオケ　SECONDO　HOUSE,unknown,,公式情報が見つからない
