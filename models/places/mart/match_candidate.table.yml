@@ -1,7 +1,7 @@
 schema: places
 name: match_candidate
 title: 同じ店かを判定する組の候補
-description: 1 行が組 1 つ。電話番号・名称・ローマ字のどれでも Overture と対応の付かなかった台帳の店（places.place の registry_only）と、50m 以内にある、どの台帳の店とも対応の付かない Overture の行の組。Overture の行は飲食店・飲食料品小売と分類の無いものに限り、台帳の店ごとに近い順に 3 件まで。名称・住所・分類を並べてあるので、このまま同じ店かの判定に渡せる。判定の結果はまだ持たない。
+description: 1 行が組 1 つ。電話番号・名称・ローマ字のどれでも Overture と対応の付かなかった有効な台帳の店と、50m 以内にある、どの台帳の店とも対応の付かない Overture の行の組。Overture の行は飲食店・飲食料品小売と分類の無いものに限り、台帳の店ごとに近い順に 3 件まで。名称・住所・分類を並べてあるので、このまま同じ店かの判定に渡せる。判定の結果で同じ店とされた組は、places.place で match_rule が ai の confirmed になる。
 keywords:
 - 名寄せ
 - 飲食店

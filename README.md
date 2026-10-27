@@ -17,6 +17,8 @@ v0 は東京都の飲食店営業。`places.place` が 1 行 1 店の表で、`p
   - `int_registry_match`: 同じ店とみなす組を決め、1 つの Overture の行を取り合う店を振り分ける
   - `int_alltheplaces_match`: Overture の行と AllThePlaces の店の対応
 - `models/places/mart/`: `place` と `match_candidate`
+- `models/places/intermediate/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
+- `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
 - `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる
 
 ## ビルド
@@ -45,4 +47,10 @@ poi:
 uv run python -c "from pipelines.sources import download_sources; download_sources()"
 DBT_PROFILES_DIR=<dir> uv run dbt build
 PYTHONPATH=. uv run python scripts/coverage.py <dir>/poi.duckdb
+```
+
+AI の判定は費用がかかるので、ビルドとは別に回す。判定したら dbt をもう一度回すと `place` に入る。
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=<アカウント ID> PYTHONPATH=. uv run python scripts/ai_judge.py <dir>/poi.duckdb --cities 13102 --max-yen 500
 ```

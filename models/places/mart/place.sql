@@ -3,7 +3,8 @@
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
    - closed: 期限切れの許可にだけ対応が付いた Overture の行
    - unverified: 台帳と対応の付かない Overture の行のうち、飲食店（産業分類の中分類 76・77）のもの
-   営業中とみなすのは confirmed と registry_only（is_open）。
+   confirmed には、電話番号・名称・ローマ字で対応の付かなかった店を AI の判定で Overture に当てたもの
+   （match_rule = ai）も入る。営業中とみなすのは confirmed と registry_only（is_open）。
    範囲は台帳のある区市町村だけで、Overture の行もその区市町村に入るものだけを持つ。 #}
 
 with reg as (
@@ -14,8 +15,11 @@ ov as (
     select * from {{ ref('raw_overture') }}
 ),
 
+-- 電話番号・名称・ローマ字で付いた対応と、AI の判定で付いた対応
 match as (
     select * from {{ ref('int_registry_match') }}
+    union all by name
+    select * from {{ ref('int_ai_match') }}
 ),
 
 -- まとめた店（同じ店の別の許可）の許可の数・業種・日付・出典を、取った店に足す

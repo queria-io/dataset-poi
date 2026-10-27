@@ -20,7 +20,8 @@
      1 つの Overture の行を複数の店が選んだら、一番よい組の店がその行を取る（role = matched）
    - 取れなかった店のうち、屋号が取った店と同じか、名前が Overture の名前で始まる店（スーパーの売り場ごとの許可）は、
      取った店と同じ店にまとめる（role = merged、merged_into に取った店）
-   - それ以外の取れなかった店は、まだ誰も取っていない行から選び直す
+   - それ以外の取れなかった店は、まだ誰も取っていない行から選び直す。選び直しでも取り合いになったら同じ決め方をし、
+     選び直す店が無くなるまでくり返す
    - 最後に、有効な許可の無い店（期限切れ）を、残った行に同じやり方で当てる（role = expired） #}
 
 with pair as (
@@ -111,54 +112,52 @@ accepted as (
 
 {% set better = 'score desc, distance_m asc nulls last, establishment_id, overture_id' %}
 
-valid_first as (
-    select * from accepted
-    where is_valid
-    qualify row_number() over (partition by establishment_id order by {{ better }}) = 1
-),
+{#- 取り合いの振り分けを rounds 回くり返す。各回、まだ決まっていない店が、まだ誰も取っていない行から一番よい組を選び、
+    同じ行を選んだ店のうち一番よい組の店が取る。東京都の全件では 4 回目までに選び直す店が無くなる #}
+{%- set rounds = 6 %}
+{%- for k in range(1, rounds + 1) %}
 
-valid_won as (
-    select * from valid_first
-    qualify row_number() over (partition by overture_id order by {{ better }}) = 1
-),
-
-valid_lost as (
-    select l.*, w.establishment_id as winner_id, w.registry_name_core as winner_name_core
-    from valid_first as l
-    join valid_won as w using (overture_id)
-    where l.establishment_id <> w.establishment_id
-),
-
-merged as (
-    select establishment_id, overture_id, winner_id as merged_into, match_rule, distance_m
-    from valid_lost
-    where registry_name_core = winner_name_core
-       or starts_with(registry_name_norm, overture_name_core)
-),
-
-valid_retry as (
+valid_first_{{ k }} as (
     select a.*
     from accepted as a
-    where a.establishment_id in (select establishment_id from valid_lost)
-      and a.establishment_id not in (select establishment_id from merged)
-      and a.overture_id not in (select overture_id from valid_won)
+    where a.is_valid
+    {%- for j in range(1, k) %}
+      and a.establishment_id not in (select establishment_id from valid_won_{{ j }})
+      and a.establishment_id not in (select establishment_id from merged_{{ j }})
+      and a.overture_id not in (select overture_id from valid_won_{{ j }})
+    {%- endfor %}
     qualify row_number() over (partition by a.establishment_id order by {{ better }}) = 1
 ),
 
-valid_retry_won as (
-    select * from valid_retry
+valid_won_{{ k }} as (
+    select * from valid_first_{{ k }}
     qualify row_number() over (partition by overture_id order by {{ better }}) = 1
 ),
 
-taken as (
-    select overture_id from valid_won
-    union all
-    select overture_id from valid_retry_won
+merged_{{ k }} as (
+    select l.establishment_id, l.overture_id, w.establishment_id as merged_into, l.match_rule, l.distance_m
+    from valid_first_{{ k }} as l
+    join valid_won_{{ k }} as w using (overture_id)
+    where l.establishment_id <> w.establishment_id
+      and (l.registry_name_core = w.registry_name_core or starts_with(l.registry_name_norm, l.overture_name_core))
+),
+{%- endfor %}
+
+valid_won as (
+    {%- for k in range(1, rounds + 1) %}
+    select * from valid_won_{{ k }}{% if not loop.last %} union all{% endif %}
+    {%- endfor %}
+),
+
+merged as (
+    {%- for k in range(1, rounds + 1) %}
+    select * from merged_{{ k }}{% if not loop.last %} union all{% endif %}
+    {%- endfor %}
 ),
 
 expired_first as (
     select * from accepted
-    where not is_valid and overture_id not in (select overture_id from taken)
+    where not is_valid and overture_id not in (select overture_id from valid_won)
     qualify row_number() over (partition by establishment_id order by {{ better }}) = 1
 ),
 
@@ -169,9 +168,6 @@ expired_won as (
 
 select establishment_id, overture_id, 'matched' as role, null as merged_into, match_rule, distance_m
 from valid_won
-union all
-select establishment_id, overture_id, 'matched', null, match_rule, distance_m
-from valid_retry_won
 union all
 select establishment_id, overture_id, 'merged', merged_into, match_rule, distance_m
 from merged

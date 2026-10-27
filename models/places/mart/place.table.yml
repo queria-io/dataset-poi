@@ -95,7 +95,7 @@ fields:
   title: AllThePlaces のブランド
 - name: match_rule
   title: 対応の付け方
-  description: phone（電話番号）/ name（名称）/ romaji（名称のローマ字）。対応の付いていない行は NULL
+  description: phone（電話番号）/ name（名称）/ romaji（名称のローマ字）/ ai（places.match_candidate の組を AI が同じ店と判定した）。対応の付いていない行は NULL
 - name: match_distance_m
   title: 対応の距離（m）
   description: 台帳の座標と Overture の位置の距離。台帳に座標の無い店は NULL

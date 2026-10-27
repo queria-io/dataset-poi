@@ -27,3 +27,10 @@ models:
   columns:
   - name: overture_id
     data_tests: [not_null, unique]
+- name: int_ai_match
+  description: AI の判定で付いた台帳の店と Overture の行の対応。
+  columns:
+  - name: establishment_id
+    data_tests: [not_null, unique]
+  - name: overture_id
+    data_tests: [not_null, unique]
