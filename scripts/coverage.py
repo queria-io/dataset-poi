@@ -19,6 +19,8 @@
     業種がそうざい店、名前がスーパーのチェーンや売り場の名前）
   - other_category: Overture の分類が飲食店・持ち帰り（産業分類の中分類 76・77）以外（ホテル・カラオケなど）
   - unknown_type: Overture と対応が無く、台帳に業種も無い（渋谷区の registry_only）。飲食店かどうか決められない
+- 閉店の手がかり（place.closure_signal）が 1 つ以上立った営業中の行の数（open_with_signal）と、手がかりの立った
+  飲食店・持ち帰りの行を除いたときの比（food_service_without_signal_per_census）。手がかりだけでは閉店扱いにしない
 
 ビルドの一部ではない。公開するものは何も書かない。
 """
@@ -70,6 +72,7 @@ CHAINS = {
 CLASSIFIED = f"""
 select
     p.city_code,
+    p.closure_signal,
     case
         when coalesce(p.business_types, '') like '%給食%'
             or regexp_matches(p.name, '{CHAINS["institution"]}') then 'institution'
@@ -99,7 +102,9 @@ with kinds as (
         count(*) filter (where kind = 'convenience') as convenience,
         count(*) filter (where kind = 'supermarket_deli') as supermarket_deli,
         count(*) filter (where kind = 'other_category') as other_category,
-        count(*) filter (where kind = 'unknown_type') as unknown_type
+        count(*) filter (where kind = 'unknown_type') as unknown_type,
+        count(*) filter (where closure_signal is not null) as open_with_signal,
+        count(*) filter (where kind = 'food_service' and closure_signal is not null) as food_service_with_signal
     from ({CLASSIFIED})
     group by city_code
 ),
@@ -119,6 +124,10 @@ select
     k.unknown_type,
     c.census_m76_m77,
     round(k.food_service / nullif(c.census_m76_m77, 0), 2) as food_service_per_census,
+    k.open_with_signal,
+    k.food_service_with_signal,
+    round((k.food_service - k.food_service_with_signal) / nullif(c.census_m76_m77, 0), 2)
+        as food_service_without_signal_per_census,
     round(k.open / nullif(c.census_m76_m77, 0), 2) as open_per_census
 from kinds as k
 left join census as c using (city_code)

@@ -19,6 +19,9 @@ v0 は東京都の飲食店営業。`places.place` が 1 行 1 店の表で、`p
 - `models/places/mart/`: `place` と `match_candidate`
 - `models/places/intermediate/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
 - `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
+- `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す
+- `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
+- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、東京都の点を取る
 - `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる
 
 ## ビルド
