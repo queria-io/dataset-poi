@@ -34,3 +34,14 @@ models:
     data_tests: [not_null, unique]
   - name: overture_id
     data_tests: [not_null, unique]
+- name: int_registry_permit
+  description: 台帳の許可・届出の 1 件ごとに、まとめる先の店と、飲食店営業か・有効かを付けたもの。
+- name: int_registry_dropped
+  description: 前の版の台帳にあって、今の台帳に無い飲食店営業の許可。
+- name: int_overture_dropped
+  description: 前のリリースにあって最新のリリースから消えた Overture の点と、同じ店に見える台帳の店の組。
+- name: int_website_check
+  description: Overture の行ごとの Web サイトの状態。
+  columns:
+  - name: overture_id
+    data_tests: [not_null, unique]
