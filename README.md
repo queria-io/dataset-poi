@@ -3,11 +3,20 @@
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
 範囲は東京都。`places.place` が営業している根拠のある店・施設の 1 行 1 店の公開の表、`places.place_unverified` が
-根拠の無い Overture の行と許可の古い台帳だけの店の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
+根拠の無い Overture の行と区画が別の店に替わった台帳の店の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
 `places.match_candidate` が AI に判定させる組の候補。
 
 根拠（`publish_basis`）は registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/
 official_store_list（AllThePlaces の公式の店舗）。Web サイトが開くことと Overture の確からしさは根拠にせず、列として持つ。
+
+## 使うときの注意
+
+`places.place` の行は、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧のどれかに載っている店・施設です。
+今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。
+
+- 根拠の種類は `publish_basis` と `evidence` で、根拠の古さは `permit_age_years`（台帳の最新の許可日・確認日からの年数）で絞れます
+- 台帳は、廃業・廃止の届けが出た店を除いて配布されます。届けを出さずに閉めた店は残ります
+- 誤りに気づいたら、queria.io のこのデータセットのページから通報してください
 
 ## 構成
 
