@@ -17,7 +17,12 @@ establishment as (
         establishment_id,
         city_code,
         any_value(city_name) as city_name,
-        case when bool_or(registry_kind = 'facility_list') then arg_min(name, source_rank) else mode(name) end as name,
+        case
+            when bool_or(registry_kind = 'facility_list') then arg_min(name, source_rank)
+            -- 同じ施設の売店をまとめた店は、名称の短い方（施設の名前に近い方）を採る
+            when count(distinct name_norm) > 1 then arg_min(name, length(name_norm))
+            else mode(name)
+        end as name,
         case when bool_or(registry_kind = 'facility_list') then arg_min(address, source_rank) else mode(address) end
             as address,
         mode(phone) filter (where phone_key is not null) as phone,
@@ -45,19 +50,20 @@ establishment as (
         count(*) filter (where is_valid) as valid_permit_count,
         string_agg(distinct business_type, ' / ' order by business_type) as business_types,
         max(permit_date) as permit_date_latest,
+        min(permit_date) as permit_date_first,
         max(expire_date) as expire_date_latest,
         max(source_as_of) as source_as_of,
         any_value(registry_source) as registry_source,
         string_agg(distinct source, ' / ' order by source) as registry_sources,
         string_agg(distinct license_id, ', ' order by license_id) as registry_license_ids,
-        arg_min(name_norm, source_rank) as name_norm,
-        arg_min(name_core, source_rank) as name_core,
-        arg_min(has_brand, source_rank) as has_brand,
-        arg_min(name_bigrams, source_rank) as name_bigrams,
-        arg_min(romaji_core, source_rank) as romaji_core,
-        arg_min(name_romaji, source_rank) as name_romaji,
-        arg_min(address_town, source_rank) as address_town,
-        arg_min(address_numbers, source_rank) as address_numbers,
+        arg_min(name_norm, source_rank * 1000 + length(name_norm)) as name_norm,
+        arg_min(name_core, source_rank * 1000 + length(name_norm)) as name_core,
+        arg_min(has_brand, source_rank * 1000 + length(name_norm)) as has_brand,
+        arg_min(name_bigrams, source_rank * 1000 + length(name_norm)) as name_bigrams,
+        arg_min(romaji_core, source_rank * 1000 + length(name_norm)) as romaji_core,
+        arg_min(name_romaji, source_rank * 1000 + length(name_norm)) as name_romaji,
+        arg_min(address_town, source_rank * 1000 + length(name_norm)) as address_town,
+        arg_min(address_numbers, source_rank * 1000 + length(name_norm)) as address_numbers,
         mode(address_text) as address_text
     from permit
     where is_store

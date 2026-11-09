@@ -29,7 +29,9 @@
    公的な施設一覧は、同じ施設が別の一覧に名前の書き方を変えて載る（「日野市立日野第一小学校」と「日野第一小学校」）。
    同じ区市町村の別の一覧の行で 150m 以内にあり、名称が同じもの（一覧の種類を問わない。公共施設一覧には学校・保育所も
    載る）と、同じ list_group で名称の一方が他方を含むものは、一覧の優先順（国・都の一覧 > 区市町村の一覧）で先の行と
-   同じ店にする。 #}
+   同じ店にする。
+   食品の台帳にも、同じ施設の売店・部門ごとに許可が出ている（動物園の売店、庭園の売店、作業所のパン部門と弁当部門）。
+   同じ区市町村で、電話番号と住所（町名と番地）が同じで、名称の頭の 4 文字以上が同じ店は、名称の短い方の店にまとめる。 #}
 
 {%- set out_of_scope -%}
     coalesce(list_group = 'public' and regexp_matches(
@@ -127,10 +129,43 @@ same_facility as (
     qualify row_number() over (
         partition by l.own_establishment_id order by w.list_rank, w.own_establishment_id
     ) = 1
+),
+
+-- 同じ施設の売店・部門ごとの食品の許可
+food_row as (
+    select distinct own_establishment_id, city_code, phone_key, address_key, name_norm
+    from keyed
+    where registry_kind = 'food' and phone_key is not null and address_key <> ''
+),
+
+same_stall as (
+    select l.own_establishment_id, w.own_establishment_id as into_establishment_id
+    from food_row as l
+    join food_row as w
+        on w.city_code = l.city_code
+        and w.phone_key = l.phone_key
+        and w.address_key = l.address_key
+        and w.own_establishment_id <> l.own_establishment_id
+        and (length(w.name_norm), w.own_establishment_id) < (length(l.name_norm), l.own_establishment_id)
+    where len(list_filter(
+        range(1, least(length(w.name_norm), length(l.name_norm)) + 1),
+        i -> w.name_norm[:i] = l.name_norm[:i]
+    )) >= 4
+    qualify row_number() over (
+        partition by l.own_establishment_id order by length(w.name_norm), w.own_establishment_id
+    ) = 1
+),
+
+-- まとめ先がさらにまとめられているときは、その先まで 1 段たどる
+stall_target as (
+    select s.own_establishment_id, coalesce(t.into_establishment_id, s.into_establishment_id) as into_establishment_id
+    from same_stall as s
+    left join same_stall as t on t.own_establishment_id = s.into_establishment_id
 )
 
 select
-    coalesce(s.into_establishment_id, k.own_establishment_id) as establishment_id,
+    coalesce(s.into_establishment_id, st.into_establishment_id, k.own_establishment_id) as establishment_id,
     k.* exclude (bt, own_establishment_id)
 from keyed as k
 left join same_facility as s using (own_establishment_id)
+left join stall_target as st using (own_establishment_id)
