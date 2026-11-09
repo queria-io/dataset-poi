@@ -2,8 +2,8 @@
 
     PYTHONPATH=. uv run python scripts/ai_category.py <ビルドした DuckDB のファイル> [--cities 13212] [--max-yen 500]
 
-対象は places.int_place_all のうち、台帳の無い店（Overture・AllThePlaces だけの店）と、台帳の業種が飲食店の店
-（台帳の業種は「一般飲食店」が多く、カフェかラーメン店かが分からない）。店名・地図データの名称と分類・
+対象は places.int_place_all のうち、台帳の無い店（Overture・AllThePlaces だけの店）と、台帳の業種が飲食店営業か
+空の店（台帳の業種は「一般飲食店」や細分の無い「飲食店営業」が多く、カフェかラーメン店かが分からない）。店名・地図データの名称と分類・
 台帳の業種・Web サイトの URL と生死を渡し、利用者向けの分類（category_group）・産業分類の中分類（industry_code）・
 飲食の細分類（food_kind）を JSON で返させる。呼び出しは cf CLI（cf ai run）で、アカウントは環境変数
 CLOUDFLARE_ACCOUNT_ID で決まる。1 回の呼び出しで BATCH 店をまとめて渡す。
@@ -140,7 +140,8 @@ def load_stores(path: str, cities: list[str] | None) -> list[dict]:
         select poi_id, city_code, name, overture_name, basic_category, business_types,
             websites, website_final_url, website_status
         from places.int_place_all
-        where (registry_kinds is null or business_types like '%飲食店営業%') and status <> 'closed' {city}
+        where (registry_kinds is null or business_types is null or business_types like '%飲食店営業%')
+            and status <> 'closed' {city}
         order by poi_id
         """
     ).fetchall()

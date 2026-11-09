@@ -104,7 +104,7 @@ map_data の行は、地図データに載っているだけで営業を確か�
   学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、
   コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
   台帳から決まらなければ Overture の分類（overturemaps.places.category）から当てる。
-  台帳の無い店と、台帳の業種が一般飲食店だけの店は、AI（Cloudflare Workers AI）が店名・Overture の名称と分類・
+  台帳の無い店と、台帳の業種が業態を表さない店（一般飲食店・細分の無い飲食店営業・業種の空の台帳）は、AI（Cloudflare Workers AI）が店名・Overture の名称と分類・
   台帳の業種・Web サイトの URL から付けた業種で置き換える（scripts/ai_category.py、industry_code_source = ai）。
   一般飲食店は業態を表さないので、飲食の細分類（food_kind: カフェ・喫茶、ラーメンなど 21 種）も AI で付ける
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
