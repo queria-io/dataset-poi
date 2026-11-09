@@ -16,7 +16,9 @@
    registry_stale は、Overture と対応の付かない台帳の店（registry_only）のうち、台帳を根拠に数えないもの。理由は
    registry_stale_reason に持つ。台帳だけの飲食で許可日が var food_registry_only_max_years 年より前のもの
    （food_over_years）と、台帳に有効期限が無く（都の台帳、世田谷区・品川区）、許可日（新規・更新・確認日）が
-   var registry_only_max_years 年より前か無いもの（no_expiry_over_years）。年数は抜き取りの営業の割合で決める。台帳に残っていても閉店していることが多い
+   var registry_only_max_years 年より前か無いもの（no_expiry_over_years）。年数は抜き取りの営業の割合で決める。
+   都の食品の台帳の「更新」の許可（古い制度の許可）を持つ店は、許可日が当初の許可日で古いので、
+   var old_system_permit_valid_until（2029-05-31）までは年数で外さない。台帳に残っていても閉店していることが多い
    （多摩の抜き取りで、registry_only のうち営業を確かめられたのは 2 割に満たなかった）ので、台帳を根拠に数えない。
    evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行
@@ -163,6 +165,9 @@ select
         - no_expiry_over_years: 台帳に有効期限が無く、許可日が var('registry_only_max_years') 年より前か無い -#}
     {%- set stale_reason %}
         case
+            -- 古い制度の許可（都の食品の台帳の「更新」）は、有効なあいだは許可日が古くても数える
+            when coalesce(p.application_types, '') like '%更新%'
+                and current_date <= date '{{ var("old_system_permit_valid_until") }}' then null
             when p.status = 'registry_only'
                 and (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
                 and p.registry_industry_code in ('76', '77')

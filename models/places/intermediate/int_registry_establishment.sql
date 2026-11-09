@@ -6,6 +6,8 @@
    百貨店・総合スーパーの届出のある店は、店の中の調理で飲食店営業の許可を持っていても 58 にする。
    opened_on は店を開けた日とみなせる日。都の食品の台帳の新規の許可日と、環境衛生の台帳の確認・許可日のうち一番古いもの。
    営業者が替わったときも新規の許可になるので、その店を今の営業者が開けた日になる。
+   2021 年 6 月の食品衛生法の改正のあと、許可の期限を迎えた店は新しい区分で許可を取り直し、台帳には新規として載る。
+   取り直しと開業を区別できないので、var food_permit_reissue_from（2021-06-01）以降の新規の許可日は使わない。
    更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。 #}
 
 with permit as (
@@ -38,12 +40,16 @@ establishment as (
             else arg_min(permit_industry_code, case permit_industry_code when '76' then 1 when '77' then 2 when '58' then 3 end)
         end as industry_code,
         string_agg(distinct application_type, ' / ' order by application_type) as application_types,
+        {%- set opening_permit %}
+            registry_kind = 'sanitation'
+            or (application_type = '新規' and permit_date < date '{{ var("food_permit_reissue_from") }}')
+        {%- endset %}
         case when count(*) filter (where application_type = '更新') = 0
-            then min(permit_date) filter (where application_type = '新規' or registry_kind = 'sanitation')
+            then min(permit_date) filter (where {{ opening_permit }})
         end as opened_on,
         case when count(*) filter (where application_type = '更新') = 0
             then arg_min(case when registry_kind = 'sanitation' then 'sanitation_permit' else 'food_permit_new' end,
-                permit_date) filter (where application_type = '新規' or registry_kind = 'sanitation')
+                permit_date) filter (where {{ opening_permit }})
         end as opened_on_basis,
         mode(building) as building,
         count(*) as permit_count,
