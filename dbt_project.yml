@@ -27,14 +27,6 @@ models:
         +materialized: table
 
 vars:
-  # 有効期限の無い台帳で、Overture と対応の付かない店（registry_only）を台帳の根拠に数える許可日の年数
-  registry_only_max_years: 6
-  # 台帳だけの飲食（産業分類 76・77 の registry_only）を台帳の根拠に数える許可日の年数。
-  # 抜き取りで許可からの年数ごとの営業の割合を測って決める。決まるまでは registry_only_max_years と同じ
-  food_registry_only_max_years: 6
-  # 都の食品の台帳の「更新」の行は古い制度の許可で、許可日は当初の許可日。最後の更新は 2021 年 5 月以前で、
-  # 有効期間は長くても 8 年なので、この日までは許可日が古くても台帳の根拠に数える
-  old_system_permit_valid_until: "2029-05-31"
   # 2021 年 6 月の食品衛生法の改正のあと、許可の取り直しも台帳に「新規」として載る。この日以降の新規の許可日は
   # 開業日に使わない
   food_permit_reissue_from: "2021-06-01"

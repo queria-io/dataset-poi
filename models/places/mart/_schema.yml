@@ -56,13 +56,6 @@ models:
           where: opened_on is not null
   - name: duplicate_count
     data_tests: [not_null]
-  - name: registry_stale
-    data_tests:
-    - accepted_values:
-        arguments:
-          values: [false]
-        config:
-          where: "publish_basis = 'registry'"
 - name: place_excluded
   description: place に載せなかった Overture の行と範囲の外の一覧の施設、載せなかった理由。
   access: public
@@ -101,7 +94,7 @@ models:
         arguments:
           values: *category_groups
 - name: place_unverified
-  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行と、許可が古い台帳だけの店。
+  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行と、区画が別の店に替わった台帳の店。
   columns:
   - name: poi_id
     data_tests: [not_null, unique]
@@ -110,26 +103,18 @@ models:
     - accepted_values:
         arguments:
           values: [unverified, registry_only, confirmed]
-  - name: industry_code
-    data_tests:
-    - not_null:
-        config:
-          where: "status = 'unverified' and non_restaurant_kind is null"
-  - name: registry_stale
+  - name: registry_replaced
     data_tests:
     - accepted_values:
         arguments:
           values: [true]
         config:
-          where: "status = 'registry_only' and not registry_replaced"
-  - name: registry_stale_reason
+          where: "status <> 'unverified'"
+  - name: industry_code
     data_tests:
-    - accepted_values:
-        arguments:
-          values: [food_over_years, no_expiry_over_years]
     - not_null:
         config:
-          where: registry_stale
+          where: "status = 'unverified' and non_restaurant_kind is null"
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public

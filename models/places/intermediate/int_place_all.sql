@@ -13,13 +13,9 @@
    （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
    non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
    カラオケは産業分類を 80（娯楽）に、施設の中の食堂は産業分類を NULL・分類を「その他」にする。
-   registry_stale は、Overture と対応の付かない台帳の店（registry_only）のうち、台帳を根拠に数えないもの。理由は
-   registry_stale_reason に持つ。台帳だけの飲食で許可日が var food_registry_only_max_years 年より前のもの
-   （food_over_years）と、台帳に有効期限が無く（都の台帳、世田谷区・品川区）、許可日（新規・更新・確認日）が
-   var registry_only_max_years 年より前か無いもの（no_expiry_over_years）。年数は抜き取りの営業の割合で決める。
-   都の食品の台帳の「更新」の許可（古い制度の許可）を持つ店は、許可日が当初の許可日で古いので、
-   var old_system_permit_valid_until（2029-05-31）までは年数で外さない。台帳に残っていても閉店していることが多い
-   （多摩の抜き取りで、registry_only のうち営業を確かめられたのは 2 割に満たなかった）ので、台帳を根拠に数えない。
+   台帳の許可日・確認日からの年数は、公開から外す理由に使わない。台帳は廃業・廃止の届けが出れば行が消え、
+   長く続く店ほど日付が古い（環境衛生の台帳には更新の制度が無く、都の食品の台帳の「更新」の行は当初の許可日）。
+   年数は permit_age_years に持ち、古い店の営業の割合は抜き取りで後から確かめる。
    evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行
    （unverified）は公開しない。Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
@@ -160,31 +156,9 @@ place as (
 select
     p.poi_id,
     case when p.status = 'unverified' and a.alltheplaces_id is not null then 'official_store' else p.status end as status,
-    {#- registry_only を台帳の根拠に数えない理由。上から順に当てはめる
-        - food_over_years: 台帳だけの飲食（産業分類 76・77）で、許可日が var('food_registry_only_max_years') 年より前
-        - no_expiry_over_years: 台帳に有効期限が無く、許可日が var('registry_only_max_years') 年より前か無い -#}
-    {%- set stale_reason %}
-        case
-            -- 古い制度の許可（都の食品の台帳の「更新」）は、有効なあいだは許可日が古くても数える
-            when coalesce(p.application_types, '') like '%更新%'
-                and current_date <= date '{{ var("old_system_permit_valid_until") }}' then null
-            when p.status = 'registry_only'
-                and (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
-                and p.registry_industry_code in ('76', '77')
-                and p.permit_date_latest < current_date - interval {{ var('food_registry_only_max_years') }} year
-                then 'food_over_years'
-            when p.status = 'registry_only'
-                and (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
-                and p.permit_expire_date is null
-                and (p.permit_date_latest is null
-                    or p.permit_date_latest < current_date - interval {{ var('registry_only_max_years') }} year)
-                then 'no_expiry_over_years'
-        end
-    {%- endset %}
-    {%- set registry_stale %}({{ stale_reason }}) is not null{% endset %}
     {%- set evidence %}
     list_filter([
-        case when (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%') and not {{ registry_stale }}
+        case when (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
             and (rr.establishment_id is null or p.status = 'closed')
             then 'registry' end,
         case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
@@ -193,8 +167,8 @@ select
     {%- endset %}
     {{ evidence }} as evidence,
     {{ evidence }}[1] as publish_basis,
-    {{ registry_stale }} as registry_stale,
-    {{ stale_reason }} as registry_stale_reason,
+    -- 台帳の最新の許可日・確認日からの年数。都の食品の台帳の「更新」の行は当初の許可日なので、実際の更新より古く出る
+    date_diff('year', p.permit_date_latest, current_date) as permit_age_years,
     rr.establishment_id is not null and p.status <> 'closed' as registry_replaced,
     rr.replaced_on as registry_replaced_on,
     -- 台帳で決まらない unverified は、営業中とも閉店とも言わずに NULL にする
