@@ -24,7 +24,7 @@
 
 --cities を付けると、その区市町村について全業種の表も出す。
 - 利用者向けの分類（category_group）ごとの、公開の place と非公開の place_unverified の件数と、根拠の種類ごとの件数
-- 経済センサスの民営事業所数との比。公開の営業中の行だけのものと、place_unverified を足したものを並べる。
+- 経済センサスの民営事業所数との比。営業中とみなす行（is_open が真）だけのものと、map_only と place_unverified を足したものを並べる。
   中分類ごとと、category_group に近いまとまりごと（CENSUS_GROUP）に出す。
   分母は令和 3 年経済センサス‐活動調査（産業横断的集計 東京都概況）第 20 表「区市町村、産業中分類別民営事業所数」
   （東京都総務局）。reference/census/economic_census_2021_private_by_industry.csv に東京都の区市町村の行を置いた。
@@ -182,34 +182,36 @@ def city_tables(con: duckdb.DuckDBPyConnection, cities: list[str]) -> None:
         """
     )
 
-    print("分類ごとの公開（place）と非公開（place_unverified）の件数")
+    print("分類ごとの公開（place）と非公開（place_unverified）の件数。public_open は営業中とみなす行（is_open が真）")
     con.sql(
         """
         select
             coalesce(category_group, '(なし)') as category_group,
-            count(*) filter (where is_public and status <> 'closed') as public_open,
+            count(*) filter (where is_public and is_open) as public_open,
             count(*) filter (where status = 'confirmed') as confirmed,
             count(*) filter (where status = 'registry_only') as registry_only,
             count(*) filter (where status = 'official_store') as official_store,
+            count(*) filter (where status = 'map_only') as map_only,
             count(*) filter (where publish_basis = 'registry') as basis_registry,
             count(*) filter (where publish_basis = 'public_facility_list') as basis_public_list,
             count(*) filter (where publish_basis = 'official_store_list') as basis_official_store,
+            count(*) filter (where publish_basis = 'map_data') as basis_map_data,
             count(*) filter (where status = 'closed') as closed,
             count(*) filter (where not is_public) as unverified,
-            count(*) filter (where not is_public and website_status = 'ok') as unverified_website_ok,
-            count(*) filter (where not is_public and overture_confidence >= 0.9) as unverified_conf_090
+            count(*) filter (where status = 'map_only' and website_status = 'ok') as map_only_website_ok,
+            count(*) filter (where status = 'map_only' and overture_confidence >= 0.9) as map_only_conf_090
         from rows
         group by all
         order by public_open desc
         """
     ).show(max_rows=100, max_width=300)
 
-    print("経済センサス（民営事業所数）との比。public は公開の営業中の行（closed を除く）、all は非公開の unverified を足したもの")
+    print("経済センサス（民営事業所数）との比。public は営業中とみなす行（is_open が真）、all は map_only と非公開の行を足したもの")
     con.sql(
         f"""
         with counted as (
             select {CENSUS_GROUP} as census_group,
-                count(*) filter (where is_public and status <> 'closed') as public_open,
+                count(*) filter (where is_public and is_open) as public_open,
                 count(*) filter (where status <> 'closed') as with_unverified
             from rows
             group by all
@@ -229,12 +231,12 @@ def city_tables(con: duckdb.DuckDBPyConnection, cities: list[str]) -> None:
         """
     ).show(max_rows=100, max_width=250)
 
-    print("中分類ごとの比（公開の営業中の行と、unverified を足した行）")
+    print("中分類ごとの比（営業中とみなす行と、map_only と非公開の行を足した行）")
     con.sql(
         f"""
         with counted as (
             select industry_code,
-                count(*) filter (where is_public and status <> 'closed') as public_open,
+                count(*) filter (where is_public and is_open) as public_open,
                 count(*) filter (where status <> 'closed') as with_unverified
             from rows
             group by all
