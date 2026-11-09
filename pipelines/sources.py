@@ -2,13 +2,16 @@
 
 材料はどれも Queria で公開しているデータセットで、queria.connect() で読む。範囲は東京都。
 
-- 台帳（registry.parquet）: 1 行が許可・届出 1 件
+- 台帳（registry.parquet）: 1 行が許可・届出 1 件。registry_kind が food（食品）か sanitation（環境衛生）
   - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて
     業種も有効期限も読めないので外す
   - 多摩・島しょ: metro_tokyo.hokenjo.food_establishment（都の保健所の台帳。八王子市・町田市は載っていない）
+  - 多摩・島しょの理容所・美容所・クリーニング所・旅館: metro_tokyo.hokenjo.sanitation_facility
+    （食品の台帳と同じ、都の保健所の管轄）。業種の列には施設の種別と営業形態を「クリーニング所(取次所)」の形で入れる
   - 営業者の氏名・住所・電話番号の列は読まない
 - Overture（overture.parquet）: overturemaps.places.place の prefecture_code = 13 の行に、
-  overturemaps.places.category の産業分類（中分類）を付けたもの
+  overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
+  duplicate_of も読む
 - AllThePlaces（alltheplaces.parquet）: alltheplaces.places.place のうち、位置が東京都の区市町村
   （overturemaps.divisions.division_area）に入る行。島しょは範囲の外
 
@@ -42,6 +45,7 @@ STATION_BBOX = {"xmin": 138.9, "xmax": 140.0, "ymin": 35.45, "ymax": 35.95}
 REGISTRY_WARDS = """
 select
     'japan_facilities' as registry_source,
+    'food' as registry_kind,
     source,
     city as city_name,
     name,
@@ -50,6 +54,7 @@ select
     business_type,
     -- 渋谷区は業種が空で、許可番号の「渋保生食届第…」でしか許可と届出を分けられない
     case when license_no like '%届%' then '届出' else '許可' end as permit_type,
+    cast(null as varchar) as application_type,
     license_no,
     license_date as permit_date,
     expire_date,
@@ -68,6 +73,7 @@ where prefecture = '東京都'
 REGISTRY_TAMA = """
 select
     'metro_tokyo' as registry_source,
+    'food' as registry_kind,
     '東京都（保健医療局）食品関係営業許可台帳' as source,
     city_code,
     name,
@@ -75,6 +81,8 @@ select
     phone_number as phone,
     business_type,
     permit_type,
+    -- 新規 / 更新。届出は空
+    application_type,
     cast(null as varchar) as license_no,
     permit_date,
     cast(null as date) as expire_date,
@@ -86,6 +94,31 @@ select
 from metro_tokyo.hokenjo.food_establishment
 """
 
+REGISTRY_SANITATION = """
+select
+    'metro_tokyo' as registry_source,
+    'sanitation' as registry_kind,
+    '東京都（保健医療局）環境衛生施設台帳' as source,
+    city_code,
+    name,
+    address,
+    building,
+    phone_number as phone,
+    facility_type || coalesce('(' || business_form || ')', '') as business_type,
+    -- 旅館は許可、理容所・美容所・クリーニング所は開設の届出と確認
+    case when facility_type = '旅館' then '許可' else '届出' end as permit_type,
+    cast(null as varchar) as application_type,
+    permit_number as license_no,
+    permit_date,
+    cast(null as date) as expire_date,
+    source_as_of,
+    geo_lat as lat,
+    geo_lon as lon,
+    coalesce(geo_level = 'machiaza', false) as is_coarse_location,
+    'CC-BY-4.0' as license_id
+from metro_tokyo.hokenjo.sanitation_facility
+"""
+
 OVERTURE = """
 select
     p.id,
@@ -93,12 +126,14 @@ select
     p.name_ja,
     p.basic_category,
     p.taxonomy_primary,
+    coalesce(c1.industry_major_code, c0.industry_major_code) as industry_major_code,
     coalesce(c1.industry_code, c0.industry_code) as industry_code,
     coalesce(c1.is_unattended, c0.is_unattended, false) as is_unattended,
     p.confidence,
     p.operating_status,
     p.brand_name,
     p.address,
+    p.address_locality,
     p.phones,
     p.websites,
     p.source_datasets,
@@ -106,7 +141,9 @@ select
     p.latitude,
     p.longitude,
     left(p.local_government_code, 5) as city_code,
-    p.release
+    p.release,
+    p.exclude_reason,
+    p.duplicate_of
 from overturemaps.places.place as p
 left join overturemaps.places.category as c1
     on c1.basic_category = p.basic_category and c1.taxonomy_primary = p.taxonomy_primary
@@ -227,6 +264,7 @@ def download_sources() -> None:
         extracts = {
             "registry_wards": REGISTRY_WARDS,
             "registry_tama": REGISTRY_TAMA,
+            "registry_sanitation": REGISTRY_SANITATION,
             "overture": OVERTURE,
             "alltheplaces": ALLTHEPLACES,
             "tokyo_area": TOKYO_AREA,
@@ -247,7 +285,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     con.execute("set enable_progress_bar = false")
     con.execute("create table municipality (city_code varchar, city_name varchar)")
     con.executemany("insert into municipality values (?, ?)", municipalities)
-    for name in ("registry_wards", "registry_tama", "overture", "alltheplaces"):
+    for name in ("registry_wards", "registry_tama", "registry_sanitation", "overture", "alltheplaces"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
     history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
@@ -260,7 +298,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
 
     names = distinct(
         """
-        select name from registry_wards union select name from registry_tama
+        select name from registry_wards union select name from registry_tama union select name from registry_sanitation
         union select coalesce(name_ja, name) from overture union select name from overture
         union select coalesce(brand, name) from alltheplaces
         union select coalesce(brand, name) || coalesce(branch, '') from alltheplaces
@@ -272,7 +310,11 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
 
     city_of_address = city_finder(municipalities)
     addresses = distinct(
-        "select address from registry_wards union select address from registry_tama union select address from overture"
+        """
+        select address from registry_wards union select address from registry_tama
+        union select address from registry_sanitation union select address from overture
+        union select address_locality from overture
+        """
     )
     write_lookup(
         con,
@@ -282,7 +324,10 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     logger.info("addresses: %d", len(addresses))
 
     phones = distinct(
-        "select phone from registry_wards union select phone from registry_tama union select phone from alltheplaces"
+        """
+        select phone from registry_wards union select phone from registry_tama
+        union select phone from registry_sanitation union select phone from alltheplaces
+        """
     )
     write_lookup(
         con,
@@ -306,6 +351,10 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             union all by name
             select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
             from registry_tama as t
+            left join address_lookup as a using (address)
+            union all by name
+            select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
+            from registry_sanitation as t
             left join address_lookup as a using (address)
         )
         select
@@ -335,6 +384,9 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             {name_columns("n")},
             {name_columns("n2", "alt_")},
             n.name_romaji,
+            -- 住所（無ければ address_locality）の頭の区市町村名から読んだコード。位置の区市町村（city_code）と
+            -- 食い違う行を見分ける
+            coalesce(a.address_city_code, l.address_city_code) as address_city_code,
             a.address_town,
             a.address_numbers,
             p.phone_keys
@@ -342,6 +394,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
         left join name_lookup as n on n.name = coalesce(o.name_ja, o.name)
         left join name_lookup as n2 on n2.name = o.name
         left join address_lookup as a using (address)
+        left join address_lookup as l on l.address = o.address_locality
         left join phones_lookup as p using (phones)
         """,
         OUTPUT_DIR / "overture.parquet",
