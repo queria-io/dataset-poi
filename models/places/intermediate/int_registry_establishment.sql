@@ -1,7 +1,7 @@
 {# 台帳の許可を店ごとにまとめる。同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ行を 1 店とする。
    同じ店が業種ごと・更新ごとに複数の許可を持つので、許可の数ではなく店の数で数えるため。
    店の許可・届出（is_store）だけを残す（どの許可を残すか、有効とみなすかは int_registry_permit にある）。
-   industry_code は許可の産業分類（permit_industry_code）のうち、旅館 75 > 理美容・クリーニング 78 > 飲食店 76
+   industry_code は許可の産業分類（permit_industry_code）のうち、旅館 75 > 理美容・クリーニング 78 > 学校 81 > 介護・保育 85 > 飲食店 76
    > 持ち帰り 77 > 食料品小売 58 の順で先のもの（飲食店がパンを焼けば菓子製造業の許可も持つ）。ただしコンビニか
    百貨店・総合スーパーの届出のある店は、店の中の調理で飲食店営業の許可を持っていても 58 にする。
    opened_on は店を開けた日とみなせる日。都の食品の台帳の新規の許可日と、環境衛生の台帳の確認・許可日のうち一番古いもの。
@@ -17,8 +17,9 @@ establishment as (
         establishment_id,
         city_code,
         any_value(city_name) as city_name,
-        mode(name) as name,
-        mode(address) as address,
+        case when bool_or(registry_kind = 'facility_list') then arg_min(name, source_rank) else mode(name) end as name,
+        case when bool_or(registry_kind = 'facility_list') then arg_min(address, source_rank) else mode(address) end
+            as address,
         mode(phone) filter (where phone_key is not null) as phone,
         mode(phone_key) as phone_key,
         -- 座標が細かい行の座標を採る
@@ -26,8 +27,8 @@ establishment as (
         bool_or(is_valid) as is_valid,
         string_agg(distinct registry_kind, ', ' order by registry_kind) as registry_kinds,
         case
-            when bool_or(permit_industry_code in ('75', '78')) then min(permit_industry_code) filter (
-                where permit_industry_code in ('75', '78'))
+            when bool_or(permit_industry_code in ('75', '78', '81', '85')) then min(permit_industry_code) filter (
+                where permit_industry_code in ('75', '78', '81', '85'))
             when bool_or(is_retail_chain) then '58'
             else arg_min(permit_industry_code, case permit_industry_code when '76' then 1 when '77' then 2 when '58' then 3 end)
         end as industry_code,
@@ -49,18 +50,18 @@ establishment as (
         any_value(registry_source) as registry_source,
         string_agg(distinct source, ' / ' order by source) as registry_sources,
         string_agg(distinct license_id, ', ' order by license_id) as registry_license_ids,
-        name_norm,
-        any_value(name_core) as name_core,
-        any_value(has_brand) as has_brand,
-        any_value(name_bigrams) as name_bigrams,
-        any_value(romaji_core) as romaji_core,
-        any_value(name_romaji) as name_romaji,
-        any_value(address_town) as address_town,
-        any_value(address_numbers) as address_numbers,
+        arg_min(name_norm, source_rank) as name_norm,
+        arg_min(name_core, source_rank) as name_core,
+        arg_min(has_brand, source_rank) as has_brand,
+        arg_min(name_bigrams, source_rank) as name_bigrams,
+        arg_min(romaji_core, source_rank) as romaji_core,
+        arg_min(name_romaji, source_rank) as name_romaji,
+        arg_min(address_town, source_rank) as address_town,
+        arg_min(address_numbers, source_rank) as address_numbers,
         mode(address_text) as address_text
     from permit
     where is_store
-    group by establishment_id, city_code, name_norm
+    group by establishment_id, city_code
 )
 
 select

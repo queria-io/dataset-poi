@@ -4,6 +4,8 @@
      乳類・野菜果物・弁当・米穀類・その他の食料・飲料販売業）と菓子製造業（パン屋・菓子屋の製造小売）。
      集団給食・自動車（キッチンカー）・自動販売機・行商・菓子以外の製造業は除く
    - 環境衛生: 理容所・美容所・クリーニング所・旅館。店を持たないクリーニングの無店舗取次店は除く
+   - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設。
+     食品と環境衛生の台帳のある区市町村の行だけを残す
    渋谷区は業種が空なので、届出を除いた許可をすべて残す（菓子製造業などの許可が混ざる）。
    is_food_service は is_store のうち飲食店営業・喫茶店営業のもの。
    permit_industry_code は業種から決めた日本標準産業分類の中分類（2 桁）。業種から決められないもの
@@ -14,10 +16,16 @@
    - 58 飲食料品小売業: 飲食店営業のそうざい店・コンビニエンスストア等、コンビニ、百貨店・総合スーパー、食料品の販売業、
      菓子製造業。百貨店・総合スーパーの届出は食品スーパーにも出ているので、各種商品小売業（56）ではなく 58 にする
    - 76 飲食店: それ以外の飲食店営業と喫茶店営業
+   - 81 学校教育: 学校と、子育て施設のうち幼稚園
+   - 85 社会保険・社会福祉・介護事業: 介護サービス事業所、保育所・児童館・子育て施設（幼稚園を除く）
+   - 公共施設は施設の種類が一覧に無いので NULL
    is_retail_chain はコンビニと百貨店・総合スーパーの届出。中で調理して飲食店営業の許可も持つ店を、飲食店ではなく
    食料品小売にするのに使う（int_registry_establishment）。
    有効期限の列が無い台帳（世田谷区・品川区・多摩・環境衛生）は、載っている許可を有効とみなす。
-   同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。 #}
+   同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。
+   公的な施設一覧は、同じ施設が別の一覧に名前の書き方を変えて載る（「日野市立日野第一小学校」と「日野第一小学校」）。
+   同じ区市町村・同じ list_group の別の一覧の行で、150m 以内にあり、名称の一方が他方を含むものは、一覧の優先順（国・都の一覧 >
+   区市町村の一覧）で先の行と同じ店にする。 #}
 
 with permit as (
     select
@@ -25,12 +33,16 @@ with permit as (
         coalesce(business_type, '') as bt
     from {{ ref('raw_registry') }}
     where city_code is not null and name_norm is not null
+      and (registry_kind <> 'facility_list' or city_code in (
+          select distinct city_code from {{ ref('raw_registry') }} where registry_kind <> 'facility_list'
+      ))
 ),
 
 typed as (
     select
         *,
         case
+            when registry_kind = 'facility_list' then true
             when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
             when business_type is null then permit_type = '許可'
             when bt like '%自動車%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
@@ -41,6 +53,9 @@ typed as (
                 or bt like 'その他の食料・飲料販売業%' or bt like '菓子製造業%'
         end as is_store,
         case
+            when list_group = 'school' or (list_group = 'childcare' and bt like '%幼稚園%') then '81'
+            when list_group in ('care', 'childcare') then '85'
+            when list_group = 'public' then null
             when registry_kind = 'sanitation' and bt like '旅館%' then '75'
             when registry_kind = 'sanitation' then '78'
             when business_type is null then null
@@ -53,17 +68,52 @@ typed as (
         end as permit_industry_code,
         registry_kind = 'food' and (bt like 'コンビニエンスストア%' or bt like '百貨店、総合スーパー%') as is_retail_chain
     from permit
+),
+
+{%- set list_rank = "case source when '国土数値情報 学校' then 1 when '厚生労働省 介護サービス情報公表システム' then 1 when '東京都福祉局 社会福祉施設等一覧' then 2 else 3 end" %}
+
+keyed as (
+    select
+        md5(concat_ws('|', city_code, name_norm, address_key)) as own_establishment_id,
+        -- 同じ店にまとめた一覧の行のうち、名称・住所を採る行の順
+        {{ list_rank }} as source_rank,
+        *
+    from (
+        select
+            *,
+            registry_kind = 'food' and (bt like '飲食店営業%' or bt like '喫茶店営業%' or business_type is null)
+                and is_store as is_food_service,
+            expire_date is null or expire_date >= current_date as is_valid,
+            coalesce(address_town || ':' || array_to_string(address_numbers, '-'), address, '') as address_key
+        from typed
+    )
+),
+
+-- 別の一覧に載る同じ施設。優先順で先の行の店にまとめる
+list_row as (
+    select own_establishment_id, city_code, list_group, source, name_norm, lat, lon, source_rank as list_rank
+    from keyed
+    where registry_kind = 'facility_list' and lat is not null
+),
+
+same_facility as (
+    select l.own_establishment_id, w.own_establishment_id as into_establishment_id
+    from list_row as l
+    join list_row as w
+        on w.list_group = l.list_group
+        and w.city_code = l.city_code
+        and w.source <> l.source
+        and w.list_rank < l.list_rank
+        and abs(w.lat - l.lat) < 0.0015 and abs(w.lon - l.lon) < 0.002
+        and (contains(w.name_norm, l.name_norm) or contains(l.name_norm, w.name_norm))
+    where {{ distance_m('l.lat', 'l.lon', 'w.lat', 'w.lon') }} <= 150
+    qualify row_number() over (
+        partition by l.own_establishment_id order by w.list_rank, w.own_establishment_id
+    ) = 1
 )
 
 select
-    md5(concat_ws('|', city_code, name_norm, address_key)) as establishment_id,
-    * exclude (bt)
-from (
-    select
-        *,
-        registry_kind = 'food' and (bt like '飲食店営業%' or bt like '喫茶店営業%' or business_type is null)
-            and is_store as is_food_service,
-        expire_date is null or expire_date >= current_date as is_valid,
-        coalesce(address_town || ':' || array_to_string(address_numbers, '-'), address, '') as address_key
-    from typed
-)
+    coalesce(s.into_establishment_id, k.own_establishment_id) as establishment_id,
+    k.* exclude (bt, own_establishment_id)
+from keyed as k
+left join same_facility as s using (own_establishment_id)
