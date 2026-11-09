@@ -15,9 +15,8 @@
   - school: 学校（nlftp.facility.school）。休校・廃校を除く
   - childcare: 認可保育所・児童館（metro_tokyo.childcare）と、区市町村の子育て施設一覧（metro_tokyo.ods.preschool、
     hino.ods.preschool）
-  - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地
-    （用地・市有地・敷地・進入路・防火水槽）と、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場も
-    載っている。建物として人の来る施設だけを残すため、名前でこれらを除く
+  - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地や
+    公園・駐車場も載っている。店舗データの範囲の外のものは int_registry_permit が見分け、place_excluded に残す
 - Overture（overture.parquet）: overturemaps.places.place の prefecture_code = 13 の行に、
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
@@ -193,10 +192,6 @@ select
     'facility_list', 'facility_list', 'public', '区市町村 公共施設一覧', city_code, name, address, phone_number,
     '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
 from ods_public
-where not regexp_matches(
-    coalesce(name, ''),
-    '駐車場|駐輪場|車庫|倉庫|保管庫|トイレ|置場|用地|市有地|区有地|敷地|地内|進入路|水槽|火の見|公園|緑地|広場|児童遊園|緑道|^旧'
-)
 """
 
 OVERTURE = """
