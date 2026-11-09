@@ -2,16 +2,23 @@ spec_version: "0.1"
 name: poi
 title: 営業中の店（統合 POI）
 description: |-
-  保健所の営業許可台帳と Overture Maps の施設データを突き合わせ、今営業している店を 1 行 1 店で持つ表。
+  保健所の台帳と Overture Maps の施設データを突き合わせ、今営業している店を 1 行 1 店で持つ表。
   有効な営業許可を営業中の根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
   AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
-  範囲は東京都の飲食店営業で、台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
-  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。
+  公的な施設一覧（介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
+  台帳・一覧に無い店は、AllThePlaces の店と対応の付いたものだけを載せた。
+  範囲は東京都で、台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
+  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。台帳は 23 区が食品の営業許可、
+  多摩・島しょが食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
 
   出典:
   - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
     取得元ごとの出典は各行の registry_sources 列にある
   - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - 東京都（保健医療局）環境衛生施設台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
+  - 国土数値情報（学校データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
+  - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧）
   - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
   - AllThePlaces（https://www.alltheplaces.xyz/）
   Queria が上の材料を突き合わせて作成した。
@@ -29,6 +36,9 @@ keywords:
   - POI
   - 店舗
   - 飲食店
+  - 理容
+  - 美容
+  - クリーニング
   - 営業許可
   - 保健所
   - 名寄せ
@@ -38,6 +48,7 @@ language: ja
 
 licenses:
   - CC-BY-4.0
+  - JP-PDL-1.0
   - CDLA-Permissive-2.0
   - Apache-2.0
   - CC0-1.0
@@ -47,6 +58,12 @@ sources:
     path: https://food.japan-facilities.com/
   - title: 東京都（保健医療局）食品関係営業許可台帳
     path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - title: 東京都（保健医療局）環境衛生施設台帳
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - title: 介護サービス情報公表システム オープンデータ
+    path: https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html
+  - title: 国土数値情報（学校データ）
+    path: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html
   - title: Overture Maps places
     path: https://docs.overturemaps.org/guides/places/
   - title: AllThePlaces

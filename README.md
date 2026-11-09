@@ -2,12 +2,19 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
-v0 は東京都の飲食店営業。`places.place` が 1 行 1 店の表で、`places.match_candidate` が AI に判定させる組の候補。
+範囲は東京都。`places.place` が営業している根拠のある店・施設の 1 行 1 店の公開の表、`places.place_unverified` が
+根拠の無い Overture の行の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
+`places.match_candidate` が AI に判定させる組の候補。
+
+根拠（`publish_basis`）は registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/
+official_store_list（AllThePlaces の公式の店舗）。Web サイトが開くことと Overture の確からしさは根拠にせず、列として持つ。
 
 ## 構成
 
 - `pipelines/sources.py`: 材料を `queria.connect()` で読み、`data/sources/*.parquet` に落とす
-  - 台帳: `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment`（多摩・島しょ）
+  - 台帳: `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）
+  - 公的な施設一覧: `mhlw.kaigo.establishment`、`nlftp.facility.school`、`metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。
+    台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
   - Overture: `overturemaps.places.place`（prefecture_code = 13）と `overturemaps.places.category`
   - AllThePlaces: `alltheplaces.places.place`（東京都の本土の区市町村に入る行）
 - `pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。値ごとに 1 度だけ計算して表に結合する
@@ -16,13 +23,20 @@ v0 は東京都の飲食店営業。`places.place` が 1 行 1 店の表で、`p
   - `int_candidate_pair`: 同じ店かもしれない組を作り、電話番号・住所・名称・ローマ字を比べる
   - `int_registry_match`: 同じ店とみなす組を決め、1 つの Overture の行を取り合う店を振り分ける
   - `int_alltheplaces_match`: Overture の行と AllThePlaces の店の対応
-- `models/places/mart/`: `place` と `match_candidate`
+  - `int_overture_store`: 台帳のある区市町村の Overture の行と、行だけで決まる除外の理由
+  - `int_overture_duplicate`: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複
+  - `int_overture_disposition`: 台帳と対応の付かない Overture の行を unverified にするか、除外の理由
+- `models/places/intermediate/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
+- `models/places/mart/`: `place`・`place_unverified`・`place_excluded`・`match_candidate`
+- `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
 - `models/places/intermediate/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
 - `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
-- `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す
+- `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
+  `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（unverified と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
 - `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、東京都の点を取る
-- `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる
+- `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる。`--cities` で全業種の表
+  （状態 × 分類、中分類ごとのセンサス比、除外の理由、開業日）も出す
 
 ## ビルド
 
@@ -49,7 +63,9 @@ poi:
 ```bash
 uv run python -c "from pipelines.sources import download_sources; download_sources()"
 DBT_PROFILES_DIR=<dir> uv run dbt build
-PYTHONPATH=. uv run python scripts/coverage.py <dir>/poi.duckdb
+PYTHONPATH=. uv run python scripts/check_websites.py <dir>/poi.duckdb --cities 13212
+DBT_PROFILES_DIR=<dir> uv run dbt build -s int_website_check+
+PYTHONPATH=. uv run python scripts/coverage.py <dir>/poi.duckdb --cities 13212
 ```
 
 AI の判定は費用がかかるので、ビルドとは別に回す。判定したら dbt をもう一度回すと `place` に入る。
