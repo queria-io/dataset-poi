@@ -32,7 +32,15 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [registry, overture, rule]
+          values: [registry, overture, rule, ai]
+  - name: food_kind
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [カフェ・喫茶, ラーメン, そば・うどん, 寿司, 和食, 焼肉, 焼き鳥・串, 居酒屋, バー・スナック, 中華, 洋食, イタリアン, フレンチ, エスニック, ファストフード, ファミレス, 定食・食堂, カレー, 弁当・惣菜, パン・スイーツ, その他]
+    - not_null:
+        config:
+          where: "industry_code_source = 'ai' and category_group = '飲食'"
   - name: non_restaurant_kind
     data_tests:
     - accepted_values:

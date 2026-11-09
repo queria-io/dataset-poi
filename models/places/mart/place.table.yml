@@ -72,16 +72,19 @@ fields:
   title: Overture の基本カテゴリ
 - name: industry_code
   title: 産業分類（中分類）
-  description: 日本標準産業分類の中分類（2 桁）。台帳・一覧の店は業種から決めたもの（旅館 75、理容所・美容所・クリーニング所 78、学校・幼稚園 81、病院・診療所・歯科診療所・助産所 83、介護サービス事業所・保育所・児童館 85、薬局 60、飲食店営業 76、弁当屋・仕出し屋 77、コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。台帳・一覧から決まらなければ Overture の分類から当てたもの（overture_industry_code）。どちらからも決まらなければ NULL
+  description: 日本標準産業分類の中分類（2 桁）。台帳・一覧の店は業種から決めたもの（旅館 75、理容所・美容所・クリーニング所 78、学校・幼稚園 81、病院・診療所・歯科診療所・助産所 83、介護サービス事業所・保育所・児童館 85、薬局 60、飲食店営業 76、弁当屋・仕出し屋 77、コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。台帳・一覧から決まらなければ Overture の分類から当てたもの（overture_industry_code）。台帳の無い店と、台帳の業種が一般飲食店だけの店は、AI が付けたもの（industry_code_source が ai）。決まらなければ NULL
 - name: industry_code_source
   title: 産業分類の出典
-  description: registry（台帳・一覧の業種）/ overture（Overture の分類）/ rule（non_restaurant_kind の規則で決めた）
+  description: registry（台帳・一覧の業種）/ overture（Overture の分類）/ rule（non_restaurant_kind の規則で決めた）/ ai（AI が店名・Overture の名称と分類・台帳の業種・Web サイトの URL から付けた。industry_code・category_group・food_kind に誤りを含む）
 - name: non_restaurant_kind
   title: 飲食店でない飲食店営業
   description: 飲食店営業の許可を持つが、客が食事に来る店ではないもの。karaoke（カラオケ。産業分類を 80 娯楽業にする）/ facility_canteen（作業所・大学・事業所・病院などの施設の中の食堂。産業分類を NULL、分類を「その他」にする）
 - name: category_group
   title: 分類
-  description: 地図で絞り込むための分類。飲食 / 食料品小売 / その他小売 / 理美容 / クリーニング / 自動車 / 宿泊 / 医療 / 介護福祉 / 教育 / 娯楽 / 金融 / 生活サービス / 公共 / その他。industry_code から決め、78 は台帳の業種か Overture の分類でクリーニングと理美容に、59・60 の自動車の販売とガソリンスタンドと 89 を自動車に、85 の保育所・児童館・子育て施設を教育に、医療情報ネットの薬局（60）を医療に分ける。区市町村の公共施設一覧の施設は公共。それ以外で industry_code が NULL の行は NULL
+  description: 地図で絞り込むための分類。飲食 / 食料品小売 / その他小売 / 理美容 / クリーニング / 自動車 / 宿泊 / 医療 / 介護福祉 / 教育 / 娯楽 / 金融 / 生活サービス / 公共 / その他。industry_code から決め、78 は台帳の業種か Overture の分類でクリーニングと理美容に、59・60 の自動車の販売とガソリンスタンドと 89 を自動車に、85 の保育所・児童館・子育て施設を教育に、医療情報ネットの薬局（60）を医療に分ける。区市町村の公共施設一覧の施設は公共。industry_code_source が ai の行は AI が付けた分類。それ以外で industry_code が NULL の行は NULL
+- name: food_kind
+  title: 飲食の細分類
+  description: category_group が飲食の店の業態。AI が付けたもので、誤りを含む。カフェ・喫茶 / ラーメン / そば・うどん / 寿司 / 和食 / 焼肉 / 焼き鳥・串 / 居酒屋 / バー・スナック / 中華 / 洋食 / イタリアン / フレンチ / エスニック / ファストフード / ファミレス / 定食・食堂 / カレー / 弁当・惣菜 / パン・スイーツ / その他。AI の判定の無い行は NULL
 - name: overture_industry_code
   title: Overture の産業分類（中分類）
   description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.category による

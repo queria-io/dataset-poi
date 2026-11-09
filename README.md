@@ -18,6 +18,8 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 - 根拠の種類は `publish_basis` と `evidence` で、根拠の古さは `permit_age_years`（台帳の最新の許可日・確認日からの年数）で絞れます
 - `publish_basis` が `map_data`（`status` が `map_only`）の行は、地図データに載っているだけの店です。台帳や一覧で営業を確かめておらず、
   ほかの根拠の行より閉店した店が混じりやすくなります。`is_open` は NULL です。営業の確かな店だけを使うときは、この行を除いてください
+- `industry_code_source` が `ai` の行は、業種（`industry_code`・`category_group`・`food_kind`）を AI が店名・地図データの分類・
+  Web サイトの URL から付けました。誤りを含みます
 - 台帳は、廃業・廃止の届けが出た店を除いて配布されます。届けを出さずに閉めた店は残ります
 - 誤りに気づいたら、queria.io のこのデータセットのページから通報してください
 
@@ -43,6 +45,8 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
 - `models/places/intermediate/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
 - `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
+- `models/places/intermediate/int_ai_category`: AI が付けた店の業種。台帳の無い店と、台帳の業種が一般飲食店だけの店の `industry_code`・`category_group` を置き換え、飲食の細分類（`food_kind`）を付ける
+- `scripts/ai_category.py`: 台帳の無い店と台帳の業種が飲食店の店に、Cloudflare Workers AI（cf CLI）で業種を付け、`reference/places/ai_category.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく

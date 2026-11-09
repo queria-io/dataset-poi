@@ -28,7 +28,10 @@
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
    - registry_dropped: 前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった
    industry_code は台帳の業種から決めた産業分類の中分類（int_registry_establishment）。台帳から決まらなければ Overture の分類。
-   category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
+   台帳の業種が一般飲食店だけの店と、台帳の無い店は、AI が店名・Overture の分類・Web サイトの URL から付けた業種
+   （int_ai_category）で置き換え、industry_code_source を ai にする。
+   category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。AI で付けた行は AI の分類。
+   food_kind は飲食の細分類（カフェ・ラーメンなど）で、AI で付けた行だけが持つ。
    duplicate_count は、この行にまとめた Overture の重複の行の数（place_excluded の duplicate）。
    範囲は台帳のある区市町村だけで、Overture の行もその区市町村に入るものだけを持つ。 #}
 
@@ -207,18 +210,34 @@ select
         end
     {%- endset %}
     {{ non_restaurant }} as non_restaurant_kind,
-    case {{ non_restaurant }} when 'karaoke' then '80' when 'facility_canteen' then null else {{ base_industry }} end
-        as industry_code,
+    {#- AI の業種で置き換える行: 台帳の無い店と、台帳の業種が一般飲食店だけの店。non_restaurant_kind の規則が先 -#}
+    {%- set use_ai %}
+        ({{ non_restaurant }} is null and ai.poi_id is not null
+            and (p.registry_kinds is null
+                or trim(regexp_replace(p.business_types, '飲食店営業\(一般飲食店\)|/| ', '', 'g')) = ''))
+    {%- endset %}
+    case
+        when {{ use_ai }} then ai.industry_code
+        when {{ non_restaurant }} = 'karaoke' then '80'
+        when {{ non_restaurant }} = 'facility_canteen' then null
+        else {{ base_industry }}
+    end as industry_code,
     case
         when {{ non_restaurant }} is not null then 'rule'
+        when {{ use_ai }} then 'ai'
         when p.registry_industry_code is not null then 'registry'
         when o.industry_code is not null then 'overture'
     end as industry_code_source,
-    case {{ non_restaurant }}
-        when 'karaoke' then '娯楽'
-        when 'facility_canteen' then 'その他'
-        else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
-    end as category_group,
+    {%- set final_group %}
+        case
+            when {{ use_ai }} then ai.category_group
+            when {{ non_restaurant }} = 'karaoke' then '娯楽'
+            when {{ non_restaurant }} = 'facility_canteen' then 'その他'
+            else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
+        end
+    {%- endset %}
+    {{ final_group }} as category_group,
+    case when {{ final_group }} = '飲食' then ai.food_kind end as food_kind,
     o.industry_code as overture_industry_code,
     p.registry_kinds,
     p.business_types,
@@ -262,6 +281,7 @@ left join (
 left join {{ ref('int_website_check') }} as w on w.overture_id = p.overture_id
 left join registry_gone as g on g.overture_id = p.overture_id
 left join duplicate as dc on dc.poi_id = p.poi_id
+left join {{ ref('int_ai_category') }} as ai on ai.poi_id = p.poi_id
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 order by st_hilbert(
     coalesce(o.longitude, p.registry_longitude, 0), coalesce(o.latitude, p.registry_latitude, 0),
