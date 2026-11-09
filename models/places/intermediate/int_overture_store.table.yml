@@ -1,0 +1,4 @@
+schema: places
+name: int_overture_store
+description: 台帳のある区市町村の Overture の行と、行だけで決まる除外の理由。
+published: false
