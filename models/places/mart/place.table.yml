@@ -1,7 +1,7 @@
 schema: places
 name: place
-title: 営業中の店（東京都の飲食店）
-description: 1 行が 1 店。保健所の飲食店営業の許可台帳と Overture Maps の施設を突き合わせ、状態（status）を付けたもの。confirmed は有効な許可があり Overture と対応が付いた店、registry_only は有効な許可があり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、unverified は台帳と対応の付かない Overture の飲食店。営業中とみなすのは confirmed と registry_only で、is_open が真になる。範囲は台帳のある区市町村（23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ）。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。江東区と品川区の台帳は一部の期間の許可しか載せていないので、registry_only と confirmed が少なく、unverified が多い。
+title: 営業中の店（東京都）
+description: 1 行が 1 店。営業しているという根拠のある店・施設だけを載せる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行。営業中とみなすのは confirmed・registry_only・official_store で、is_open が真になる。根拠の無い Overture の行（個人の小売・医療・士業など）は載せない。範囲は台帳のある区市町村（23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ）。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
 keywords:
 - POI
 - 店舗
@@ -13,16 +13,22 @@ themes: [commerce_services]
 fields:
 - name: poi_id
   title: ID
-  description: この表の中で一意の ID。台帳の店は台帳の名称と住所から、unverified の行は Overture の ID から作る
+  description: この表の中で一意の ID。台帳・一覧の店は名称と住所から、official_store の行は Overture の ID から作る
 - name: status
   title: 状態
-  description: confirmed / registry_only / closed / unverified
+  description: confirmed / registry_only / closed / official_store
+- name: evidence
+  title: 根拠
+  description: この行が営業しているという根拠の種類の一覧。registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces の公式の店舗）。利用者の報告を確かめたもの（user_report_verified）を足す予定
+- name: publish_basis
+  title: 載せた根拠
+  description: evidence の先頭。registry > public_facility_list > official_store_list の順
 - name: is_open
   title: 営業中とみなすか
-  description: status が confirmed か registry_only なら真
+  description: status が confirmed・registry_only・official_store なら真、closed なら偽
 - name: city_code
   title: 市区町村コード
-  description: 5 桁（検査数字なし）。台帳の店は台帳の所在地の、unverified の行は Overture の位置の市区町村
+  description: 5 桁（検査数字なし）。台帳・一覧の店はその所在地の、official_store の行は Overture の位置の市区町村
   semantic: { role: entity, name: city }
 - name: local_government_code
   title: 全国地方公共団体コード
@@ -30,13 +36,16 @@ fields:
   semantic: { role: entity, name: city }
 - name: name
   title: 名称
-  description: 台帳の屋号。台帳に無い行は Overture の名称（日本語があればそれ）
+  description: 台帳・一覧の名称。台帳・一覧に無い行は Overture の名称（日本語があればそれ）
 - name: name_romaji
   title: 名称（ローマ字）
   description: 名称から法人格・記号・空白と語尾の駅名を外し、ヘボン式のローマ字にしたもの。長音の書き分けを潰してあるので、表示ではなく検索に使う
 - name: address
   title: 住所
   description: 台帳の所在地。台帳に無い行は Overture の住所
+- name: building
+  title: 建物名
+  description: 環境衛生の台帳の建物名。ほかの台帳と Overture の行は NULL
 - name: latitude
   title: 緯度
 - name: longitude
@@ -54,7 +63,28 @@ fields:
   title: Overture の基本カテゴリ
 - name: industry_code
   title: 産業分類（中分類）
-  description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.category による。76 が飲食店、77 が持ち帰り・配達飲食サービス業
+  description: 日本標準産業分類の中分類（2 桁）。台帳・一覧の店は業種から決めたもの（旅館 75、理容所・美容所・クリーニング所 78、学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。台帳・一覧から決まらなければ Overture の分類から当てたもの（overture_industry_code）。どちらからも決まらなければ NULL
+- name: industry_code_source
+  title: 産業分類の出典
+  description: registry（台帳・一覧の業種）か overture（Overture の分類）
+- name: category_group
+  title: 分類
+  description: 地図で絞り込むための分類。飲食 / 食料品小売 / その他小売 / 理美容 / クリーニング / 自動車 / 宿泊 / 医療 / 介護福祉 / 教育 / 娯楽 / 金融 / 生活サービス / 公共 / その他。industry_code から決め、78 は台帳の業種か Overture の分類でクリーニングと理美容に、59・60 の自動車の販売とガソリンスタンドと 89 を自動車に、85 の保育所・児童館・子育て施設を教育に分ける。区市町村の公共施設一覧の施設は公共。それ以外で industry_code が NULL の行は NULL
+- name: overture_industry_code
+  title: Overture の産業分類（中分類）
+  description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.category による
+- name: registry_kinds
+  title: 台帳の種類
+  description: food（食品の営業許可・届出）/ sanitation（環境衛生の台帳）/ facility_list（公的な施設一覧）。複数にある店は「, 」区切り
+- name: permit_application_types
+  title: 許可の申請の種類
+  description: 都の食品の台帳の「新規」「更新」。複数あるときは「 / 」区切り。届出と、申請の種類の無い台帳は NULL
+- name: opened_on
+  title: 開業日
+  description: 店を今の営業者が開けた日とみなせる日。都の食品の台帳の新規の許可日（営業者が替わったときも新規の許可になる）と、環境衛生の台帳の確認・許可日のうち一番古いもの。更新の許可を持つ店は新規の許可日が台帳に残っていないので NULL。23 区の食品の台帳は申請の種類が無いので NULL
+- name: opened_on_basis
+  title: 開業日の根拠
+  description: food_permit_new（都の食品の台帳の新規の許可日）/ sanitation_permit（環境衛生の台帳の確認日・許可日）
 - name: business_types
   title: 許可の業種
   description: 台帳の業種。1 店が複数の許可を持つときは「 / 」区切り
@@ -93,7 +123,7 @@ fields:
   description: 対応する Overture の点があれば最新のリリース。点が無く、同じ店に見える点が前のリリースにあって最新で消えていれば、その点が最後に見えたリリース。Overture は配布元に直近 2 か月ほどのリリースしか残さないので、遡れるのはそこまで
 - name: website_status
   title: Web サイトの状態
-  description: Overture の Web サイトを確かめた結果。ok（開く）/ domain_changed（別のドメインに飛ばされる）/ not_found（404・410 か、ドメインが引けない）/ error（タイムアウト・5xx・403 など、決められない）。口コミ・予約・SNS など載せ先のページだけの行と、確かめていない行は NULL。確かめるのは confirmed の行だけ
+  description: Overture の Web サイトを確かめた結果。ok（開く）/ domain_changed（別のドメインに飛ばされる）/ not_found（404・410 か、ドメインが引けない）/ error（タイムアウト・5xx・403 など、決められない）。口コミ・予約・SNS など載せ先のページだけの行と、確かめていない行は NULL。確かめるのは confirmed の行と、scripts/check_websites.py に --cities で渡した区市町村の、台帳・一覧と対応の付かない Overture の行
 - name: website_checked_at
   title: Web サイトを確かめた日時
 - name: website_final_url
@@ -106,6 +136,9 @@ fields:
   description: Overture の行と同じ店とみなした AllThePlaces の店（alltheplaces.places.place の place_id）。各社の公式サイトの店舗検索に載っている店
 - name: alltheplaces_brand
   title: AllThePlaces のブランド
+- name: duplicate_count
+  title: まとめた重複の数
+  description: この行と同じ店の重複としてまとめ、places.place_excluded に duplicate で残した Overture の行の数
 - name: match_rule
   title: 対応の付け方
   description: phone（電話番号）/ name（名称）/ romaji（名称のローマ字）/ ai（places.match_candidate の組を AI が同じ店と判定した）。対応の付いていない行は NULL

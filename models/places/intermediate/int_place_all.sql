@@ -1,14 +1,27 @@
-{# 1 行 1 店。保健所の飲食店営業の許可と Overture の行を突き合わせた結果を、状態（status）ごとに持つ。
-   - confirmed: 有効な許可があり、Overture と対応が付いた。位置・分類・Web サイトは Overture、名称・住所は台帳
+{# 1 行 1 店。保健所の台帳（食品の営業許可・届出と、理容所・美容所・クリーニング所・旅館）と公的な施設一覧
+   （介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設）を芯にして Overture の行を突き合わせた結果を、
+   状態（status）ごとに持つ。台帳と一覧を合わせて「台帳」と書く。
+   根拠（evidence）のある行を公開の place に、無い行を非公開の place_unverified に分ける。
+   - confirmed: 有効な許可があり、Overture と対応が付いた。位置・Web サイトは Overture、名称・住所は台帳
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
    - closed: 期限切れの許可にだけ対応が付いた Overture の行
-   - unverified: 台帳と対応の付かない Overture の行のうち、飲食店（産業分類の中分類 76・77）のもの
+   - official_store: 台帳と対応の付かない Overture の行のうち、AllThePlaces（各社の公式サイトの店舗検索）の店と
+     対応の付いたもの
+   - unverified: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
+     （int_overture_disposition）。除外した行は place_excluded にある
+   evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
+   public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行
+   （unverified）は公開しない。Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
    confirmed には、電話番号・名称・ローマ字で対応の付かなかった店を AI の判定で Overture に当てたもの
-   （match_rule = ai）も入る。営業中とみなすのは confirmed と registry_only（is_open）。
+   （match_rule = ai）も入る。営業中とみなすのは confirmed・registry_only・official_store（is_open が真）。closed は偽、unverified は
+   決まらないので NULL。
    状態とは別に、閉店の手がかりを closure_signal に持つ。手がかりが立っても状態は変えない。
    - overture_dropped: 店と同じ店に見える Overture の点が、前のリリースにあって最新のリリースから消えた
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
    - registry_dropped: 前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった
+   industry_code は台帳の業種から決めた産業分類の中分類（int_registry_establishment）。台帳から決まらなければ Overture の分類。
+   category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
+   duplicate_count は、この行にまとめた Overture の重複の行の数（place_excluded の duplicate）。
    範囲は台帳のある区市町村だけで、Overture の行もその区市町村に入るものだけを持つ。 #}
 
 with reg as (
@@ -72,17 +85,17 @@ closed_row as (
     where m.role = 'expired'
 ),
 
-scope as (
-    select distinct city_code from reg
+unverified_row as (
+    select d.overture_id, 'unverified' as status
+    from {{ ref('int_overture_disposition') }} as d
+    where d.exclude_reason is null
 ),
 
-unverified_row as (
-    select o.id as overture_id, 'unverified' as status
-    from ov as o
-    where o.city_code in (select city_code from scope)
-      and o.industry_code in ('76', '77')
-      and not o.is_unattended
-      and o.id not in (select overture_id from match)
+duplicate as (
+    select duplicate_of as poi_id, count(*) as duplicate_count
+    from {{ ref('int_overture_disposition') }}
+    where exclude_reason = 'duplicate'
+    group by all
 ),
 
 -- 前のビルドで有効な台帳の店と対応していた Overture の点のうち、その店が今の台帳に無いか有効でなくなったもの
@@ -115,6 +128,12 @@ place as (
         x.all_expire_date_latest as permit_expire_date,
         x.all_registry_sources as registry_sources,
         x.all_registry_license_ids as registry_license_ids,
+        x.registry_kinds,
+        x.industry_code as registry_industry_code,
+        x.application_types,
+        x.opened_on,
+        x.opened_on_basis,
+        x.building,
         x.overture_id,
         x.match_rule,
         x.match_distance_m
@@ -129,13 +148,27 @@ place as (
 
 select
     p.poi_id,
-    p.status,
-    p.status in ('confirmed', 'registry_only') as is_open,
+    case when p.status = 'unverified' and a.alltheplaces_id is not null then 'official_store' else p.status end as status,
+    {%- set evidence %}
+    list_filter([
+        case when p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%' then 'registry' end,
+        case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
+        case when a.alltheplaces_id is not null then 'official_store_list' end
+    ], x -> x is not null)
+    {%- endset %}
+    {{ evidence }} as evidence,
+    {{ evidence }}[1] as publish_basis,
+    -- 台帳で決まらない unverified は、営業中とも閉店とも言わずに NULL にする
+    case
+        when p.status = 'closed' then false
+        when p.status in ('confirmed', 'registry_only') or a.alltheplaces_id is not null then true
+    end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
     coalesce(p.name, o.name_ja, o.name) as name,
     coalesce(p.name_romaji, o.name_romaji) as name_romaji,
     coalesce(p.address, o.address) as address,
+    p.building,
     -- confirmed は Overture の位置を採る。台帳の座標は住所から求めたもので、町字の代表点までのものがある
     coalesce(o.latitude, p.registry_latitude) as latitude,
     coalesce(o.longitude, p.registry_longitude) as longitude,
@@ -143,8 +176,19 @@ select
     coalesce(p.phone, split_part(o.phones, ' ', 1)) as phone,
     o.websites,
     o.basic_category,
-    o.industry_code,
+    coalesce(p.registry_industry_code, o.industry_code) as industry_code,
+    case
+        when p.registry_industry_code is not null then 'registry'
+        when o.industry_code is not null then 'overture'
+    end as industry_code_source,
+    {{ category_group('coalesce(p.registry_industry_code, o.industry_code)', 'o.basic_category', 'p.business_types') }}
+        as category_group,
+    o.industry_code as overture_industry_code,
+    p.registry_kinds,
     p.business_types,
+    p.application_types as permit_application_types,
+    p.opened_on,
+    p.opened_on_basis,
     p.permit_count,
     p.permit_date_latest,
     p.permit_expire_date,
@@ -169,6 +213,7 @@ select
     ), '') as closure_signal,
     a.alltheplaces_id,
     a.alltheplaces_brand,
+    coalesce(dc.duplicate_count, 0) as duplicate_count,
     p.match_rule,
     round(p.match_distance_m, 1) as match_distance_m,
     st_point(coalesce(o.longitude, p.registry_longitude), coalesce(o.latitude, p.registry_latitude)) as geometry
@@ -180,6 +225,7 @@ left join (
 ) as d on d.poi_id = p.poi_id
 left join {{ ref('int_website_check') }} as w on w.overture_id = p.overture_id
 left join registry_gone as g on g.overture_id = p.overture_id
+left join duplicate as dc on dc.poi_id = p.poi_id
 order by st_hilbert(
     coalesce(o.longitude, p.registry_longitude, 0), coalesce(o.latitude, p.registry_latitude, 0),
     {'min_x': 138.9, 'min_y': 24.0, 'max_x': 154.0, 'max_y': 36.0}::box_2d

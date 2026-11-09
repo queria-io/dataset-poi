@@ -1,0 +1,4 @@
+schema: places
+name: place_unverified
+description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行。列は places.place と同じ。
+published: false
