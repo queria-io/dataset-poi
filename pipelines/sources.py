@@ -9,6 +9,15 @@
   - 多摩・島しょの理容所・美容所・クリーニング所・旅館: metro_tokyo.hokenjo.sanitation_facility
     （食品の台帳と同じ、都の保健所の管轄）。業種の列には施設の種別と営業形態を「クリーニング所(取次所)」の形で入れる
   - 営業者の氏名・住所・電話番号の列は読まない
+- 公的な施設一覧（registry.parquet に registry_kind = facility_list で入れる）。台帳と同じく、一覧を芯にして
+  Overture と突き合わせる。list_group は同じ施設が複数の一覧に載るときにまとめる単位
+  - care: 介護サービス事業所（mhlw.kaigo.establishment）。事業所番号ごとに 1 行にし、サービスの種類をつなぐ
+  - school: 学校（nlftp.facility.school）。休校・廃校を除く
+  - childcare: 認可保育所・児童館（metro_tokyo.childcare）と、区市町村の子育て施設一覧（metro_tokyo.ods.preschool、
+    hino.ods.preschool）
+  - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地
+    （用地・市有地・敷地・進入路・防火水槽）と、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場も
+    載っている。建物として人の来る施設だけを残すため、名前でこれらを除く
 - Overture（overture.parquet）: overturemaps.places.place の prefecture_code = 13 の行に、
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
@@ -117,6 +126,77 @@ select
     coalesce(geo_level = 'machiaza', false) as is_coarse_location,
     'CC-BY-4.0' as license_id
 from metro_tokyo.hokenjo.sanitation_facility
+"""
+
+FACILITY_LIST = """
+with kaigo as (
+    select
+        establishment_number,
+        any_value(name) as name,
+        any_value(address) as address,
+        any_value(phone) as phone,
+        string_agg(distinct service_type, '・' order by service_type) as services,
+        any_value(left(city_code, 5)) as city_code,
+        any_value(latitude) as lat,
+        any_value(longitude) as lon
+    from mhlw.kaigo.establishment
+    where prefecture_code = '13'
+    group by establishment_number
+),
+ods_preschool as (
+    select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
+        facility_id
+    from metro_tokyo.ods.preschool
+    union all by name
+    select left(local_government_code, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
+        facility_id
+    from hino.ods.preschool
+),
+ods_public as (
+    select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
+    from metro_tokyo.ods.public_facility
+    union all by name
+    select left(local_government_code, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
+    from hino.ods.public_facility
+)
+-- 列の並びは最初の select に合わせる
+select
+    'facility_list' as registry_source, 'facility_list' as registry_kind, 'care' as list_group,
+    '厚生労働省 介護サービス情報公表システム' as source, city_code, name, address, phone,
+    '介護サービス事業所(' || services || ')' as business_type, establishment_number as license_no,
+    lat, lon, false as is_coarse_location, 'JP-PDL-1.0' as license_id
+from kaigo
+union all
+select
+    'facility_list', 'facility_list', 'school', '国土数値情報 学校', left(admin_code, 5), school_name, address, null,
+    '学校(' || school_class || ')', school_code, st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
+from nlftp.facility.school
+where admin_code like '13%' and coalesce(school_status, '') not in ('休校中', '廃校')
+union all
+select
+    'facility_list', 'facility_list', 'childcare', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
+    '認可保育所', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+from metro_tokyo.childcare.nursery_school
+union all
+select
+    'facility_list', 'facility_list', 'childcare', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
+    '児童館', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+from metro_tokyo.childcare.children_center
+union all
+select
+    'facility_list', 'facility_list', 'childcare', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
+    '子育て施設(' || coalesce(facility_type, '') || ')', facility_id, geo_lat, geo_lon,
+    coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+from ods_preschool
+union all
+select
+    'facility_list', 'facility_list', 'public', '区市町村 公共施設一覧', city_code, name, address, phone_number,
+    '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+from ods_public
+where not regexp_matches(
+    coalesce(name, ''),
+    '駐車場|駐輪場|車庫|倉庫|保管庫|トイレ|置場|用地|市有地|区有地|敷地|地内|進入路|水槽|火の見|公園|緑地|広場|児童遊園|緑道|^旧'
+)
 """
 
 OVERTURE = """
@@ -265,6 +345,7 @@ def download_sources() -> None:
             "registry_wards": REGISTRY_WARDS,
             "registry_tama": REGISTRY_TAMA,
             "registry_sanitation": REGISTRY_SANITATION,
+            "facility_list": FACILITY_LIST,
             "overture": OVERTURE,
             "alltheplaces": ALLTHEPLACES,
             "tokyo_area": TOKYO_AREA,
@@ -285,7 +366,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     con.execute("set enable_progress_bar = false")
     con.execute("create table municipality (city_code varchar, city_name varchar)")
     con.executemany("insert into municipality values (?, ?)", municipalities)
-    for name in ("registry_wards", "registry_tama", "registry_sanitation", "overture", "alltheplaces"):
+    for name in ("registry_wards", "registry_tama", "registry_sanitation", "facility_list", "overture", "alltheplaces"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
     history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
@@ -299,6 +380,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     names = distinct(
         """
         select name from registry_wards union select name from registry_tama union select name from registry_sanitation
+        union select name from facility_list
         union select coalesce(name_ja, name) from overture union select name from overture
         union select coalesce(brand, name) from alltheplaces
         union select coalesce(brand, name) || coalesce(branch, '') from alltheplaces
@@ -312,8 +394,8 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     addresses = distinct(
         """
         select address from registry_wards union select address from registry_tama
-        union select address from registry_sanitation union select address from overture
-        union select address_locality from overture
+        union select address from registry_sanitation union select address from facility_list
+        union select address from overture union select address_locality from overture
         """
     )
     write_lookup(
@@ -326,7 +408,8 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     phones = distinct(
         """
         select phone from registry_wards union select phone from registry_tama
-        union select phone from registry_sanitation union select phone from alltheplaces
+        union select phone from registry_sanitation union select phone from facility_list
+        union select phone from alltheplaces
         """
     )
     write_lookup(
@@ -355,6 +438,10 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             union all by name
             select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
             from registry_sanitation as t
+            left join address_lookup as a using (address)
+            union all by name
+            select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
+            from facility_list as t
             left join address_lookup as a using (address)
         )
         select
