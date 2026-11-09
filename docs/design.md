@@ -49,13 +49,15 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | official_store_list | AllThePlaces（各社の公式サイトの店舗検索）の店 |
 | user_report_verified | 利用者の報告を確かめたもの（まだ無い） |
 
-根拠の無い Overture の行は非公開の places.place_unverified に残す。Web サイトが開くことと Overture の確からしさは、
+根拠の無い Overture の行は非公開の places.place_unverified に残す。有効期限の無い台帳（都の台帳、世田谷区・品川区）は
+閉店した店の許可が残るので、Overture と対応の付かない店（registry_only）は許可日（新規・更新・確認日）が直近 6 年以内の
+ものだけを台帳の根拠に数え、それより古い店は registry_stale を付けて places.place_unverified に入れる。Web サイトが開くことと Overture の確からしさは、
 抜き取りで実在する割合を測るまで根拠にせず、列として持つ。
 
 公的な施設一覧は台帳と同じく一覧を芯にして Overture と突き合わせ、Overture に無い施設も registry_only として載せる。
 同じ施設が別の一覧に名前の書き方を変えて載るので、同じ区市町村・同じ種類の一覧の行で 150m 以内にあり、名称の一方が
 他方を含むものは 1 店にまとめる。区市町村の公共施設一覧には土地（用地・市有地など）と公園・緑地も載っているので、
-名前で除く。
+名前で見分け、places.place_excluded に out_of_scope で残す。
 
 ## 重複のまとめ方
 
@@ -95,6 +97,7 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | duplicate | 別の行と同じ店の重複 |
 | low_confidence | Overture のデータセットが確からしさが低いとした |
 | closed_signal | Overture が閉店としているか、Web サイトのドメインが引けないかトップページが 404・410（AllThePlaces に無い行） |
+| out_of_scope | 区市町村の公共施設一覧の土地・公園・緑地・駐車場など（Overture の行ではなく一覧の施設） |
 
 ## 開業日
 
