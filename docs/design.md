@@ -25,6 +25,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
 | 東京都の環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
 | 介護サービス事業所（mhlw.kaigo.establishment） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 医療機関・薬局（mhlw.iryo_joho_net.facility、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 学校（nlftp.facility.school） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
 | 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods・hino.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
@@ -51,7 +52,7 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | 根拠 | 中身 |
 | --- | --- |
 | registry | 食品の営業許可・届出、環境衛生の台帳 |
-| public_facility_list | 公的な施設一覧（介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設） |
+| public_facility_list | 公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設） |
 | official_store_list | AllThePlaces（各社の公式サイトの店舗検索）の店 |
 | user_report_verified | 利用者の報告を確かめたもの（まだ無い） |
 
