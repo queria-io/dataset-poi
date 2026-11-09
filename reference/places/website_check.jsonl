@@ -21072,3 +21072,1022 @@
 {"url":"www.tsukijisushisay.co.jp/","checked_at":"2026-10-27T05:20:27+00:00","status":"error","http_status":null,"final_url":null,"error":"no host"}
 {"url":"www.underbar.jp","checked_at":"2026-10-27T06:37:59+00:00","status":"error","http_status":null,"final_url":null,"error":"no host"}
 {"url":"www.venusdining.com","checked_at":"2026-10-27T05:16:39+00:00","status":"error","http_status":null,"final_url":null,"error":"no host"}
+{"url": "https://s.tabelog.com/tokyo/A1329/A132903/13155772/", "checked_at": "2026-11-09T00:05:25+00:00", "status": "skipped"}
+{"url": "http://www.tokyotoyota.co.jp/sm/store/store_65_65.html", "checked_at": "2026-11-09T00:05:25+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://store-info.skylark.co.jp/skylark/map/018863/", "checked_at": "2026-11-09T00:05:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://store-info.skylark.co.jp/skylark/map/018863/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2473", "checked_at": "2026-11-09T00:05:25+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www009.upp.so-net.ne.jp/m-s-t", "checked_at": "2026-11-09T00:05:25+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1057136", "checked_at": "2026-11-09T00:05:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1057136"}
+{"url": "http://www.asahina-clinic.jp", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://asahina-clinic.jp/"}
+{"url": "http://iijimasekkotsu.web.fc2.com/", "checked_at": "2026-11-09T00:05:25+00:00", "status": "ok", "http_status": 200, "final_url": "http://iijimasekkotsu.web.fc2.com/"}
+{"url": "http://jjad-club.net/", "checked_at": "2026-11-09T00:05:25+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://kaigo.human-lifecare.jp/facilities/ds021_Takahata/summary.html", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://kaigo.human-lifecare.jp:443/facilities/ds021_Takahata/summary.html"}
+{"url": "http://www.hino-h.metro.tokyo.jp", "checked_at": "2026-11-09T00:05:26+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://blog.goo.ne.jp/banbora", "checked_at": "2026-11-09T00:05:27+00:00", "status": "skipped"}
+{"url": "http://www.e-kaku.jp", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.e-kaku.jp/"}
+{"url": "http://www.koetalo.com/", "checked_at": "2026-11-09T00:05:27+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.koetalo.com/"}
+{"url": "http://www.click-s.jp", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://click-s.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/6650", "checked_at": "2026-11-09T00:05:27+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.hougikai.net", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hougikai.net/"}
+{"url": "http://www.coroom.tokyo/", "checked_at": "2026-11-09T00:05:27+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.coroom.tokyo/"}
+{"url": "http://genzaburou.com", "checked_at": "2026-11-09T00:05:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://genzaburou.com/"}
+{"url": "https://www.toshin.com/es/map/1369.html", "checked_at": "2026-11-09T00:05:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.toshin.com/es/map/1369.html"}
+{"url": "http://i-and-d.jp/", "checked_at": "2026-11-09T00:05:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://i-and-d.jp/"}
+{"url": "http://www.duoscene.jp/toyoda/", "checked_at": "2026-11-09T00:05:27+00:00", "status": "error", "http_status": 403, "final_url": "https://sumikae.duoscene.jp/ds-toyota/", "error": "HTTP 403"}
+{"url": "http://www.acot-hairsalon.link/", "checked_at": "2026-11-09T00:05:27+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.acot-hairsalon.link/"}
+{"url": "http://hino-med.or.jp/clinic.php?id=a0013", "checked_at": "2026-11-09T00:05:27+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-med.or.jp/clinic"}
+{"url": "http://yokoyama-jibika.sakura.ne.jp", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "http://yokoyama-jibika.sakura.ne.jp"}
+{"url": "http://qualia.garden-valley.jp", "checked_at": "2026-11-09T00:05:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://qualia.garden-valley.jp/"}
+{"url": "http://www.fujiyakuhin.co.jp", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.fujiyakuhin.co.jp:443/"}
+{"url": "http://www.suginokinder.org/index.html", "checked_at": "2026-11-09T00:05:27+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.suginokinder.org/index.html", "error": "HTTP 404"}
+{"url": "http://kankyo-hino.com", "checked_at": "2026-11-09T00:05:29+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/hoiku/kosodate/1005758.html", "checked_at": "2026-11-09T00:05:29+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.hinocatv.ne.jp/~toyoda/takano", "checked_at": "2026-11-09T00:05:29+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://hino-you-dental.com/index.html", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://hino-you-dental.com/index.html"}
+{"url": "http://kouminkan-city-hino-tokyo.jp", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "http://kouminkan-city-hino-tokyo.jp"}
+{"url": "https://www.hoken-clinic.com/detail/546/", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hoken-clinic.com/detail/546/"}
+{"url": "https://tamadaira-flamenco-guitar.morisobaflamenco.chatgpt.site/", "checked_at": "2026-11-09T00:05:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://tamadaira-flamenco-guitar.morisobaflamenco.chatgpt.site/"}
+{"url": "http://eijicycle.jp/", "checked_at": "2026-11-09T00:05:28+00:00", "status": "ok", "http_status": 200, "final_url": "http://eijicycle.jp/"}
+{"url": "http://www.keio.co.jp/train/station/31_takahatafudo/", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.keio.co.jp/train/station/ko29_takahatafudo/"}
+{"url": "https://www.d-tcs.com", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.d-tcs.com"}
+{"url": "http://www7a.biglobe.ne.jp/~cafealbert", "checked_at": "2026-11-09T00:05:30+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www7a.biglobe.ne.jp/~cafealbert", "error": "HTTP 404"}
+{"url": "http://www.k-sokuchi.co.jp", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.k-sokuchi.co.jp"}
+{"url": "https://www.e-classa.net/honchou/information.html", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.e-classa.net:443/maintenance.html"}
+{"url": "https://beauty-park.jp/shop/591910", "checked_at": "2026-11-09T00:05:30+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/591910/", "error": "HTTP 404"}
+{"url": "https://www.machino-clinic.com", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.machino-clinic.com"}
+{"url": "https://manabe-seifu.com/", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://manabe-seifu.com/"}
+{"url": "http://tama-monorail.co.jp/monorail/station/manganji/", "checked_at": "2026-11-09T00:05:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp/monorail/station/manganji/"}
+{"url": "https://www.yasashiite.com/subdomains/section/462/", "checked_at": "2026-11-09T00:05:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://search.yasashiite.com/detail/homonkaigo_hinominamidaira/"}
+{"url": "https://tama-birdclinic.com", "checked_at": "2026-11-09T00:05:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://tama-birdclinic.com"}
+{"url": "http://www.la-palatino.com", "checked_at": "2026-11-09T00:05:31+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://shop.daiei.co.jp/shop/ShopPageTop.do?shopid=0528", "checked_at": "2026-11-09T00:05:31+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.moshimo.net/hall/116/", "checked_at": "2026-11-09T00:05:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.moshimo.net/area/tokyo/hino/116/"}
+{"url": "http://www.hino-s.org", "checked_at": "2026-11-09T00:05:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-s.org/"}
+{"url": "http://www.withgarden.co.jp", "checked_at": "2026-11-09T00:05:30+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "http://ja.wikipedia.org/wiki/%E8%B1%8A%E7%94%B0%E8%BB%8A%E4%B8%A1%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC", "checked_at": "2026-11-09T00:05:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E7%94%B0%E8%BB%8A%E4%B8%A1%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC"}
+{"url": "https://hyougenkoubou.amebaownd.com/", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://hyougenkoubou.amebaownd.com/"}
+{"url": "https://store.family.co.jp/points/58289", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.family.co.jp/points/58289"}
+{"url": "http://www.welpark.jp/", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.welpark.jp:443/"}
+{"url": "http://www.t-humming.co.jp", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.t-humming.co.jp/"}
+{"url": "https://mmdcarryon.com/", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://mmdcarryon.com/"}
+{"url": "http://www.firstcelebration.jp", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.firstcelebration.jp/"}
+{"url": "http://www.nomura-ph.co.jp/store/byouinmae.html", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nomura-ph.co.jp/store/"}
+{"url": "http://www.oyama-uro.com/", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.oyama-uro.com/"}
+{"url": "http://www.takahatafudoson.or.jp/", "checked_at": "2026-11-09T00:05:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.takahatafudoson.or.jp/"}
+{"url": "https://www.minamidaira-dental.com", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.minamidaira-dental.com"}
+{"url": "http://grimm-pet.jp/", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://grimm-pet.jp/"}
+{"url": "http://www.trust-ph.jp", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.trust-ph.jp"}
+{"url": "http://www.j-hino1.hino-tky.ed.jp", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.j-hino1.hino-tky.ed.jp"}
+{"url": "https://beauty-park.jp/shop/638260", "checked_at": "2026-11-09T00:05:33+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/638260/", "error": "HTTP 404"}
+{"url": "https://www.wamihappydog.com/", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://wamihappydog.com/"}
+{"url": "http://www.tokyokick.com", "checked_at": "2026-11-09T00:05:32+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tokyokick.com"}
+{"url": "https://shop-eql.otsuka.co.jp/map/233025", "checked_at": "2026-11-09T00:05:34+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://mogusa-sekiyu.jp/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://loyscommunity.com/", "checked_at": "2026-11-09T00:05:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://loyscommunity.com/"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/sports/1001014.html", "checked_at": "2026-11-09T00:05:34+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://hari-masa.com/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "error", "http_status": 401, "final_url": "https://hari-masa.com/", "error": "HTTP 401"}
+{"url": "http://hana1992.com/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.e-map.ne.jp/smt/smbcbank/inf/2502430104011/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/smt/smbcbank/inf/2502430104011/", "error": "HTTP 503"}
+{"url": "http://tabelog.com/tokyo/A1329/A132903/13069089/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "skipped"}
+{"url": "https://www.jissen.ac.jp/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.jissen.ac.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100705000/", "checked_at": "2026-11-09T00:05:34+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100705000/", "error": "HTTP 503"}
+{"url": "https://kadota-derma-plastic.com", "checked_at": "2026-11-09T00:05:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://kadota-derma-plastic.com"}
+{"url": "https://stores.welcia.co.jp/5118D", "checked_at": "2026-11-09T00:05:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.tamakotu.com", "checked_at": "2026-11-09T00:05:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamakotu.com/"}
+{"url": "http://www.e-hino4.hino-tky.ed.jp", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-hino4.hino-tky.ed.jp"}
+{"url": "http://www.umboo.com/", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.umboo.com/"}
+{"url": "http://www.tamadaira.ed.jp", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamadaira.ed.jp/"}
+{"url": "http://www.mili-cake.com", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.mili-cake.com"}
+{"url": "http://www.daisoglobal.com/", "checked_at": "2026-11-09T00:05:35+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.softbank.jp/shop/search/detail/T147/", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.softbank.jp/shop/search/detail/T147/"}
+{"url": "https://enparyatoyoda.owst.jp", "checked_at": "2026-11-09T00:05:35+00:00", "status": "not_found", "http_status": 404, "final_url": "https://enparyatoyoda.owst.jp", "error": "HTTP 404"}
+{"url": "http://la-pivoine-marche.com/", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://la-pivoine-marche.com/"}
+{"url": "https://hari-seitai.com", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://hari-seitai.com"}
+{"url": "http://www.yoshimoto-flower-d.com", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yoshimoto-flower-d.com/"}
+{"url": "https://beauty-park.jp/shop/491375", "checked_at": "2026-11-09T00:05:36+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/491375/", "error": "HTTP 404"}
+{"url": "http://www.nomura-ph.co.jp/store/toyodakitaguchi.html", "checked_at": "2026-11-09T00:05:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nomura-ph.co.jp/store/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/21541", "checked_at": "2026-11-09T00:05:36+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://smilysalon.com/", "checked_at": "2026-11-09T00:05:36+00:00", "status": "error", "http_status": 403, "final_url": "https://smilysalon.com/", "error": "HTTP 403"}
+{"url": "https://yamabousi.amebaownd.com/pages/1004254/page_201705160837", "checked_at": "2026-11-09T00:05:37+00:00", "status": "not_found", "http_status": 404, "final_url": "https://yamabousi.amebaownd.com/pages/1004254/page_201705160837", "error": "HTTP 404"}
+{"url": "https://www.ekiten.jp/shop_6764797/", "checked_at": "2026-11-09T00:05:37+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.yoho.jp", "checked_at": "2026-11-09T00:05:35+00:00", "status": "ok", "http_status": 200, "final_url": "http://yoho.jp/"}
+{"url": "https://www.hino-tky.ed.jp/e-tokoji", "checked_at": "2026-11-09T00:05:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/e-tokoji/"}
+{"url": "https://www.hokennomadoguchi.com/shop/toyodaekimae?utm_source=Facebook", "checked_at": "2026-11-09T00:05:38+00:00", "status": "ok", "http_status": 202, "final_url": "https://www.hokennomadoguchi.com/shop/toyodaekimae?utm_source=Facebook"}
+{"url": "http://www.sanko-syoji.jp/", "checked_at": "2026-11-09T00:05:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sanko-syoji.jp/"}
+{"url": "http://www.yamamoto-clinic.or.jp", "checked_at": "2026-11-09T00:05:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yamamoto-clinic.or.jp/"}
+{"url": "http://www.kanto-mazda.com/", "checked_at": "2026-11-09T00:05:38+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://kanto.mazda.co.jp/"}
+{"url": "https://shop.nitori-net.jp/nitori/spot/detail?code=0000005026", "checked_at": "2026-11-09T00:05:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.nitori-net.jp/nitori/spot/detail?code=0000005026"}
+{"url": "http://www.ruimas.co.jp", "checked_at": "2026-11-09T00:05:38+00:00", "status": "ok", "http_status": 200, "final_url": "http://ruimas.co.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2469", "checked_at": "2026-11-09T00:05:39+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://tabelog.com/tokyo/A1329/A132903/13040299/", "checked_at": "2026-11-09T00:05:39+00:00", "status": "skipped"}
+{"url": "https://www.hino-tky.ed.jp/j-misawa/", "checked_at": "2026-11-09T00:05:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/j-misawa/"}
+{"url": "http://www.kansenjapan.jp", "checked_at": "2026-11-09T00:05:40+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.p-lupin.com", "checked_at": "2026-11-09T00:05:36+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.p-lupin.com"}
+{"url": "https://www.shimizu-dental.jp", "checked_at": "2026-11-09T00:05:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.shimizu-dental.jp"}
+{"url": "http://www.morisue-clinic.com/", "checked_at": "2026-11-09T00:05:39+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://morisue-clinic.net/"}
+{"url": "https://www.mdx-yakuzaishi.co.jp/shop/126", "checked_at": "2026-11-09T00:05:39+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.mdx-yakuzaishi.co.jp/shop/126", "error": "HTTP 404"}
+{"url": "https://www.schoolie-net.jp/classrooms/detail/398/", "checked_at": "2026-11-09T00:05:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.schoolie-net.jp/classrooms/detail/398/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/12673", "checked_at": "2026-11-09T00:05:40+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.yohballetconsacre.net/", "checked_at": "2026-11-09T00:05:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.yohballetconsacre.net/"}
+{"url": "http://www.cafe-clara.com/", "checked_at": "2026-11-09T00:05:40+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.e-map.ne.jp/p/smbcbank/dtl/2501430100261/", "checked_at": "2026-11-09T00:05:43+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/smbcbank/dtl/2501430100261/", "error": "HTTP 503"}
+{"url": "https://smakile.amebaownd.com/", "checked_at": "2026-11-09T00:05:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://smakile.amebaownd.com/"}
+{"url": "https://www.cuttwin.co.jp", "checked_at": "2026-11-09T00:05:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.cuttwin.co.jp"}
+{"url": "https://www.hino-tky.ed.jp/j-misawa", "checked_at": "2026-11-09T00:05:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/j-misawa/"}
+{"url": "https://beauty-park.jp/shop/523070", "checked_at": "2026-11-09T00:05:45+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523070/", "error": "HTTP 404"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2468", "checked_at": "2026-11-09T00:05:45+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://fukurou-naika.com/", "checked_at": "2026-11-09T00:05:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://fukurou-naika.com/"}
+{"url": "https://www.ashizawa-seijou.jp/", "checked_at": "2026-11-09T00:05:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ashizawa-seijou.jp/"}
+{"url": "https://hinooosakaue3.web.fc2.com/", "checked_at": "2026-11-09T00:05:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinooosakaue3.web.fc2.com/"}
+{"url": "http://www.fu-ji.net/", "checked_at": "2026-11-09T00:05:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.fu-ji.net/"}
+{"url": "https://haretokishop.official.ec/", "checked_at": "2026-11-09T00:05:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://haretokishop.official.ec/"}
+{"url": "http://xn--dckudrdg.com/presses/110188", "checked_at": "2026-11-09T00:05:25+00:00", "status": "error", "error": "timed out"}
+{"url": "https://www.toridoll.com/shop/ton-ichi/", "checked_at": "2026-11-09T00:05:50+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.toridoll.com/shop/ton-ichi/"}
+{"url": "http://www.cosmic-eng.co.jp", "checked_at": "2026-11-09T00:05:50+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.cosmic-eng.co.jp"}
+{"url": "http://www.comp.sd.tmu.ac.jp/wada-lab/", "checked_at": "2026-11-09T00:05:28+00:00", "status": "error", "error": "timed out"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300101434000/", "checked_at": "2026-11-09T00:05:59+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300101434000/", "error": "HTTP 503"}
+{"url": "https://sweetsoundvocalschool.jimdofree.com/", "checked_at": "2026-11-09T00:05:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://sweetsoundvocalschool.jimdofree.com/"}
+{"url": "https://www.nta.go.jp", "checked_at": "2026-11-09T00:05:56+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://store.welcia.co.jp/welcia/spot/detail?code=2190D", "checked_at": "2026-11-09T00:05:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.welcia.co.jp/welcia/spot/detail?code=2190D"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2475", "checked_at": "2026-11-09T00:06:03+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://ryokujyukai.com/fcility/hino", "checked_at": "2026-11-09T00:05:57+00:00", "status": "ok", "http_status": 200, "final_url": "https://ryokujyukai.com/fcility/hino"}
+{"url": "https://hino-assist.jp", "checked_at": "2026-11-09T00:05:46+00:00", "status": "error", "http_status": 301, "final_url": "https://www.hino-assist.jp/wordpress/", "error": "HTTP 301"}
+{"url": "http://beauty.hotpepper.jp/smartphone/slnH000176364/?vos=evhpbsg0004xHF000006&storeId=H000176364", "checked_at": "2026-11-09T00:06:06+00:00", "status": "skipped"}
+{"url": "http://www.red-carpet.jp/", "checked_at": "2026-11-09T00:06:00+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.red-carpet.jp/"}
+{"url": "https://www.tamashin.jp/", "checked_at": "2026-11-09T00:06:01+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamashin.jp/"}
+{"url": "http://komatsusharyo.com", "checked_at": "2026-11-09T00:06:03+00:00", "status": "ok", "http_status": 200, "final_url": "https://komatsusharyo.com/"}
+{"url": "http://www.apamanshop.com/shop/13032802/", "checked_at": "2026-11-09T00:06:03+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.apamanshop.com/shop/13032802/"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/444011", "checked_at": "2026-11-09T00:06:10+00:00", "status": "skipped"}
+{"url": "https://www.welpark.jp", "checked_at": "2026-11-09T00:06:06+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.welpark.jp"}
+{"url": "https://total-therapy-myrrh.net/", "checked_at": "2026-11-09T00:06:05+00:00", "status": "ok", "http_status": 200, "final_url": "https://total-therapy-myrrh.net/"}
+{"url": "http://www.e-map.ne.jp/pc/index.htm?cid=smbcbank&kid=2501430100261", "checked_at": "2026-11-09T00:06:12+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/pc/index.htm?cid=smbcbank&kid=2501430100261", "error": "HTTP 503"}
+{"url": "http://home.satokiko.jp/", "checked_at": "2026-11-09T00:05:48+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.healthynetwork.co.jp/", "checked_at": "2026-11-09T00:06:08+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.healthynetwork.co.jp/"}
+{"url": "http://www.daido-polymer.co.jp", "checked_at": "2026-11-09T00:06:10+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.daido-polymer.co.jp"}
+{"url": "https://eccjr-takahatafudo.shopinfo.jp/", "checked_at": "2026-11-09T00:06:06+00:00", "status": "ok", "http_status": 200, "final_url": "https://eccjr-takahatafudo.shopinfo.jp/"}
+{"url": "http://www.taiyo-cl.com", "checked_at": "2026-11-09T00:06:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.taiyo-cl.com/"}
+{"url": "http://aulani-hair.com/", "checked_at": "2026-11-09T00:06:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://aulani-hair.com/"}
+{"url": "https://www.manganji-sk.com/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", "checked_at": "2026-11-09T00:06:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.manganji-sk.com/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/"}
+{"url": "http://www.hinosika.com", "checked_at": "2026-11-09T00:06:09+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinosika.com/"}
+{"url": "https://www.oncompany1987.com/", "checked_at": "2026-11-09T00:06:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.oncompany1987.com/"}
+{"url": "http://www.nailis.jp/", "checked_at": "2026-11-09T00:06:16+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.refine-1990.com", "checked_at": "2026-11-09T00:06:16+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.refine-1990.com"}
+{"url": "http://de.wikipedia.org/wiki/Bahnhof_Hino", "checked_at": "2026-11-09T00:06:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://de.wikipedia.org/wiki/Bahnhof_Hino"}
+{"url": "http://sasaki-seitai.net/", "checked_at": "2026-11-09T00:06:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://sasaki-seitai.net/"}
+{"url": "http://salle-de.webnode.jp/", "checked_at": "2026-11-09T00:06:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://salle-de.webnode.jp/"}
+{"url": "http://www.rhesca.co.jp", "checked_at": "2026-11-09T00:06:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.rhesca.co.jp/"}
+{"url": "https://www.tear.co.jp/tokyo/hino-shi/hall/459", "checked_at": "2026-11-09T00:06:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tear.co.jp/tokyo/hino-shi/hall/459"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100136000/", "checked_at": "2026-11-09T00:06:27+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100136000/", "error": "HTTP 503"}
+{"url": "http://www.comp.sd.tmu.ac.jp/ims/", "checked_at": "2026-11-09T00:06:00+00:00", "status": "error", "error": "timed out"}
+{"url": "http://www.e-map.ne.jp/p/yamato01/shop_dtl.htm?p_f1=1&kid=033092", "checked_at": "2026-11-09T00:06:30+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/shop_dtl.htm?p_f1=1&kid=033092", "error": "HTTP 503"}
+{"url": "http://www.abelu.jp", "checked_at": "2026-11-09T00:06:23+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.anyoji.com/", "checked_at": "2026-11-09T00:06:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.anyoji.com/"}
+{"url": "http://www.kataduketai.com", "checked_at": "2026-11-09T00:06:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kataduketai.com/"}
+{"url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=701469", "checked_at": "2026-11-09T00:06:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=701469"}
+{"url": "http://www.camera-ichikawa.com", "checked_at": "2026-11-09T00:06:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.camera-ichikawa.com/"}
+{"url": "http://requesera.com/", "checked_at": "2026-11-09T00:06:27+00:00", "status": "ok", "http_status": 200, "final_url": "http://requesera.com/"}
+{"url": "http://www.yu-un.com", "checked_at": "2026-11-09T00:06:31+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.hino-daichi340.net/", "checked_at": "2026-11-09T00:06:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-daichi340.net/"}
+{"url": "https://www.ando-ent.jp", "checked_at": "2026-11-09T00:06:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ando-ent.jp"}
+{"url": "https://shop-eql.otsuka.co.jp/map/230341", "checked_at": "2026-11-09T00:06:41+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.sundrug.co.jp", "checked_at": "2026-11-09T00:06:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sundrug.co.jp"}
+{"url": "http://park7.wakwak.com/~shinsyoji/", "checked_at": "2026-11-09T00:06:34+00:00", "status": "ok", "http_status": 200, "final_url": "http://park7.wakwak.com/~shinsyoji/"}
+{"url": "http://www.lilac-e.co.jp", "checked_at": "2026-11-09T00:06:40+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.tmu.ac.jp", "checked_at": "2026-11-09T00:06:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tmu.ac.jp"}
+{"url": "https://kabeya-kinsei.com/", "checked_at": "2026-11-09T00:06:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.namagomi-heraso.com/seseragi-farm/", "checked_at": "2026-11-09T00:06:43+00:00", "status": "error", "http_status": 500, "final_url": "https://www.namagomi-heraso.com/seseragi-farm/", "error": "HTTP 500"}
+{"url": "http://www.sekine-clinic.com", "checked_at": "2026-11-09T00:06:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.sekine-clinic.com"}
+{"url": "https://beauty-park.jp/shop/179621", "checked_at": "2026-11-09T00:06:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.beauty-park.jp/shop/179621"}
+{"url": "https://www.hottomotto.com/", "checked_at": "2026-11-09T00:06:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hottomotto.com/"}
+{"url": "https://www.dontaku.net/　　　", "checked_at": "2026-11-09T00:06:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.dontaku.net/"}
+{"url": "http://www.tokyohino.co.jp", "checked_at": "2026-11-09T00:06:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://tokyohino.co.jp/"}
+{"url": "http://www.gakuhoschool.com/", "checked_at": "2026-11-09T00:06:49+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.gakuhoschool.com/"}
+{"url": "http://www.chiryo.net/", "checked_at": "2026-11-09T00:06:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://chiryo.net/"}
+{"url": "https://www.hijikata-toshizo.jp/", "checked_at": "2026-11-09T00:06:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hijikata-toshizo.jp/"}
+{"url": "http://www.tama-monorail.co.jp/monorail/station/takahatafudo/index.html", "checked_at": "2026-11-09T00:06:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp/monorail/station/takahatafudo/"}
+{"url": "http://www2.ocn.ne.jp/~yamago", "checked_at": "2026-11-09T00:06:40+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.yamanashibank.co.jp", "checked_at": "2026-11-09T00:06:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yamanashibank.co.jp"}
+{"url": "http://www.ienokomono.com/", "checked_at": "2026-11-09T00:06:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ienokomono.com/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100740000/", "checked_at": "2026-11-09T00:06:53+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100740000/", "error": "HTTP 503"}
+{"url": "https://www.dc-fushiki.com/", "checked_at": "2026-11-09T00:06:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.dc-fushiki.com/"}
+{"url": "https://shin-dental-toyoda.com", "checked_at": "2026-11-09T00:06:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://shin-dental-toyoda.com"}
+{"url": "https://www.areamarker.com/lawson/info/296213", "checked_at": "2026-11-09T00:07:00+00:00", "status": "skipped"}
+{"url": "https://bliss-t.jp/", "checked_at": "2026-11-09T00:06:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://bliss-t.jp/"}
+{"url": "https://hinospochan.com/", "checked_at": "2026-11-09T00:06:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinospochan.com/"}
+{"url": "http://www.takeuchi-sika.jp", "checked_at": "2026-11-09T00:06:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://takeuchi-sika.jp/"}
+{"url": "https://lit.link/cocorito", "checked_at": "2026-11-09T00:07:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://lit.link/cocorito"}
+{"url": "https://www.happyhome2021.jp/", "checked_at": "2026-11-09T00:06:59+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.happyhome2021.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/8224", "checked_at": "2026-11-09T00:07:05+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.katagirikanbun.com/inquiry/site/", "checked_at": "2026-11-09T00:06:59+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://aaa-hinobypass.jp/ja.html", "checked_at": "2026-11-09T00:06:55+00:00", "status": "error", "http_status": 400, "final_url": "https://www.aaa-hinobypass.jp:443/ja.html", "error": "HTTP 400"}
+{"url": "http://www.kagi-riken.co.jp", "checked_at": "2026-11-09T00:07:04+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.kagi-riken.co.jp"}
+{"url": "https://store100.lawson.co.jp", "checked_at": "2026-11-09T00:07:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://store100.lawson.co.jp"}
+{"url": "http://www.takizawa-grp.co.jp/", "checked_at": "2026-11-09T00:06:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://wwww.takizawa-grp.co.jp/"}
+{"url": "http://www5c.biglobe.ne.jp/~hs4737", "checked_at": "2026-11-09T00:07:05+00:00", "status": "ok", "http_status": 200, "final_url": "http://www5c.biglobe.ne.jp/~hs4737/"}
+{"url": "http://www.j-hirayama.hino-tky.ed.jp", "checked_at": "2026-11-09T00:07:05+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.j-hirayama.hino-tky.ed.jp"}
+{"url": "http://map.japanpost.jp/pc/syousai.php?id=300100739000", "checked_at": "2026-11-09T00:07:09+00:00", "status": "error", "http_status": 503, "final_url": "http://map.japanpost.jp/pc/syousai.php?id=300100739000", "error": "HTTP 503"}
+{"url": "http://sasaki-animal-hospital.jimdo.com/", "checked_at": "2026-11-09T00:07:06+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "https://r.gnavi.co.jp/cj884ef00000/", "checked_at": "2026-11-09T00:07:11+00:00", "status": "skipped"}
+{"url": "http://godilora.info/", "checked_at": "2026-11-09T00:07:02+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.tama-monorail.co.jp", "checked_at": "2026-11-09T00:07:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp/"}
+{"url": "https://m.facebook.com/炭火焼鉄板焼-まこっちゃん-822941491137084", "checked_at": "2026-11-09T00:07:14+00:00", "status": "skipped"}
+{"url": "http://www.recyclebaseshimoda.com", "checked_at": "2026-11-09T00:07:08+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.recyclebaseshimoda.com"}
+{"url": "https://shopinfo.cando-web.co.jp/detail/shop-5535/", "checked_at": "2026-11-09T00:07:10+00:00", "status": "ok", "http_status": 200, "final_url": "https://shopinfo.cando-web.co.jp/detail/shop-5535/"}
+{"url": "https://www.cosmo-energy.co.jp", "checked_at": "2026-11-09T00:07:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.cosmo-energy.co.jp/ja/top.html"}
+{"url": "https://www.mazda.co.jp/", "checked_at": "2026-11-09T00:07:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.mazda.co.jp/"}
+{"url": "http://twitter.com/DemeraraBakery", "checked_at": "2026-11-09T00:07:17+00:00", "status": "skipped"}
+{"url": "http://mine-ab.com", "checked_at": "2026-11-09T00:07:10+00:00", "status": "ok", "http_status": 200, "final_url": "https://mine-ab.com/"}
+{"url": "http://www.eikouhoikuen.com/", "checked_at": "2026-11-09T00:07:10+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.eikouhoikuen.com/"}
+{"url": "http://www.asbee.jp", "checked_at": "2026-11-09T00:07:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.asbee.jp/"}
+{"url": "https://online.taka-q.jp", "checked_at": "2026-11-09T00:07:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://online.taka-q.jp/shop/default.aspx"}
+{"url": "http://www.fujimotoshikaiin.jp", "checked_at": "2026-11-09T00:07:16+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.fujimotoshikaiin.jp/"}
+{"url": "https://b252000.gorp.jp", "checked_at": "2026-11-09T00:07:17+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/377302", "checked_at": "2026-11-09T00:07:22+00:00", "status": "skipped"}
+{"url": "http://www.keio-retail.com/tamazoo.html", "checked_at": "2026-11-09T00:07:10+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://sirajapanda.com/"}
+{"url": "https://www.nojima.co.jp/shop/tokyo/tamadaira/?utm_source=Yext&utm_medium=Yext&utm_campaign=Listings", "checked_at": "2026-11-09T00:07:16+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nojima.co.jp/shop/tokyo/tamadaira/?utm_source=Yext&utm_medium=Yext&utm_campaign=Listings"}
+{"url": "http://www.hinocatv.ne.jp/~nittei/index.html", "checked_at": "2026-11-09T00:07:23+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.hino-tky.ed.jp/e-hino3", "checked_at": "2026-11-09T00:07:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/e-hino3/"}
+{"url": "http://iizukakaikei.com/", "checked_at": "2026-11-09T00:07:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://iizukakaikei.com/"}
+{"url": "https://store.welcia.co.jp/welcia/spot/detail?code=5176D", "checked_at": "2026-11-09T00:07:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.welcia.co.jp/welcia/spot/detail?code=5176D"}
+{"url": "https://www.ecofit24.com/shop/takahatafudo", "checked_at": "2026-11-09T00:07:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ecofit24.com/shop/takahatafudo/"}
+{"url": "http://kouminkan-city-hino-tokyo.jp/", "checked_at": "2026-11-09T00:07:27+00:00", "status": "ok", "http_status": 200, "final_url": "http://kouminkan-city-hino-tokyo.jp/"}
+{"url": "https://www.cozycorner.co.jp", "checked_at": "2026-11-09T00:07:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.cozycorner.co.jp"}
+{"url": "http://www.ch-takahata.jp", "checked_at": "2026-11-09T00:07:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ch-takahata.jp/"}
+{"url": "http://www.din.or.jp/~baba/", "checked_at": "2026-11-09T00:07:24+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.din.or.jp/~baba/", "error": "HTTP 404"}
+{"url": "https://www.tamakotu.com/hino/", "checked_at": "2026-11-09T00:07:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamakotu.com/hino/"}
+{"url": "http://www.hinosuke.org/", "checked_at": "2026-11-09T00:07:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinosuke.org/"}
+{"url": "https://www.mdx-yakuzaishi.co.jp/shop/873", "checked_at": "2026-11-09T00:07:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.mdx-yakuzaishi.co.jp/shop/873/"}
+{"url": "https://www.toshin.com/es/map/1314.html", "checked_at": "2026-11-09T00:07:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.toshin.com/es/map/1314.html"}
+{"url": "http://www.kousha.jp/_nanao/", "checked_at": "2026-11-09T00:07:27+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_nanao/", "error": "HTTP 404"}
+{"url": "https://foron.jp/", "checked_at": "2026-11-09T00:07:23+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.dominos.jp/?utm_source=yext&utm_medium=local&utm_campaign=yext&utm_content=87655", "checked_at": "2026-11-09T00:07:29+00:00", "status": "error", "http_status": 403, "final_url": "https://www.dominos.jp/?utm_source=yext&utm_medium=local&utm_campaign=yext&utm_content=87655", "error": "HTTP 403"}
+{"url": "http://morikubo-clinic.jp/", "checked_at": "2026-11-09T00:07:30+00:00", "status": "ok", "http_status": 200, "final_url": "http://morikubo-clinic.jp/"}
+{"url": "https://showin-juku.jp/majio-hinomogusa/", "checked_at": "2026-11-09T00:07:29+00:00", "status": "not_found", "http_status": 404, "final_url": "https://showin-juku.jp/majio-hinomogusa/", "error": "HTTP 404"}
+{"url": "http://homepage3.nifty.com/ono-harikyu/index.html", "checked_at": "2026-11-09T00:07:36+00:00", "status": "skipped"}
+{"url": "http://www.e-map.ne.jp/p/yamato01/shop_dtl.htm?p_f1=1&kid=033390&utm_source=Yext&utm_medium=Yext&utm_campaign=Listings", "checked_at": "2026-11-09T00:07:32+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/shop_dtl.htm?p_f1=1&kid=033390&utm_source=Yext&utm_medium=Yext&utm_campaign=Listings", "error": "HTTP 503"}
+{"url": "http://www.e-hino5.hino-tky.ed.jp", "checked_at": "2026-11-09T00:07:34+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-hino5.hino-tky.ed.jp"}
+{"url": "https://www.e-map.ne.jp/p/yamato01/dtl/033094/", "checked_at": "2026-11-09T00:07:39+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/dtl/033094/", "error": "HTTP 503"}
+{"url": "http://www.kousha.jp/_kouryu/center1", "checked_at": "2026-11-09T00:07:38+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_kouryu/center1", "error": "HTTP 404"}
+{"url": "http://www.garden-8.com/", "checked_at": "2026-11-09T00:07:27+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.garden-8.com/"}
+{"url": "http://www.kadomikk.com", "checked_at": "2026-11-09T00:07:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kadomikk.com/"}
+{"url": "http://www.basel.co.jp/aeonmall-tamadairanomori.html", "checked_at": "2026-11-09T00:07:34+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.owndays.com/jp/en/shops/667", "checked_at": "2026-11-09T00:07:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.owndays.com/jp/en/shops/667"}
+{"url": "https://www.oyakohari-runbini.jp/", "checked_at": "2026-11-09T00:07:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.oyakohari-runbini.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100459000/", "checked_at": "2026-11-09T00:07:42+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100459000/", "error": "HTTP 503"}
+{"url": "http://glanz08.com/", "checked_at": "2026-11-09T00:07:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://glanz08.com/"}
+{"url": "http://www.grandbaan-toyoda.com/", "checked_at": "2026-11-09T00:07:39+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.nukumoriichi.com/", "checked_at": "2026-11-09T00:07:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nukumoriichi.com/"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/bunka/shukai/1000973.html", "checked_at": "2026-11-09T00:07:39+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300101150000/", "checked_at": "2026-11-09T00:07:45+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300101150000/", "error": "HTTP 503"}
+{"url": "http://www.e-asahigaoka.hino-tky.ed.jp", "checked_at": "2026-11-09T00:07:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-asahigaoka.hino-tky.ed.jp"}
+{"url": "https://dietpartner.jp/store/1702/", "checked_at": "2026-11-09T00:07:39+00:00", "status": "not_found", "http_status": 404, "final_url": "https://dietpartner.jp/store/1702/", "error": "HTTP 404"}
+{"url": "http://www.yanagioka.com", "checked_at": "2026-11-09T00:07:42+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.yanagioka.com"}
+{"url": "http://www.nbc-jp.com", "checked_at": "2026-11-09T00:07:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nbc-jp.com:443/"}
+{"url": "https://www.kaldi.co.jp", "checked_at": "2026-11-09T00:07:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kaldi.co.jp"}
+{"url": "http://www.aeonpet.com", "checked_at": "2026-11-09T00:07:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.aeonpet.com/"}
+{"url": "https://www.yr-advance.com/", "checked_at": "2026-11-09T00:07:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yr-advance.com/"}
+{"url": "http://www.keiostore.co.jp/retail/tamazoo.html", "checked_at": "2026-11-09T00:07:44+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.keiostore.co.jp/retail/tamazoo.html", "error": "HTTP 404"}
+{"url": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1055215", "checked_at": "2026-11-09T00:07:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1055215"}
+{"url": "https://www.kaitori-daikichi.jp/store/tamadaira/", "checked_at": "2026-11-09T00:07:48+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kaitori-daikichi.jp/store/tamadaira/", "error": "HTTP 404"}
+{"url": "http://www1.hinocatv.ne.jp/hsc/index.html", "checked_at": "2026-11-09T00:07:45+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://takahata.atat.jp/i/f.php", "checked_at": "2026-11-09T00:07:50+00:00", "status": "ok", "http_status": 200, "final_url": "http://takahata.atat.jp/i/f.php"}
+{"url": "https://ushisuke-oneshot.net/", "checked_at": "2026-11-09T00:07:50+00:00", "status": "ok", "http_status": 200, "final_url": "https://ushisuke-oneshot.net/"}
+{"url": "https://www.kobekyo.com/around/tokyo/takahatafudou/", "checked_at": "2026-11-09T00:07:50+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kobekyo.com/around/tokyo/takahatafudou/"}
+{"url": "http://douga-plus.itp.ne.jp/embed/IBY5GW3Xo2oh", "checked_at": "2026-11-09T00:07:49+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.plumes-et-liens.com/", "checked_at": "2026-11-09T00:07:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.plumes-et-liens.com/"}
+{"url": "http://tenki-teru.com", "checked_at": "2026-11-09T00:07:53+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://93s-ability.com/", "checked_at": "2026-11-09T00:07:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://93s-ability.com/"}
+{"url": "http://www.maruhan.co.jp", "checked_at": "2026-11-09T00:07:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.maruhan.co.jp/"}
+{"url": "https://mflp.mitsuifudosan.co.jp", "checked_at": "2026-11-09T00:07:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://mflp.mitsuifudosan.co.jp"}
+{"url": "http://www.pit-tsuruoka.jp/", "checked_at": "2026-11-09T00:07:55+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.pit-tsuruoka.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100875000/", "checked_at": "2026-11-09T00:07:57+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100875000/", "error": "HTTP 503"}
+{"url": "http://www.saikatei.co.jp", "checked_at": "2026-11-09T00:07:56+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://waraiteitoyoda.owst.jp", "checked_at": "2026-11-09T00:07:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://waraiteitoyoda.owst.jp"}
+{"url": "http://minkankyukyufeel.com", "checked_at": "2026-11-09T00:07:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://minkankyukyufeel.com/"}
+{"url": "https://www.operacity.jp/concert/", "checked_at": "2026-11-09T00:07:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.operacity.jp/concert/"}
+{"url": "http://www.keishicho.metro.tokyo.jp/9/hino/index.htm", "checked_at": "2026-11-09T00:07:56+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.regalos-gold.com", "checked_at": "2026-11-09T00:07:52+00:00", "status": "ok", "http_status": 200, "final_url": "https://regalos-gold.com/"}
+{"url": "http://www.septjp.co.jp/~mogusadai/", "checked_at": "2026-11-09T00:07:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://septjp.co.jp/"}
+{"url": "http://www.mmjp.or.jp/hinomed/mem/shinkai.html", "checked_at": "2026-11-09T00:07:58+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.mmjp.or.jp/hinomed/mem/shinkai.html", "error": "HTTP 404"}
+{"url": "https://www.e-map.ne.jp/p/yamato01/dtl/033090/", "checked_at": "2026-11-09T00:08:01+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/dtl/033090/", "error": "HTTP 503"}
+{"url": "https://beauty-park.jp/shop/523062", "checked_at": "2026-11-09T00:07:59+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523062/", "error": "HTTP 404"}
+{"url": "https://www.y-aoyama.jp", "checked_at": "2026-11-09T00:07:58+00:00", "status": "error", "http_status": 403, "final_url": "https://www.y-aoyama.jp", "error": "HTTP 403"}
+{"url": "https://shop-eql.otsuka.co.jp/map/8994", "checked_at": "2026-11-09T00:08:02+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.sd.tmu.ac.jp/campuslife/cafeteria.html", "checked_at": "2026-11-09T00:07:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sd.tmu.ac.jp/campuslife/facility/cafeteria.html"}
+{"url": "https://www.zenjinkai-group.jp/keitokukai/clinic/hino/", "checked_at": "2026-11-09T00:07:59+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.zenjinkai-group.jp/keitokukai/clinic/hino/"}
+{"url": "http://toyoda-ch.la.coocan.jp/", "checked_at": "2026-11-09T00:08:02+00:00", "status": "not_found", "http_status": 404, "final_url": "http://toyoda-ch.la.coocan.jp/", "error": "HTTP 404"}
+{"url": "http://www.familycleaning.co.jp", "checked_at": "2026-11-09T00:08:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.familycleaning.co.jp/"}
+{"url": "http://www.komei-mc.or.jp", "checked_at": "2026-11-09T00:08:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.komei-mc.or.jp/"}
+{"url": "http://aoitori-hino.com", "checked_at": "2026-11-09T00:08:02+00:00", "status": "ok", "http_status": 200, "final_url": "http://aoitori-hino.com"}
+{"url": "https://beauty-park.jp/shop/585739", "checked_at": "2026-11-09T00:08:07+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/585739/", "error": "HTTP 404"}
+{"url": "http://www.shimizu-ph.com", "checked_at": "2026-11-09T00:07:57+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://pandainvestor.co.uk/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/12267", "checked_at": "2026-11-09T00:08:12+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.ekiten.jp/shop_26863563/", "checked_at": "2026-11-09T00:08:07+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.jreast.co.jp/", "checked_at": "2026-11-09T00:08:07+00:00", "status": "error", "http_status": 403, "final_url": "http://www.jreast.co.jp/", "error": "HTTP 403"}
+{"url": "https://act-tama.amebaownd.com/", "checked_at": "2026-11-09T00:08:07+00:00", "status": "ok", "http_status": 200, "final_url": "https://act-tama.amebaownd.com/"}
+{"url": "https://hino-jc.org/", "checked_at": "2026-11-09T00:08:07+00:00", "status": "ok", "http_status": 200, "final_url": "https://hino-jc.org/"}
+{"url": "https://akahane.net/", "checked_at": "2026-11-09T00:08:02+00:00", "status": "error", "http_status": 503, "final_url": "https://www.akahane.net/", "error": "HTTP 503"}
+{"url": "https://www.hino-tky.ed.jp/e-hino8", "checked_at": "2026-11-09T00:08:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/e-hino8/"}
+{"url": "http://www.bsc-activeshop.jp/hinosaikuru", "checked_at": "2026-11-09T00:08:03+00:00", "status": "not_found", "http_status": 404, "final_url": "https://bsc-activeshop.jp/hinosaikuru", "error": "HTTP 404"}
+{"url": "http://marivent.phpapps.jp/", "checked_at": "2026-11-09T00:08:00+00:00", "status": "error", "error": "[Errno 51] Network is unreachable"}
+{"url": "https://www.kawaken-hino.com/", "checked_at": "2026-11-09T00:08:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kawaken-hino.com/"}
+{"url": "http://www.kuwahara-shika.com", "checked_at": "2026-11-09T00:08:13+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.kosei-kai.or.jp", "checked_at": "2026-11-09T00:08:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kosei-kai.or.jp"}
+{"url": "http://www.hinocatv.ne.jp/~kenyou/sub6.htm", "checked_at": "2026-11-09T00:08:19+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=304245", "checked_at": "2026-11-09T00:08:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=304245"}
+{"url": "https://benriyafamily.jp/", "checked_at": "2026-11-09T00:08:12+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://musukonote.com/"}
+{"url": "http://www.morisigekensetu.jp/", "checked_at": "2026-11-09T00:08:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.morisigekensetu.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/233241", "checked_at": "2026-11-09T00:08:23+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.daikigw.com", "checked_at": "2026-11-09T00:08:19+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.workman.co.jp", "checked_at": "2026-11-09T00:08:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.workman.co.jp"}
+{"url": "http://www.shelter-hikari.com", "checked_at": "2026-11-09T00:08:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.shelter-hikari.com/"}
+{"url": "http://www.ch-takahata.jp/", "checked_at": "2026-11-09T00:08:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ch-takahata.jp/"}
+{"url": "http://www.oshiire.com", "checked_at": "2026-11-09T00:08:13+00:00", "status": "error", "http_status": 403, "final_url": "https://www.hugedomains.com/domain_profile.cfm?d=oshiire.com", "error": "HTTP 403"}
+{"url": "http://www.miyakotenrei.com", "checked_at": "2026-11-09T00:08:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.miyakotenrei.com/"}
+{"url": "http://www.concerto-lc.jp", "checked_at": "2026-11-09T00:08:14+00:00", "status": "not_found", "http_status": 404, "final_url": "https://concerto-lc.jp/", "error": "HTTP 404"}
+{"url": "http://www.moth.or.jp", "checked_at": "2026-11-09T00:08:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.moth.or.jp/"}
+{"url": "http://mnishimura.sakura.ne.jp", "checked_at": "2026-11-09T00:08:25+00:00", "status": "ok", "http_status": 200, "final_url": "http://mnishimura.sakura.ne.jp"}
+{"url": "https://takahatafudo-sandokai.com/#shop&gsc.tab=0", "checked_at": "2026-11-09T00:08:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://takahatafudo-sandokai.com/#shop&gsc.tab=0"}
+{"url": "http://www.kousha.jp/_nouen/index.html", "checked_at": "2026-11-09T00:08:24+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_nouen/index.html", "error": "HTTP 404"}
+{"url": "http://kaishindo2.mck.or.jp", "checked_at": "2026-11-09T00:08:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://kaishindo2.mck.or.jp/"}
+{"url": "http://www.ans.co.jp/n/hino2", "checked_at": "2026-11-09T00:08:26+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.ans.co.jp/n/hino2", "error": "HTTP 404"}
+{"url": "http://hino-med.or.jp/clinic.php?id=a0018", "checked_at": "2026-11-09T00:08:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-med.or.jp/clinic"}
+{"url": "http://www.septjp.co.jp/~mogusadai", "checked_at": "2026-11-09T00:08:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://septjp.co.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2470", "checked_at": "2026-11-09T00:08:37+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://tama-karadacare.com/", "checked_at": "2026-11-09T00:08:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://tama-karadacare.com/"}
+{"url": "http://www.t-kenseikai.jp/medical/hinodai/", "checked_at": "2026-11-09T00:08:32+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.t-kenseikai.jp/medical/hinodai/"}
+{"url": "http://www.matsumura-k.co.jp", "checked_at": "2026-11-09T00:08:33+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.matsumura-k.co.jp"}
+{"url": "http://www.j-ohsakaue.hino-tky.ed.jp", "checked_at": "2026-11-09T00:08:33+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.j-ohsakaue.hino-tky.ed.jp"}
+{"url": "https://hinomachi.jimdofree.com/", "checked_at": "2026-11-09T00:08:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinomachi.jimdofree.com/"}
+{"url": "http://ameblo.jp/hitsukiya", "checked_at": "2026-11-09T00:08:40+00:00", "status": "skipped"}
+{"url": "http://www.ninjin.or.jp", "checked_at": "2026-11-09T00:08:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://ninjin.or.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100389000/", "checked_at": "2026-11-09T00:08:37+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100389000/", "error": "HTTP 503"}
+{"url": "http://www.magokoro-hino.jp", "checked_at": "2026-11-09T00:08:38+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.yabe-lock.com", "checked_at": "2026-11-09T00:08:39+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.haranouge.com", "checked_at": "2026-11-09T00:08:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://haranouge.com/"}
+{"url": "http://www.toshi-corp.jp", "checked_at": "2026-11-09T00:08:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.toshi-corp.jp"}
+{"url": "https://www.magionet.co.jp/tama/", "checked_at": "2026-11-09T00:08:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.magionet.co.jp/tama/"}
+{"url": "http://art-build.com", "checked_at": "2026-11-09T00:08:43+00:00", "status": "ok", "http_status": 200, "final_url": "http://art-build.com"}
+{"url": "http://www.matsubaradc.com/", "checked_at": "2026-11-09T00:08:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.matsubaradc.com/"}
+{"url": "http://www.ruire.jp/", "checked_at": "2026-11-09T00:08:44+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.ruire.jp/"}
+{"url": "https://www.takarakuji-official.jp/map/spot/?uribaCode=5460116604", "checked_at": "2026-11-09T00:08:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://sorry.takarakuji-official.jp/Sorry-PlannedMaintenance.html"}
+{"url": "https://beauty-park.jp/shop/591916", "checked_at": "2026-11-09T00:08:47+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/591916/", "error": "HTTP 404"}
+{"url": "http://www.daitogas.co.jp", "checked_at": "2026-11-09T00:08:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.daitogas.co.jp/"}
+{"url": "https://map.idemitsu.com/b/a/info/0000018368/", "checked_at": "2026-11-09T00:08:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://map.idemitsu.com/b/a/info/0000018368/"}
+{"url": "http://three-r.jp/", "checked_at": "2026-11-09T00:08:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.three-r.jp/"}
+{"url": "http://www.k-hino5.hino-tky.ed.jp", "checked_at": "2026-11-09T00:08:49+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.k-hino5.hino-tky.ed.jp"}
+{"url": "http://homepage2.nifty.com/a-vogue/index.htm", "checked_at": "2026-11-09T00:08:54+00:00", "status": "skipped"}
+{"url": "http://www.keio-rail-land.jp/", "checked_at": "2026-11-09T00:08:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.keio-rail-land.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100718000/", "checked_at": "2026-11-09T00:08:54+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100718000/", "error": "HTTP 503"}
+{"url": "http://www.ouchi.co.jp/", "checked_at": "2026-11-09T00:08:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ouchi.co.jp/"}
+{"url": "http://aquarium-therapy.jp/?page_id=1121", "checked_at": "2026-11-09T00:08:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://aquarium-therapy.jp/?page_id=1121"}
+{"url": "http://www.mochizuki.com/clinic/", "checked_at": "2026-11-09T00:08:49+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.mochizuki.com/clinic/"}
+{"url": "https://www.rtri.or.jp", "checked_at": "2026-11-09T00:08:52+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.rtri.or.jp"}
+{"url": "https://www.takarakuji-official.jp/map/spot/?uribaCode=2700004001", "checked_at": "2026-11-09T00:08:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://sorry.takarakuji-official.jp/Sorry-PlannedMaintenance.html"}
+{"url": "https://beauty-park.jp/shop/403296", "checked_at": "2026-11-09T00:08:58+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/403296/", "error": "HTTP 404"}
+{"url": "http://www.k-asahigaoka.hino-tky.ed.jp", "checked_at": "2026-11-09T00:08:55+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.k-asahigaoka.hino-tky.ed.jp"}
+{"url": "http://www.kfj-east.com", "checked_at": "2026-11-09T00:08:55+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.kfj-east.com"}
+{"url": "http://www.welpark.jp", "checked_at": "2026-11-09T00:08:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.welpark.jp:443/"}
+{"url": "https://alcedo.owst.jp", "checked_at": "2026-11-09T00:08:55+00:00", "status": "not_found", "http_status": 404, "final_url": "https://alcedo.owst.jp", "error": "HTTP 404"}
+{"url": "http://www.shinsenhino.com", "checked_at": "2026-11-09T00:08:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://shinsenhino.com/"}
+{"url": "https://beauty-park.jp/shop/523068", "checked_at": "2026-11-09T00:09:01+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523068/", "error": "HTTP 404"}
+{"url": "https://www.e-map.ne.jp/pc/index.htm?cid=smbcbank&kid=2501430100261", "checked_at": "2026-11-09T00:08:59+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/pc/index.htm?cid=smbcbank&kid=2501430100261", "error": "HTTP 503"}
+{"url": "https://beauty-park.jp/shop/208671", "checked_at": "2026-11-09T00:09:03+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/208671/", "error": "HTTP 404"}
+{"url": "https://www.office-kinoe.com/", "checked_at": "2026-11-09T00:09:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.office-kinoe.com/"}
+{"url": "https://www.rainbow-leaf.co.jp/", "checked_at": "2026-11-09T00:09:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.rainbow-leaf.co.jp/"}
+{"url": "http://www.momose-ganka.com", "checked_at": "2026-11-09T00:09:00+00:00", "status": "error", "http_status": 403, "final_url": "http://www.momose-ganka.com", "error": "HTTP 403"}
+{"url": "https://www.e-map.ne.jp/p/lawson/dtl/369544/", "checked_at": "2026-11-09T00:09:04+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/lawson/dtl/369544/", "error": "HTTP 503"}
+{"url": "http://www.yokohama-ya.co.jp/index.html", "checked_at": "2026-11-09T00:09:03+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yokohama-ya.co.jp/"}
+{"url": "http://www.hinocatv.ne.jp/~wakabans", "checked_at": "2026-11-09T00:09:07+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www2.ocn.ne.jp/~kousha", "checked_at": "2026-11-09T00:09:07+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.qbhouse.co.jp", "checked_at": "2026-11-09T00:09:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.qbhouse.co.jp"}
+{"url": "https://kaigo.benesse-style-care.co.jp/area_tokyo/hino/home_b-hino?utm_source=bing&utm_medium=meo&utm_campaign=hp", "checked_at": "2026-11-09T00:09:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://kaigo.benesse-style-care.co.jp/area_tokyo/hino/home_b-hino?utm_source=bing&utm_medium=meo&utm_campaign=hp"}
+{"url": "https://www.lib.city.hino.lg.jp/hnolib_doc200801/sisetu/tamadaira.htm", "checked_at": "2026-11-09T00:09:05+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.lib.city.hino.lg.jp/hnolib_doc200801/sisetu/tamadaira.htm", "error": "HTTP 404"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/460211", "checked_at": "2026-11-09T00:09:08+00:00", "status": "skipped"}
+{"url": "https://map.idemitsu.com/b/a/info/0000002444/", "checked_at": "2026-11-09T00:09:08+00:00", "status": "ok", "http_status": 200, "final_url": "https://map.idemitsu.com/b/a/info/0000002444/"}
+{"url": "http://www.bf-sanyoh.co.jp", "checked_at": "2026-11-09T00:09:07+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.bf-sanyoh.co.jp"}
+{"url": "http://hp.health.ne.jp/takasenaika", "checked_at": "2026-11-09T00:09:04+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.daiso-sangyo.co.jp/shop/detail/007179", "checked_at": "2026-11-09T00:09:07+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.daiso-sangyo.co.jp/shop/detail/007179"}
+{"url": "https://beauty-park.jp/shop/523075", "checked_at": "2026-11-09T00:09:09+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523075/", "error": "HTTP 404"}
+{"url": "https://itp.ne.jp/info/132122914138451920/", "checked_at": "2026-11-09T00:08:34+00:00", "status": "error", "error": "TimeoutError: The read operation timed out"}
+{"url": "http://audi-hachioji.jp/", "checked_at": "2026-11-09T00:09:01+00:00", "status": "error", "http_status": 400, "final_url": "https://www.audi-hachioji.jp:443/", "error": "HTTP 400"}
+{"url": "https://www.chiyodagrp.co.jp", "checked_at": "2026-11-09T00:09:09+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.chiyodagrp.co.jp"}
+{"url": "http://www.city.hino.tokyo.jp/museum", "checked_at": "2026-11-09T00:09:10+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://ekiten.jp/shop_6815919/", "checked_at": "2026-11-09T00:09:08+00:00", "status": "ok", "http_status": 202, "final_url": "http://ekiten.jp/shop_6815919/"}
+{"url": "https://karaoke-darts-m.jp/", "checked_at": "2026-11-09T00:09:10+00:00", "status": "ok", "http_status": 200, "final_url": "https://karaoke-darts-m.jp/"}
+{"url": "http://www.bakerymori.com/", "checked_at": "2026-11-09T00:09:10+00:00", "status": "error", "http_status": 403, "final_url": "http://www.bakerymori.com/", "error": "HTTP 403"}
+{"url": "http://www.seikohsha.net", "checked_at": "2026-11-09T00:09:10+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.seikohsha.net/"}
+{"url": "http://www.eiseikaihino.com/institution/cattleya.html", "checked_at": "2026-11-09T00:09:10+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.eiseikaihino.com/institution/cattleya.html", "error": "HTTP 404"}
+{"url": "https://beauty-park.jp/shop/487712", "checked_at": "2026-11-09T00:09:11+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/487712/", "error": "HTTP 404"}
+{"url": "https://www.tama-monorail.co.jp", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp"}
+{"url": "http://kimoto-vet.com", "checked_at": "2026-11-09T00:09:09+00:00", "status": "ok", "http_status": 200, "final_url": "https://kimoto-vet.com/"}
+{"url": "http://foodbank-tama.com/", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://foodbank-tama.com/"}
+{"url": "http://www.e-takiai.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-takiai.hino-tky.ed.jp"}
+{"url": "https://cianoskaze.owst.jp", "checked_at": "2026-11-09T00:09:11+00:00", "status": "not_found", "http_status": 404, "final_url": "https://cianoskaze.owst.jp", "error": "HTTP 404"}
+{"url": "http://www.his-j.com", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.his-j.com/Default.aspx"}
+{"url": "http://wasedahino.jp", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "http://wasedahino.jp"}
+{"url": "https://sato-hikogorou.jimdofree.com", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "https://sato-hikogorou.jimdofree.com"}
+{"url": "https://shop.seria-group.com/seria/info/000000744", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.seria-group.com/seria/info/000000744"}
+{"url": "http://ascafe.jp/", "checked_at": "2026-11-09T00:09:12+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100849000/", "checked_at": "2026-11-09T00:09:12+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100849000/", "error": "HTTP 503"}
+{"url": "http://www.hamasaka.co.jp", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hamasaka.co.jp/"}
+{"url": "http://tama-monorail.co.jp/monorail/station/hodokubo/", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp/monorail/station/hodokubo/"}
+{"url": "https://www.hisatomi-shika.com/list.html", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hisatomi-shika.com/list.html"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/234838", "checked_at": "2026-11-09T00:09:13+00:00", "status": "skipped"}
+{"url": "http://www.hasegawa-d-c.jp", "checked_at": "2026-11-09T00:09:11+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.hasegawa-d-c.jp"}
+{"url": "https://ash-hair.com/", "checked_at": "2026-11-09T00:09:13+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.idemitsu.com/jp", "checked_at": "2026-11-09T00:09:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.idemitsu.com/jp/index.html"}
+{"url": "http://www.p-lupin.com/", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.p-lupin.com/"}
+{"url": "http://tokyo-global.com/", "checked_at": "2026-11-09T00:09:13+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://my.ms-ins.com/page/?x=0000430054&n=kmsc", "checked_at": "2026-11-09T00:09:13+00:00", "status": "not_found", "http_status": 404, "final_url": "https://my.ms-ins.com/page/?x=0000430054&n=kmsc", "error": "HTTP 404"}
+{"url": "https://www.yamanoue-clinic.jp/index.html", "checked_at": "2026-11-09T00:09:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yamanoue-clinic.jp/index.html"}
+{"url": "http://www.clinicinoue.com", "checked_at": "2026-11-09T00:09:12+00:00", "status": "error", "http_status": 403, "final_url": "http://www.clinicinoue.com", "error": "HTTP 403"}
+{"url": "https://www.keiyo.co.jp", "checked_at": "2026-11-09T00:09:13+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.keiyo.co.jp'. (_ssl.c:1032)"}
+{"url": "http://www.ans.co.jp/n/takahatakita", "checked_at": "2026-11-09T00:09:13+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.ans.co.jp/n/takahatakita", "error": "HTTP 404"}
+{"url": "http://www.stella-shika.com/", "checked_at": "2026-11-09T00:09:14+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.pepper-fs.co.jp/natori/tamadaira.html", "checked_at": "2026-11-09T00:09:13+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://s-natori.com/"}
+{"url": "https://biz.right-on.co.jp/shop/detail.php?r=10101284", "checked_at": "2026-11-09T00:09:14+00:00", "status": "not_found", "http_status": 404, "final_url": "https://biz.right-on.co.jp/shop/detail.php?r=10101284", "error": "HTTP 404"}
+{"url": "https://www.e-map.ne.jp/p/yamato01/dtl/033392/", "checked_at": "2026-11-09T00:09:14+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/dtl/033392/", "error": "HTTP 503"}
+{"url": "https://beauty-park.jp/shop/472798", "checked_at": "2026-11-09T00:09:13+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/472798/", "error": "HTTP 404"}
+{"url": "http://www.takamiya-mg.jp/cl04/10-index.html", "checked_at": "2026-11-09T00:09:14+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.takamiya-mg.jp/cl04/10-index.html", "error": "HTTP 404"}
+{"url": "http://www.fukiagehoikuen.jp", "checked_at": "2026-11-09T00:09:14+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.ajino-mingei.co.jp/business/suizan.html", "checked_at": "2026-11-09T00:09:14+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.ajino-mingei.co.jp/business/suizan.html", "error": "HTTP 404"}
+{"url": "https://www.athome.co.jp/msk/taira-shoji.html", "checked_at": "2026-11-09T00:08:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.athome.co.jp/msk/taira-shoji.html"}
+{"url": "https://www.areamarker.com/lawson/info/369840", "checked_at": "2026-11-09T00:09:15+00:00", "status": "skipped"}
+{"url": "http://www.revival.co.jp", "checked_at": "2026-11-09T00:09:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.revival.co.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/12658", "checked_at": "2026-11-09T00:09:15+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.hino-tky.ed.jp/e-nanaomidori", "checked_at": "2026-11-09T00:09:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/e-nanaomidori/"}
+{"url": "http://reposer-fleur.com", "checked_at": "2026-11-09T00:09:14+00:00", "status": "error", "http_status": 403, "final_url": "https://reposer-fleur.com/", "error": "HTTP 403"}
+{"url": "https://www.daiso-sangyo.co.jp/shop/detail/008890", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.daiso-sangyo.co.jp/shop/detail/008890"}
+{"url": "http://www.mogusaen-cl.com", "checked_at": "2026-11-09T00:09:12+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.mogusaen-cl.com/index.html"}
+{"url": "http://www.shinkin.co.jp/sawayaka/network/map_html/hinoo/map_takahatafudo.html", "checked_at": "2026-11-09T00:09:15+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.shinkin.co.jp/sawayaka/network/map_html/hinoo/map_takahatafudo.html", "error": "HTTP 404"}
+{"url": "http://www.mmjp.or.jp/hinomed/mem/kuchira.html", "checked_at": "2026-11-09T00:09:15+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.mmjp.or.jp/hinomed/mem/kuchira.html", "error": "HTTP 404"}
+{"url": "http://mdentc.net", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "http://mdentc.net"}
+{"url": "https://www.eyecity.jp/shop/77/", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.eyecity.jp/shop/77/"}
+{"url": "https://hino-minamidaira-gym.com", "checked_at": "2026-11-09T00:09:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://hino-minamidaira-gym.com"}
+{"url": "https://www.e-map.ne.jp/p/yamato01/dtl/033390/", "checked_at": "2026-11-09T00:09:15+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/dtl/033390/", "error": "HTTP 503"}
+{"url": "http://www.toyoda-kokoro.com", "checked_at": "2026-11-09T00:09:15+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://g.page/karakotu30", "checked_at": "2026-11-09T00:09:15+00:00", "status": "skipped"}
+{"url": "http://www.canyon-car.co.jp", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.canyon-car.co.jp/"}
+{"url": "https://www.au.com/", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.au.com/"}
+{"url": "http://www.gyomusuper.jp/shop/detail.php?sh_id=1452", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.gyomusuper.jp/shop/detail.php?sh_id=1452"}
+{"url": "https://future-dining.com/?me=h-gmb", "checked_at": "2026-11-09T00:09:15+00:00", "status": "ok", "http_status": 200, "final_url": "https://future-dining.com/?me=h-gmb"}
+{"url": "http://olaola.club/", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "https://olaola.club/"}
+{"url": "https://willbe-hino.com/", "checked_at": "2026-11-09T00:09:15+00:00", "status": "not_found", "http_status": 404, "final_url": "https://willbe-hino.com/", "error": "HTTP 404"}
+{"url": "https://beauty-park.jp/shop/524032", "checked_at": "2026-11-09T00:09:15+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/524032/", "error": "HTTP 404"}
+{"url": "https://rent.toyota.co.jp", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "https://rent.toyota.co.jp"}
+{"url": "http://kanazawa-josanin.sakura.ne.jp/", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "http://kanazawa-josanin.sakura.ne.jp/"}
+{"url": "https://www.e-map.ne.jp/p/yamato01/dtl/033093/", "checked_at": "2026-11-09T00:09:16+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/yamato01/dtl/033093/", "error": "HTTP 503"}
+{"url": "http://parquet.jp/", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "http://parquet.jp/"}
+{"url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=305796", "checked_at": "2026-11-09T00:09:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=305796"}
+{"url": "https://shop-eql.otsuka.co.jp/map/230747", "checked_at": "2026-11-09T00:09:16+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.tama-course.com", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tama-course.com"}
+{"url": "https://store.welcia.co.jp/welcia/spot/detail?code=5020D", "checked_at": "2026-11-09T00:09:16+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.welcia.co.jp/welcia/spot/detail?code=5020D"}
+{"url": "https://stores.gindaco.com/1010161", "checked_at": "2026-11-09T00:09:16+00:00", "status": "not_found", "http_status": 404, "final_url": "https://stores.gindaco.com/detail/1010161/", "error": "HTTP 404"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/816551", "checked_at": "2026-11-09T00:09:18+00:00", "status": "skipped"}
+{"url": "http://www.fukushihoken.metro.tokyo.jp/douso", "checked_at": "2026-11-09T00:09:16+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.hokeniryo.metro.tokyo.lg.jp/shisetsu/jigyosyo/douso"}
+{"url": "https://www.tear.co.jp/tokyo/hino-shi/hall/458", "checked_at": "2026-11-09T00:09:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tear.co.jp/tokyo/hino-shi/hall/458"}
+{"url": "http://www.tama-fudosan.com/", "checked_at": "2026-11-09T00:09:17+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tama-fudosan.com/"}
+{"url": "http://hinofutaba.jp/index.html", "checked_at": "2026-11-09T00:09:18+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=013758", "checked_at": "2026-11-09T00:09:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=013758"}
+{"url": "http://www.toshiey.co.jp", "checked_at": "2026-11-09T00:09:18+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.toshiey.co.jp"}
+{"url": "http://hinodai.luna.weblife.me/", "checked_at": "2026-11-09T00:09:18+00:00", "status": "error", "http_status": 403, "final_url": "http://hinodai.luna.weblife.me/", "error": "HTTP 403"}
+{"url": "http://ohshiro-clinic.net", "checked_at": "2026-11-09T00:09:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://ohshiro-clinic.net/"}
+{"url": "http://www.kukimoto.com", "checked_at": "2026-11-09T00:09:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://kukimoto.com/"}
+{"url": "https://www.lib.city.hino.lg.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.lib.city.hino.lg.jp"}
+{"url": "https://h-ito-ganka.jp", "checked_at": "2026-11-09T00:09:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.h-ito-ganka.jp/"}
+{"url": "http://lleno.blush.jp/", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "http://lleno.blush.jp/"}
+{"url": "http://www.sumairu-shashinkan.com", "checked_at": "2026-11-09T00:09:19+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://shopinfo.cando-web.co.jp/detail/shop-5400/", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://shopinfo.cando-web.co.jp/detail/shop-5400/"}
+{"url": "http://zh.wikipedia.org/wiki/index.html?curid=4539684", "checked_at": "2026-11-09T00:09:17+00:00", "status": "ok", "http_status": 200, "final_url": "https://zh.wikipedia.org/wiki/index.html?curid=4539684"}
+{"url": "https://www.tear.co.jp/tokyo/hino-shi/hall/456", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tear.co.jp/tokyo/hino-shi/hall/456"}
+{"url": "http://www.a-kurumaya.com", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.a-kurumaya.com"}
+{"url": "http://www.fujiryokan.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "error", "http_status": 403, "final_url": "http://www.fujiryokan.jp", "error": "HTTP 403"}
+{"url": "http://www.yukiseikotsuin.com/", "checked_at": "2026-11-09T00:09:19+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://mine-pharmacy.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://mine-pharmacy.jp"}
+{"url": "https://garageyokoyama.com/", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://garageyokoyama.com/"}
+{"url": "http://www.e-takiai.hino-tky.ed.jp/", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-takiai.hino-tky.ed.jp/"}
+{"url": "https://gotaishi-shouten.raku-uru.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "not_found", "http_status": 404, "final_url": "https://gotaishi-shouten.raku-uru.jp", "error": "HTTP 404"}
+{"url": "https://www.kinokuniya.co.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kinokuniya.co.jp"}
+{"url": "http://www.asaca.co.jp", "checked_at": "2026-11-09T00:09:17+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.asaca.co.jp"}
+{"url": "http://barber-newstandard.com", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "http://barber-newstandard.com"}
+{"url": "https://www.zetteria.jp/shop/shop010.html", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.zetteria.jp/shop/shop010.html"}
+{"url": "http://www.city.hino.lg.jp/index.cfm/195,654,345,html", "checked_at": "2026-11-09T00:09:20+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.champion-style.com", "checked_at": "2026-11-09T00:09:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://champion-style.com/"}
+{"url": "http://www.zendoren.org/wordpress/renseikaikan/", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.zendoren.org/wordpress/renseikaikan/"}
+{"url": "https://myeongdongkinpa.owst.jp", "checked_at": "2026-11-09T00:09:19+00:00", "status": "not_found", "http_status": 404, "final_url": "https://myeongdongkinpa.owst.jp", "error": "HTTP 404"}
+{"url": "http://www.artigiano-gelateria.com/shop#mogusa", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.artigiano-gelateria.com/"}
+{"url": "https://asagaocl.com", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.asagaocl.com/"}
+{"url": "http://www.karada-genki.com/", "checked_at": "2026-11-09T00:09:21+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.karada-genki.com/"}
+{"url": "https://beauty-park.jp/shop/523845", "checked_at": "2026-11-09T00:09:21+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523845/", "error": "HTTP 404"}
+{"url": "http://morikubo-clinic.jp", "checked_at": "2026-11-09T00:09:21+00:00", "status": "ok", "http_status": 200, "final_url": "http://morikubo-clinic.jp"}
+{"url": "http://laspapas.org/", "checked_at": "2026-11-09T00:09:21+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.ceremony-komine.jp/", "checked_at": "2026-11-09T00:09:20+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ceremony-komine.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2471", "checked_at": "2026-11-09T00:09:22+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.keio-hughug.jp", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.keio-hughug.jp"}
+{"url": "http://www.tamadenko.co.jp", "checked_at": "2026-11-09T00:09:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamadenko.co.jp/"}
+{"url": "https://haruhinoten.owst.jp", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://haruhinoten.owst.jp"}
+{"url": "http://www.sizenkai.net/", "checked_at": "2026-11-09T00:09:21+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://sizenkai.shopinfo.jp/"}
+{"url": "http://www.agawacycle.co.jp", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.agawacycle.co.jp/"}
+{"url": "http://www.minamidaira-h.metro.tokyo.jp/minamidaira_html/index.htm", "checked_at": "2026-11-09T00:09:22+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://homesalon-s.jp/", "checked_at": "2026-11-09T00:09:22+00:00", "status": "not_found", "http_status": 404, "final_url": "https://homesalon-s.jp/", "error": "HTTP 404"}
+{"url": "http://www.wako-group.co.jp/shop/detail/1127", "checked_at": "2026-11-09T00:09:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://wako-group.co.jp/"}
+{"url": "http://www.bar3614.com/home", "checked_at": "2026-11-09T00:09:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.bar3614.com/home/"}
+{"url": "https://cafe-tamadaira.jimdo.com/", "checked_at": "2026-11-09T00:09:22+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "http://www.e-toyoda.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-toyoda.hino-tky.ed.jp"}
+{"url": "http://www.lapodc.com", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.lapodc.com/"}
+{"url": "http://www.create-sd.co.jp/store/tabid/78/pdid/509/Default.aspx", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.create-sd.co.jp/detail/0467/"}
+{"url": "https://www.e-map.ne.jp/p/lawson/dtl/260899/", "checked_at": "2026-11-09T00:09:23+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/lawson/dtl/260899/", "error": "HTTP 503"}
+{"url": "http://www.makotoseikotuin.com", "checked_at": "2026-11-09T00:09:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.makotoseikotuin.com/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100774000/", "checked_at": "2026-11-09T00:09:23+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100774000/", "error": "HTTP 503"}
+{"url": "https://shop-eql.otsuka.co.jp/map/233763", "checked_at": "2026-11-09T00:09:23+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://tobihino-rc.org/", "checked_at": "2026-11-09T00:09:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://tobihino-rc.org/"}
+{"url": "http://www.m-dental.biz", "checked_at": "2026-11-09T00:09:23+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://toyota.jp/", "checked_at": "2026-11-09T00:09:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://toyota.jp/"}
+{"url": "http://www.hinokoushien.jp/", "checked_at": "2026-11-09T00:09:24+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.schoolie-net.jp/classrooms/detail/417/", "checked_at": "2026-11-09T00:09:23+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.schoolie-net.jp/classrooms/detail/417/", "error": "HTTP 404"}
+{"url": "http://www.city.hino.lg.jp/index.cfm/195,653,339,1977,html", "checked_at": "2026-11-09T00:09:24+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.areamarker.com/lawson/info/369544", "checked_at": "2026-11-09T00:09:24+00:00", "status": "skipped"}
+{"url": "https://www.seiwa-clinic.com", "checked_at": "2026-11-09T00:09:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://seiwa-clinic.com/"}
+{"url": "http://www.hinocatv.ne.jp/~nanao", "checked_at": "2026-11-09T00:09:24+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://shop-eql.otsuka.co.jp/map/10722", "checked_at": "2026-11-09T00:09:24+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.suzukikawara.com/", "checked_at": "2026-11-09T00:09:24+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.suzukikawara.com/"}
+{"url": "http://www.ash-hair.com/salondata/detail/234", "checked_at": "2026-11-09T00:09:23+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.d-orange.jp/", "checked_at": "2026-11-09T00:09:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.d-orange.jp/"}
+{"url": "http://shinsenhino.com/archives/spot/temple/050322014021.php", "checked_at": "2026-11-09T00:09:23+00:00", "status": "not_found", "http_status": 404, "final_url": "https://shinsenhino.com/archives/spot/temple/050322014021.php", "error": "HTTP 404"}
+{"url": "https://www.meisei-u.ac.jp/", "checked_at": "2026-11-09T00:09:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.meisei-u.ac.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/235732", "checked_at": "2026-11-09T00:09:25+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://rasonburu.on.omisenomikata.jp", "checked_at": "2026-11-09T00:09:25+00:00", "status": "ok", "http_status": 200, "final_url": "http://rasonburu.on.omisenomikata.jp"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100588000/", "checked_at": "2026-11-09T00:09:25+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100588000/", "error": "HTTP 503"}
+{"url": "https://www.schoolie-net.jp/classrooms/detail/763/", "checked_at": "2026-11-09T00:09:25+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.schoolie-net.jp/classrooms/detail/763/"}
+{"url": "https://shopinfo.cando-web.co.jp/detail/shop-1712/", "checked_at": "2026-11-09T00:09:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://shopinfo.cando-web.co.jp/detail/shop-1712/"}
+{"url": "https://ameblo.jp/jinyuuto/", "checked_at": "2026-11-09T00:09:26+00:00", "status": "skipped"}
+{"url": "http://www.city.hino.lg.jp/index.cfm/195,689,341,1982,html", "checked_at": "2026-11-09T00:09:26+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://beauty-park.jp/shop/526188", "checked_at": "2026-11-09T00:09:26+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/526188/", "error": "HTTP 404"}
+{"url": "http://www.horiishika.jp/", "checked_at": "2026-11-09T00:09:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.horiishika.jp/"}
+{"url": "http://www.hinohikari.jp", "checked_at": "2026-11-09T00:09:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hinohikari.jp/"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100890000/", "checked_at": "2026-11-09T00:09:27+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100890000/", "error": "HTTP 503"}
+{"url": "http://www.e-hino6.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:27+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-hino6.hino-tky.ed.jp"}
+{"url": "http://www.kousha.jp/_toubu/", "checked_at": "2026-11-09T00:09:27+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_toubu/", "error": "HTTP 404"}
+{"url": "http://www.hino-maruyoshi.com", "checked_at": "2026-11-09T00:09:28+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.hino-maruyoshi.com"}
+{"url": "http://moroshika.ci-hp.jp", "checked_at": "2026-11-09T00:09:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://moroshika.ci-hp.jp/"}
+{"url": "https://beauty-park.jp/shop/162612", "checked_at": "2026-11-09T00:09:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.beauty-park.jp/shop/162612"}
+{"url": "http://www.implant.ac/exec/clinic/-/132089/top.html", "checked_at": "2026-11-09T00:09:28+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.e-juntoku.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:29+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-juntoku.hino-tky.ed.jp"}
+{"url": "https://www.takarakuji-official.jp/map/spot/?uribaCode=5460116602", "checked_at": "2026-11-09T00:09:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://sorry.takarakuji-official.jp/Sorry-PlannedMaintenance.html"}
+{"url": "http://www.mcdonalds.co.jp/shop/map/map.php?strcode=13674", "checked_at": "2026-11-09T00:09:28+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.mcdonalds.co.jp/shop/map/map.php?strcode=13674", "error": "HTTP 404"}
+{"url": "http://beauty.hotpepper.jp/slnH000184270/?vos=cphpbsocface110615002", "checked_at": "2026-11-09T00:09:30+00:00", "status": "skipped"}
+{"url": "https://beauty-park.jp/shop/436582", "checked_at": "2026-11-09T00:09:29+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/436582/", "error": "HTTP 404"}
+{"url": "http://www.gekidanhino.com/", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.gekidanhino.com/"}
+{"url": "http://www.hinoeisei.org", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hinoeisei.org/"}
+{"url": "http://www.e-hino1.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-hino1.hino-tky.ed.jp"}
+{"url": "http://sunriver2003.web.fc2.com/", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "http://sunriver2003.web.fc2.com/"}
+{"url": "https://sunshinecity.jp/", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://sunshinecity.jp/"}
+{"url": "http://www.mogupet.com/", "checked_at": "2026-11-09T00:09:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://mogupet.com/"}
+{"url": "http://www.tfd.metro.tokyo.jp/hp-hino", "checked_at": "2026-11-09T00:09:31+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://kirinko.wixsite.com/kirinko", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://kirinko.wixsite.com/kirinko"}
+{"url": "http://nanige.ninpou.jp/", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "http://nanige.ninpou.jp/"}
+{"url": "http://www.keibundo.co.jp/takahata", "checked_at": "2026-11-09T00:09:30+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.keibundo.co.jp/takahata", "error": "HTTP 404"}
+{"url": "http://m-laundry.com", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.m-laundry.com/"}
+{"url": "https://www.create-sd.co.jp", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.create-sd.co.jp"}
+{"url": "http://www.sada-yama.co.jp", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.sada-yama.co.jp"}
+{"url": "https://beauty-park.jp/shop/523065", "checked_at": "2026-11-09T00:09:31+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523065/", "error": "HTTP 404"}
+{"url": "https://www.komeri.com/disp/CKmSfShopSearchDtlInfo.jsp?ID=1838", "checked_at": "2026-11-09T00:09:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.komeri.com/shop/storeSearch/storeDetail.aspx?id=1838"}
+{"url": "https://www.hino-kobayashiiin.com", "checked_at": "2026-11-09T00:09:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-kobayashiiin.com"}
+{"url": "http://bettyplus.com/", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.bettyplus.com/"}
+{"url": "https://www.goo-net.com/usedcar_shop/9570209/detail.html", "checked_at": "2026-11-09T00:09:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.goo-net.com/usedcar_shop/9570209/detail.html"}
+{"url": "https://genkiyagroup.net/takahatafudo/", "checked_at": "2026-11-09T00:09:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://genkiyagroup.net/takahatafudo/"}
+{"url": "http://www.gesui.metro.tokyo.jp", "checked_at": "2026-11-09T00:09:33+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://tocoro-cafe.com", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://tocoro-cafe.com"}
+{"url": "http://inochi-museum.or.jp/", "checked_at": "2026-11-09T00:09:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://inochi-museum.or.jp/"}
+{"url": "https://www.hanawa-hp.com", "checked_at": "2026-11-09T00:09:33+00:00", "status": "error", "error": "[Errno 61] Connection refused"}
+{"url": "http://www.hisatomi-shika.com", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hisatomi-shika.com/"}
+{"url": "https://mogusa-foods.com", "checked_at": "2026-11-09T00:09:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://mogusa-foods.com"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/290038", "checked_at": "2026-11-09T00:09:34+00:00", "status": "skipped"}
+{"url": "https://hinomatsu-seikei.com/", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinomatsu-seikei.com/"}
+{"url": "http://tamasen-i.com/", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamasen-i.com/"}
+{"url": "https://www.itto.jp/schools/kantou/tokyo/hino_misawa.html", "checked_at": "2026-11-09T00:09:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.itto.jp/schools/kantou/tokyo/hino_misawa.html"}
+{"url": "http://stclub.jp/bazhair/", "checked_at": "2026-11-09T00:09:34+00:00", "status": "ok", "http_status": 200, "final_url": "http://stclub.jp/bazhair/"}
+{"url": "http://gori-ah.jp/", "checked_at": "2026-11-09T00:09:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.eiseikaihino.com", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.eiseikaihino.com/"}
+{"url": "http://www.you-dental-clinic.jp/pc", "checked_at": "2026-11-09T00:09:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.you-dental-clinic.jp/"}
+{"url": "http://www.ja-tm.or.jp/minaminomegumi/", "checked_at": "2026-11-09T00:09:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ja-tm.or.jp/archives/store_post/megumi"}
+{"url": "http://www.city.hino.lg.jp/index.cfm/195,90801,339,1976,html", "checked_at": "2026-11-09T00:09:35+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://hinodaipta.jimdofree.com/", "checked_at": "2026-11-09T00:09:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinodaipta.jimdofree.com/"}
+{"url": "http://www.paseos.co.jp", "checked_at": "2026-11-09T00:09:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.paseos.co.jp:443/"}
+{"url": "https://www.au.com/storelocator/detail/?shopId=E-00487", "checked_at": "2026-11-09T00:09:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.au.com/storelocator/detail/?shopId=E-00487"}
+{"url": "https://hino-salonkaede.com/", "checked_at": "2026-11-09T00:09:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://hino-salonkaede.com/"}
+{"url": "http://www.cleaning-imari.co.jp", "checked_at": "2026-11-09T00:09:36+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.momo.or.jp/", "checked_at": "2026-11-09T00:09:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://momo.or.jp/"}
+{"url": "http://studiomixs.jimdo.com/", "checked_at": "2026-11-09T00:09:36+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "http://www.kousha.jp/_kinrou/", "checked_at": "2026-11-09T00:09:35+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_kinrou/", "error": "HTTP 404"}
+{"url": "http://mogusano-niwa.jp", "checked_at": "2026-11-09T00:09:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://mogusano-niwa.jp/"}
+{"url": "https://store.welcia.co.jp/welcia/spot/detail?code=5102C", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://store.welcia.co.jp/welcia/spot/detail?code=5102C"}
+{"url": "http://www.24028.com", "checked_at": "2026-11-09T00:09:36+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.24028.jp/"}
+{"url": "http://www.yugi-nj.com", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "http://yugi-nj.com/"}
+{"url": "https://www.yukimatsugyoza.com", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yukimatsugyoza.com"}
+{"url": "http://hino-chintai.annex-homes.jp", "checked_at": "2026-11-09T00:09:37+00:00", "status": "ok", "http_status": 200, "final_url": "https://hino-chintai.annex-homes.jp/"}
+{"url": "http://www.tenpal-tama.co.jp", "checked_at": "2026-11-09T00:09:37+00:00", "status": "ok", "http_status": 200, "final_url": "http://tenpal-tama.co.jp/"}
+{"url": "https://magio-work.co.jp", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://magio-work.co.jp"}
+{"url": "https://www.ushio-iin.com", "checked_at": "2026-11-09T00:09:37+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ushio-iin.com"}
+{"url": "http://mugikura-eye.byoinnavi.jp", "checked_at": "2026-11-09T00:09:37+00:00", "status": "error", "http_status": 503, "final_url": "http://mugikura-eye.byoinnavi.jp", "error": "HTTP 503"}
+{"url": "https://anzumura.jp/", "checked_at": "2026-11-09T00:09:37+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.anzumura.jp/"}
+{"url": "http://www.brickbase.com", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.brickbase.com/"}
+{"url": "http://www.pooapoo.com/", "checked_at": "2026-11-09T00:09:38+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.instagram.com/letera_organic/", "checked_at": "2026-11-09T00:09:38+00:00", "status": "skipped"}
+{"url": "http://www.mcs.or.jp", "checked_at": "2026-11-09T00:09:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.mcs.or.jp/"}
+{"url": "http://hinohealthoffice.com", "checked_at": "2026-11-09T00:09:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hinohealthoffice.com/"}
+{"url": "http://tama-seiki.co.jp/index.php", "checked_at": "2026-11-09T00:09:38+00:00", "status": "ok", "http_status": 200, "final_url": "http://tama-seiki.co.jp/"}
+{"url": "http://www4.ocn.ne.jp/~itogumi", "checked_at": "2026-11-09T00:09:38+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.instagram.com/mion_kazaribi", "checked_at": "2026-11-09T00:09:39+00:00", "status": "skipped"}
+{"url": "https://www.zenjinkai-group.jp/tojinkai/clinic/takahatafudo", "checked_at": "2026-11-09T00:09:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.zenjinkai-group.jp/tojinkai/clinic/takahatafudo/"}
+{"url": "http://www.geocities.jp/sanko_1399", "checked_at": "2026-11-09T00:09:39+00:00", "status": "error", "error": "[Errno 8] nodename nor servname provided, or not known"}
+{"url": "http://toyoda-beer.tokyo/", "checked_at": "2026-11-09T00:09:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://toyoda-beer.tokyo/"}
+{"url": "http://www.azura.jp/saloninfo/toyoda/", "checked_at": "2026-11-09T00:09:38+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.blancohair.com/"}
+{"url": "http://www.mutechno.co.jp", "checked_at": "2026-11-09T00:09:39+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://myutech35.co.jp/"}
+{"url": "http://www.sasakiclinic.info", "checked_at": "2026-11-09T00:09:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sasakiclinic.info/"}
+{"url": "https://www.book-center.co.jp", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.book-center.co.jp"}
+{"url": "http://mflp.mitsuifudosan.co.jp/logistics/mflp-hino/", "checked_at": "2026-11-09T00:09:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://mflp.mitsuifudosan.co.jp/search/kanto/tokyo/mflp-hino/"}
+{"url": "https://beauty-park.jp/shop/523501", "checked_at": "2026-11-09T00:09:40+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523501/", "error": "HTTP 404"}
+{"url": "https://chocozap.jp/studios/634", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://chocozap.jp/studios/634"}
+{"url": "http://morikubo-clinic.jp/mim/hojin/hojin.html", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://morikubo-clinic.jp/mim/hojin/hojin.html"}
+{"url": "http://www.angelique-salon.jp/", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.angelique-salon.jp/"}
+{"url": "http://www.i-can.jp", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.i-can.jp"}
+{"url": "http://www.kawanohifuka.com", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kawanohifuka.com/"}
+{"url": "https://www.owndays.com/jp/ja/shops/759", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.owndays.com/jp/ja/shops/759"}
+{"url": "http://www.tanakasouseikotuin.com/", "checked_at": "2026-11-09T00:09:41+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.kakiyasuhonten.co.jp/brand/14koufukudo/", "checked_at": "2026-11-09T00:09:41+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.kakiyasuhonten.co.jp/brand/14koufukudo/", "error": "HTTP 404"}
+{"url": "http://www.tohoshoji.net", "checked_at": "2026-11-09T00:09:41+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tohoshoji.net"}
+{"url": "https://www.teijin-pharma.co.jp/", "checked_at": "2026-11-09T00:09:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.teijin-pharma.co.jp/"}
+{"url": "https://peraichi.com/landing_pages/view/supabua", "checked_at": "2026-11-09T00:09:41+00:00", "status": "error", "http_status": 403, "final_url": "https://peraichi.com/landing_pages/view/supabua", "error": "HTTP 403"}
+{"url": "http://www.angel-hino.com/", "checked_at": "2026-11-09T00:09:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://angel-hino.com/"}
+{"url": "http://www.tokoh.jp", "checked_at": "2026-11-09T00:09:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tokoh.jp/"}
+{"url": "http://www.city.hino.lg.jp", "checked_at": "2026-11-09T00:09:41+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://beauty-park.jp/shop/523061", "checked_at": "2026-11-09T00:09:41+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523061/", "error": "HTTP 404"}
+{"url": "http://www.mm-m.ne.jp/glkumiai/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.mm-m.ne.jp/glkumiai/"}
+{"url": "https://www.chokkins.com", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.chokkins.com"}
+{"url": "http://www.hatou-ganka.jp", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.hatou-ganka.jp"}
+{"url": "https://www.minamidaira-golf.jp/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.minamidaira-golf.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/21977", "checked_at": "2026-11-09T00:09:42+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.fukiagekai.jp/index.html", "checked_at": "2026-11-09T00:09:42+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://manazashi2009.org/puti_mori", "checked_at": "2026-11-09T00:09:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://manazashi2009.org/news/%e3%80%90%e6%96%b0%e8%a6%8f%e4%bc%81%e7%94%bb%e3%80%9110-31%e5%9c%9f-%e3%83%97%e3%83%81%e6%a3%ae%e3%81%ae%e3%82%88%e3%81%86%e3%81%a1%e3%81%88%e3%82%93%ef%bd%9e%e5%9b%9b%e5%ad%a3%e3%82%92%e6%84%9f/"}
+{"url": "https://www.softbank.jp/shop/search/detail/T1E7/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.softbank.jp/shop/search/detail/T1E7/"}
+{"url": "http://www.srk.info/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.srk.info/"}
+{"url": "http://www.hino.co.jp/rugby/team/ground/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.hino.co.jp/rugby/team/ground/", "error": "HTTP 404"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/kankyo/koene/1001015.html", "checked_at": "2026-11-09T00:09:43+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.metro-himawari.net/qq/qq13mopaup_out4.asp?kikan_cd=3137419730", "checked_at": "2026-11-09T00:09:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.puason.org", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.puason.org"}
+{"url": "https://www.hinoexterior.com/", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hinoexterior.com/"}
+{"url": "http://ameblo.jp/ceramic-art1223/", "checked_at": "2026-11-09T00:09:43+00:00", "status": "skipped"}
+{"url": "https://sakuratakahatafudou.owst.jp", "checked_at": "2026-11-09T00:09:43+00:00", "status": "not_found", "http_status": 404, "final_url": "https://sakuratakahatafudou.owst.jp", "error": "HTTP 404"}
+{"url": "http://www.asian-parivaar.com/shop/takahatafudou.html", "checked_at": "2026-11-09T00:09:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://chocozap.jp/studios/15598", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://chocozap.jp/studios/15598"}
+{"url": "http://www.tairapromote.co.jp", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tairapromote.co.jp/"}
+{"url": "http://r.gnavi.co.jp/bmjh8t2b0000/", "checked_at": "2026-11-09T00:09:44+00:00", "status": "skipped"}
+{"url": "http://www.minamidaira-h.metro.tokyo.jp/site/zen/", "checked_at": "2026-11-09T00:09:44+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://kanadierin-cl.com", "checked_at": "2026-11-09T00:09:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://tokuoka-josan.com/", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "http://tokuoka-josan.com/"}
+{"url": "http://www.school-train.com", "checked_at": "2026-11-09T00:09:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://school-train.com/"}
+{"url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=340589", "checked_at": "2026-11-09T00:09:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=340589"}
+{"url": "https://shop-eql.otsuka.co.jp/map/235736", "checked_at": "2026-11-09T00:09:44+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.basel.co.jp", "checked_at": "2026-11-09T00:09:44+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.lets-jpn.com/facility.html", "checked_at": "2026-11-09T00:09:44+00:00", "status": "not_found", "http_status": 404, "final_url": "https://lets-jpn.com/facility.html", "error": "HTTP 404"}
+{"url": "https://www.myhomep.co.jp/seikai/", "checked_at": "2026-11-09T00:09:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.myhomep.co.jp/seikai/"}
+{"url": "http://www.cctakahata.jp/", "checked_at": "2026-11-09T00:09:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://cctakahata.jp/"}
+{"url": "http://jreast.co.jp/", "checked_at": "2026-11-09T00:09:44+00:00", "status": "error", "http_status": 403, "final_url": "http://www.jreast.co.jp/", "error": "HTTP 403"}
+{"url": "https://www.tama-monorail.co.jp/", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tama-monorail.co.jp/"}
+{"url": "http://revive-studio.com", "checked_at": "2026-11-09T00:09:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://revive-studio.com/"}
+{"url": "http://kimurashika-do.com", "checked_at": "2026-11-09T00:09:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://kimurashika-do.com/"}
+{"url": "http://kon-r.net/", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "http://kon-r.net/"}
+{"url": "https://www.hino-tky.ed.jp/e-hino7/", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-tky.ed.jp/e-hino7/"}
+{"url": "http://www.danper.co.jp", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.danper.co.jp"}
+{"url": "http://nagahara.zei-mu.net/index2.html", "checked_at": "2026-11-09T00:09:15+00:00", "status": "error", "error": "timed out"}
+{"url": "http://www.matsui-dent.jp", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.matsui-dent.jp/"}
+{"url": "http://www.hinokidc.com", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hinokidc.com/"}
+{"url": "http://www.ladybear.jp/", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://ladybear.jp/"}
+{"url": "http://www.tokyo-zoo.net/english/tama", "checked_at": "2026-11-09T00:09:46+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.tokyo-zoo.net/english/tama", "error": "HTTP 404"}
+{"url": "http://www.itto.jp/schools/kantou/tokyo/hino_honmachi.html", "checked_at": "2026-11-09T00:09:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.itto.jp/schools/kantou/tokyo/hino_honmachi.html"}
+{"url": "https://tabelog.com/tokyo/A1329/A132903/13159956/", "checked_at": "2026-11-09T00:09:47+00:00", "status": "skipped"}
+{"url": "http://www.shu-you.com/contact/index.html", "checked_at": "2026-11-09T00:09:46+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.shu-you.com/contact/index.html", "error": "HTTP 404"}
+{"url": "http://www.pv-seitai.jp/", "checked_at": "2026-11-09T00:09:47+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.myhomep.co.jp", "checked_at": "2026-11-09T00:09:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.myhomep.co.jp/"}
+{"url": "http://lemiel.info", "checked_at": "2026-11-09T00:09:46+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://minne.com/@arte-parquet", "checked_at": "2026-11-09T00:09:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://minne.com/@arte-parquet?_session_init=1"}
+{"url": "http://taira-tenogeka.com", "checked_at": "2026-11-09T00:09:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://taira-tenogeka.com/"}
+{"url": "http://www.marronnier.co.jp", "checked_at": "2026-11-09T00:09:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.marronnier.co.jp/"}
+{"url": "https://www.ginza-west.co.jp/index.html", "checked_at": "2026-11-09T00:09:47+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.ginza-west.com/"}
+{"url": "http://www.hino-kankyohozen.co.jp", "checked_at": "2026-11-09T00:09:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-kankyohozen.co.jp/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/234638", "checked_at": "2026-11-09T00:09:48+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.j-hino2.hino-tky.ed.jp", "checked_at": "2026-11-09T00:09:48+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.j-hino2.hino-tky.ed.jp"}
+{"url": "https://www.shimamura.gr.jp", "checked_at": "2026-11-09T00:09:48+00:00", "status": "error", "http_status": 403, "final_url": "https://www.shimamura.gr.jp", "error": "HTTP 403"}
+{"url": "http://hino-museum.org/zentaro/", "checked_at": "2026-11-09T00:09:48+00:00", "status": "error", "http_status": 503, "final_url": "http://hino-museum.org/zentaro/", "error": "HTTP 503"}
+{"url": "http://doctorsfile.jp/h/37210/", "checked_at": "2026-11-09T00:09:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://doctorsfile.jp:443/h/37210/"}
+{"url": "https://beauty-park.jp/shop/523071", "checked_at": "2026-11-09T00:09:49+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523071/", "error": "HTTP 404"}
+{"url": "https://www.shadan-nissei.or.jp/kakarikata/how-to-use/judoseifukushi/", "checked_at": "2026-11-09T00:09:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.shadan-nissei.or.jp/kakarikata/how-to-use/judoseifukushi/"}
+{"url": "https://www.hino-kaikan.jp", "checked_at": "2026-11-09T00:09:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-kaikan.jp"}
+{"url": "http://www.tsubasa-t.co.jp", "checked_at": "2026-11-09T00:09:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tsubasa-t.co.jp/"}
+{"url": "http://tamurakenzai.com/", "checked_at": "2026-11-09T00:09:48+00:00", "status": "ok", "http_status": 200, "final_url": "https://tamurakenzai.com/"}
+{"url": "http://fukubun.jp", "checked_at": "2026-11-09T00:09:49+00:00", "status": "ok", "http_status": 200, "final_url": "http://fukubun.jp"}
+{"url": "http://cafe-hoshiouji.jimdo.com/", "checked_at": "2026-11-09T00:09:49+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "https://www.areamarker.com/lawson/info/295685", "checked_at": "2026-11-09T00:09:50+00:00", "status": "skipped"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/bunka/kanko/1005884.html", "checked_at": "2026-11-09T00:09:50+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.genkisushi.co.jp/uobei/", "checked_at": "2026-11-09T00:09:50+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.aeon.com/store/イオン/イオンスタイル多摩平の森/", "checked_at": "2026-11-09T00:09:50+00:00", "status": "error", "error": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 11-13: ordinal not in range(128)"}
+{"url": "http://www.akima-boring.co.jp/", "checked_at": "2026-11-09T00:09:49+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.akima-boring.co.jp/"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/507851", "checked_at": "2026-11-09T00:09:50+00:00", "status": "skipped"}
+{"url": "https://www.ds-direx.co.jp", "checked_at": "2026-11-09T00:09:50+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ds-direx.co.jp"}
+{"url": "http://www.iekei-yamatoya.com/shop.php#hino_y", "checked_at": "2026-11-09T00:09:50+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.kousha.jp/_kouryu/center2/index.html", "checked_at": "2026-11-09T00:09:49+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.kousha.jp/_kouryu/center2/index.html", "error": "HTTP 404"}
+{"url": "http://www.mmjp.or.jp/hinomed/mem/nakai.html", "checked_at": "2026-11-09T00:09:50+00:00", "status": "not_found", "http_status": 404, "final_url": "http://www.mmjp.or.jp/hinomed/mem/nakai.html", "error": "HTTP 404"}
+{"url": "https://beauty.hotpepper.jp/kr/slnH000392413", "checked_at": "2026-11-09T00:09:50+00:00", "status": "skipped"}
+{"url": "http://hanaiku-mitsuka.com/", "checked_at": "2026-11-09T00:09:50+00:00", "status": "ok", "http_status": 200, "final_url": "https://hanaiku-mitsuka.com/"}
+{"url": "http://tokyo.taiyakan-shop.jp/hino", "checked_at": "2026-11-09T00:09:50+00:00", "status": "ok", "http_status": 200, "final_url": "http://tokyo.taiyakan-shop.jp/hino/"}
+{"url": "http://artprojectjp.com/", "checked_at": "2026-11-09T00:09:50+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.eibi-5383.co.jp", "checked_at": "2026-11-09T00:09:51+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.eibi-5383.co.jp"}
+{"url": "http://concook.com", "checked_at": "2026-11-09T00:09:50+00:00", "status": "ok", "http_status": 200, "final_url": "http://concook.com"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100865000/", "checked_at": "2026-11-09T00:09:51+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100865000/", "error": "HTTP 503"}
+{"url": "https://www.softbank.jp/shop/search/detail/TH78/", "checked_at": "2026-11-09T00:09:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.softbank.jp/shop/search/detail/TH78/"}
+{"url": "http://www.ok-ds.com", "checked_at": "2026-11-09T00:09:51+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.kanja.jp/clinic/017284.html", "checked_at": "2026-11-09T00:09:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kanja.jp/017284.html"}
+{"url": "http://www.takaopotato.com", "checked_at": "2026-11-09T00:09:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://takaopotato.com/"}
+{"url": "https://www.mercedes-benz.co.jp/passengercars/campaigns/optin-mail-cp.html", "checked_at": "2026-11-09T00:09:51+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.mercedes-benz.co.jp/passengercars/campaigns/optin-mail-cp.html", "error": "HTTP 404"}
+{"url": "http://takeuchi-sika.jp/", "checked_at": "2026-11-09T00:09:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://takeuchi-sika.jp/"}
+{"url": "http://map2.nissan.co.jp/c/h/TENPO/3300/5LD.html", "checked_at": "2026-11-09T00:09:52+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.uniqlo.com/jp/", "checked_at": "2026-11-09T00:09:52+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.uniqlo.com/jp/ja/"}
+{"url": "https://www.smbc.co.jp", "checked_at": "2026-11-09T00:09:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.smbc.co.jp"}
+{"url": "http://www.takahatafudoson.or.jp", "checked_at": "2026-11-09T00:09:51+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.takahatafudoson.or.jp/"}
+{"url": "http://hospital.city.hino.tokyo.jp", "checked_at": "2026-11-09T00:09:53+00:00", "status": "error", "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)"}
+{"url": "http://www.hasegawa-d-c.jp/", "checked_at": "2026-11-09T00:09:53+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.hasegawa-d-c.jp/"}
+{"url": "http://www.midoken.com/reformstudio.html", "checked_at": "2026-11-09T00:09:52+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.midoken.com/reformstudio.html"}
+{"url": "http://shinsenhino.com/archives/spot/temple/050322014743.php", "checked_at": "2026-11-09T00:09:52+00:00", "status": "not_found", "http_status": 404, "final_url": "https://shinsenhino.com/archives/spot/temple/050322014743.php", "error": "HTTP 404"}
+{"url": "http://www.keibundo.co.jp", "checked_at": "2026-11-09T00:09:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.keibundo.co.jp/"}
+{"url": "http://www.geocities.jp/tantanmen0606/renge.htm", "checked_at": "2026-11-09T00:09:54+00:00", "status": "error", "error": "[Errno 8] nodename nor servname provided, or not known"}
+{"url": "https://tama-spo.com/hino", "checked_at": "2026-11-09T00:09:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://tama-spo.com/hino"}
+{"url": "https://www.anytimefitness.co.jp/", "checked_at": "2026-11-09T00:09:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.anytimefitness.co.jp/"}
+{"url": "http://mogusanomori.jp", "checked_at": "2026-11-09T00:09:54+00:00", "status": "ok", "http_status": 200, "final_url": "http://mogusanomori.jp"}
+{"url": "http://www.kyowa-group.co.jp", "checked_at": "2026-11-09T00:09:25+00:00", "status": "error", "error": "timed out"}
+{"url": "https://www.hino-ability.com/", "checked_at": "2026-11-09T00:09:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hino-ability.com/"}
+{"url": "https://www.toyota-sd-nishitokyo.co.jp", "checked_at": "2026-11-09T00:09:54+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.toyota-sd-nishitokyo.co.jp"}
+{"url": "https://www.ekiten.jp/shop_37241801/", "checked_at": "2026-11-09T00:09:55+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.fujikoukoku.co.jp", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.fujikoukoku.co.jp/"}
+{"url": "https://beauty-park.jp/shop/523060", "checked_at": "2026-11-09T00:09:55+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523060/", "error": "HTTP 404"}
+{"url": "http://www1.hinocatv.ne.jp/hhhs1106/index-1.htm", "checked_at": "2026-11-09T00:09:55+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.ja-tm.or.jp", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ja-tm.or.jp/"}
+{"url": "https://www.workman.co.jp/store/workmanplus%e6%97%a5%e9%87%8e%e6%9d%b1%e8%b1%8a%e7%94%b0%e5%ba%97", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.workman.co.jp/store/workmanplus%e6%97%a5%e9%87%8e%e6%9d%b1%e8%b1%8a%e7%94%b0%e5%ba%97"}
+{"url": "https://www.zenjinkai-group.jp/eishinkai/clinic/mogusaen/", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.zenjinkai-group.jp/eishinkai/clinic/seiseki-sakuragaoka/"}
+{"url": "http://www.tokyo-zoo.net/zoo/tama/", "checked_at": "2026-11-09T00:09:53+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tokyo-zoo.net/tama/index.html"}
+{"url": "https://www.komatsu-clinic.com", "checked_at": "2026-11-09T00:09:56+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.komatsu-clinic.com"}
+{"url": "http://www.k-craft.biz", "checked_at": "2026-11-09T00:09:56+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.k-craft.biz"}
+{"url": "https://shop-eql.otsuka.co.jp/map/231380", "checked_at": "2026-11-09T00:09:57+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://kmnhana.com/", "checked_at": "2026-11-09T00:09:57+00:00", "status": "ok", "http_status": 200, "final_url": "https://kmnhana.com/"}
+{"url": "https://www.tamadairanomorino-hospital.mitsurukai.com", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamadairanomorino-hospital.mitsurukai.com"}
+{"url": "http://www.tonden.co.jp/shopsearch/009.html", "checked_at": "2026-11-09T00:09:57+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tonden.co.jp/shopsearch/009.html"}
+{"url": "https://www.bougainvillea-hino.jp", "checked_at": "2026-11-09T00:09:56+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.starbucks.com/", "checked_at": "2026-11-09T00:09:57+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.starbucks.com/"}
+{"url": "http://www.tamads.com", "checked_at": "2026-11-09T00:09:57+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tamads.com"}
+{"url": "https://shop-eql.otsuka.co.jp/map/15871", "checked_at": "2026-11-09T00:09:58+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://headhunter1998.com", "checked_at": "2026-11-09T00:09:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://headhunter1998.com"}
+{"url": "https://shop.seria-group.com/seria/info/000002873", "checked_at": "2026-11-09T00:09:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.seria-group.com/seria/info/000002873"}
+{"url": "http://www.leadence-hifuka.com", "checked_at": "2026-11-09T00:09:29+00:00", "status": "error", "error": "timed out"}
+{"url": "http://shinsenhino.com/archives/spot/temple/050322015209.php", "checked_at": "2026-11-09T00:09:58+00:00", "status": "not_found", "http_status": 404, "final_url": "https://shinsenhino.com/archives/spot/temple/050322015209.php", "error": "HTTP 404"}
+{"url": "https://shop.fujiya-peko.co.jp/b/fujiya/info/13855/", "checked_at": "2026-11-09T00:09:59+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.fujiya-peko.co.jp/b/fujiya/info/13855/"}
+{"url": "http://www.hikarinoie.org", "checked_at": "2026-11-09T00:09:58+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hikarinoie.org/"}
+{"url": "http://www.littlemermaid.jp", "checked_at": "2026-11-09T00:09:59+00:00", "status": "error", "http_status": 503, "final_url": "http://www.littlemermaid.jp", "error": "HTTP 503"}
+{"url": "http://www.ishikawa-iin.com", "checked_at": "2026-11-09T00:10:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ishikawa-iin.com/"}
+{"url": "http://www.studio-betty.com/contact/", "checked_at": "2026-11-09T00:09:55+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.studio-betty.com/contact/"}
+{"url": "https://www.whitopia.jp", "checked_at": "2026-11-09T00:10:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.whitopia.jp"}
+{"url": "https://www.hoo-sports.com", "checked_at": "2026-11-09T00:10:01+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hoo-sports.com"}
+{"url": "http://www.comsim.co.jp", "checked_at": "2026-11-09T00:10:00+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.comsim.co.jp/"}
+{"url": "http://www.orange4184.com/", "checked_at": "2026-11-09T00:10:01+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.orange4184.com/"}
+{"url": "http://www.gallup-style.jp/", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.gallup-style.jp/"}
+{"url": "https://beauty-park.jp/shop/363502", "checked_at": "2026-11-09T00:10:01+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/363502/", "error": "HTTP 404"}
+{"url": "https://chocozap.jp/studios/1401", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://chocozap.jp/studios/1401"}
+{"url": "https://www.k-craft.biz/", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.k-craft.biz/"}
+{"url": "https://www.tokawinery.jp/", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tokawinery.jp/"}
+{"url": "http://tama.kakinet.ne.jp/LOGIN.aspx?autologin=1303&user=user&pswd=pass&ReturnUrl=main%2FN3006011.aspx", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "http://tama.kakinet.ne.jp/LOGIN.aspx?autologin=1303&user=user&pswd=pass&ReturnUrl=main%2FN3006011.aspx"}
+{"url": "https://www.ag-miyabi.co.jp/", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ag-miyabi.co.jp/"}
+{"url": "http://reaps4.blog12.fc2.com/blog-category-6.html", "checked_at": "2026-11-09T00:10:02+00:00", "status": "ok", "http_status": 200, "final_url": "http://reaps4.blog12.fc2.com/blog-category-6.html"}
+{"url": "http://www.hino-rikyo-530.jp", "checked_at": "2026-11-09T00:10:03+00:00", "status": "error", "http_status": 403, "final_url": "http://www.hino-rikyo-530.jp", "error": "HTTP 403"}
+{"url": "https://www.ciao-net.jp/shops/152999057051.html", "checked_at": "2026-11-09T00:10:03+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ciao-net.jp/shops/152999057051.html"}
+{"url": "https://joyfit.jp", "checked_at": "2026-11-09T00:10:03+00:00", "status": "ok", "http_status": 200, "final_url": "https://joyfit.jp"}
+{"url": "http://www.ginza-west.co.jp/index.html", "checked_at": "2026-11-09T00:10:03+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.ginza-west.com/"}
+{"url": "https://shoudaya-takahatafudo.owst.jp", "checked_at": "2026-11-09T00:10:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://shoudaya-takahatafudo.owst.jp"}
+{"url": "https://www.daily-yamazaki.jp", "checked_at": "2026-11-09T00:10:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.daily-yamazaki.jp"}
+{"url": "https://kampo-ikai.jp/", "checked_at": "2026-11-09T00:10:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://kampo-ikai.jp/"}
+{"url": "http://www.sasajima-seikei.jp", "checked_at": "2026-11-09T00:10:04+00:00", "status": "ok", "http_status": 200, "final_url": "https://sasajima-seikei.jp/"}
+{"url": "https://www.24028.jp", "checked_at": "2026-11-09T00:10:06+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.24028.jp"}
+{"url": "http://www.e-nakada.hino-tky.ed.jp", "checked_at": "2026-11-09T00:10:06+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-nakada.hino-tky.ed.jp"}
+{"url": "http://minamidaira.web.fc2.com/", "checked_at": "2026-11-09T00:10:06+00:00", "status": "ok", "http_status": 200, "final_url": "http://minamidaira.web.fc2.com/"}
+{"url": "https://map.idemitsu.com/b/a/info/0000019903/", "checked_at": "2026-11-09T00:10:07+00:00", "status": "ok", "http_status": 200, "final_url": "https://map.idemitsu.com/b/a/info/0000019903/"}
+{"url": "http://ameblo.jp/hinotama-rinri", "checked_at": "2026-11-09T00:10:07+00:00", "status": "skipped"}
+{"url": "https://house-to-gather.shopinfo.jp/", "checked_at": "2026-11-09T00:10:07+00:00", "status": "ok", "http_status": 200, "final_url": "https://house-to-gather.shopinfo.jp/"}
+{"url": "http://www.koen-ejh.ed.jp/hino/index.htm", "checked_at": "2026-11-09T00:10:07+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.koen-ejh.ed.jp/hino/index.htm", "error": "HTTP 404"}
+{"url": "http://toyoda-sho.com/", "checked_at": "2026-11-09T00:10:08+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://instagram.com/hpstylecafe", "checked_at": "2026-11-09T00:10:08+00:00", "status": "skipped"}
+{"url": "https://www.hokenhyakka.com/shop/tokyo/takahata/", "checked_at": "2026-11-09T00:10:08+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hokenhyakka.com/shop/tokyo/takahata/"}
+{"url": "https://www.post.japanpost.jp", "checked_at": "2026-11-09T00:10:08+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.21rentacar.com", "checked_at": "2026-11-09T00:09:59+00:00", "status": "ok", "http_status": 200, "final_url": "https://ssl.21rentacar.com/"}
+{"url": "http://k-asakawa.org", "checked_at": "2026-11-09T00:10:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.k-asakawa.org/"}
+{"url": "http://www.tokyo-zoo.net/", "checked_at": "2026-11-09T00:10:12+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tokyo-zoo.net/"}
+{"url": "https://www.eccjr.co.jp/mail_question/map_detail/map.php?id=Y29tbW9uX2lk&room_cd=MTMzMDc0", "checked_at": "2026-11-09T00:10:12+00:00", "status": "error", "error": "[SSL: DH_KEY_TOO_SMALL] dh key too small (_ssl.c:1032)"}
+{"url": "https://beauty-park.jp/shop/523063", "checked_at": "2026-11-09T00:10:13+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523063/", "error": "HTTP 404"}
+{"url": "https://www.nissan.co.jp", "checked_at": "2026-11-09T00:10:13+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.nissan.co.jp"}
+{"url": "http://takeuchidental.jp", "checked_at": "2026-11-09T00:10:14+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.takeuchidental.jp/"}
+{"url": "https://nantokado.stores.jp/", "checked_at": "2026-11-09T00:10:17+00:00", "status": "error", "http_status": 403, "final_url": "https://nantokado.stores.jp/", "error": "HTTP 403"}
+{"url": "https://www.e-map.ne.jp/p/lawson/dtl/260310/", "checked_at": "2026-11-09T00:10:17+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/lawson/dtl/260310/", "error": "HTTP 503"}
+{"url": "http://www.itto.jp", "checked_at": "2026-11-09T00:10:18+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.itto.jp/"}
+{"url": "http://www.salondemarch.com", "checked_at": "2026-11-09T00:10:18+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://okamoto-self.com", "checked_at": "2026-11-09T00:10:19+00:00", "status": "ok", "http_status": 200, "final_url": "https://okamoto-self.com"}
+{"url": "http://hino-umaimon.com/detail.php?id=16&path=are-hn", "checked_at": "2026-11-09T00:10:20+00:00", "status": "not_found", "http_status": 404, "final_url": "https://hino-umaimon.com/detail.php?id=16&path=are-hn", "error": "HTTP 404"}
+{"url": "https://housework.jimdofree.com/", "checked_at": "2026-11-09T00:10:21+00:00", "status": "ok", "http_status": 200, "final_url": "https://housework.jimdofree.com/"}
+{"url": "https://www.interior-tama.com/", "checked_at": "2026-11-09T00:10:22+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.interior-tama.com/"}
+{"url": "https://hinowakakusa.com/", "checked_at": "2026-11-09T00:10:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinowakakusa.com/"}
+{"url": "https://www.keio.co.jp/", "checked_at": "2026-11-09T00:10:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.keio.co.jp/"}
+{"url": "http://www.aska-dnet.com/hino/", "checked_at": "2026-11-09T00:10:23+00:00", "status": "ok", "http_status": 200, "final_url": "https://aska-dnet.com/hino/"}
+{"url": "http://www.kuronekoyamato.co.jp/ytc/customer/?utm_source=Yext&utm_medium=Yext&utm_campaign=Listings", "checked_at": "2026-11-09T00:10:24+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kuronekoyamato.co.jp/ytc/customer/?utm_source=Yext&utm_medium=Yext&utm_campaign=Listings"}
+{"url": "https://tama-hair.sakura.ne.jp/", "checked_at": "2026-11-09T00:10:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://tama-hair.sakura.ne.jp/"}
+{"url": "https://beauty-park.jp/shop/584657", "checked_at": "2026-11-09T00:10:26+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.beauty-park.jp/shop/584657"}
+{"url": "http://nttbj.itp.ne.jp/0425810656/index.html?ktidto0003010900000142=&svc2303=&media_catepda=&wtj13=&wpj13=&wq=&ktel0425810656=&kok11=&wsj13j787j987j997=&wrj13j787j999j999=&clk105=&stdad1=", "checked_at": "2026-11-09T00:09:55+00:00", "status": "error", "error": "TimeoutError: The read operation timed out"}
+{"url": "http://www.funkybomber.com/", "checked_at": "2026-11-09T00:10:26+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.funkybomber.com/"}
+{"url": "http://www.miyako-house.co.jp", "checked_at": "2026-11-09T00:09:52+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.miyako-house.co.jp/"}
+{"url": "http://www.buddy4187.com/", "checked_at": "2026-11-09T00:10:26+00:00", "status": "ok", "http_status": 200, "final_url": "http://buddy4187.com/"}
+{"url": "https://www.waterworks.metro.tokyo.jp", "checked_at": "2026-11-09T00:10:27+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://chocozap.jp/studios/14533", "checked_at": "2026-11-09T00:10:27+00:00", "status": "ok", "http_status": 200, "final_url": "https://chocozap.jp/studios/14533"}
+{"url": "https://www.studio-alice.co.jp/shop/store_detail.php?id=324", "checked_at": "2026-11-09T00:10:27+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.muji.net", "checked_at": "2026-11-09T00:09:58+00:00", "status": "error", "error": "TimeoutError: The read operation timed out"}
+{"url": "https://shop-eql.otsuka.co.jp/map/16262", "checked_at": "2026-11-09T00:10:27+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://aduma-oshirase.seesaa.net", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "http_status": 404, "final_url": "http://aduma-oshirase.seesaa.net", "error": "HTTP 404"}
+{"url": "http://tateru.sakura.ne.jp", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://shop.smt.docomo.ne.jp/shop_detail/0300306237200/", "checked_at": "2026-11-09T00:10:28+00:00", "status": "error", "error": "[SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1032)"}
+{"url": "https://www.goobike.com/shop/client_8500153/", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.goobike.com/shop/client_8500153/", "error": "HTTP 404"}
+{"url": "https://www.hanayayohei.co.jp", "checked_at": "2026-11-09T00:10:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hanayayohei.co.jp"}
+{"url": "https://www.lib.city.hino.lg.jp/sisetu/tyuou.html", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.lib.city.hino.lg.jp/sisetu/tyuou.html", "error": "HTTP 404"}
+{"url": "http://www.dairikiya.co.jp", "checked_at": "2026-11-09T00:09:44+00:00", "status": "error", "error": "TimeoutError: The read operation timed out"}
+{"url": "http://www.tokin-group.com", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.florinet.co.jp", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.florinet.co.jp"}
+{"url": "http://nakajima-seikeigeka.jp", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "http://nakajima-seikeigeka.jp"}
+{"url": "http://www.comicbuster.jp/kameiten/13_hinotoyoda/", "checked_at": "2026-11-09T00:10:28+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.xn--pckhtyr3f0e1k.jp:443/kameiten/13_hinotoyoda/", "error": "HTTP 404"}
+{"url": "http://hinoshirayuri.ed.jp", "checked_at": "2026-11-09T00:10:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinoshirayuri.ed.jp/"}
+{"url": "https://shop.kairikiya.co.jp/stores/54", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.kairikiya.co.jp/stores/54"}
+{"url": "https://www.nextone23.com/", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://nextone23.com/"}
+{"url": "http://www.hospita.jp/805/", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.hospita.jp/hospital/415"}
+{"url": "https://lino-nail-lino.amebaownd.com/", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://lino-nail-lino.amebaownd.com/"}
+{"url": "http://www.ktr.mlit.go.jp/sobu/", "checked_at": "2026-11-09T00:10:28+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ktr.mlit.go.jp/sobu/"}
+{"url": "https://www.schoolie-net.jp/classrooms/detail/978/", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.schoolie-net.jp/classrooms/detail/978/"}
+{"url": "http://www.hisatomi-dental.com", "checked_at": "2026-11-09T00:10:29+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.hisatomi-dental.com"}
+{"url": "http://tokyo-toyopet.co.jp/", "checked_at": "2026-11-09T00:10:30+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.watamifoodservice.jp", "checked_at": "2026-11-09T00:10:29+00:00", "status": "error", "http_status": 401, "final_url": "http://www.watamifoodservice.jp", "error": "HTTP 401"}
+{"url": "http://www.afit.co.jp", "checked_at": "2026-11-09T00:10:30+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://tokyosportsacutm.ec-net.jp/index.html", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "http://tokyosportsacutm.ec-net.jp/index.html"}
+{"url": "https://www.yasashiite.com/subdomains/section/043/", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://search.yasashiite.com/detail/homonkaigo_hino/"}
+{"url": "https://www.ikawa-dental-toyoda.com", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ikawa-dental-toyoda.com"}
+{"url": "http://www.k-hino3.hino-tky.ed.jp/", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.k-hino3.hino-tky.ed.jp/"}
+{"url": "https://www.bleubleuet.jp", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.bleubleuet.jp/shop/default.aspx"}
+{"url": "http://www.askaman.com", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.askaman.com"}
+{"url": "https://lin.ee/7wuTZZN", "checked_at": "2026-11-09T00:10:31+00:00", "status": "skipped"}
+{"url": "http://www.rapport.co.jp", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.rapport.co.jp/"}
+{"url": "http://www.shinei-j.jp", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.shinei-j.jp"}
+{"url": "http://www.city.hino.lg.jp/shisetsu/kankyo/kankyo/1007336.html", "checked_at": "2026-11-09T00:10:31+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.e-map.ne.jp/p/smbcbank/dtl/2502430104011/", "checked_at": "2026-11-09T00:10:31+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/smbcbank/dtl/2502430104011/", "error": "HTTP 503"}
+{"url": "http://www.suzukinaika-cl.com/", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://suzukinaika-cl.com/"}
+{"url": "http://www.sharebatake.com/farmer/tamadaira/", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sharebatake.com/farms/tokyo/tokyo_else/tamadaira"}
+{"url": "https://karada39.com/salon/detail.html?id=645", "checked_at": "2026-11-09T00:10:30+00:00", "status": "ok", "http_status": 200, "final_url": "https://salon.karada39.com/detail/645/"}
+{"url": "https://beauty-park.jp/shop/523067", "checked_at": "2026-11-09T00:10:31+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523067/", "error": "HTTP 404"}
+{"url": "http://plaza18.mbn.or.jp/~asahiya", "checked_at": "2026-11-09T00:10:02+00:00", "status": "error", "error": "timed out"}
+{"url": "http://www.livingstage.co.jp", "checked_at": "2026-11-09T00:10:31+00:00", "status": "ok", "http_status": 200, "final_url": "https://livingstage.co.jp/"}
+{"url": "http://www.zenko-hair.com/blog/reverie-tamadaira/", "checked_at": "2026-11-09T00:10:32+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.zenko-hair.com/blog/reverie-tamadaira/"}
+{"url": "https://beauty-park.jp/shop/525837", "checked_at": "2026-11-09T00:10:33+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/525837/", "error": "HTTP 404"}
+{"url": "http://www.e-yumegaoka.hino-tky.ed.jp", "checked_at": "2026-11-09T00:10:32+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-yumegaoka.hino-tky.ed.jp"}
+{"url": "http://www.kensetsukyoka.tokyo/", "checked_at": "2026-11-09T00:10:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kensetsukyoka.tokyo/"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/539785", "checked_at": "2026-11-09T00:10:34+00:00", "status": "skipped"}
+{"url": "http://yuki-dental.info", "checked_at": "2026-11-09T00:10:33+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://instagram.com/vicino18", "checked_at": "2026-11-09T00:10:34+00:00", "status": "skipped"}
+{"url": "https://www.tamashin.jp", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamashin.jp"}
+{"url": "http://www.yamatoya.com", "checked_at": "2026-11-09T00:10:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.yamatoya.com/"}
+{"url": "http://www.hinoseiki.co.jp", "checked_at": "2026-11-09T00:10:32+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinoseiki.co.jp/"}
+{"url": "http://www.tamakids.jp/", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tamakids.jp/"}
+{"url": "http://www.n-softec.co.jp", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.n-softec.co.jp/"}
+{"url": "http://www1.ttcn.ne.jp/~floramiwako", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "http://www1.ttcn.ne.jp/~floramiwako/"}
+{"url": "http://www.tokyo-hino.com", "checked_at": "2026-11-09T00:10:34+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://xn--let504dtveiy1a.jp/", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://xn--let504dtveiy1a.jp/"}
+{"url": "http://www.e-minamidaira.hino-tky.ed.jp", "checked_at": "2026-11-09T00:10:35+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.e-minamidaira.hino-tky.ed.jp"}
+{"url": "https://studioposi.com/", "checked_at": "2026-11-09T00:10:34+00:00", "status": "ok", "http_status": 200, "final_url": "https://studioposi.com/"}
+{"url": "http://member.nifty.ne.jp/Nolservice/index.ntmi", "checked_at": "2026-11-09T00:10:35+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://beauty-park.jp/shop/592917", "checked_at": "2026-11-09T00:10:34+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/592917/", "error": "HTTP 404"}
+{"url": "http://tmu.jp/", "checked_at": "2026-11-09T00:10:35+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.suzuki.co.jp/dealer/sj-minamitokyo/", "checked_at": "2026-11-09T00:10:33+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.suzuki.co.jp/dealer/suzuki-tokyo/"}
+{"url": "https://www.premier-dentaloffice.com", "checked_at": "2026-11-09T00:10:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.premier-dentaloffice.com"}
+{"url": "http://www.softbank.jp", "checked_at": "2026-11-09T00:10:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.softbank.jp/"}
+{"url": "http://e-asahi.co.jp", "checked_at": "2026-11-09T00:10:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://e-asahi.co.jp/"}
+{"url": "https://www.kusurinomadoguchi.com/tokyo/s1000115341", "checked_at": "2026-11-09T00:10:36+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kusurinomadoguchi.com/tokyo/s1000115341"}
+{"url": "http://www.sincol.co.jp", "checked_at": "2026-11-09T00:10:35+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sincol.co.jp/"}
+{"url": "https://beauty-park.jp/shop/523072", "checked_at": "2026-11-09T00:10:36+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523072/", "error": "HTTP 404"}
+{"url": "http://www.tamaryogo.jp", "checked_at": "2026-11-09T00:10:37+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.tamaryogo.jp"}
+{"url": "http://www.j-nanao.hino-tky.ed.jp", "checked_at": "2026-11-09T00:10:36+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.j-nanao.hino-tky.ed.jp"}
+{"url": "http://www.aeon-bakery.co.jp/index.html", "checked_at": "2026-11-09T00:10:36+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.aeon-bakery.co.jp/index.html", "error": "HTTP 404"}
+{"url": "http://www1.odn.ne.jp/hino-shakyo", "checked_at": "2026-11-09T00:10:37+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.mdx-yakuzaishi.co.jp", "checked_at": "2026-11-09T00:10:37+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.mdx-yakuzaishi.co.jp/"}
+{"url": "http://www.osada-k.co.jp", "checked_at": "2026-11-09T00:10:37+00:00", "status": "error", "http_status": 301, "final_url": "http://www.osada-k.co.jp/", "error": "HTTP 301"}
+{"url": "https://www.e-classa.net/hinoekimae/index.html", "checked_at": "2026-11-09T00:10:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.e-classa.net:443/maintenance.html"}
+{"url": "http://www.btv2005.com", "checked_at": "2026-11-09T00:10:38+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.btv2005.com"}
+{"url": "https://j-road66.co.jp", "checked_at": "2026-11-09T00:10:37+00:00", "status": "ok", "http_status": 200, "final_url": "https://j-road66.co.jp"}
+{"url": "http://kizunadining.jp/", "checked_at": "2026-11-09T00:10:38+00:00", "status": "ok", "http_status": 200, "final_url": "https://kizunadining.jp/"}
+{"url": "http://dental-ishihara.com", "checked_at": "2026-11-09T00:10:38+00:00", "status": "error", "http_status": 403, "final_url": "http://dental-ishihara.com", "error": "HTTP 403"}
+{"url": "http://shinsenhino.com/archives/spot/temple/050322015614.php", "checked_at": "2026-11-09T00:10:37+00:00", "status": "not_found", "http_status": 404, "final_url": "https://shinsenhino.com/archives/spot/temple/050322015614.php", "error": "HTTP 404"}
+{"url": "https://shop.smt.docomo.ne.jp/shop_detail/0300306111200/index.html", "checked_at": "2026-11-09T00:10:38+00:00", "status": "error", "error": "[SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1032)"}
+{"url": "http://www.nre.co.jp/shop/brand/camp", "checked_at": "2026-11-09T00:10:09+00:00", "status": "error", "error": "timed out"}
+{"url": "https://beauty-park.jp/shop/523066", "checked_at": "2026-11-09T00:10:39+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523066/", "error": "HTTP 404"}
+{"url": "https://www.kusurinomadoguchi.com/tokyo/s124174", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kusurinomadoguchi.com/tokyo/s124174"}
+{"url": "https://www.honda.co.jp", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.honda.co.jp"}
+{"url": "http://www.toho-dc.or.jp", "checked_at": "2026-11-09T00:10:39+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://rugby.teikyouniv.jp/", "checked_at": "2026-11-09T00:10:38+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://www.teikyo-sports.jp/rugby/"}
+{"url": "http://www.bakerymori.com/ourshop.html", "checked_at": "2026-11-09T00:10:39+00:00", "status": "error", "http_status": 403, "final_url": "http://www.bakerymori.com/ourshop.html", "error": "HTTP 403"}
+{"url": "https://shop-eql.otsuka.co.jp/map/20758", "checked_at": "2026-11-09T00:10:38+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.takara-shinko.co.jp/", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.takara-shinko.co.jp/"}
+{"url": "http://jiyuchodayo.tokyo/", "checked_at": "2026-11-09T00:10:38+00:00", "status": "ok", "http_status": 200, "final_url": "http://jiyuchodayo.tokyo/"}
+{"url": "http://kato-pianoshool.com/", "checked_at": "2026-11-09T00:10:39+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.dream-ono.co.jp", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://dream-ono.co.jp/"}
+{"url": "http://fumidental.com/", "checked_at": "2026-11-09T00:10:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://fumidental.com/"}
+{"url": "https://fastgym24.tipness.co.jp/shop/SHP337/", "checked_at": "2026-11-09T00:10:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://fastgym24.tipness.co.jp/shop/SHP337/"}
+{"url": "http://www.hokushincleaning.co.jp", "checked_at": "2026-11-09T00:10:40+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.shinsenr.jp", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.shinsenr.jp"}
+{"url": "https://www.instagram.com/p/Bv2srxKgfq6/?utm_source=ig_share_sheet&igshid=1c9h83wqsxqpw", "checked_at": "2026-11-09T00:10:40+00:00", "status": "skipped"}
+{"url": "https://mech.fpark.tmu.ac.jp/", "checked_at": "2026-11-09T00:10:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://mech.fpark.tmu.ac.jp/"}
+{"url": "https://www.takarakuji-official.jp/map/spot/?uribaCode=5460116591", "checked_at": "2026-11-09T00:10:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://sorry.takarakuji-official.jp/Sorry-PlannedMaintenance.html"}
+{"url": "https://hinokaizensintaicenter.com/", "checked_at": "2026-11-09T00:10:40+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinokaizensintaicenter.com/"}
+{"url": "https://www.instagram.com/tamadaira_balance_seikotuin/", "checked_at": "2026-11-09T00:10:41+00:00", "status": "skipped"}
+{"url": "http://www.soniquete.info/", "checked_at": "2026-11-09T00:10:39+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.soniquete.info/"}
+{"url": "https://www.hotpepper.jp/strJ000228561/?vos=cphppsocface20110701001", "checked_at": "2026-11-09T00:10:41+00:00", "status": "skipped"}
+{"url": "https://stores.kourakuen.co.jp/21043", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://stores.kourakuen.co.jp/store/info.html?id=21043"}
+{"url": "http://www.kobayashi-hihuka.jp", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.kobayashi-hihuka.jp/"}
+{"url": "https://www.tsukamoto-arch.com/", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.tsukamoto-arch.com/"}
+{"url": "http://oriental-gp.com/shop.html", "checked_at": "2026-11-09T00:10:40+00:00", "status": "not_found", "http_status": 404, "final_url": "http://oriental-gp.com/shop.html", "error": "HTTP 404"}
+{"url": "https://shop-eql.otsuka.co.jp/map/15133", "checked_at": "2026-11-09T00:10:41+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://horibekenzaiten.main.jp", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "http://horibekenzaiten.main.jp"}
+{"url": "https://www.eneos.co.jp", "checked_at": "2026-11-09T00:10:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.eneos.co.jp"}
+{"url": "https://tama-sherpa.com/", "checked_at": "2026-11-09T00:10:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://tama-sherpa.com/"}
+{"url": "http://www.tutuanna.jp/sp/shoplist/detail/252", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://online.tutuanna.jp/shop/"}
+{"url": "http://r.gnavi.co.jp/a730500/", "checked_at": "2026-11-09T00:10:42+00:00", "status": "skipped"}
+{"url": "http://www.ash-hair.com/salondata/detail/314/", "checked_at": "2026-11-09T00:10:42+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.portstyle.co.jp/", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://portstyle.co.jp/"}
+{"url": "http://kennytamadaira.blog.fc2.com", "checked_at": "2026-11-09T00:10:42+00:00", "status": "ok", "http_status": 200, "final_url": "https://kennytamadaira.blog.fc2.com/"}
+{"url": "http://www.sougoucircuit.co.jp", "checked_at": "2026-11-09T00:10:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.sougoucircuit.co.jp/"}
+{"url": "https://www.facebook.com/profile.php?id=61589468435643&locale=ja_JP#", "checked_at": "2026-11-09T00:10:43+00:00", "status": "skipped"}
+{"url": "https://sdhd-tcs.jp/shop/hino/", "checked_at": "2026-11-09T00:10:41+00:00", "status": "ok", "http_status": 200, "final_url": "https://sdhd-tcs.jp/shop/hino/"}
+{"url": "http://www.asagaocl.com", "checked_at": "2026-11-09T00:10:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.asagaocl.com/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/233483", "checked_at": "2026-11-09T00:10:43+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "https://www.e-map.ne.jp/p/lawson/dtl/164440/", "checked_at": "2026-11-09T00:10:43+00:00", "status": "error", "http_status": 503, "final_url": "https://www.e-map.ne.jp/p/lawson/dtl/164440/", "error": "HTTP 503"}
+{"url": "http://www.kyouritsu09.co.jp/", "checked_at": "2026-11-09T00:10:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://engspace.weebly.com/", "checked_at": "2026-11-09T00:10:43+00:00", "status": "ok", "http_status": 200, "final_url": "https://engspace.weebly.com/"}
+{"url": "http://www.tksgroup.jp", "checked_at": "2026-11-09T00:10:42+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.nanawa70.com", "checked_at": "2026-11-09T00:10:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.nets.ne.jp/~DrSuzuki", "checked_at": "2026-11-09T00:10:43+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://s3-cube.com/danchi.html", "checked_at": "2026-11-09T00:10:43+00:00", "status": "not_found", "http_status": 404, "final_url": "https://s3-cube.com/danchi.html", "error": "HTTP 404"}
+{"url": "https://map.japanpost.jp/p/search/dtl/300100867000/", "checked_at": "2026-11-09T00:10:44+00:00", "status": "error", "http_status": 503, "final_url": "https://map.japanpost.jp/p/search/dtl/300100867000/", "error": "HTTP 503"}
+{"url": "http://Instagram.com/ramen_uosei", "checked_at": "2026-11-09T00:10:44+00:00", "status": "skipped"}
+{"url": "https://www.areamarker.com/lawson/info/367077", "checked_at": "2026-11-09T00:10:44+00:00", "status": "skipped"}
+{"url": "http://kuridisto.com", "checked_at": "2026-11-09T00:10:44+00:00", "status": "ok", "http_status": 200, "final_url": "http://kuridisto.com"}
+{"url": "http://www.n-j.co.jp", "checked_at": "2026-11-09T00:10:44+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.fukushi-cafe.com/", "checked_at": "2026-11-09T00:10:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.fukushi-cafe.com/"}
+{"url": "http://www.asahi-dental.net/", "checked_at": "2026-11-09T00:10:44+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.miraiyashoten.co.jp/bookmark_lounge_tamadaira/", "checked_at": "2026-11-09T00:10:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.miraiyashoten.co.jp/bookmark_lounge_tamadaira/"}
+{"url": "http://ohdate-koumu.com/", "checked_at": "2026-11-09T00:10:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://ohdate-koumu.com/"}
+{"url": "https://shop-eql.otsuka.co.jp/map/234678", "checked_at": "2026-11-09T00:10:45+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://ntlab.fpark.tmu.ac.jp/index.html", "checked_at": "2026-11-09T00:10:45+00:00", "status": "domain_changed", "http_status": 200, "final_url": "https://sites.google.com/site/ntlabsite/"}
+{"url": "https://maps.app.goo.gl/UsAVC6qAzguDk4S57", "checked_at": "2026-11-09T00:10:45+00:00", "status": "skipped"}
+{"url": "http://www.urasaki-ah.com", "checked_at": "2026-11-09T00:10:45+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.urasaki-ah.com"}
+{"url": "https://beauty-park.jp/shop/523935", "checked_at": "2026-11-09T00:10:44+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/523935/", "error": "HTTP 404"}
+{"url": "http://www.e-seiwa.com", "checked_at": "2026-11-09T00:10:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.e-seiwa.com/"}
+{"url": "https://www.toshin.com/es/map/1307.html", "checked_at": "2026-11-09T00:10:44+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.toshin.com/es/map/1307.html"}
+{"url": "http://www.cut-place-be.com/index.html", "checked_at": "2026-11-09T00:10:46+00:00", "status": "error", "error": "[Errno 61] Connection refused"}
+{"url": "http://www.sasajima-seikei.com/index.html", "checked_at": "2026-11-09T00:10:46+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://takahata-church.org", "checked_at": "2026-11-09T00:10:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://takahata-church.org"}
+{"url": "http://www.zoukei.biz/", "checked_at": "2026-11-09T00:10:46+00:00", "status": "ok", "http_status": 200, "final_url": "http://www.zoukei.biz/"}
+{"url": "http://shinsenhino.com/archives/spot/temple/050412162050.php", "checked_at": "2026-11-09T00:10:45+00:00", "status": "not_found", "http_status": 404, "final_url": "https://shinsenhino.com/archives/spot/temple/050412162050.php", "error": "HTTP 404"}
+{"url": "https://www.au.com/storelocator/detail/?shopId=E-00253", "checked_at": "2026-11-09T00:10:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.au.com/storelocator/detail/?shopId=E-00253"}
+{"url": "https://shop.paris-miki.co.jp/detail/1444/", "checked_at": "2026-11-09T00:10:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://shop.paris-miki.co.jp/detail/1444/"}
+{"url": "https://beauty.hotpepper.jp/kr/slnH000463002/", "checked_at": "2026-11-09T00:10:47+00:00", "status": "skipped"}
+{"url": "https://www.souen-sougi.com", "checked_at": "2026-11-09T00:10:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.souen-sougi.com"}
+{"url": "https://hinonozomi.com/", "checked_at": "2026-11-09T00:10:45+00:00", "status": "ok", "http_status": 200, "final_url": "https://hinonozomi.com/"}
+{"url": "http://www.talley-rand.com", "checked_at": "2026-11-09T00:10:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.talley-rand.com/"}
+{"url": "https://www.me-group.jp/individual/photo-me/", "checked_at": "2026-11-09T00:10:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.me-group.jp/individual/photo-me/"}
+{"url": "http://cilhino.or.jp/", "checked_at": "2026-11-09T00:10:46+00:00", "status": "ok", "http_status": 200, "final_url": "https://cilhino.or.jp/"}
+{"url": "https://beauty-park.jp/shop/524846", "checked_at": "2026-11-09T00:10:48+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.beauty-park.jp/shop/524846/", "error": "HTTP 404"}
+{"url": "http://udon-sakura.com", "checked_at": "2026-11-09T00:10:48+00:00", "status": "ok", "http_status": 200, "final_url": "http://udon-sakura.com"}
+{"url": "http://kamimado.viceviza.com/salon/S0001200/home.html", "checked_at": "2026-11-09T00:10:39+00:00", "status": "error", "error": "[Errno 51] Network is unreachable"}
+{"url": "https://www.gaia-jp.com/store/%E3%82%A2%E3%82%A4%E3%82%AA%E3%83%B3%E8%B1%8A%E7%94%B0%E5%BA%97/", "checked_at": "2026-11-09T00:10:47+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.gaia-jp.com/store/atoyoda/"}
+{"url": "https://www.gehealthcare.co.jp/", "checked_at": "2026-11-09T00:10:48+00:00", "status": "error", "http_status": 403, "final_url": "https://www.gehealthcare.com/ja-jp/", "error": "HTTP 403"}
+{"url": "https://shop-eql.otsuka.co.jp/map/2476", "checked_at": "2026-11-09T00:10:49+00:00", "status": "error", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)"}
+{"url": "http://www.agatha1991.com/", "checked_at": "2026-11-09T00:10:49+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "http://www.katakurarsk.com/aboutus/garagej/", "checked_at": "2026-11-09T00:10:48+00:00", "status": "not_found", "http_status": 404, "final_url": "https://www.katakurarsk.com/aboutus/garagej/", "error": "HTTP 404"}
+{"url": "https://seven-eleven.areamarker.com/711map/info/493511", "checked_at": "2026-11-09T00:10:49+00:00", "status": "skipped"}
+{"url": "https://www.highwaybus.com/rs-web01-prd-rel/gp/info/busStopInfoDetail?lineId=410&stationCd=022", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=410&stationCd=022"}
+{"url": "http://www.satodentalclinic.com", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.satodentalclinic.com/"}
+{"url": "https://www.karaokemanekineko.jp/", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.karaokemanekineko.jp/"}
+{"url": "http://www.healthy-food.co.jp", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.healthy-food.co.jp/"}
+{"url": "http://ogsanex.com", "checked_at": "2026-11-09T00:10:49+00:00", "status": "error", "http_status": 403, "final_url": "https://www.hugedomains.com/domain_profile.cfm?d=ogsanex.com", "error": "HTTP 403"}
+{"url": "https://steak-golazo.com", "checked_at": "2026-11-09T00:10:49+00:00", "status": "not_found", "error": "dns: name does not resolve"}
+{"url": "https://www.towa-house.co.jp/hino/", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.towa-house.co.jp/hino/"}
+{"url": "http://www.ceremo-hainesu.co.jp", "checked_at": "2026-11-09T00:10:49+00:00", "status": "ok", "http_status": 200, "final_url": "https://www.ceremo-hainesu.co.jp/"}
+{"url": "http://tyre.dunlop.co.jp", "checked_at": "2026-11-09T00:10:03+00:00", "status": "error", "error": "timed out"}
+{"url": "https://m.townhousing.co.jp/s/shop.html?shopCd=2174", "checked_at": "2026-11-09T00:10:35+00:00", "status": "error", "error": "timed out"}
