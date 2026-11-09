@@ -27,8 +27,9 @@
    有効期限の列が無い台帳（世田谷区・品川区・多摩・環境衛生）は、載っている許可を有効とみなす。
    同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。
    公的な施設一覧は、同じ施設が別の一覧に名前の書き方を変えて載る（「日野市立日野第一小学校」と「日野第一小学校」）。
-   同じ区市町村・同じ list_group の別の一覧の行で、150m 以内にあり、名称の一方が他方を含むものは、一覧の優先順（国・都の一覧 >
-   区市町村の一覧）で先の行と同じ店にする。 #}
+   同じ区市町村の別の一覧の行で 150m 以内にあり、名称が同じもの（一覧の種類を問わない。公共施設一覧には学校・保育所も
+   載る）と、同じ list_group で名称の一方が他方を含むものは、一覧の優先順（国・都の一覧 > 区市町村の一覧）で先の行と
+   同じ店にする。 #}
 
 {%- set out_of_scope -%}
     coalesce(list_group = 'public' and regexp_matches(
@@ -112,12 +113,16 @@ same_facility as (
     select l.own_establishment_id, w.own_establishment_id as into_establishment_id
     from list_row as l
     join list_row as w
-        on w.list_group = l.list_group
-        and w.city_code = l.city_code
+        on w.city_code = l.city_code
         and w.source <> l.source
         and w.list_rank < l.list_rank
         and abs(w.lat - l.lat) < 0.0015 and abs(w.lon - l.lon) < 0.002
-        and (contains(w.name_norm, l.name_norm) or contains(l.name_norm, w.name_norm))
+        and (
+            -- 公共施設一覧には学校・保育所も載るので、名称が同じなら種類の違う一覧どうしもまとめる
+            w.name_norm = l.name_norm
+            or (w.list_group = l.list_group
+                and (contains(w.name_norm, l.name_norm) or contains(l.name_norm, w.name_norm)))
+        )
     where {{ distance_m('l.lat', 'l.lon', 'w.lat', 'w.lon') }} <= 150
     qualify row_number() over (
         partition by l.own_establishment_id order by w.list_rank, w.own_establishment_id
