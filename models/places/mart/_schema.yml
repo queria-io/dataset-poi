@@ -122,6 +122,14 @@ models:
           values: [true]
         config:
           where: "status = 'registry_only' and not registry_replaced"
+  - name: registry_stale_reason
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [food_over_years, no_expiry_over_years]
+    - not_null:
+        config:
+          where: registry_stale
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public
