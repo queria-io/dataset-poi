@@ -51,7 +51,7 @@ models:
         config:
           where: "publish_basis = 'registry'"
 - name: place_excluded
-  description: place に載せなかった Overture の行と、載せなかった理由。
+  description: place に載せなかった Overture の行と範囲の外の一覧の施設、載せなかった理由。
   access: public
   columns:
   - name: poi_id
@@ -81,7 +81,7 @@ models:
           to: ref('int_place_all')
           field: poi_id
         config:
-          where: "overture_exclude_reason is null"
+          where: "duplicate_rule is not null"
   - name: category_group
     data_tests:
     - accepted_values:

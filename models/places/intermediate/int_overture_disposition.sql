@@ -16,14 +16,17 @@ dup as (
     select * from {{ ref('int_overture_duplicate') }}
 ),
 
--- Overture のデータセットが重複とした行の、元の行が載る poi_id。元の行も重複なら、そのまとめ先
+-- Overture のデータセットが重複とした行の、元の行が載る poi_id。元の行も重複なら、そのまとめ先。
+-- 元の行が台帳のある区市町村の外にあるときは、載る先が無いので NULL
 overture_dup_target as (
     select
         s.overture_id,
-        coalesce(r.poi_id, d.duplicate_of, md5('overture:' || s.overture_duplicate_of)) as duplicate_of
+        coalesce(r.poi_id, d.duplicate_of, case when t.overture_id is not null then md5('overture:' || t.overture_id) end)
+            as duplicate_of
     from store as s
     left join {{ ref('int_registry_overture') }} as r on r.overture_id = s.overture_duplicate_of
     left join dup as d on d.overture_id = s.overture_duplicate_of
+    left join {{ ref('int_overture_store') }} as t on t.overture_id = s.overture_duplicate_of
     where s.pre_exclude_reason = 'duplicate'
 )
 
