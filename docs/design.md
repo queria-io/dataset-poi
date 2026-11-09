@@ -14,7 +14,9 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 - 業種: 全業種。公開するのは根拠のある行だけ（「公開する行」を参照）
   - 台帳のある業種: 食品の営業許可・届出のうち店のもの（飲食店営業と、コンビニ・スーパー・食料品の販売業・菓子製造業）。
     多摩・島しょは環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility）の理容所・美容所・クリーニング所・旅館も
-  - 台帳の無い業種（医療・小売・教育など）: 台帳と対応の付かない Overture の行を unverified として載せる
+  - 公的な施設一覧のある業種: 介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設
+  - 台帳・一覧の無い業種（医療・小売など）: AllThePlaces の店と対応の付いた Overture の行だけを公開し、
+    ほかは非公開の places.place_unverified に残す
 
 ## 材料とライセンス
 
@@ -22,6 +24,9 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | --- | --- | --- |
 | 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
 | 東京都の環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
+| 介護サービス事業所（mhlw.kaigo.establishment） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 学校（nlftp.facility.school） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
+| 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods・hino.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 
@@ -40,7 +45,8 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 
 ## 公開する行
 
-公開の places.place には、営業している根拠のある行だけを載せる。根拠の種類（evidence / publish_basis）は次のどれか。
+公開の places.place には、台帳・一覧・公式の店舗に載っているという根拠のある行だけを載せる（期限切れの許可にだけ
+対応の付いた closed の行も、台帳の根拠を持つので載せる。is_open は偽）。根拠の種類（evidence / publish_basis）は次のどれか。
 
 | 根拠 | 中身 |
 | --- | --- |
@@ -73,9 +79,11 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 ## 分類
 
 - industry_code: 日本標準産業分類の中分類。台帳の店は業種から決める（旅館 75、理容所・美容所・クリーニング所 78、
-  飲食店営業 76、弁当屋・仕出し屋 77、コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
+  学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、
+  コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
   台帳から決まらなければ Overture の分類（overturemaps.places.category）から当てる
-- category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める
+- category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
+  保育所・児童館は教育、公共施設一覧の施設は公共にする
 
 ## 1 行の決め方
 
