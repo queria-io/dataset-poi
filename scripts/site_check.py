@@ -1,8 +1,9 @@
-"""非公開の行（places.place_unverified）の公式サイトを読み、店が営業しているかを判定する試行。
+"""店の公式サイトを読み、店が営業しているかを判定する試行。
 
-    PYTHONPATH=. uv run python scripts/site_check.py <ビルドした DuckDB のファイル> --city 13212 --max-yen 500
+    PYTHONPATH=. uv run python scripts/site_check.py <ビルドした DuckDB のファイル> --city 13212 --max-yen 500 \
+        [--table place_unverified | place]
 
-対象は指定した区市町村の place_unverified の行の Web サイトのうち、口コミ・予約・SNS の載せ先でない URL
+対象は指定した区市町村の --table の行（既定は非公開の place_unverified）の Web サイトのうち、口コミ・予約・SNS の載せ先でない URL
 （scripts/check_websites.py の SKIPPED_HOSTS）。1 ホスト 1 秒 1 回まで、robots.txt で禁じられたページは読まない。
 
 ページの本文から次を取る。本文はメモリの上だけで扱い、保存しない。
@@ -209,12 +210,12 @@ def ai(store: dict, snippets: list[str]) -> tuple[dict, float]:
         return {"status": "unknown", "evidence": text[:60]}, yen
 
 
-def load_targets(path: str, city: str) -> list[dict]:
+def load_targets(path: str, city: str, table: str) -> list[dict]:
     con = duckdb.connect(path, read_only=True)
     rows = con.execute(
-        """
-        select poi_id, name, overture_name, address, phone, category_group, websites
-        from places.place_unverified
+        f"""
+        select poi_id, name, overture_name, address, phone, category_group, websites, status
+        from places.{table}
         where city_code = $city and websites is not null
         """,
         {"city": city},
@@ -238,6 +239,12 @@ def town_of(address: str | None) -> str | None:
 def examine(store: dict, url: str, fetched) -> dict:
     status, payload = fetched
     record = {"poi_id": store["poi_id"], "url": url, "fetched_at": datetime.now(UTC).isoformat(), "fetch": status}
+    # サイトが無くなった手がかり: ドメインが引けないか、トップページが 404・410
+    record["site_gone"] = bool(
+        status.startswith("error")
+        and ("Name or service not known" in status or "nodename nor servname" in status or "getaddrinfo" in status
+             or (("404" in status or "410" in status) and re.match(r"^https?://[^/]+/?$", url)))
+    )
     if payload is None:
         record["judgment"] = "unknown"
         return record
@@ -272,9 +279,10 @@ def main() -> None:
     parser.add_argument("--city", default="13212")
     parser.add_argument("--max-yen", type=float, default=500)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--table", choices=["place_unverified", "place"], default="place_unverified")
     args = parser.parse_args()
 
-    targets = load_targets(args.database, args.city)
+    targets = load_targets(args.database, args.city, args.table)
     pairs = [(s, u) for s in targets for u in s["urls"]]
     print(f"stores: {len(targets)}, urls: {len(pairs)}", file=sys.stderr)
     fetcher = Fetcher()
@@ -315,7 +323,7 @@ def main() -> None:
         for store in targets:
             recs = by_store.get(store["poi_id"], [])
             for r in recs:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                f.write(json.dumps({**r, "table": args.table}, ensure_ascii=False) + "\n")
             # 1 店に URL が複数あるときは、閉店・移転 > 営業 > 不明 の順で採る
             store_judgment = min((r["judgment"] for r in recs), key=lambda j: order.get(j, 9), default="unknown")
             group = store["category_group"] or "(なし)"
