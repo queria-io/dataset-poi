@@ -1,6 +1,9 @@
 """営業中の行（confirmed）の Overture の Web サイトが今も開くかを確かめ、reference/places/website_check.jsonl に書き足す。
 
-    PYTHONPATH=. uv run python scripts/check_websites.py <ビルドした DuckDB のファイル> [--max-age-days 30]
+    PYTHONPATH=. uv run python scripts/check_websites.py <ビルドした DuckDB のファイル> [--max-age-days 30] [--cities 13212]
+
+--cities を付けると、確かめる行をその区市町村に絞り、台帳と対応の付かない Overture の行（行だけで決まる除外の
+理由の無いもの、places.int_overture_store）も確かめる。結果は place の unverified と place_excluded の closed_signal を決めるのに使う。
 
 HEAD を送り、通らなければ GET を送る。リダイレクトはたどり、最後の URL のドメインも記録する。
 status は次のどれか。
@@ -154,6 +157,7 @@ def main() -> None:
     parser.add_argument("database")
     parser.add_argument("--max-age-days", type=int, default=30)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--cities", nargs="*", default=[], help="確かめる区市町村（5 桁）。unverified の候補も確かめる")
     args = parser.parse_args()
 
     fresh_after = datetime.now(UTC) - timedelta(days=args.max_age_days)
@@ -173,10 +177,21 @@ def main() -> None:
         for r in con.sql(
             """
             select distinct unnest(string_split(websites, ' ')) as url
-            from places.place
-            where status = 'confirmed' and websites is not null
+            from (
+                select websites from places.place
+                where status = 'confirmed' and websites is not null
+                  and (len($cities) = 0 or list_contains($cities, city_code))
+                union all
+                select o.websites
+                from places.int_overture_store as s
+                join places.raw_overture as o on o.id = s.overture_id
+                where s.pre_exclude_reason is null and o.websites is not null
+                  and list_contains($cities, s.city_code)
+                  and s.overture_id not in (select overture_id from places.int_registry_overture)
+            )
             order by url
-            """
+            """,
+            params={"cities": args.cities},
         ).fetchall()
     ]
     # 同じホストの URL が並ぶと、空いた枠がそのホストの順番待ちで埋まるので、混ぜてから叩く
