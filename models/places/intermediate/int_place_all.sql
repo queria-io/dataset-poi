@@ -9,6 +9,10 @@
      対応の付いたもの
    - unverified: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
      （int_overture_disposition）。除外した行は place_excluded にある
+   registry_replaced は、同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可が出た台帳の店
+   （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
+   non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
+   カラオケは産業分類を 80（娯楽）に、施設の中の食堂は産業分類を NULL・分類を「その他」にする。
    registry_stale は、Overture と対応の付かない台帳の店（registry_only）のうち、台帳に有効期限が無く（都の台帳、
    世田谷区・品川区）、許可日（新規・更新・確認日）が 6 年より前か無いもの。台帳に残っていても閉店していることが多い
    （多摩の抜き取りで、registry_only のうち営業を確かめられたのは 2 割に満たなかった）ので、台帳を根拠に数えない。
@@ -164,6 +168,7 @@ select
     {%- set evidence %}
     list_filter([
         case when (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%') and not {{ registry_stale }}
+            and (rr.establishment_id is null or p.status = 'closed')
             then 'registry' end,
         case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
         case when a.alltheplaces_id is not null then 'official_store_list' end
@@ -172,6 +177,8 @@ select
     {{ evidence }} as evidence,
     {{ evidence }}[1] as publish_basis,
     {{ registry_stale }} as registry_stale,
+    rr.establishment_id is not null and p.status <> 'closed' as registry_replaced,
+    rr.replaced_on as registry_replaced_on,
     -- 台帳で決まらない unverified は、営業中とも閉店とも言わずに NULL にする
     case
         when p.status = 'closed' then false
@@ -190,13 +197,34 @@ select
     coalesce(p.phone, split_part(o.phones, ' ', 1)) as phone,
     o.websites,
     o.basic_category,
-    coalesce(p.registry_industry_code, o.industry_code) as industry_code,
+    {#- 飲食店営業の許可を持つが、客が食事に来る店ではないもの。カラオケは娯楽業（80）、施設の中の食堂は
+        産業分類を決めずに分類を「その他」にする -#}
+    {%- set base_industry = "coalesce(p.registry_industry_code, o.industry_code)" %}
+    {%- set non_restaurant %}
+        case
+            when {{ base_industry }} in ('76', '77')
+                and (coalesce(p.name, o.name_ja, o.name) like '%カラオケ%'
+                    or coalesce(o.basic_category, '') in ('karaoke', 'music_venue')) then 'karaoke'
+            when {{ base_industry }} in ('76', '77')
+                and regexp_matches(
+                    coalesce(p.name, o.name_ja, o.name),
+                    '障害福祉|作業所|就労|社員食堂|職員食堂|学生食堂|事業所$|事業所[　 ]|大学|研究所|病院|老人ホーム|特別支援学校'
+                ) then 'facility_canteen'
+        end
+    {%- endset %}
+    {{ non_restaurant }} as non_restaurant_kind,
+    case {{ non_restaurant }} when 'karaoke' then '80' when 'facility_canteen' then null else {{ base_industry }} end
+        as industry_code,
     case
+        when {{ non_restaurant }} is not null then 'rule'
         when p.registry_industry_code is not null then 'registry'
         when o.industry_code is not null then 'overture'
     end as industry_code_source,
-    {{ category_group('coalesce(p.registry_industry_code, o.industry_code)', 'o.basic_category', 'p.business_types') }}
-        as category_group,
+    case {{ non_restaurant }}
+        when 'karaoke' then '娯楽'
+        when 'facility_canteen' then 'その他'
+        else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
+    end as category_group,
     o.industry_code as overture_industry_code,
     p.registry_kinds,
     p.business_types,
@@ -240,6 +268,7 @@ left join (
 left join {{ ref('int_website_check') }} as w on w.overture_id = p.overture_id
 left join registry_gone as g on g.overture_id = p.overture_id
 left join duplicate as dc on dc.poi_id = p.poi_id
+left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 order by st_hilbert(
     coalesce(o.longitude, p.registry_longitude, 0), coalesce(o.latitude, p.registry_latitude, 0),
     {'min_x': 138.9, 'min_y': 24.0, 'max_x': 154.0, 'max_y': 36.0}::box_2d

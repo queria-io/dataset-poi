@@ -32,7 +32,20 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [registry, overture]
+          values: [registry, overture, rule]
+  - name: non_restaurant_kind
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [karaoke, facility_canteen]
+  - name: registry_replaced
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [false]
+        config:
+          where: "publish_basis = 'registry'"
   - name: opened_on_basis
     data_tests:
     - accepted_values:
@@ -96,19 +109,19 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [unverified, registry_only]
+          values: [unverified, registry_only, confirmed]
   - name: industry_code
     data_tests:
     - not_null:
         config:
-          where: "status = 'unverified'"
+          where: "status = 'unverified' and non_restaurant_kind is null"
   - name: registry_stale
     data_tests:
     - accepted_values:
         arguments:
           values: [true]
         config:
-          where: "status = 'registry_only'"
+          where: "status = 'registry_only' and not registry_replaced"
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public
