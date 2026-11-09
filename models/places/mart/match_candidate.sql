@@ -1,7 +1,8 @@
 {# AI に同じ店かを判定させる組の候補。1 行が組 1 つ。
    電話番号・名称・読みのどれでも対応の付かなかった有効な台帳の店と、近くにある、
-   どの台帳の店とも対応の付かない Overture の行の組。Overture の行は、飲食店（産業分類の中分類 76・77）・
-   飲食料品小売（58）と分類の無いものに限る。
+   どの台帳の店とも対応の付かない Overture の行の組。Overture の行は、食品の台帳の店には飲食店（産業分類の中分類 76・77）・
+   飲食料品小売（58）と分類の無いもの、環境衛生の台帳の店（理容所・美容所・クリーニング所・旅館）には店と同じ中分類
+   （78 か 75）と分類の無いものに限る。
    - 23 区（japan_facilities の台帳）: 50m 以内で、台帳の店ごとに近い順に 3 件まで。都心では 50m 以内に数十の点がある
    - 多摩・島しょ（都の台帳）: 300m 以内で、近い順に 10 件まで。都の台帳の座標は住所から求めたもので、
      Overture の位置から 150〜300m ずれていることが多い
@@ -19,7 +20,6 @@ ov as (
     select *
     from {{ ref('int_overture_place') }}
     where id not in (select overture_id from {{ ref('int_registry_match') }})
-      and (industry_code in ('76', '77', '58') or industry_code is null)
 ),
 
 reg_cell as (
@@ -43,7 +43,10 @@ select
 from reg_cell as c
 join registry_only as r using (poi_id)
 join ov as o on o.cell_y = c.cell_y and o.cell_x = c.cell_x
-where {{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }}
+where (o.industry_code is null
+        or (r.registry_kinds = 'sanitation' and o.industry_code = r.industry_code)
+        or (r.registry_kinds <> 'sanitation' and o.industry_code in ('76', '77', '58')))
+  and {{ distance_m('r.lat', 'r.lon', 'o.latitude', 'o.longitude') }}
     <= case when r.registry_source = 'metro_tokyo' then 300 else 50 end
 qualify row_number() over (partition by r.poi_id order by distance_m, o.id)
     <= case when r.registry_source = 'metro_tokyo' then 10 else 3 end
