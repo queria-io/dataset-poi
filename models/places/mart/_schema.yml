@@ -43,6 +43,13 @@ models:
           where: opened_on is not null
   - name: duplicate_count
     data_tests: [not_null]
+  - name: registry_stale
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [false]
+        config:
+          where: "publish_basis = 'registry'"
 - name: place_excluded
   description: place に載せなかった Overture の行と、載せなかった理由。
   access: public
@@ -53,13 +60,17 @@ models:
     - unique
     - not_in_place
   - name: overture_id
-    data_tests: [not_null, unique]
+    data_tests:
+    - unique
+    - not_null:
+        config:
+          where: "exclude_reason <> 'out_of_scope'"
   - name: exclude_reason
     data_tests:
     - not_null
     - accepted_values:
         arguments:
-          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal]
+          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope]
   - name: duplicate_of
     data_tests:
     - not_null:
@@ -77,7 +88,7 @@ models:
         arguments:
           values: *category_groups
 - name: place_unverified
-  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行。
+  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行と、許可が古い台帳だけの店。
   columns:
   - name: poi_id
     data_tests: [not_null, unique]
@@ -85,9 +96,19 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [unverified]
+          values: [unverified, registry_only]
   - name: industry_code
-    data_tests: [not_null]
+    data_tests:
+    - not_null:
+        config:
+          where: "status = 'unverified'"
+  - name: registry_stale
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [true]
+        config:
+          where: "status = 'registry_only'"
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public
@@ -97,7 +118,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: ref('place')
+          to: ref('int_place_all')
           field: poi_id
   - name: overture_id
     data_tests: [not_null]

@@ -10,7 +10,7 @@ themes: [commerce_services]
 fields:
 - name: registry_poi_id
   title: 台帳の店の ID
-  description: places.place の poi_id
+  description: places.place か places.place_unverified（許可の古い店）の poi_id
 - name: overture_id
   title: Overture の GERS ID
 - name: city_code

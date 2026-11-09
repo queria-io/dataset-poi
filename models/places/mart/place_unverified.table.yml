@@ -1,4 +1,4 @@
 schema: places
 name: place_unverified
-description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行。列は places.place と同じ。
+description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行（unverified）と、Overture と対応が付かず、有効期限の無い台帳で許可日が 6 年より前の店（registry_only、registry_stale が真）。列は places.place と同じ。
 published: false

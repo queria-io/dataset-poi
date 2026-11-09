@@ -9,6 +9,9 @@
      対応の付いたもの
    - unverified: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
      （int_overture_disposition）。除外した行は place_excluded にある
+   registry_stale は、Overture と対応の付かない台帳の店（registry_only）のうち、台帳に有効期限が無く（都の台帳、
+   世田谷区・品川区）、許可日（新規・更新・確認日）が 6 年より前か無いもの。台帳に残っていても閉店していることが多い
+   （多摩の抜き取りで、registry_only のうち営業を確かめられたのは 2 割に満たなかった）ので、台帳を根拠に数えない。
    evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行
    （unverified）は公開しない。Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
@@ -149,19 +152,30 @@ place as (
 select
     p.poi_id,
     case when p.status = 'unverified' and a.alltheplaces_id is not null then 'official_store' else p.status end as status,
+    {%- set registry_stale %}
+        coalesce(
+            p.status = 'registry_only'
+            and (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
+            and p.permit_expire_date is null
+            and (p.permit_date_latest is null or p.permit_date_latest < current_date - interval 6 year),
+            false
+        )
+    {%- endset %}
     {%- set evidence %}
     list_filter([
-        case when p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%' then 'registry' end,
+        case when (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%') and not {{ registry_stale }}
+            then 'registry' end,
         case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
         case when a.alltheplaces_id is not null then 'official_store_list' end
     ], x -> x is not null)
     {%- endset %}
     {{ evidence }} as evidence,
     {{ evidence }}[1] as publish_basis,
+    {{ registry_stale }} as registry_stale,
     -- 台帳で決まらない unverified は、営業中とも閉店とも言わずに NULL にする
     case
         when p.status = 'closed' then false
-        when p.status in ('confirmed', 'registry_only') or a.alltheplaces_id is not null then true
+        when len({{ evidence }}) > 0 then true
     end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
