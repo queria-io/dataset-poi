@@ -21,6 +21,8 @@
    - 76 飲食店: それ以外の飲食店営業と喫茶店営業
    - 81 学校教育: 学校と、子育て施設のうち幼稚園
    - 85 社会保険・社会福祉・介護事業: 介護サービス事業所、保育所・児童館・子育て施設（幼稚園を除く）
+   - 83 医療業: 医療情報ネットの病院・診療所・歯科診療所・助産所
+   - 60 その他の小売業: 医療情報ネットの薬局（医薬品小売）
    - 公共施設は施設の種類が一覧に無いので NULL
    is_retail_chain はコンビニと百貨店・総合スーパーの届出。中で調理して飲食店営業の許可も持つ店を、飲食店ではなく
    食料品小売にするのに使う（int_registry_establishment）。
@@ -70,6 +72,8 @@ typed as (
         case
             when list_group = 'school' or (list_group = 'childcare' and bt like '%幼稚園%') then '81'
             when list_group in ('care', 'childcare') then '85'
+            when list_group = 'medical' and bt like '%薬局%' then '60'
+            when list_group = 'medical' then '83'
             when list_group = 'public' then null
             when registry_kind = 'sanitation' and bt like '旅館%' then '75'
             when registry_kind = 'sanitation' then '78'

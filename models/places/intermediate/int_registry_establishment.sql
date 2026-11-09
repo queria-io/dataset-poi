@@ -1,7 +1,7 @@
 {# 台帳の許可を店ごとにまとめる。同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ行を 1 店とする。
    同じ店が業種ごと・更新ごとに複数の許可を持つので、許可の数ではなく店の数で数えるため。
    店の許可・届出（is_store）だけを残す（どの許可を残すか、有効とみなすかは int_registry_permit にある）。
-   industry_code は許可の産業分類（permit_industry_code）のうち、旅館 75 > 理美容・クリーニング 78 > 学校 81 > 介護・保育 85 > 飲食店 76
+   industry_code は許可の産業分類（permit_industry_code）のうち、旅館 75 > 理美容・クリーニング 78 > 学校 81 > 医療 83 > 介護・保育 85 > 飲食店 76
    > 持ち帰り 77 > 食料品小売 58 の順で先のもの（飲食店がパンを焼けば菓子製造業の許可も持つ）。ただしコンビニか
    百貨店・総合スーパーの届出のある店は、店の中の調理で飲食店営業の許可を持っていても 58 にする。
    opened_on は店を開けた日とみなせる日。都の食品の台帳の新規の許可日と、環境衛生の台帳の確認・許可日のうち一番古いもの。
@@ -34,10 +34,11 @@ establishment as (
         bool_or(is_valid) as is_valid,
         string_agg(distinct registry_kind, ', ' order by registry_kind) as registry_kinds,
         case
-            when bool_or(permit_industry_code in ('75', '78', '81', '85')) then min(permit_industry_code) filter (
-                where permit_industry_code in ('75', '78', '81', '85'))
+            when bool_or(permit_industry_code in ('75', '78', '81', '83', '85')) then min(permit_industry_code) filter (
+                where permit_industry_code in ('75', '78', '81', '83', '85'))
             when bool_or(is_retail_chain) then '58'
-            else arg_min(permit_industry_code, case permit_industry_code when '76' then 1 when '77' then 2 when '58' then 3 end)
+            else arg_min(permit_industry_code, case permit_industry_code
+                when '76' then 1 when '77' then 2 when '58' then 3 when '60' then 4 end)
         end as industry_code,
         string_agg(distinct application_type, ' / ' order by application_type) as application_types,
         {%- set opening_permit %}

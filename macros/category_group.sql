@@ -3,6 +3,7 @@
    - 78 洗濯・理容・美容・浴場業は、クリーニング所の許可か Overture の laundry_service をクリーニング、残りを理美容にする
    - 59 機械器具小売業の自動車・部品の販売、60 その他の小売業のガソリンスタンドは自動車にする
    - 85 のうち保育所・児童館・子育て施設は教育にする
+   - 医療情報ネットの薬局（60）は医療にする
    - 区市町村の公共施設一覧の施設は、産業分類が決まらなくても公共にする
    それ以外で industry_code が NULL なら NULL。 #}
 {% macro category_group(industry_code, basic_category, business_types) -%}
@@ -21,6 +22,7 @@
                 'auto_dealer', 'vehicle_dealer', 'vehicle_parts_store', 'automotive_service', 'car_dealer'))
             or ({{ industry_code }} = '60' and coalesce({{ basic_category }}, '') in ('fueling_station', 'gas_station'))
             then '自動車'
+        when {{ industry_code }} = '60' and coalesce({{ business_types }}, '') like '%医療機関(薬局)%' then '医療'
         when {{ industry_code }} in ('56', '57', '59', '60', '61') then 'その他小売'
         when {{ industry_code }} = '75' then '宿泊'
         when {{ industry_code }} in ('83', '84') then '医療'

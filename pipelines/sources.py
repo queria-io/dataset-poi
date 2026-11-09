@@ -15,6 +15,7 @@
   - school: 学校（nlftp.facility.school）。休校・廃校を除く
   - childcare: 認可保育所・児童館（metro_tokyo.childcare）と、区市町村の子育て施設一覧（metro_tokyo.ods.preschool、
     hino.ods.preschool）
+  - medical: 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局（mhlw.iryo_joho_net.facility）。電話番号の列は無い
   - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地や
     公園・駐車場も載っている。店舗データの範囲の外のものは int_registry_permit が見分け、place_excluded に残す
 - Overture（overture.parquet）: overturemaps.places.place の prefecture_code = 13 の行に、
@@ -192,6 +193,12 @@ select
     'facility_list', 'facility_list', 'public', '区市町村 公共施設一覧', city_code, name, address, phone_number,
     '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
 from ods_public
+union all
+select
+    'facility_list', 'facility_list', 'medical', '厚生労働省 医療情報ネット', city_code, name, address, null,
+    '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
+from mhlw.iryo_joho_net.facility
+where prefecture_code = '13'
 """
 
 OVERTURE = """
