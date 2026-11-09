@@ -1,7 +1,7 @@
 schema: places
 name: place
 title: 店・施設（東京都）
-description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧のどれかに載っている店・施設だけを載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。根拠の無い Overture の行（個人の小売・士業など）は載せない。範囲は台帳のある区市町村（23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ）。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
+description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設を載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。地図データだけが根拠の行（publish_basis が map_data）は台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすい。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行、map_only は台帳・一覧・AllThePlaces のどれにも無い Overture の行（店でないもの・閉店の手がかりがあるもの・重複は places.place_excluded に除く）。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。map_only は NULL。範囲は台帳のある区市町村（23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ）。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
 keywords:
 - POI
 - 店舗
@@ -16,13 +16,13 @@ fields:
   description: この表の中で一意の ID。台帳・一覧の店は名称と住所から、official_store の行は Overture の ID から作る
 - name: status
   title: 状態
-  description: confirmed / registry_only / closed / official_store
+  description: confirmed / registry_only / closed / official_store / map_only
 - name: evidence
   title: 根拠
-  description: この行が台帳・一覧・公式の店舗に載っているという根拠の種類の一覧。営業中であることの保証ではない。closed の行は、期限切れの許可という台帳の根拠を持つ。registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces の公式の店舗）。利用者の報告を確かめたもの（user_report_verified）を足す予定
+  description: この行が台帳・一覧・公式の店舗に載っているという根拠の種類の一覧。営業中であることの保証ではない。closed の行は、期限切れの許可という台帳の根拠を持つ。registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces の公式の店舗）/ map_data（台帳・一覧・AllThePlaces に無い Overture の行）。利用者の報告を確かめたもの（user_report_verified）を足す予定
 - name: publish_basis
   title: 載せた根拠
-  description: evidence の先頭。registry > public_facility_list > official_store_list の順
+  description: evidence の先頭。registry > public_facility_list > official_store_list > map_data の順
 - name: registry_replaced
   title: 同じ区画が別の店に替わった
   description: 同じ区画（建物名と号室か階まで同じ住所）に、この店の最新の許可日より後に別の店の新規の許可・届出が出た。閉店した見込みが高いので台帳を根拠に数えず、ほかの根拠が無ければ places.place_unverified に入る。この表では、公的な一覧か AllThePlaces の根拠がある行だけが真になる
@@ -34,7 +34,7 @@ fields:
   description: 台帳の最新の許可日・確認日から今日までの年数。都の食品の台帳の「更新」の行は当初の許可日で、環境衛生の台帳は開設のときの確認日なので、長く続く店ほど大きい。公開から外す理由には使わない
 - name: is_open
   title: 営業中とみなすか
-  description: status が confirmed・registry_only・official_store なら真、closed なら偽。出典の時点の状態で、今の営業を保証しない
+  description: status が confirmed・registry_only・official_store なら真、closed なら偽、map_only は NULL。出典の時点の状態で、今の営業を保証しない
 - name: city_code
   title: 市区町村コード
   description: 5 桁（検査数字なし）。台帳・一覧の店はその所在地の、official_store の行は Overture の位置の市区町村

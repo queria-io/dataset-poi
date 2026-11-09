@@ -12,7 +12,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: [confirmed, registry_only, closed, official_store]
+          values: [confirmed, registry_only, closed, official_store, map_only]
   - name: city_code
     data_tests: [not_null]
   - name: overture_id
@@ -27,7 +27,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: &evidence_types [registry, public_facility_list, official_store_list, user_report_verified]
+          values: &evidence_types [registry, public_facility_list, official_store_list, map_data, user_report_verified]
   - name: industry_code_source
     data_tests:
     - accepted_values:
@@ -94,7 +94,7 @@ models:
         arguments:
           values: *category_groups
 - name: place_unverified
-  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行と、区画が別の店に替わった台帳の店。
+  description: 公開しない行。区画が別の店に替わった台帳の店で、ほかの根拠が無いもの。
   columns:
   - name: poi_id
     data_tests: [not_null, unique]
@@ -102,19 +102,12 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [unverified, registry_only, confirmed]
+          values: [registry_only, confirmed]
   - name: registry_replaced
     data_tests:
     - accepted_values:
         arguments:
           values: [true]
-        config:
-          where: "status <> 'unverified'"
-  - name: industry_code
-    data_tests:
-    - not_null:
-        config:
-          where: "status = 'unverified' and non_restaurant_kind is null"
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public

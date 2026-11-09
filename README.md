@@ -2,19 +2,22 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
-範囲は東京都。`places.place` が営業している根拠のある店・施設の 1 行 1 店の公開の表、`places.place_unverified` が
-根拠の無い Overture の行と区画が別の店に替わった台帳の店の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
+範囲は東京都。`places.place` が出典のある店・施設の 1 行 1 店の公開の表、`places.place_unverified` が
+区画が別の店に替わった台帳の店の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
 `places.match_candidate` が AI に判定させる組の候補。
 
 根拠（`publish_basis`）は registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/
-official_store_list（AllThePlaces の公式の店舗）。Web サイトが開くことと Overture の確からしさは根拠にせず、列として持つ。
+official_store_list（AllThePlaces の公式の店舗）/ map_data（台帳・一覧に無い Overture の行）。
+Web サイトが開くことと Overture の確からしさは根拠にせず、列として持つ。
 
 ## 使うときの注意
 
-`places.place` の行は、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧のどれかに載っている店・施設です。
+`places.place` の行は、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設です。
 今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。
 
 - 根拠の種類は `publish_basis` と `evidence` で、根拠の古さは `permit_age_years`（台帳の最新の許可日・確認日からの年数）で絞れます
+- `publish_basis` が `map_data`（`status` が `map_only`）の行は、地図データに載っているだけの店です。台帳や一覧で営業を確かめておらず、
+  ほかの根拠の行より閉店した店が混じりやすくなります。`is_open` は NULL です。営業の確かな店だけを使うときは、この行を除いてください
 - 台帳は、廃業・廃止の届けが出た店を除いて配布されます。届けを出さずに閉めた店は残ります
 - 誤りに気づいたら、queria.io のこのデータセットのページから通報してください
 
@@ -34,14 +37,14 @@ official_store_list（AllThePlaces の公式の店舗）。Web サイトが開�
   - `int_alltheplaces_match`: Overture の行と AllThePlaces の店の対応
   - `int_overture_store`: 台帳のある区市町村の Overture の行と、行だけで決まる除外の理由
   - `int_overture_duplicate`: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複
-  - `int_overture_disposition`: 台帳と対応の付かない Overture の行を unverified にするか、除外の理由
+  - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
 - `models/places/intermediate/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
 - `models/places/mart/`: `place`・`place_unverified`・`place_excluded`・`match_candidate`
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
 - `models/places/intermediate/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
 - `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
-  `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（unverified と closed_signal の判定に使う）
+  `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
 - `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、東京都の点を取る
 - `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる。`--cities` で全業種の表

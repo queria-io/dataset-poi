@@ -44,7 +44,7 @@ def main(path: str) -> None:
         copy (
             select poi_id, status, overture_id, overture_release
             from places.place
-            where overture_id is not null and status <> 'unverified'
+            where overture_id is not null and status <> 'map_only'
             order by poi_id
         ) to '{place}' (header)
         """

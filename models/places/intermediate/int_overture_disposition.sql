@@ -1,4 +1,4 @@
-{# 台帳の店と対応の付かない Overture の行を、place に unverified として載せるか、place_excluded に除外の理由を付けて残すか。
+{# 台帳の店と対応の付かない Overture の行を、place に map_only として載せるか、place_excluded に除外の理由を付けて残すか。
    1 行が Overture の行 1 つ。exclude_reason が NULL の行を place に載せる。理由は上から順に当てはめる。
    - unattended / no_industry / out_of_city / duplicate / low_confidence: 行だけで決まる理由（int_overture_store）。
      Overture のデータセットが重複とした行（duplicate）は、重複の元の行が載る poi_id を duplicate_of に持つ

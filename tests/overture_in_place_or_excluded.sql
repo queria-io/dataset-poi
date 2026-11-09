@@ -1,4 +1,4 @@
-{# 台帳のある区市町村の Overture の行は、place（台帳の店か unverified）か place_excluded のどちらかに入る。
+{# 台帳のある区市町村の Overture の行は、place（台帳の店か map_only）か place_unverifiedか place_excluded のどちらかに入る。
    台帳の店にまとめた店（merged）は、取った店と同じ Overture の行なので数えない #}
 select s.overture_id
 from {{ ref('int_overture_store') }} as s

@@ -1,14 +1,14 @@
 {# 1 行 1 店。保健所の台帳（食品の営業許可・届出と、理容所・美容所・クリーニング所・旅館）と公的な施設一覧
    （介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設）を芯にして Overture の行を突き合わせた結果を、
    状態（status）ごとに持つ。台帳と一覧を合わせて「台帳」と書く。
-   根拠（evidence）のある行を公開の place に、無い行を非公開の place_unverified に分ける。
+   根拠（evidence）のある行を公開の place に、無い行（registry_replaced の台帳の店）を非公開の place_unverified に分ける。
    - confirmed: 有効な許可があり、Overture と対応が付いた。位置・Web サイトは Overture、名称・住所は台帳
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
    - closed: 期限切れの許可にだけ対応が付いた Overture の行
    - official_store: 台帳と対応の付かない Overture の行のうち、AllThePlaces（各社の公式サイトの店舗検索）の店と
      対応の付いたもの
-   - unverified: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
-     （int_overture_disposition）。除外した行は place_excluded にある
+   - map_only: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
+     （int_overture_disposition）。根拠は地図データ（map_data）だけ。除外した行は place_excluded にある
    registry_replaced は、同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可が出た台帳の店
    （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
    non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
@@ -17,11 +17,12 @@
    長く続く店ほど日付が古い（環境衛生の台帳には更新の制度が無く、都の食品の台帳の「更新」の行は当初の許可日）。
    年数は permit_age_years に持ち、古い店の営業の割合は抜き取りで後から確かめる。
    evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
-   public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行
-   （unverified）は公開しない。Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
+   public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）/ map_data（台帳の無い Overture の行）。
+   publish_basis はその先頭で、NULL の行（registry_replaced の台帳の店）は公開しない。
+   Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
    confirmed には、電話番号・名称・ローマ字で対応の付かなかった店を AI の判定で Overture に当てたもの
-   （match_rule = ai）も入る。営業中とみなすのは confirmed・registry_only・official_store（is_open が真）。closed は偽、unverified は
-   決まらないので NULL。
+   （match_rule = ai）も入る。営業中とみなすのは confirmed・registry_only・official_store（is_open が真）。closed は偽、map_only は
+   地図データに載っているだけで営業が決まらないので NULL。
    状態とは別に、閉店の手がかりを closure_signal に持つ。手がかりが立っても状態は変えない。
    - overture_dropped: 店と同じ店に見える Overture の点が、前のリリースにあって最新のリリースから消えた
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
@@ -92,8 +93,8 @@ closed_row as (
     where m.role = 'expired'
 ),
 
-unverified_row as (
-    select d.overture_id, 'unverified' as status
+map_only_row as (
+    select d.overture_id, 'map_only' as status
     from {{ ref('int_overture_disposition') }} as d
     where d.exclude_reason is null
 ),
@@ -150,19 +151,20 @@ place as (
         md5('overture:' || u.overture_id) as poi_id,
         u.status,
         u.overture_id
-    from unverified_row as u
+    from map_only_row as u
 )
 
 select
     p.poi_id,
-    case when p.status = 'unverified' and a.alltheplaces_id is not null then 'official_store' else p.status end as status,
+    case when p.status = 'map_only' and a.alltheplaces_id is not null then 'official_store' else p.status end as status,
     {%- set evidence %}
     list_filter([
         case when (p.registry_kinds like '%food%' or p.registry_kinds like '%sanitation%')
             and (rr.establishment_id is null or p.status = 'closed')
             then 'registry' end,
         case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
-        case when a.alltheplaces_id is not null then 'official_store_list' end
+        case when a.alltheplaces_id is not null then 'official_store_list' end,
+        case when p.registry_kinds is null and p.overture_id is not null then 'map_data' end
     ], x -> x is not null)
     {%- endset %}
     {{ evidence }} as evidence,
@@ -171,10 +173,10 @@ select
     date_diff('year', p.permit_date_latest, current_date) as permit_age_years,
     rr.establishment_id is not null and p.status <> 'closed' as registry_replaced,
     rr.replaced_on as registry_replaced_on,
-    -- 台帳で決まらない unverified は、営業中とも閉店とも言わずに NULL にする
+    -- 地図データだけが根拠の map_only は、営業中とも閉店とも言わずに NULL にする
     case
         when p.status = 'closed' then false
-        when len({{ evidence }}) > 0 then true
+        when len(list_filter({{ evidence }}, x -> x <> 'map_data')) > 0 then true
     end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,

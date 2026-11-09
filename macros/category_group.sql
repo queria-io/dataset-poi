@@ -45,5 +45,5 @@
 
 {# place に載せる根拠の種類。publish_basis と evidence の値 #}
 {% macro evidence_types() -%}
-    ['registry', 'public_facility_list', 'official_store_list', 'user_report_verified']
+    ['registry', 'public_facility_list', 'official_store_list', 'map_data', 'user_report_verified']
 {%- endmacro %}

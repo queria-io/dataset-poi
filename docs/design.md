@@ -15,8 +15,8 @@ Queria の Pro で読めるデータセット（visibility = premium）として
   - 台帳のある業種: 食品の営業許可・届出のうち店のもの（飲食店営業と、コンビニ・スーパー・食料品の販売業・菓子製造業）。
     多摩・島しょは環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility）の理容所・美容所・クリーニング所・旅館も
   - 公的な施設一覧のある業種: 介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設
-  - 台帳・一覧の無い業種（医療・小売など）: AllThePlaces の店と対応の付いた Overture の行だけを公開し、
-    ほかは非公開の places.place_unverified に残す
+  - 台帳・一覧の無い業種（小売・士業など）: Overture の行を、除外の理由（place_excluded）の無いものだけ公開する。
+    根拠は地図データ（map_data）で、AllThePlaces の店と対応が付けば official_store_list
 
 ## 材料とライセンス
 
@@ -54,10 +54,12 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | registry | 食品の営業許可・届出、環境衛生の台帳 |
 | public_facility_list | 公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設） |
 | official_store_list | AllThePlaces（各社の公式サイトの店舗検索）の店 |
+| map_data | 台帳・一覧・AllThePlaces に無い Overture の行。除外の理由（place_excluded）の無いもの |
 | user_report_verified | 利用者の報告を確かめたもの（まだ無い） |
 
-根拠の無い Overture の行は非公開の places.place_unverified に残す。Web サイトが開くことと Overture の確からしさは、
-抜き取りで実在する割合を測るまで根拠にせず、列として持つ。
+map_data の行は、地図データに載っているだけで営業を確かめていない。is_open は NULL にし、点数や閾値で
+公開を絞らない。Web サイトが開くことと Overture の確からしさは、抜き取りで実在する割合を測るまで根拠にせず、列として持つ。
+非公開の places.place_unverified には、区画が別の店に替わった台帳の店（registry_replaced）で、ほかの根拠の無いものだけが残る。
 
 台帳の許可日・確認日からの年数の線は使わない。台帳の古さでは非公開にしない。理由は次のとおり。
 
@@ -113,7 +115,7 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | registry_only | 有効な許可があり、Overture に無い | する（位置は台帳の座標） |
 | closed | 期限切れか廃止の許可にだけ対応が付いた Overture の行 | しない |
 | official_store | 台帳と対応の付かない Overture の行のうち、AllThePlaces の店と対応の付いたもの | する |
-| unverified | 台帳と対応の付かない Overture の行のうち、除外の理由が無く AllThePlaces とも対応の付かないもの。places.place_unverified に入る | 決めない（is_open は NULL） |
+| map_only | 台帳と対応の付かない Overture の行のうち、除外の理由が無く AllThePlaces とも対応の付かないもの。根拠は map_data | 決めない（is_open は NULL） |
 
 台帳・一覧と対応の付かない Overture の行のうち、次の行は載せずに places.place_excluded に理由を付けて残す。
 
@@ -140,7 +142,7 @@ opened_on_basis。営業者が替わったときも新規の許可になるの�
 環境衛生の台帳の日付は、理容所・美容所・クリーニング所は開設の届出のあとの確認の日、旅館は許可の日。どちらも
 更新の制度が無く、使い始める前に受けるものなので、今の開設者が店を開けた日とみなす。
 
-台帳が一部の期間しか載せていない区（中央区は 2021 年 6 月以降の許可だけ）は、unverified のうち
+台帳が一部の期間しか載せていない区（中央区は 2021 年 6 月以降の許可だけ）は、map_only のうち
 Overture の確からしさが高い行を営業中とみなす扱いを区ごとに決める。
 
 ## 測り方
