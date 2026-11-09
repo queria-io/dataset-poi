@@ -12,11 +12,82 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: [confirmed, registry_only, closed, unverified]
+          values: [confirmed, registry_only, closed, official_store]
   - name: city_code
     data_tests: [not_null]
   - name: overture_id
     data_tests: [unique]
+  - name: category_group
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: &category_groups [飲食, 食料品小売, その他小売, 理美容, クリーニング, 自動車, 宿泊, 医療, 介護福祉, 教育, 娯楽, 金融, 生活サービス, 公共, その他]
+  - name: publish_basis
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: &evidence_types [registry, public_facility_list, official_store_list, user_report_verified]
+  - name: industry_code_source
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [registry, overture]
+  - name: opened_on_basis
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [food_permit_new, sanitation_permit]
+    - not_null:
+        config:
+          where: opened_on is not null
+  - name: duplicate_count
+    data_tests: [not_null]
+- name: place_excluded
+  description: place に載せなかった Overture の行と、載せなかった理由。
+  access: public
+  columns:
+  - name: poi_id
+    data_tests:
+    - not_null
+    - unique
+    - not_in_place
+  - name: overture_id
+    data_tests: [not_null, unique]
+  - name: exclude_reason
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal]
+  - name: duplicate_of
+    data_tests:
+    - not_null:
+        config:
+          where: "exclude_reason = 'duplicate' and overture_exclude_reason is null"
+    - relationships:
+        arguments:
+          to: ref('int_place_all')
+          field: poi_id
+        config:
+          where: "overture_exclude_reason is null"
+  - name: category_group
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: *category_groups
+- name: place_unverified
+  description: 公開しない行。台帳・公的な施設一覧・AllThePlaces のどの根拠も無い Overture の行。
+  columns:
+  - name: poi_id
+    data_tests: [not_null, unique]
+  - name: status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [unverified]
+  - name: industry_code
+    data_tests: [not_null]
 - name: match_candidate
   description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public
