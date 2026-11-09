@@ -58,10 +58,10 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 根拠の無い Overture の行は非公開の places.place_unverified に残す。有効期限の無い台帳（都の台帳、世田谷区・品川区）は
 閉店した店の許可が残るので、Overture と対応の付かない店（registry_only）は許可日（新規・更新・確認日）が直近 6 年以内の
 ものだけを台帳の根拠に数え、それより古い店は registry_stale を付けて places.place_unverified に入れる。
-台帳だけの飲食（産業分類 76・77 の registry_only）は、許可日が直近 3 年以内のものだけを台帳の根拠に数える。
-理由は registry_stale_reason に持つ（food_over_years / no_expiry_over_years）。6 年と 3 年は仮の値で、dbt の変数
-（registry_only_max_years / food_registry_only_max_years）にしてある。抜き取りで許可からの年数ごとの営業の割合を
-測り、9 割を超える年数に決め直す。Web サイトが開くことと Overture の確からしさは、
+台帳だけの飲食（産業分類 76・77 の registry_only）の年数は、dbt の変数 food_registry_only_max_years で別に決め
+られる（今は 6 年で、ほかの業種と同じ）。理由は registry_stale_reason に持つ（food_over_years / no_expiry_over_years）。
+年数の線は、抜き取りで測った許可からの年数ごとの営業の割合だけで決める。経済センサスとの比では決めない
+（センサスは時点・数え方・範囲が違い、正解ではないため）。Web サイトが開くことと Overture の確からしさは、
 抜き取りで実在する割合を測るまで根拠にせず、列として持つ。
 
 公的な施設一覧は台帳と同じく一覧を芯にして Overture と突き合わせ、Overture に無い施設も registry_only として載せる。

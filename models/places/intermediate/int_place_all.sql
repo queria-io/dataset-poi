@@ -14,9 +14,9 @@
    non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
    カラオケは産業分類を 80（娯楽）に、施設の中の食堂は産業分類を NULL・分類を「その他」にする。
    registry_stale は、Overture と対応の付かない台帳の店（registry_only）のうち、台帳を根拠に数えないもの。理由は
-   registry_stale_reason に持つ。台帳だけの飲食で許可日が 3 年（var food_registry_only_max_years）より前のもの
+   registry_stale_reason に持つ。台帳だけの飲食で許可日が var food_registry_only_max_years 年より前のもの
    （food_over_years）と、台帳に有効期限が無く（都の台帳、世田谷区・品川区）、許可日（新規・更新・確認日）が
-   6 年（var registry_only_max_years）より前か無いもの（no_expiry_over_years）。年数は仮の値。台帳に残っていても閉店していることが多い
+   var registry_only_max_years 年より前か無いもの（no_expiry_over_years）。年数は抜き取りの営業の割合で決める。台帳に残っていても閉店していることが多い
    （多摩の抜き取りで、registry_only のうち営業を確かめられたのは 2 割に満たなかった）ので、台帳を根拠に数えない。
    evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）。publish_basis はその先頭で、NULL の行

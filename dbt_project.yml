@@ -29,6 +29,6 @@ models:
 vars:
   # 有効期限の無い台帳で、Overture と対応の付かない店（registry_only）を台帳の根拠に数える許可日の年数
   registry_only_max_years: 6
-  # 台帳だけの飲食（産業分類 76・77 の registry_only）を台帳の根拠に数える許可日の年数。仮の値で、
-  # 抜き取りで年数ごとの営業の割合を測って決め直す（docs/design.md）
-  food_registry_only_max_years: 3
+  # 台帳だけの飲食（産業分類 76・77 の registry_only）を台帳の根拠に数える許可日の年数。
+  # 抜き取りで許可からの年数ごとの営業の割合を測って決める。決まるまでは registry_only_max_years と同じ
+  food_registry_only_max_years: 6
