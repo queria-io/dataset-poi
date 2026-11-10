@@ -27,7 +27,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 
 - `pipelines/sources.py`: 材料を `queria.connect()` で読み、`data/sources/*.parquet` に落とす
   - 台帳: `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）
-  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、`metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、東京都の行を同じく足す
+  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、`metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、東京都の行を同じく足す
     台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
   - Overture: `overturemaps.places.place`（prefecture_code = 13）と `overturemaps.places.category`
   - AllThePlaces: `alltheplaces.places.place`（東京都の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す
