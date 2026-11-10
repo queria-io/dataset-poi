@@ -1,0 +1,5 @@
+brand,name_pattern,basic_category,ended_on
+サンクス,^サンクス,convenience_store,2018-11-30
+サークルK,^サクルk,convenience_store,2018-11-30
+am/pm,^(ampm|エエムピエム),convenience_store,2010-03-31
+ココストア,^ココストア,convenience_store,2016-12-31

@@ -78,13 +78,13 @@ models:
     - unique
     - not_null:
         config:
-          where: "exclude_reason <> 'out_of_scope'"
+          where: "exclude_reason not in ('out_of_scope', 'not_public')"
   - name: exclude_reason
     data_tests:
     - not_null
     - accepted_values:
         arguments:
-          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope]
+          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope, not_public, not_store, defunct_brand]
   - name: duplicate_of
     data_tests:
     - not_null:

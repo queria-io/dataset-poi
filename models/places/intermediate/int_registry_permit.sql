@@ -9,6 +9,9 @@
    is_out_of_scope は店舗データの範囲の外の施設。区市町村の公共施設一覧にある土地（用地・市有地・敷地・進入路・
    防火水槽）、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場と、もう使っていない施設（名前が
    「旧」で始まる）。is_store にせず、place_excluded に out_of_scope で残す
+   is_not_public は一般の客が入れない食品の台帳の店。名称に「社員」「職員」「社内」「統括センター」を含む許可と、
+   「事業所」を含み福祉・介護・就労支援・保育の事業所でない許可（会社の中の売店・食堂）。福祉の事業所のパン・弁当の
+   部門は一般の客に売るので残す。is_store にせず、place_excluded に not_public で残す
    渋谷区は業種が空なので、届出を除いた許可をすべて残す（菓子製造業などの許可が混ざる）。
    is_food_service は is_store のうち飲食店営業・喫茶店営業のもの。
    permit_industry_code は業種から決めた日本標準産業分類の中分類（2 桁）。業種から決められないもの
@@ -42,6 +45,13 @@
     ), false)
 {%- endset %}
 
+{%- set not_public -%}
+    coalesce(registry_kind = 'food' and (
+        regexp_matches(name, '社員|職員|社内|統括センター')
+        or (regexp_matches(name, '事業所') and not regexp_matches(name, '福祉|支援|介護|障害|就労|ホーム|保育'))
+    ), false)
+{%- endset %}
+
 with permit as (
     select
         *,
@@ -57,8 +67,9 @@ typed as (
     select
         *,
         {{ out_of_scope }} as is_out_of_scope,
+        {{ not_public }} as is_not_public,
         case
-            when {{ out_of_scope }} then false
+            when {{ out_of_scope }} or {{ not_public }} then false
             when registry_kind = 'facility_list' then true
             when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
             when business_type is null then permit_type = '許可'

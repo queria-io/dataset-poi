@@ -9,7 +9,11 @@
    - low_confidence: Overture のデータセットが確からしさが低いとした
    - closed_signal: Overture が閉店としているか、Web サイトが無くなっている
    - out_of_scope: 公共施設一覧の土地・公園・緑地・駐車場など、店舗データの範囲の外の施設（int_registry_permit の
-     is_out_of_scope）。Overture の列は NULL #}
+     is_out_of_scope）。Overture の列は NULL
+   - not_public: 会社の中の売店・食堂など、一般の客が入れない食品の台帳の店（int_registry_permit の is_not_public）。
+     同じ店にまとめた別の許可が店として載るもの（百貨店の社員食堂と食品売場）は除く。Overture の列は NULL
+   - not_store: 駅・バス停・空港やロビーのラウンジなど、店でない交通の施設
+   - defunct_brand: ブランドが無くなった店（reference/places/defunct_brands.csv） #}
 
 with overture_row as (
 
@@ -50,7 +54,7 @@ where d.exclude_reason is not null
 out_of_scope as (
     select
         md5('registry:' || establishment_id) as poi_id,
-        'out_of_scope' as exclude_reason,
+        case when bool_or(is_not_public) then 'not_public' else 'out_of_scope' end as exclude_reason,
         any_value(city_code) as city_code,
         {{ local_government_code('any_value(city_code)') }} as local_government_code,
         any_value(name) as name,
@@ -60,8 +64,9 @@ out_of_scope as (
         any_value(phone) as phone,
         string_agg(distinct source, ' / ') as registry_sources
     from {{ ref('int_registry_permit') }}
-    where is_out_of_scope
     group by establishment_id
+    -- 同じ店にまとめた別の許可が店として載るものは除外しない（百貨店の社員食堂と食品売場など）
+    having bool_or(is_out_of_scope or is_not_public) and not bool_or(is_store)
 )
 
 select * from (
