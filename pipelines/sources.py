@@ -237,6 +237,16 @@ left join overturemaps.places.category as c0
 where p.prefecture_code = '13'
 """
 
+# 宅地建物取引業者（法人の本店）。mlit.license.real_estate_broker が Queria に公開されていれば FACILITY_LIST に足す。
+# 座標が無いので、Overture の行とは名称・住所で突き合わせる。東京都の住所の行だけを読む
+REAL_ESTATE_BROKER = """
+select
+    'facility_list', 'facility_list', 'real_estate', '国土交通省 建設業者・宅建業者等企業情報検索システム', null, name, address,
+    null, '宅地建物取引業者', license_code, null, null, false, 'JP-PDL-1.0'
+from mlit.license.real_estate_broker
+where address like '東京都%'
+"""
+
 TOKYO_AREA = """
 select left(local_government_code, 5) as city_code, geometry
 from overturemaps.divisions.division_area
@@ -276,6 +286,14 @@ def connect() -> queria.Connection:
     # トークンがあればレート制限が上がる。無ければ匿名で読む（材料はどれも公開のデータセット）
     token, _ = resolve_token()
     return queria.connect(token=token)
+
+
+def table_exists(conn: queria.Connection, datasource: str, schema: str, table: str) -> bool:
+    try:
+        conn.sql(f"select 1 from {datasource}.{schema}.{table} limit 0")
+    except Exception:  # noqa: BLE001  データセットか表が無ければ例外になる。種類は接続の実装で変わる
+        return False
+    return True
 
 
 def tokyo_municipalities(conn: queria.Connection) -> list[tuple[str, str]]:
@@ -346,11 +364,14 @@ def download_sources() -> None:
         logger.info("municipalities: %d, station names: %d", len(municipalities), len(stations))
         normalize.configure([name for _, name in municipalities], stations)
 
+        facility_list = FACILITY_LIST
+        if table_exists(conn, "mlit", "license", "real_estate_broker"):
+            facility_list += "union all" + REAL_ESTATE_BROKER
         extracts = {
             "registry_wards": REGISTRY_WARDS,
             "registry_tama": REGISTRY_TAMA,
             "registry_sanitation": REGISTRY_SANITATION,
-            "facility_list": FACILITY_LIST,
+            "facility_list": facility_list,
             "overture": OVERTURE,
             "alltheplaces": ALLTHEPLACES,
             "tokyo_area": TOKYO_AREA,

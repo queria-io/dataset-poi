@@ -89,6 +89,7 @@ typed as (
             when list_group in ('care', 'childcare') then '85'
             when list_group = 'medical' and bt like '%薬局%' then '60'
             when list_group = 'medical' then '83'
+            when list_group = 'real_estate' then '68'
             when list_group = 'public' then null
             when registry_kind = 'sanitation' and bt like '旅館%' then '75'
             when registry_kind = 'sanitation' then '78'
