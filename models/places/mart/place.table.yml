@@ -45,7 +45,7 @@ fields:
   semantic: { role: entity, name: city }
 - name: name
   title: 名称
-  description: 台帳・一覧の名称。台帳・一覧に無い行は Overture の名称（日本語があればそれ）
+  description: 台帳・一覧の名称。台帳・一覧に無い行で公式の店舗一覧（AllThePlaces）と対応したものは、一覧のブランドと支店名。それ以外は Overture の名称（日本語があればそれ）
 - name: name_romaji
   title: 名称（ローマ字）
   description: 名称から法人格・記号・空白と語尾の駅名を外し、ヘボン式のローマ字にしたもの。長音の書き分けを潰してあるので、表示ではなく検索に使う

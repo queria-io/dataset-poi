@@ -203,7 +203,14 @@ select
     end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
-    coalesce(p.name, o.name_ja, o.name) as name,
+    -- 公式の店舗一覧と対応した Overture の行は、一覧のブランドと支店名を名称にする（Overture の名称は「ワークマン」など
+    -- ブランドだけのことがある）
+    coalesce(
+        p.name,
+        case when atp.brand is not null and atp.branch is not null then atp.brand || ' ' || atp.branch end,
+        o.name_ja,
+        o.name
+    ) as name,
     coalesce(p.name_romaji, o.name_romaji) as name_romaji,
     coalesce(p.address, o.address) as address,
     p.building,
@@ -304,6 +311,7 @@ select
 from place as p
 left join ov as o on o.id = p.overture_id
 left join {{ ref('int_alltheplaces_match') }} as a on a.overture_id = p.overture_id
+left join {{ ref('raw_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
 left join (
     select * from {{ ref('int_alltheplaces_registry') }}
     qualify row_number() over (partition by poi_id order by distance_m, alltheplaces_id) = 1
