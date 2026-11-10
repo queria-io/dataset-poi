@@ -407,6 +407,7 @@ def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
                 when f->>'$.properties.office' is not null then 'office'
                 when f->>'$.properties.leisure' is not null then 'leisure'
                 when f->>'$.properties.healthcare' is not null then 'healthcare'
+                when f->>'$.properties.craft' is not null then 'craft'
             end as category_key
         ) as k
         join '{OUTPUT_DIR}/_tokyo_area.parquet' as t
