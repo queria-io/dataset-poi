@@ -2,8 +2,8 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
-範囲は東京都。`places.place` が出典のある店・施設の 1 行 1 店の公開の表、`places.place_unverified` が
-区画が別の店に替わった台帳の店の非公開の表、`places.place_excluded` が載せなかった Overture の行と理由、
+範囲は東京都。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
+`places.place_unverified` が区画が別の店に替わった台帳の店、`places.place_excluded` が載せなかった Overture の行と理由、
 `places.match_candidate` が AI に判定させる組の候補。
 
 根拠（`publish_basis`）は registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/

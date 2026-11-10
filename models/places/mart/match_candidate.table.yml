@@ -5,7 +5,7 @@ description: 1 行が組 1 つ。電話番号・名称・ローマ字のどれ�
 keywords:
 - 名寄せ
 - 飲食店
-published: true
+published: false
 themes: [commerce_services]
 fields:
 - name: registry_poi_id

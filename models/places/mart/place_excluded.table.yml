@@ -5,7 +5,7 @@ description: 1 行が Overture Maps の行 1 つか、公的な施設一覧の�
 keywords:
 - POI
 - 名寄せ
-published: true
+published: false
 themes: [commerce_services]
 fields:
 - name: poi_id
