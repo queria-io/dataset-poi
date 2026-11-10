@@ -7,6 +7,11 @@
    - alltheplaces: AllThePlaces の同じ店と対応の付いた行どうし
    - phone: 電話番号が同じで、名称が同じ店のものとみなせて（name_same）200m 以内
    - name: 正規化した名称（name_norm、支店名まで含む）が同じで 100m 以内
+   - registry_name: 台帳・一覧の店の名称（name_norm）が、Overture の行の屋号（name_core、4 文字以上）を含むか、その逆で、
+     台帳・一覧の座標から 150m 以内（座標が町字の代表点までのものは使わない）。法人格の付いた一覧の名称
+     （「医療法人社団 土方クリニック」と「土方クリニック」）と、支店名の無いチェーンの点（「ファミリーマート」と
+     「ファミリーマート 日野駅前店」）をまとめる。産業分類の中分類が食い違う組はまとめない。名称が台帳の別の店にも
+     当てはまるときは近い方にまとめる
    ただし AllThePlaces の別の店と対応の付いた行どうしと、台帳の別の店と対応の付いた行どうしはまとめない。
    相手が複数あれば一番強い相手を採り、相手もまとめられているときはその先までたどる。
    対象は台帳のある区市町村の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）の無い行。 #}
@@ -39,6 +44,7 @@ node as (
         a.alltheplaces_id,
         case when r.poi_id is not null then 0 when a.alltheplaces_id is not null then 1 else 2 end as rank_class,
         coalesce(s.confidence, 0) as confidence,
+        s.industry_code,
         o.name_norm,
         o.name_core,
         o.has_brand,
@@ -55,6 +61,28 @@ node as (
 
 candidate as (
     select * from node where not is_registry
+),
+
+-- 名称の一方が他方を含む台帳・一覧の店。int_candidate_accepted で振り分けに残らなかった組を拾う
+edge_registry_name as (
+    select
+        c.overture_id as src,
+        p.poi_id as dst_poi,
+        0 as dst_rank_class,
+        1.0 as dst_confidence,
+        null as dst_overture_id,
+        {{ distance_m('c.latitude', 'c.longitude', 'r.lat', 'r.lon') }} as distance_m,
+        'registry_name' as rule
+    from candidate as c
+    join {{ ref('int_registry_establishment') }} as r
+        on abs(c.latitude - r.lat) < 0.002 and abs(c.longitude - r.lon) < 0.0025
+    join reg_poi as p using (establishment_id)
+    where not r.is_coarse_location
+      and c.has_brand and length(c.name_core) >= 4 and length(r.name_core) >= 4
+      and (contains(r.name_norm, c.name_core) or contains(c.name_norm, r.name_core))
+      -- 「ファミリーマート日野市立病院前店」を病院にまとめないよう、産業分類の食い違う組は外す
+      and (r.industry_code is null or c.industry_code is null or r.industry_code = c.industry_code)
+      and {{ distance_m('c.latitude', 'c.longitude', 'r.lat', 'r.lon') }} <= 150
 ),
 
 edge_registry as (
@@ -119,6 +147,8 @@ same_store as (
 
 edge as (
     select * from edge_registry
+    union all
+    select * from edge_registry_name
     union all
     select * from near
     where (rule = 'phone' and distance_m <= 200)
