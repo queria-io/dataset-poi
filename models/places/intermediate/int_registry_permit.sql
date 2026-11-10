@@ -9,9 +9,9 @@
    is_out_of_scope は店舗データの範囲の外の施設。区市町村の公共施設一覧にある土地（用地・市有地・敷地・進入路・
    防火水槽）、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場と、もう使っていない施設（名前が
    「旧」で始まる）。is_store にせず、place_excluded に out_of_scope で残す
-   is_not_public は一般の客が入れない食品の台帳の店。名称に「社員」「職員」「社内」「統括センター」を含む許可と、
-   「事業所」を含み福祉・介護・就労支援・保育の事業所でない許可（会社の中の売店・食堂）。福祉の事業所のパン・弁当の
-   部門は一般の客に売るので残す。is_store にせず、place_excluded に not_public で残す
+   is_not_public は一般の客が入れない食品の台帳の店。業種から見て店になる許可のうち、名称に「社員」「職員」「社内」
+   「統括センター」を含むものと、「事業所」を含み「福祉」「支援」「介護」「障害」「就労」「ホーム」「保育」を含まない
+   もの（会社の中の売店・食堂）。福祉の事業所のパン・弁当の部門は一般の客に売るので残す。is_store にせず、place_excluded に not_public で残す
    渋谷区は業種が空なので、届出を除いた許可をすべて残す（菓子製造業などの許可が混ざる）。
    is_food_service は is_store のうち飲食店営業・喫茶店営業のもの。
    permit_industry_code は業種から決めた日本標準産業分類の中分類（2 桁）。業種から決められないもの
@@ -52,6 +52,21 @@
     ), false)
 {%- endset %}
 
+{#- 業種から見て店になる許可。範囲の外と一般の客が入れないものを除く前の判定 -#}
+{%- set store_rule -%}
+    (case
+        when registry_kind = 'facility_list' then true
+        when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
+        when business_type is null then permit_type = '許可'
+        when bt like '%自動車%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
+        else bt like '飲食店営業%' or bt like '喫茶店営業%'
+            or bt like 'コンビニエンスストア%' or bt like '百貨店、総合スーパー%'
+            or bt like '食肉販売業%' or bt like '魚介類販売業%' or bt like '乳類販売業%'
+            or bt like '野菜果物販売業%' or bt like '弁当販売業%' or bt like '米穀類販売業%'
+            or bt like 'その他の食料・飲料販売業%' or bt like '菓子製造業%'
+    end)
+{%- endset %}
+
 with permit as (
     select
         *,
@@ -67,19 +82,8 @@ typed as (
     select
         *,
         {{ out_of_scope }} as is_out_of_scope,
-        {{ not_public }} as is_not_public,
-        case
-            when {{ out_of_scope }} or {{ not_public }} then false
-            when registry_kind = 'facility_list' then true
-            when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
-            when business_type is null then permit_type = '許可'
-            when bt like '%自動車%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
-            else bt like '飲食店営業%' or bt like '喫茶店営業%'
-                or bt like 'コンビニエンスストア%' or bt like '百貨店、総合スーパー%'
-                or bt like '食肉販売業%' or bt like '魚介類販売業%' or bt like '乳類販売業%'
-                or bt like '野菜果物販売業%' or bt like '弁当販売業%' or bt like '米穀類販売業%'
-                or bt like 'その他の食料・飲料販売業%' or bt like '菓子製造業%'
-        end as is_store,
+        {{ not_public }} and {{ store_rule }} as is_not_public,
+        not {{ out_of_scope }} and not {{ not_public }} and {{ store_rule }} as is_store,
         case
             when list_group = 'school' or (list_group = 'childcare' and bt like '%幼稚園%') then '81'
             when list_group in ('care', 'childcare') then '85'

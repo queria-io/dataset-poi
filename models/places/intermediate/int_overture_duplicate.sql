@@ -7,8 +7,9 @@
    - alltheplaces: AllThePlaces の同じ店と対応の付いた行どうし
    - phone: 電話番号が同じで、名称が同じ店のものとみなせて（name_same）200m 以内
    - name: 正規化した名称（name_norm、支店名まで含む）が同じで 100m 以内
-   - registry_name: 台帳・一覧の店の名称（name_norm）が、Overture の行の屋号（name_core、4 文字以上）を含むか、その逆で、
-     台帳・一覧の座標から 150m 以内（座標が町字の代表点までのものは使わない）。法人格の付いた一覧の名称
+   - registry_name: 支店名の無い Overture の点（名称が屋号 name_core だけ、4 文字以上）が台帳・一覧の店の名称（name_norm）の
+     頭か末尾に当たるか、屋号だけの台帳・一覧の名称が Overture の名称の末尾に当たり、台帳・一覧の座標から 150m 以内
+     （座標が町字の代表点までのものは使わない）。法人格の付いた一覧の名称
      （「医療法人社団 土方クリニック」と「土方クリニック」）と、支店名の無いチェーンの点（「ファミリーマート」と
      「ファミリーマート 日野駅前店」）をまとめる。産業分類の中分類が食い違う組はまとめない。名称が台帳の別の店にも
      当てはまるときは近い方にまとめる
@@ -79,7 +80,14 @@ edge_registry_name as (
     join reg_poi as p using (establishment_id)
     where not r.is_coarse_location
       and c.has_brand and length(c.name_core) >= 4 and length(r.name_core) >= 4
-      and (contains(r.name_norm, c.name_core) or contains(c.name_norm, r.name_core))
+      and (
+          -- 支店名の無い Overture の点（名称が屋号だけ）が、台帳・一覧の名称の頭か末尾に当たる
+          -- （「ファミリーマート」と「ファミリーマート 日野駅前店」、「土方クリニック」と「医療法人社団 土方クリニック」）
+          (c.name_norm = c.name_core and (starts_with(r.name_norm, c.name_core) or ends_with(r.name_norm, c.name_core)))
+          -- 台帳・一覧の名称（屋号だけ）が、Overture の名称の末尾に当たる（「三沢中学校」と「日野市立三沢中学校」）。
+          -- 末尾に限るので「ローソン 日野市役所店」は「日野市役所」にまとめない
+          or (r.name_norm = r.name_core and ends_with(c.name_norm, r.name_core))
+      )
       -- 「ファミリーマート日野市立病院前店」を病院にまとめないよう、産業分類の食い違う組は外す
       and (r.industry_code is null or c.industry_code is null or r.industry_code = c.industry_code)
       and {{ distance_m('c.latitude', 'c.longitude', 'r.lat', 'r.lon') }} <= 150
