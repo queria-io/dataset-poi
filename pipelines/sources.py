@@ -22,7 +22,9 @@
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
 - AllThePlaces（alltheplaces.parquet）: alltheplaces.places.place のうち、位置が東京都の区市町村
-  （overturemaps.divisions.division_area）に入る行。島しょは範囲の外
+  （overturemaps.divisions.division_area）に入る行。島しょは範囲の外。
+  data/alltheplaces_extra/ に AllThePlaces のスパイダーの出力（scrapy crawl -O の GeoJSON）を置くと、同じ形にして足す。
+  上流に入る前のスパイダーを手元で回した結果を、上流と同じ扱い（official_store_list の根拠）で読むため
 
 - Overture の過去のリリース（overture_history.parquet）: 配布元に残っている前のリリースの東京都の点。
   閉店の手がかりに使う。取り方は pipelines/overture_history.py にある
@@ -47,6 +49,7 @@ from pipelines.overture_history import download_overture_history
 logger = logging.getLogger("pipelines")
 
 OUTPUT_DIR = Path("data/sources")
+ALLTHEPLACES_EXTRA_DIR = Path("data/alltheplaces_extra")
 
 # 駅名を読む範囲。東京都の本土と、都境をまたぐ駅名が店名に入る隣県の縁まで
 STATION_BBOX = {"xmin": 138.9, "xmax": 140.0, "ymin": 35.45, "ymax": 35.95}
@@ -362,14 +365,65 @@ def download_sources() -> None:
     normalize_sources(municipalities)
 
 
+def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
+    """取り込んだ AllThePlaces の行に、data/alltheplaces_extra/ のスパイダーの出力を同じ列で足す"""
+    base = f"select * from '{OUTPUT_DIR}/_alltheplaces.parquet'"
+    extra = sorted(ALLTHEPLACES_EXTRA_DIR.glob("*.geojson"))
+    if not extra:
+        return base
+    con.execute("install spatial; load spatial")
+    return f"""
+        {base}
+        union all by name
+        select
+            (f->>'$.properties."@spider"') || '/' || (f->>'$.id') as place_id,
+            f->>'$.properties."@spider"' as spider,
+            coalesce(f->>'$.properties."brand:ja"', f->>'$.properties.brand') as brand,
+            f->>'$.properties."brand:wikidata"' as brand_wikidata,
+            coalesce(f->>'$.properties."name:ja"', f->>'$.properties.name') as name,
+            coalesce(f->>'$.properties."branch:ja"', f->>'$.properties.branch') as branch,
+            k.category_key,
+            f->>('$.properties.' || k.category_key) as category,
+            false as is_unattended,
+            coalesce(
+                f->>'$.properties."addr:full"',
+                nullif(concat_ws(' ', f->>'$.properties."addr:province"', f->>'$.properties."addr:city"',
+                    f->>'$.properties."addr:street_address"'), '')
+            ) as address,
+            f->>'$.properties.phone' as phone,
+            f->>'$.properties.website' as website,
+            (f->>'$.geometry.coordinates[1]')::double as lat,
+            (f->>'$.geometry.coordinates[0]')::double as lon,
+            t.city_code,
+            current_date as run_date
+        from (
+            select unnest(features) as f
+            from read_json({[str(p) for p in extra]}, columns = {{features: 'JSON[]'}}, maximum_object_size = 1000000000)
+        )
+        cross join lateral (
+            select case
+                when f->>'$.properties.shop' is not null then 'shop'
+                when f->>'$.properties.amenity' is not null then 'amenity'
+                when f->>'$.properties.office' is not null then 'office'
+                when f->>'$.properties.leisure' is not null then 'leisure'
+                when f->>'$.properties.healthcare' is not null then 'healthcare'
+            end as category_key
+        ) as k
+        join '{OUTPUT_DIR}/_tokyo_area.parquet' as t
+            on st_contains(t.geometry, st_point((f->>'$.geometry.coordinates[0]')::double,
+                (f->>'$.geometry.coordinates[1]')::double))
+    """
+
+
 def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
     """取り込んだ行に正規化した列を足す。正規化は値ごとに 1 度だけ Python で計算し、表に結合する"""
     con = duckdb.connect()
     con.execute("set enable_progress_bar = false")
     con.execute("create table municipality (city_code varchar, city_name varchar)")
     con.executemany("insert into municipality values (?, ?)", municipalities)
-    for name in ("registry_wards", "registry_tama", "registry_sanitation", "facility_list", "overture", "alltheplaces"):
+    for name in ("registry_wards", "registry_tama", "registry_sanitation", "facility_list", "overture"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
+    con.execute(f"create view alltheplaces as {alltheplaces_query(con)}")
     history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
         con.execute(f"create view overture_history as select * from read_parquet({[str(p) for p in history]})")

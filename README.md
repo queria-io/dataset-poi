@@ -30,7 +30,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
   - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、`metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。
     台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
   - Overture: `overturemaps.places.place`（prefecture_code = 13）と `overturemaps.places.category`
-  - AllThePlaces: `alltheplaces.places.place`（東京都の本土の区市町村に入る行）
+  - AllThePlaces: `alltheplaces.places.place`（東京都の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す
 - `pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。値ごとに 1 度だけ計算して表に結合する
 - `models/places/intermediate/`: 突き合わせ
   - `int_registry_establishment`: 台帳の許可を店ごとにまとめる
