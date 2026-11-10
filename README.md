@@ -40,6 +40,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
   - `int_overture_store`: 台帳のある区市町村の Overture の行と、行だけで決まる除外の理由
   - `int_overture_duplicate`: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複
   - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
+  - `int_alltheplaces_registry` / `int_alltheplaces_only`: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てるか、公式の店舗一覧だけを根拠にした新しい行にする
 - `models/places/intermediate/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
 - `models/places/mart/`: `place`・`place_unverified`・`place_excluded`・`match_candidate`
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める

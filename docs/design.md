@@ -87,6 +87,27 @@ map_data の行は、地図データに載っているだけで営業を確か�
 - 同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可・届出が出た店は、閉店した見込みが高いので
   台帳を根拠に数えない（registry_replaced）。番地までの住所と建物名だけの住所は、同じ建物の別の区画のことがあるので見ない
 
+## 公式の店舗一覧の店の当て方
+
+AllThePlaces（各社の公式サイトの店舗検索）の店は、Overture の行・台帳・一覧の店と次の順に当てる。公式の店舗一覧は
+それだけで公開の根拠になるので、Overture の行との対応は載せる条件にしない。
+
+1. Overture の行（int_alltheplaces_match）: 150m 以内でブランド名（またはブランド名と支店名）が Overture の名称と同じ店の
+   ものとみなせるか含まれる行と、250m 以内で支店名まで含めた名称が同じか含まれる行。Overture の行は official_store になる
+2. 台帳・一覧の店（int_alltheplaces_registry）: 1 で当たらなかった店のうち、台帳・一覧の座標から 250m 以内で、支店名まで
+   含めた名称が同じか含まれるか、電話番号が同じか、100m 以内でブランド名が台帳・一覧の名称に含まれるもの。台帳・一覧の店に
+   official_store_list の根拠を足す
+3. どちらにも当たらない店（int_alltheplaces_only）: 分類から産業分類の中分類が決まる店を、status = official_store の新しい行に
+   する。ブランドも名称も無い店（支店名だけの店）は載せない。同じ名称の店が 50m 以内に複数あれば 1 つにする
+
+距離の上限は 250m にそろえる。公式の店舗一覧の位置は、地図の中心を店の位置として載せるなどで 200m ほどずれることがある
+（ITTO 個別指導学院）。250m まで広げるのは支店名まで同じときと電話番号が同じときだけで、ブランド名だけで当てるのは 100m までに
+する。同じブランドの別の店が近くにあっても、支店名が違えば取り違えない。
+
+位置は Overture > 台帳 > 公式の店舗一覧 の順に採る（location_source）。台帳の座標は住所から求めたもので、公式の店舗一覧の位置は
+上のようにずれることがあるので、建物に置かれた Overture の点を先にする。分類（category_key=category）から産業分類への対応は
+reference/places/alltheplaces_category_industry.csv にある。
+
 ## 重複のまとめ方
 
 台帳の 1 店と AllThePlaces の 1 店を芯にして、対応する複数の Overture の行を 1 行にまとめる（int_overture_duplicate）。
@@ -121,7 +142,7 @@ map_data の行は、地図データに載っているだけで営業を確か�
 | confirmed | 有効な許可があり、Overture と対応が付いた | する |
 | registry_only | 有効な許可があり、Overture に無い | する（位置は台帳の座標） |
 | closed | 期限切れか廃止の許可にだけ対応が付いた Overture の行 | しない |
-| official_store | 台帳と対応の付かない Overture の行のうち、AllThePlaces の店と対応の付いたもの | する |
+| official_store | 台帳と対応の付かない Overture の行のうち、AllThePlaces の店と対応の付いたものと、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces） | する |
 | map_only | 台帳と対応の付かない Overture の行のうち、除外の理由が無く AllThePlaces とも対応の付かないもの。根拠は map_data | 決めない（is_open は NULL） |
 
 台帳・一覧と対応の付かない Overture の行のうち、次の行は載せずに places.place_excluded に理由を付けて残す。

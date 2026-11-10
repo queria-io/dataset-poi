@@ -32,7 +32,7 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [registry, overture, rule, ai]
+          values: [registry, overture, rule, ai, alltheplaces]
   - name: food_kind
     data_tests:
     - accepted_values:

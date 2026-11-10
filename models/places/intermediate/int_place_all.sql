@@ -6,7 +6,9 @@
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
    - closed: 期限切れの許可にだけ対応が付いた Overture の行
    - official_store: 台帳と対応の付かない Overture の行のうち、AllThePlaces（各社の公式サイトの店舗検索）の店と
-     対応の付いたもの
+     対応の付いたもの（int_alltheplaces_match）と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店
+     （int_alltheplaces_only。位置・名称・分類は AllThePlaces）。台帳・一覧の店と対応の付いた AllThePlaces の店
+     （int_alltheplaces_registry）は、その店の official_store_list の根拠になる
    - map_only: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
      （int_overture_disposition）。根拠は地図データ（map_data）だけ。除外した行は place_excluded にある
    registry_replaced は、同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可が出た台帳の店
@@ -156,6 +158,22 @@ place as (
         u.status,
         u.overture_id
     from map_only_row as u
+    union all by name
+    -- Overture の行とも台帳・一覧の店とも対応の付かない公式の店舗一覧の店
+    select
+        md5('alltheplaces:' || x.alltheplaces_id) as poi_id,
+        'official_store' as status,
+        x.city_code,
+        x.name,
+        x.address,
+        x.phone,
+        x.lat as list_latitude,
+        x.lon as list_longitude,
+        x.website as list_website,
+        x.industry_code as list_industry_code,
+        x.alltheplaces_id as list_alltheplaces_id,
+        x.alltheplaces_brand as list_alltheplaces_brand
+    from {{ ref('int_alltheplaces_only') }} as x
 )
 
 select
@@ -167,7 +185,8 @@ select
             and (rr.establishment_id is null or p.status = 'closed')
             then 'registry' end,
         case when p.registry_kinds like '%facility_list%' then 'public_facility_list' end,
-        case when a.alltheplaces_id is not null then 'official_store_list' end,
+        case when coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) is not null
+            then 'official_store_list' end,
         case when p.registry_kinds is null and p.overture_id is not null then 'map_data' end
     ], x -> x is not null)
     {%- endset %}
@@ -189,15 +208,20 @@ select
     coalesce(p.address, o.address) as address,
     p.building,
     -- confirmed は Overture の位置を採る。台帳の座標は住所から求めたもので、町字の代表点までのものがある
-    coalesce(o.latitude, p.registry_latitude) as latitude,
-    coalesce(o.longitude, p.registry_longitude) as longitude,
-    case when o.id is not null then 'overture' when p.registry_latitude is not null then 'registry' end as location_source,
+    -- 位置は Overture > 台帳 > 公式の店舗一覧 の順に採る。公式の店舗一覧の位置は地図の中心などでずれることがある
+    coalesce(o.latitude, p.registry_latitude, p.list_latitude) as latitude,
+    coalesce(o.longitude, p.registry_longitude, p.list_longitude) as longitude,
+    case
+        when o.id is not null then 'overture'
+        when p.registry_latitude is not null then 'registry'
+        when p.list_latitude is not null then 'alltheplaces'
+    end as location_source,
     coalesce(p.phone, split_part(o.phones, ' ', 1)) as phone,
-    o.websites,
+    coalesce(o.websites, p.list_website) as websites,
     o.basic_category,
     {#- 飲食店営業の許可を持つが、客が食事に来る店ではないもの。カラオケは娯楽業（80）、施設の中の食堂は
         産業分類を決めずに分類を「その他」にする -#}
-    {%- set base_industry = "coalesce(p.registry_industry_code, o.industry_code)" %}
+    {%- set base_industry = "coalesce(p.registry_industry_code, o.industry_code, p.list_industry_code)" %}
     {%- set non_restaurant %}
         case
             when {{ base_industry }} in ('76', '77')
@@ -229,6 +253,7 @@ select
         when {{ use_ai }} then 'ai'
         when p.registry_industry_code is not null then 'registry'
         when o.industry_code is not null then 'overture'
+        when p.list_industry_code is not null then 'alltheplaces'
     end as industry_code_source,
     {%- set final_group %}
         case
@@ -268,15 +293,21 @@ select
         case when w.website_status = 'not_found' then 'website_not_found' end,
         case when g.overture_id is not null then 'registry_dropped' end
     ), '') as closure_signal,
-    a.alltheplaces_id,
-    a.alltheplaces_brand,
+    coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) as alltheplaces_id,
+    coalesce(a.alltheplaces_brand, ar.alltheplaces_brand, p.list_alltheplaces_brand) as alltheplaces_brand,
     coalesce(dc.duplicate_count, 0) as duplicate_count,
     p.match_rule,
     round(p.match_distance_m, 1) as match_distance_m,
-    st_point(coalesce(o.longitude, p.registry_longitude), coalesce(o.latitude, p.registry_latitude)) as geometry
+    st_point(
+        coalesce(o.longitude, p.registry_longitude, p.list_longitude), coalesce(o.latitude, p.registry_latitude, p.list_latitude)
+    ) as geometry
 from place as p
 left join ov as o on o.id = p.overture_id
 left join {{ ref('int_alltheplaces_match') }} as a on a.overture_id = p.overture_id
+left join (
+    select * from {{ ref('int_alltheplaces_registry') }}
+    qualify row_number() over (partition by poi_id order by distance_m, alltheplaces_id) = 1
+) as ar on ar.poi_id = p.poi_id
 left join (
     select poi_id, max(release) as last_seen_release from {{ ref('int_overture_dropped') }} group by poi_id
 ) as d on d.poi_id = p.poi_id
@@ -286,6 +317,6 @@ left join duplicate as dc on dc.poi_id = p.poi_id
 left join {{ ref('int_ai_category') }} as ai on ai.poi_id = p.poi_id
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 order by st_hilbert(
-    coalesce(o.longitude, p.registry_longitude, 0), coalesce(o.latitude, p.registry_latitude, 0),
+    coalesce(o.longitude, p.registry_longitude, p.list_longitude, 0), coalesce(o.latitude, p.registry_latitude, p.list_latitude, 0),
     {'min_x': 138.9, 'min_y': 24.0, 'max_x': 154.0, 'max_y': 36.0}::box_2d
 )
