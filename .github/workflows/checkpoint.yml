@@ -7,5 +7,6 @@ on:
 
 jobs:
   checkpoint:
-    uses: queria-io/dataset-shared/.github/workflows/checkpoint.yml@main
-    secrets: inherit
+    uses: queria-io/dataset-shared/.github/workflows/checkpoint.yml@fe59be721647d5b1bbffe1ef3eb2d318c81be3f3
+    secrets:
+      QUERIA_TOKEN: ${{ secrets.QUERIA_TOKEN }}
