@@ -1,4 +1,6 @@
 schema: places
 name: raw_overture
 description: Overture Maps places の東京都の行に、産業分類と正規化した名称・住所・電話番号の列を足したもの。
-published: false
+annotations:
+  queria:
+    published: false

@@ -5,8 +5,6 @@ description: 1 行が Overture Maps の行 1 つか、公的な施設一覧の�
 keywords:
 - POI
 - 名寄せ
-published: false
-themes: [commerce_services]
 fields:
 - name: poi_id
   title: ID
@@ -28,10 +26,10 @@ fields:
 - name: city_code
   title: 市区町村コード
   description: 5 桁（検査数字なし）。Overture の位置の市区町村
-  semantic: { role: entity, name: city }
+  annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: local_government_code
   title: 全国地方公共団体コード
-  semantic: { role: entity, name: city }
+  annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: address_city_code
   title: 住所の市区町村コード
   description: Overture の住所（無ければ address_locality）の頭の区市町村名から読んだコード。読めなければ NULL
@@ -72,3 +70,7 @@ fields:
   title: AllThePlaces の ID
 - name: geometry
   title: ジオメトリ
+annotations:
+  queria:
+    published: false
+    themes: [commerce_services]

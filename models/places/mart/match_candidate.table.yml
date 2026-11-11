@@ -5,8 +5,6 @@ description: 1 行が組 1 つ。電話番号・名称・ローマ字のどれ�
 keywords:
 - 名寄せ
 - 飲食店
-published: false
-themes: [commerce_services]
 fields:
 - name: registry_poi_id
   title: 台帳の店の ID
@@ -16,7 +14,7 @@ fields:
 - name: city_code
   title: 市区町村コード
   description: 5 桁（検査数字なし）。台帳の所在地の市区町村
-  semantic: { role: entity, name: city }
+  annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: registry_name
   title: 台帳の名称
 - name: registry_address
@@ -36,3 +34,7 @@ fields:
   title: Overture の産業分類（中分類）
 - name: distance_m
   title: 距離（m）
+annotations:
+  queria:
+    published: false
+    themes: [commerce_services]

@@ -1,4 +1,6 @@
 schema: places
 name: int_overture_place
 description: 突き合わせの相手にする Overture の行。
-published: false
+annotations:
+  queria:
+    published: false

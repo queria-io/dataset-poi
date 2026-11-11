@@ -1,4 +1,6 @@
 schema: places
 name: int_candidate_accepted
 description: 台帳の店と Overture の行の組のうち、同じ店とみなす組。
-published: false
+annotations:
+  queria:
+    published: false
