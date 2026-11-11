@@ -1,0 +1,103 @@
+spec_version: "0.1"
+name: poi
+title: 営業中の店（統合 POI）
+description: |-
+  保健所の台帳と Overture Maps の施設データを突き合わせ、店・施設を 1 行 1 店で持つ表。
+  有効な営業許可を根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
+  AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
+  公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
+  台帳・一覧に無い店は、Overture Maps の行を、店でないもの・閉店の手がかりがあるもの・重複を除いて載せた。
+  載せるのは、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店です。
+  今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。根拠の種類
+  （publish_basis・evidence）と、台帳の最新の許可日・確認日からの年数（permit_age_years）で絞れます。地図データだけが根拠の行
+  （publish_basis が map_data）は、台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすくなります。
+  業種を AI で付けた行（industry_code_source が ai）は、業種に誤りを含みます。誤りに気づいたら、queria.io のこのデータセットの
+  ページから通報してください。
+
+  範囲は東京都で、台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
+  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。台帳は 23 区が食品の営業許可、
+  多摩・島しょが食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
+
+  出典:
+  - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
+    取得元ごとの出典は各行の registry_sources 列にある
+  - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - 東京都（保健医療局）環境衛生施設台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
+  - 厚生労働省 医療情報ネット オープンデータ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html、公共データ利用規約 第1.0版）
+  - 国土数値情報（学校データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
+  - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧）
+  - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
+  - AllThePlaces（https://www.alltheplaces.xyz/）
+  Queria が上の材料を突き合わせて作成した。
+
+  Overture Maps 由来の列は、提供元ごとにライセンスが違う。各行の overture_source_licenses 列が、その行に適用されるライセンスを示す。
+  Foursquare 由来のデータ（Apache-2.0）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
+
+  © 2026 Foursquare Labs, Inc. All rights reserved.
+  The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+  As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は東京都のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+keywords:
+  - POI
+  - 店舗
+  - 飲食店
+  - 理容
+  - 美容
+  - クリーニング
+  - 営業許可
+  - 保健所
+  - 名寄せ
+  - Overture Maps
+homepage: https://github.com/queria-io/dataset-poi
+language: ja
+
+licenses:
+  - CC-BY-4.0
+  - JP-PDL-1.0
+  - CDLA-Permissive-2.0
+  - Apache-2.0
+  - CC0-1.0
+
+sources:
+  - title: Japan Food Facilities
+    path: https://food.japan-facilities.com/
+  - title: 東京都（保健医療局）食品関係営業許可台帳
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - title: 東京都（保健医療局）環境衛生施設台帳
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+  - title: 介護サービス情報公表システム オープンデータ
+    path: https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html
+  - title: 医療情報ネット オープンデータ
+    path: https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html
+  - title: 国土数値情報（学校データ）
+    path: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html
+  - title: Overture Maps places
+    path: https://docs.overturemaps.org/guides/places/
+  - title: AllThePlaces
+    path: https://www.alltheplaces.xyz/
+
+contributors:
+  - title: Japan Food Facilities
+    path: https://food.japan-facilities.com/
+    roles: [rightsHolder]
+  - title: 東京都保健医療局
+    path: https://www.hokeniryo.metro.tokyo.lg.jp/
+    roles: [rightsHolder]
+  - title: Overture Maps Foundation
+    path: https://overturemaps.org/
+    roles: [rightsHolder]
+  - title: Foursquare Labs, Inc.
+    path: https://opensource.foursquare.com/os-places/
+    roles: [rightsHolder]
+
+# 東京都の全国地方公共団体コード
+spatial_coverage: ["130001"]
+update_frequency: monthly
+cover: 🍽️
+
+schemas:
+  - name: places
+    title: 店

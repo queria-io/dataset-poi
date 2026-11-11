@@ -1,0 +1,12 @@
+[project]
+name = "dataset-poi"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "queria>=0.27.0",
+    "dbt-core>=1.11.2",
+    "dbt-duckdb>=1.10.0",
+    "pykakasi>=2.3.0",
+    # DuckDB の Python 関数が VARCHAR[] を返すのに要る
+    "numpy>=2.0",
+]

@@ -1,0 +1,4 @@
+schema: places
+name: int_registry_dropped
+description: 前の版の台帳にあって、今の台帳に無い飲食店営業の許可。
+published: false

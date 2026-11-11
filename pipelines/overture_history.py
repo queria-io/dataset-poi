@@ -1,0 +1,85 @@
+"""Overture Maps の過去のリリースから、東京都の places の ID を取る。
+
+閉店の手がかりに使う。前のリリースにあって最新のリリースから消えた点は、閉店か統合のことが多い。
+Overture は配布元に直近 2 か月ほどのリリースしか残さないので、取れるのはバケットに残っているものだけ。
+同じ日の再リリース（.N）は最後のものだけを取る。最新のリリースは overturemaps.places.place にあるので取らない。
+
+出力: data/history/overture_<release>.parquet（id・名称・位置・リリース）。一度取ったリリースは取り直さない。
+"""
+
+import logging
+import re
+from pathlib import Path
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+
+import duckdb
+
+logger = logging.getLogger("pipelines")
+
+USER_AGENT = "dataset-poi (+https://github.com/queria-io/dataset-poi)"
+BUCKET = "overturemaps-us-west-2"
+REGION = "us-west-2"
+LIST_URL = f"https://{BUCKET}.s3.{REGION}.amazonaws.com/?list-type=2&prefix=release/&delimiter=/"
+RELEASE_PATTERN = re.compile(r"^release/(\d{4}-\d{2}-\d{2})\.(\d+)/$")
+
+# 東京都（島しょを含む）の外接矩形。区域で絞る前に、行グループの統計で読み飛ばすのに使う
+TOKYO_BBOX = {"xmin": 138.9, "xmax": 142.3, "ymin": 24.0, "ymax": 35.95}
+
+OUTPUT_DIR = Path("data/history")
+
+
+def releases() -> list[str]:
+    request = Request(LIST_URL, headers={"User-Agent": USER_AGENT})
+    with urlopen(request, timeout=60) as response:
+        root = ElementTree.fromstring(response.read())
+    namespace = {"s3": root.tag.split("}")[0].strip("{")}
+    latest_per_day: dict[str, int] = {}
+    for prefix in root.iterfind("s3:CommonPrefixes/s3:Prefix", namespace):
+        if match := RELEASE_PATTERN.match(prefix.text or ""):
+            day, n = match.group(1), int(match.group(2))
+            latest_per_day[day] = max(n, latest_per_day.get(day, n))
+    return [f"{day}.{n}" for day, n in sorted(latest_per_day.items())]
+
+
+def download_overture_history(current_release: str, tokyo_area: Path) -> list[Path]:
+    """current_release より前のリリースを取る。tokyo_area は東京都の区市町村の区域（geometry 列）の parquet"""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    for extension in ("httpfs", "spatial"):
+        con.install_extension(extension)
+        con.load_extension(extension)
+    con.execute("set enable_progress_bar = false")
+    con.execute(f"SET s3_region = '{REGION}'")
+    con.execute(f"CREATE SECRET overture (TYPE s3, PROVIDER config, REGION '{REGION}')")
+    con.execute(f"create table tokyo as select geometry from '{tokyo_area}'")
+    paths = []
+    for release in releases():
+        if release >= current_release:
+            continue
+        output = OUTPUT_DIR / f"overture_{release}.parquet"
+        paths.append(output)
+        if output.exists():
+            continue
+        source = f"s3://{BUCKET}/release/{release}/theme=places/type=place/*.parquet"
+        con.execute(
+            f"""
+            copy (
+                select
+                    p.id,
+                    p.names.primary as name,
+                    p.basic_category,
+                    st_y(p.geometry) as latitude,
+                    st_x(p.geometry) as longitude,
+                    '{release}' as release
+                from read_parquet('{source}', hive_partitioning = false) as p
+                where p.bbox.xmin between {TOKYO_BBOX["xmin"]} and {TOKYO_BBOX["xmax"]}
+                  and p.bbox.ymin between {TOKYO_BBOX["ymin"]} and {TOKYO_BBOX["ymax"]}
+                  and p.addresses[1].country = 'JP'
+                  and exists (select 1 from tokyo where st_contains(tokyo.geometry, p.geometry))
+            ) to '{output}' (format parquet, compression zstd)
+            """
+        )
+        rows = con.execute(f"select count(*) from '{output}'").fetchone()[0]
+        logger.info("overture %s: %d rows in Tokyo", release, rows)
+    return paths

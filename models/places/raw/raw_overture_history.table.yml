@@ -1,0 +1,4 @@
+schema: places
+name: raw_overture_history
+description: Overture Maps の過去のリリースの東京都の点。
+published: false

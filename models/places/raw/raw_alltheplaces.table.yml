@@ -1,0 +1,4 @@
+schema: places
+name: raw_alltheplaces
+description: AllThePlaces の東京都の本土の行に、正規化した名称の列を足したもの。
+published: false

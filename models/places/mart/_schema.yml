@@ -1,0 +1,131 @@
+version: 2
+
+models:
+- name: place
+  description: 1 行 1 店。飲食店営業の許可と Overture の行を突き合わせた結果。
+  access: public
+  columns:
+  - name: poi_id
+    data_tests: [not_null, unique]
+  - name: status
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [confirmed, registry_only, closed, official_store, map_only]
+  - name: city_code
+    data_tests: [not_null]
+  - name: overture_id
+    data_tests: [unique]
+  - name: category_group
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: &category_groups [飲食, 食料品小売, その他小売, 理美容, クリーニング, 自動車, 宿泊, 医療, 介護福祉, 教育, 娯楽, 金融, 生活サービス, 公共, その他]
+  - name: publish_basis
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: &evidence_types [registry, public_facility_list, official_store_list, map_data, user_report_verified]
+  - name: industry_code_source
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [registry, overture, rule, ai, alltheplaces]
+  - name: food_kind
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [カフェ・喫茶, ラーメン, そば・うどん, 寿司, 和食, 焼肉, 焼き鳥・串, 居酒屋, バー・スナック, 中華, 洋食, イタリアン, フレンチ, エスニック, ファストフード, ファミレス, 定食・食堂, カレー, 弁当・惣菜, パン・スイーツ, その他]
+    - not_null:
+        config:
+          where: "industry_code_source = 'ai' and category_group = '飲食'"
+  - name: non_restaurant_kind
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [karaoke, facility_canteen]
+  - name: registry_replaced
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [false]
+        config:
+          where: "publish_basis = 'registry'"
+  - name: opened_on_basis
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [food_permit_new, sanitation_permit]
+    - not_null:
+        config:
+          where: opened_on is not null
+  - name: duplicate_count
+    data_tests: [not_null]
+- name: place_excluded
+  description: place に載せなかった Overture の行と範囲の外の一覧の施設、載せなかった理由。
+  access: public
+  columns:
+  - name: poi_id
+    data_tests:
+    - not_null
+    - unique
+    - not_in_place
+  - name: overture_id
+    data_tests:
+    - unique
+    - not_null:
+        config:
+          where: "exclude_reason not in ('out_of_scope', 'not_public')"
+  - name: exclude_reason
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope, not_public, not_store, defunct_brand]
+  - name: duplicate_of
+    data_tests:
+    - not_null:
+        config:
+          where: "exclude_reason = 'duplicate' and overture_exclude_reason is null"
+    - relationships:
+        arguments:
+          to: ref('int_place_all')
+          field: poi_id
+        config:
+          where: "duplicate_rule is not null"
+  - name: category_group
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: *category_groups
+- name: place_unverified
+  description: 公開しない行。区画が別の店に替わった台帳の店で、ほかの根拠が無いもの。
+  columns:
+  - name: poi_id
+    data_tests: [not_null, unique]
+  - name: status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [registry_only, confirmed]
+  - name: registry_replaced
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [true]
+- name: match_candidate
+  description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
+  access: public
+  columns:
+  - name: registry_poi_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('int_place_all')
+          field: poi_id
+  - name: overture_id
+    data_tests: [not_null]
