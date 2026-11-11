@@ -1,4 +1,6 @@
-spec_version: "0.1"
+# この dataset.yml は fdl commit が読む（FDL の dataset.json を YAML で書いたもの）。
+# 表の説明は models/ の *.table.yml に書く。表と列の型・NULL・行数は fdl commit がカタログから埋める。
+# Queria だけの項目（テーマ・カバー・列の意味）は annotations.queria に書く。
 name: poi
 title: 営業中の店（統合 POI）
 description: |-
@@ -96,8 +98,11 @@ contributors:
 # 東京都の全国地方公共団体コード
 spatial_coverage: ["130001"]
 update_frequency: monthly
-cover: 🍽️
 
 schemas:
   - name: places
     title: 店
+
+annotations:
+  queria:
+    cover: 🍽️

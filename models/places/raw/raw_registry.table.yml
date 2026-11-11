@@ -1,4 +1,6 @@
 schema: places
 name: raw_registry
 description: 東京都の食品営業許可・届出。1 行が許可・届出 1 件。正規化した名称・住所・電話番号の列を足してある。
-published: false
+annotations:
+  queria:
+    published: false

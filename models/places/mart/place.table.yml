@@ -8,8 +8,6 @@ keywords:
 - 飲食店
 - 営業許可
 - 名寄せ
-published: true
-themes: [commerce_services]
 fields:
 - name: poi_id
   title: ID
@@ -38,11 +36,11 @@ fields:
 - name: city_code
   title: 市区町村コード
   description: 5 桁（検査数字なし）。台帳・一覧の店はその所在地の、official_store・map_only の行は Overture か AllThePlaces の位置の市区町村
-  semantic: { role: entity, name: city }
+  annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: local_government_code
   title: 全国地方公共団体コード
   description: 6 桁（検査数字つき）。city_code に検査数字を付けたもの
-  semantic: { role: entity, name: city }
+  annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: name
   title: 名称
   description: 台帳・一覧の名称。台帳・一覧に無い行で公式の店舗一覧（AllThePlaces）と対応したものは、一覧のブランドと支店名。それ以外は Overture の名称（日本語があればそれ）
@@ -163,3 +161,6 @@ fields:
 - name: geometry
   title: ジオメトリ
   description: latitude / longitude の POINT
+annotations:
+  queria:
+    themes: [commerce_services]

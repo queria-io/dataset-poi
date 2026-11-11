@@ -1,4 +1,6 @@
 schema: places
 name: int_registry_permit
 description: 台帳の許可・届出の 1 件ごとに、まとめる先の店と、飲食店営業か・有効かを付けたもの。
-published: false
+annotations:
+  queria:
+    published: false

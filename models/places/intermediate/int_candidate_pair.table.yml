@@ -1,4 +1,6 @@
 schema: places
 name: int_candidate_pair
 description: 台帳の店と Overture の行の、同じ店かもしれない組と、比べた結果。
-published: false
+annotations:
+  queria:
+    published: false

@@ -1,4 +1,6 @@
 schema: places
 name: int_overture_duplicate
 description: 同じ店の重複としてまとめる Overture の行と、まとめ先。
-published: false
+annotations:
+  queria:
+    published: false

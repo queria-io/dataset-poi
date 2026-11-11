@@ -1,4 +1,6 @@
 schema: places
 name: int_overture_dropped
 description: 前のリリースにあって最新のリリースから消えた Overture の点と、同じ店に見える台帳の店の組。
-published: false
+annotations:
+  queria:
+    published: false
