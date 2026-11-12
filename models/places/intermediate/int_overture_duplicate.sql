@@ -15,7 +15,7 @@
      当てはまるときは近い方にまとめる
    ただし AllThePlaces の別の店と対応の付いた行どうしと、台帳の別の店と対応の付いた行どうしはまとめない。
    相手が複数あれば一番強い相手を採り、相手もまとめられているときはその先までたどる。
-   対象は台帳のある区市町村の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）の無い行。 #}
+   対象は範囲の都道府県の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）の無い行。 #}
 
 with match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
@@ -128,9 +128,17 @@ near as (
         join node_phone as np using (phone_key)
         where cp.overture_id in (select overture_id from candidate) and cp.overture_id <> np.overture_id
         union all
+        -- 同じ名称の行は、約 200m 四方の格子 3×3 の中だけを結合する。チェーンの名称は全国で数万行あり、名称だけで結合すると
+        -- 組が数十億になる
         select c.overture_id, n.overture_id, false
-        from candidate as c
-        join node as n using (name_norm)
+        from (
+            select overture_id, name_norm, floor(latitude / 0.002)::int + dy as cell_y, floor(longitude / 0.0025)::int + dx as cell_x
+            from candidate, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+        ) as c
+        join (
+            select overture_id, name_norm, floor(latitude / 0.002)::int as cell_y, floor(longitude / 0.0025)::int as cell_x
+            from node
+        ) as n using (name_norm, cell_y, cell_x)
         where c.overture_id <> n.overture_id
     ) as x
     join candidate as c on c.overture_id = x.c_id
