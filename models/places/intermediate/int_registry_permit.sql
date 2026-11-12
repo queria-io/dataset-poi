@@ -58,7 +58,7 @@
         when registry_kind = 'facility_list' then true
         when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
         when business_type is null then permit_type = '許可'
-        when bt like '%自動車%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
+        when bt like '%自動車%' or bt like '%露店%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
         else bt like '飲食店営業%' or bt like '喫茶店営業%'
             or bt like 'コンビニエンスストア%' or bt like '百貨店、総合スーパー%'
             or bt like '食肉販売業%' or bt like '魚介類販売業%' or bt like '乳類販売業%'

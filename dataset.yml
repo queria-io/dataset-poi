@@ -16,9 +16,10 @@ description: |-
   業種を AI で付けた行（industry_code_source が ai）は、業種に誤りを含みます。誤りに気づいたら、queria.io のこのデータセットの
   ページから通報してください。
 
-  範囲は東京都で、台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
+  範囲は東京都と大阪府の、台帳のある区市町村。東京都は台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
   都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。台帳は 23 区が食品の営業許可、
   多摩・島しょが食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
+  大阪府は大阪市・堺市・東大阪市・豊中市で、台帳は食品の営業許可。
 
   出典:
   - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
@@ -28,7 +29,7 @@ description: |-
   - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
   - 厚生労働省 医療情報ネット オープンデータ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html、公共データ利用規約 第1.0版）
   - 国土数値情報（学校データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
-  - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧）
+  - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧。東京都の行だけ）
   - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
   - AllThePlaces（https://www.alltheplaces.xyz/）
   Queria が上の材料を突き合わせて作成した。
@@ -41,7 +42,7 @@ description: |-
   As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
   You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は東京都のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は東京都・大阪府のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
 keywords:
   - POI
   - 店舗

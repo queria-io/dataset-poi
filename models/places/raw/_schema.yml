@@ -2,11 +2,11 @@ version: 2
 
 models:
 - name: raw_registry
-  description: 東京都の食品営業許可・届出。1 行が許可・届出 1 件。正規化した名称・住所・電話番号の列を足してある。
+  description: 範囲の都道府県の食品営業許可・届出。1 行が許可・届出 1 件。正規化した名称・住所・電話番号の列を足してある。
 - name: raw_overture
-  description: Overture Maps places の東京都の行に、産業分類と正規化した名称・住所・電話番号の列を足したもの。
+  description: Overture Maps places の範囲の都道府県の行に、産業分類と正規化した名称・住所・電話番号の列を足したもの。
   columns:
   - name: id
     data_tests: [not_null, unique]
 - name: raw_alltheplaces
-  description: AllThePlaces の東京都の本土の行に、正規化した名称の列を足したもの。
+  description: AllThePlaces の範囲の都道府県の本土の行に、正規化した名称の列を足したもの。

@@ -1,6 +1,6 @@
 schema: places
 name: raw_overture_history
-description: Overture Maps の過去のリリースの東京都の点。
+description: Overture Maps の過去のリリースの範囲の都道府県の点。
 annotations:
   queria:
     published: false
