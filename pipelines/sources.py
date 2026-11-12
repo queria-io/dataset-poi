@@ -507,13 +507,8 @@ def download_sources() -> None:
         area = OUTPUT_DIR / "_area.parquet"
         conn.execute(f"copy ({AREA.format(codes=codes)}) to '{area}' (format parquet, compression zstd)")
         bboxes = area_bboxes(area)
-        stations = station_names(conn, bboxes)
-        logger.info(
-            "prefectures: %s, municipalities: %d, station names: %d",
-            PREFECTURES,
-            len(cities),
-            len(stations),
-        )
+        stations = {pref: station_names(conn, {pref: box}) for pref, box in bboxes.items()}
+        logger.info("prefectures: %s, municipalities: %d", PREFECTURES, len(cities))
 
         facility_list = FACILITY_LIST.format(codes=codes)
         if TOKYO in PREFECTURES:
@@ -600,14 +595,16 @@ def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
     """
 
 
-def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], stations: list[str]) -> None:
-    """取り込んだ行に正規化した列を足す。正規化は値ごとに 1 度だけ Python で計算し、表に結合する"""
-    ward_names = [m.group(1) for _, name, _ in cities if (m := re.match(r"^.+?市(.+区)$", name))]
-    normalize.configure(
-        [name for _, name, _ in cities] + ward_names,
-        stations,
-        list(prefectures.values()),
-    )
+def configure_prefecture(cities: list[Municipality], prefecture: str, stations: list[str]) -> None:
+    """名称・住所の正規化を 1 つの都道府県の区市町村名と駅名で設定する。ほかの都道府県の駅名（大阪の「本町」）を
+    東京の店名から外さないよう、都道府県ごとに設定し直して計算する"""
+    names = [name for _, name, _ in cities]
+    wards = [m.group(1) for name in names if (m := re.match(r"^.+?市(.+区)$", name))]
+    normalize.configure(names + wards, stations, [prefecture])
+
+
+def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], stations: dict[str, list[str]]) -> None:
+    """取り込んだ行に正規化した列を足す。正規化は都道府県ごと・値ごとに 1 度だけ Python で計算し、表に結合する"""
     con = duckdb.connect()
     con.execute("set enable_progress_bar = false")
     con.execute("create table municipality (city_code varchar, city_name varchar, pref_code varchar)")
@@ -628,7 +625,16 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
     con.execute(f"create view alltheplaces as {alltheplaces_query(con)}")
     history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
-        con.execute(f"create view overture_history as select * from read_parquet({[str(p) for p in history]})")
+        # 過去のリリースの点に、区域から都道府県を付ける
+        con.execute("install spatial; load spatial")
+        con.execute(
+            f"""
+            create table overture_history as
+            select h.*, a.pref_code
+            from read_parquet({[str(p) for p in history]}) as h
+            join '{OUTPUT_DIR}/_area.parquet' as a on st_contains(a.geometry, st_point(h.longitude, h.latitude))
+            """
+        )
     else:
         con.execute("create view overture_history as select * from overture limit 0")
 
@@ -656,19 +662,15 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
     def distinct(query: str) -> list:
         return [r[0] for r in con.execute(query).fetchall() if r[0]]
 
-    names = distinct(
+    names = con.execute(
         """
-        select name from registry_raw
-        union select coalesce(name_ja, name) from overture union select name from overture
-        union select coalesce(brand, name) from alltheplaces
-        union select coalesce(brand, name) || coalesce(branch, '') from alltheplaces
-        union select name from overture_history
+        select pref_code, name from registry_raw
+        union select pref_code, coalesce(name_ja, name) from overture union select pref_code, name from overture
+        union select pref_code, coalesce(brand, name) from alltheplaces
+        union select pref_code, coalesce(brand, name) || coalesce(branch, '') from alltheplaces
+        union select pref_code, name from overture_history
         """
-    )
-    write_lookup(con, "name_lookup", [{"name": n, **normalize.name_features(n)} for n in names])
-    logger.info("names: %d", len(names))
-
-    city_of_address = city_finder(cities, prefectures)
+    ).fetchall()
     addresses = con.execute(
         """
         select distinct pref_code, address from registry_raw where address is not null
@@ -676,20 +678,25 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
         union select pref_code, address_locality from overture where address_locality is not null
         """
     ).fetchall()
-    write_lookup(
-        con,
-        "address_lookup",
-        [
+    city_of_address = city_finder(cities, prefectures)
+    name_rows, address_rows = [], []
+    for pref, prefecture in prefectures.items():
+        configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
+        name_rows += [{"pref_code": pref, "name": n, **normalize.name_features(n)} for p, n in names if p == pref and n]
+        address_rows += [
             {
                 "pref_code": pref,
                 "address": a,
                 "address_city_code": city_of_address(a, pref),
                 **normalize.address_features(a),
             }
-            for pref, a in addresses
-        ],
-    )
-    logger.info("addresses: %d", len(addresses))
+            for p, a in addresses
+            if p == pref
+        ]
+    write_lookup(con, "name_lookup", name_rows)
+    logger.info("names: %d", len(name_rows))
+    write_lookup(con, "address_lookup", address_rows)
+    logger.info("addresses: %d", len(address_rows))
 
     phones = distinct("select phone from registry_raw union select phone from alltheplaces")
     write_lookup(
@@ -733,7 +740,7 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
             case when registry.city_code like '131%' then p.phone_key_ward else p.phone_key end as phone_key
         from registry
         left join municipality on municipality.city_code = registry.city_code
-        left join name_lookup as n on n.name = registry.name
+        left join name_lookup as n on n.pref_code = registry.pref_code and n.name = registry.name
         left join address_lookup as a on a.pref_code = registry.pref_code and a.address = registry.address
         left join phone_lookup as p on p.phone = registry.phone
         """,
@@ -759,13 +766,13 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
             a.address_numbers,
             p.phone_keys
         from overture as o
-        left join name_lookup as n on n.name = coalesce(o.name_ja, o.name)
-        left join name_lookup as n2 on n2.name = o.name
-        left join address_lookup as a using (pref_code, address)
+        left join name_lookup as n on n.pref_code = o.pref_code and n.name = coalesce(o.name_ja, o.name)
+        left join name_lookup as n2 on n2.pref_code = o.pref_code and n2.name = o.name
+        left join address_lookup as a on a.pref_code = o.pref_code and a.address = o.address
         left join address_lookup as l on l.pref_code = o.pref_code and l.address = o.address_locality
         left join ward as wa on wa.city_code = coalesce(a.address_city_code, l.address_city_code)
         left join ward as wc on wc.city_code = o.city_code
-        left join phones_lookup as p using (phones)
+        left join phones_lookup as p on p.phones = o.phones
         """,
         OUTPUT_DIR / "overture.parquet",
     )
@@ -780,9 +787,10 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
             {name_columns("n2", "branch_")},
             p.phone_key
         from alltheplaces as a
-        left join name_lookup as n on n.name = coalesce(a.brand, a.name)
-        left join name_lookup as n2 on n2.name = coalesce(a.brand, a.name) || coalesce(a.branch, '')
-        left join phone_lookup as p using (phone)
+        left join name_lookup as n on n.pref_code = a.pref_code and n.name = coalesce(a.brand, a.name)
+        left join name_lookup as n2
+            on n2.pref_code = a.pref_code and n2.name = coalesce(a.brand, a.name) || coalesce(a.branch, '')
+        left join phone_lookup as p on p.phone = a.phone
         """,
         OUTPUT_DIR / "alltheplaces.parquet",
     )
@@ -793,7 +801,7 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
         f"""
         select h.id, h.name, h.basic_category, h.latitude, h.longitude, h.release, {name_columns("n")}
         from overture_history as h
-        left join name_lookup as n using (name)
+        left join name_lookup as n on n.pref_code = h.pref_code and n.name = h.name
         """,
         OUTPUT_DIR / "overture_history.parquet",
     )

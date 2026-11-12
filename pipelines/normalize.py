@@ -32,6 +32,9 @@ def configure(city_names: list[str], station_names: list[str], prefecture_names:
     global _place_re, _city_prefix_re
     _city_names[:] = sorted(set(city_names), key=len, reverse=True)
     _prefecture_names[:] = sorted(set(prefecture_names), key=len, reverse=True)
+    # 設定を変えたら、前の設定で計算した値を捨てる
+    name_norm.cache_clear()
+    _address_key.cache_clear()
     _station_names[:] = sorted(
         {unicodedata.normalize("NFKC", s).lower() for s in station_names if len(s) >= 2},
         key=len,
