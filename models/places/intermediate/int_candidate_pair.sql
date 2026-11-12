@@ -96,8 +96,10 @@ shared_phone as (
     having count(distinct id) >= 3
 ),
 
+-- 組の重複は、比べて残った組だけで除く。全国では near だけで数億組になり、比べる前に distinct を取ると
+-- 一時ファイルが数十 GB になる
 pair as (
-    select distinct establishment_id, overture_id
+    select establishment_id, overture_id
     from (
         select * from near
         union all select * from coarse
@@ -164,3 +166,4 @@ compared as (
 select *
 from compared
 where phone_equal or name_same or romaji_same
+qualify row_number() over (partition by establishment_id, overture_id) = 1

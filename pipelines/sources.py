@@ -42,6 +42,7 @@ import logging
 import os
 import re
 import unicodedata
+from collections.abc import Iterable
 from pathlib import Path
 
 import duckdb
@@ -472,13 +473,17 @@ def city_finder(municipalities: list[Municipality], prefectures: dict[str, str])
     return city_of_address
 
 
-def write_lookup(con: duckdb.DuckDBPyConnection, table: str, rows: list[dict]) -> None:
-    """Python で作った対応表を DuckDB の表にする。JSON Lines を経由すると型を書かずに済む"""
+def write_lookup(con: duckdb.DuckDBPyConnection, table: str, rows: Iterable[dict]) -> int:
+    """Python で作った対応表を DuckDB の表にする。JSON Lines を経由すると型を書かずに済む。
+    全国では行が数百万になるので、rows は 1 行ずつ書き出し、Python のリストに溜めない"""
     path = OUTPUT_DIR / f"_{table}.jsonl"
+    count = 0
     with path.open("w") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            count += 1
     con.execute(f"create or replace table {table} as select * from read_json('{path}', format = 'newline_delimited')")
+    return count
 
 
 def write(con: duckdb.DuckDBPyConnection, query: str, output: Path) -> int:
@@ -678,24 +683,28 @@ def normalize_sources(
         """
     ).fetchall()
     city_of_address = city_finder(cities, prefectures)
-    name_rows, address_rows = [], []
-    for pref, prefecture in prefectures.items():
-        configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
-        name_rows += [{"pref_code": pref, "name": n, **normalize.name_features(n)} for p, n in names if p == pref and n]
-        address_rows += [
-            {
-                "pref_code": pref,
-                "address": a,
-                "address_city_code": city_of_address(a, pref),
-                **normalize.address_features(a),
-            }
-            for p, a in addresses
-            if p == pref
-        ]
-    write_lookup(con, "name_lookup", name_rows)
-    logger.info("names: %d", len(name_rows))
-    write_lookup(con, "address_lookup", address_rows)
-    logger.info("addresses: %d", len(address_rows))
+
+    def name_rows():
+        for pref, prefecture in prefectures.items():
+            configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
+            yield from ({"pref_code": pref, "name": n, **normalize.name_features(n)} for p, n in names if p == pref and n)
+
+    def address_rows():
+        for pref, prefecture in prefectures.items():
+            configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
+            yield from (
+                {
+                    "pref_code": pref,
+                    "address": a,
+                    "address_city_code": city_of_address(a, pref),
+                    **normalize.address_features(a),
+                }
+                for p, a in addresses
+                if p == pref
+            )
+
+    logger.info("names: %d", write_lookup(con, "name_lookup", name_rows()))
+    logger.info("addresses: %d", write_lookup(con, "address_lookup", address_rows()))
 
     phones = distinct("select phone from registry_raw union select phone from alltheplaces")
     write_lookup(
