@@ -62,7 +62,7 @@ node as (
     -- 閉店の手がかりのある行（int_overture_disposition の closed_signal）は place に載らないので、まとめ先にしない
     where r.poi_id is not null
        or (s.pre_exclude_reason is null
-           and not (o.operating_status = 'permanently_closed' or (coalesce(w.website_gone, false) and a.alltheplaces_id is null)))
+           and not (coalesce(o.operating_status = 'permanently_closed', false) or (coalesce(w.website_gone, false) and a.alltheplaces_id is null)))
 ),
 
 candidate as (
