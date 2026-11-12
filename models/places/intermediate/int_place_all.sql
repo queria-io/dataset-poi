@@ -36,7 +36,7 @@
    food_kind は飲食の細分類（カフェ・ラーメンなど）。category_group が飲食で AI の判定がある行に付ける
    （台帳の業種で分類を決めた行にも付く）。
    duplicate_count は、この行にまとめた Overture の重複の行の数（place_excluded の duplicate）。
-   範囲は台帳のある区市町村だけで、Overture の行もその区市町村に入るものだけを持つ。 #}
+   範囲は範囲の都道府県のすべての区市町村。台帳の無い区市町村は、公的な施設一覧・公式の店舗一覧・地図データの行になる。 #}
 
 with reg as (
     select * from {{ ref('int_registry_establishment') }}
@@ -124,6 +124,14 @@ registry_gone as (
       and s.poi_id not in (select md5('registry:' || establishment_id) from reg where is_valid)
 ),
 
+-- 区市町村ごとに、突き合わせに使った店の台帳の種類。台帳の無い区市町村では、飲食店などは地図データと公式の店舗一覧だけになる
+city_registry as (
+    select city_code, string_agg(distinct registry_kind, ', ' order by registry_kind) as city_registry_kinds
+    from {{ ref('raw_registry') }}
+    where registry_kind <> 'facility_list' and city_code is not null
+    group by city_code
+),
+
 place as (
     select
         md5('registry:' || x.establishment_id) as poi_id,
@@ -203,6 +211,7 @@ select
     end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
+    cr.city_registry_kinds,
     -- 公式の店舗一覧と対応した Overture の行は、一覧のブランドと支店名を名称にする（Overture の名称は「ワークマン」など
     -- ブランドだけのことがある）
     coalesce(
@@ -324,7 +333,8 @@ left join registry_gone as g on g.overture_id = p.overture_id
 left join duplicate as dc on dc.poi_id = p.poi_id
 left join {{ ref('int_ai_category') }} as ai on ai.poi_id = p.poi_id
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
+left join city_registry as cr on cr.city_code = coalesce(p.city_code, o.city_code)
 order by st_hilbert(
     coalesce(o.longitude, p.registry_longitude, p.list_longitude, 0), coalesce(o.latitude, p.registry_latitude, p.list_latitude, 0),
-    {'min_x': 138.9, 'min_y': 24.0, 'max_x': 154.0, 'max_y': 36.0}::box_2d
+    {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.0, 'max_y': 46.0}::box_2d
 )

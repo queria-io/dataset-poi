@@ -1,5 +1,5 @@
 {# place に載せなかった行。1 行が Overture の行 1 つか、公的な施設一覧の施設 1 つで、載せなかった理由（exclude_reason）を持つ。
-   範囲は place と同じ台帳のある区市町村で、台帳の店と対応の付かなかった Overture の行のうち除外の理由のあるものと、
+   範囲は place と同じ全国の区市町村で、台帳の店と対応の付かなかった Overture の行のうち除外の理由のあるものと、
    店舗データの範囲の外の一覧の施設。
    理由の決め方は int_overture_store と int_overture_disposition にある。
    - unattended: 人のいない設備（ATM・駐車場・コインロッカーなど）
@@ -74,4 +74,4 @@ select * from (
     union all by name
     select *, st_point(longitude, latitude) as geometry from out_of_scope
 )
-order by st_hilbert(coalesce(longitude, 0), coalesce(latitude, 0), {'min_x': 138.9, 'min_y': 24.0, 'max_x': 154.0, 'max_y': 36.0}::box_2d)
+order by st_hilbert(coalesce(longitude, 0), coalesce(latitude, 0), {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.0, 'max_y': 46.0}::box_2d)

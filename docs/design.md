@@ -8,11 +8,13 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 
 ## 範囲（v0）
 
-- 地域: 東京都と大阪府（pipelines/sources.py の PREFECTURES、環境変数 POI_PREFECTURES）。台帳のある区市町村から
+- 地域: 全国（pipelines/sources.py の PREFECTURES、環境変数 POI_PREFECTURES。既定の all は 47 都道府県）。
+  公的な施設一覧（介護・医療と薬局・学校）・公式の店舗一覧（AllThePlaces）・地図データ（Overture）は全国にあるので、すべての区市町村を範囲にする。
+  店の台帳は次の区市町村だけにあり、台帳のある区市町村は place の city_registry_kinds で分かる
   - 多摩（八王子市・町田市を除く）: metro_tokyo.hokenjo.food_establishment（都の台帳、電話番号あり）
   - 23 区のうち japan_facilities.food.permit に区の台帳があるところ（中央区・新宿区・港区・台東区・世田谷区・品川区・江東区・渋谷区）
-  - 東京都以外: japan_facilities.food.permit のうち、区市町村か都道府県が自分の区域について公開した台帳。大阪府は大阪市・堺市・
-    東大阪市・豊中市。住所も座標も無い台帳（吹田市・枚方市）は Overture と突き合わせられないので読まない
+  - 東京都以外: japan_facilities.food.permit のうち、区市町村か都道府県が自分の区域について公開した台帳。福島・熊本・鹿児島・岐阜・沖縄・
+    三重はほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など、範囲は道府県ごとにまちまち。住所も座標も無い台帳（吹田市・枚方市）は Overture と突き合わせられないので読まない
   - 政令指定都市の台帳は住所に市名の無い「北区…」の形で載るので、取得元の市名を頭に足して区を読む。Overture の住所の区が位置の
     区と食い違っても、同じ市の区どうしなら区境の近くの書き方の揺れとして out_of_city にしない
 - 業種: 全業種。公開するのは根拠のある行だけ（「公開する行」を参照）

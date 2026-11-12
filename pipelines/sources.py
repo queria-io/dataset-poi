@@ -1,7 +1,7 @@
 """突き合わせの材料を Queria から読み、正規化した列を足して parquet に落とす。
 
 材料はどれも Queria で公開しているデータセットで、queria.connect() で読む。範囲は PREFECTURES の都道府県
-（環境変数 POI_PREFECTURES でカンマ区切りの都道府県コードを渡す）。
+（環境変数 POI_PREFECTURES でカンマ区切りの都道府県コードを渡す。既定の all は全国）。
 
 - 台帳（東京都以外）: japan_facilities.food.permit のうち、自治体（区市町村か都道府県）が自分の区域について公開した行。
   取得元の名前が区市町村名か都道府県名で始まる行だけを読む（ほかの自治体の一覧に混ざった行を除く）。住所の無い行と
@@ -23,15 +23,15 @@
   - medical: 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局（mhlw.iryo_joho_net.facility）。電話番号の列は無い
   - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地や
     公園・駐車場も載っている。店舗データの範囲の外のものは int_registry_permit が見分け、place_excluded に残す
-- Overture（overture.parquet）: overturemaps.places.place の prefecture_code = 13 の行に、
+- Overture（overture.parquet）: overturemaps.places.place の範囲の都道府県の行に、
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
-- AllThePlaces（alltheplaces.parquet）: alltheplaces.places.place のうち、位置が東京都の区市町村
-  （overturemaps.divisions.division_area）に入る行。島しょは範囲の外。
+- AllThePlaces（alltheplaces.parquet）: alltheplaces.places.place のうち、位置が範囲の都道府県の区市町村
+  （overturemaps.divisions.division_area）に入る行。東京都の島しょは範囲の外。
   data/alltheplaces_extra/ に AllThePlaces のスパイダーの出力（scrapy crawl -O の GeoJSON）を置くと、同じ形にして足す。
   上流に入る前のスパイダーを手元で回した結果を、上流と同じ扱い（official_store_list の根拠）で読むため
 
-- Overture の過去のリリース（overture_history.parquet）: 配布元に残っている前のリリースの東京都の点。
+- Overture の過去のリリース（overture_history.parquet）: 配布元に残っている前のリリースの範囲の都道府県の点。
   閉店の手がかりに使う。取り方は pipelines/overture_history.py にある
 
 正規化の中身は pipelines/normalize.py にある。
@@ -56,8 +56,13 @@ logger = logging.getLogger("pipelines")
 OUTPUT_DIR = Path("data/sources")
 ALLTHEPLACES_EXTRA_DIR = Path("data/alltheplaces_extra")
 
-# 範囲の都道府県コード。東京都は都の台帳と区の台帳を読み、ほかは japan_facilities.food.permit の区市町村の台帳を読む
-PREFECTURES = [c.strip() for c in os.environ.get("POI_PREFECTURES", "13,27").split(",") if c.strip()]
+# 範囲の都道府県コード。既定は全国（all）。東京都は都の台帳と区の台帳を読み、ほかは japan_facilities.food.permit の
+# 区市町村の台帳を読む。台帳の無い区市町村も範囲に入れ、公的な施設一覧・公式の店舗一覧・地図データで載せる
+ALL_PREFECTURES = [f"{i:02d}" for i in range(1, 48)]
+_prefectures = os.environ.get("POI_PREFECTURES", "all").strip()
+PREFECTURES = (
+    ALL_PREFECTURES if _prefectures == "all" else [c.strip().zfill(2) for c in _prefectures.split(",") if c.strip()]
+)
 TOKYO = "13"
 
 # 駅名を読む範囲は、範囲の都道府県の区域の外接矩形を、境をまたぐ駅名が店名に入る隣県の縁まで広げたもの。

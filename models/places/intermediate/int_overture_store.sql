@@ -1,4 +1,4 @@
-{# 台帳のある区市町村の Overture の行に、店として載せない理由のうち、行だけで決まるもの（pre_exclude_reason）を付ける。
+{# 範囲の都道府県の Overture の行に、店として載せない理由のうち、行だけで決まるもの（pre_exclude_reason）を付ける。
    1 行が Overture の行 1 つ。台帳の店と対応の付いた行もここに入る（その行は理由があっても台帳の店として載る）。
    理由は上から順に当てはめる。
    - unattended: 人のいない設備。産業分類の表で is_unattended のもの、ATM・駐車場、名前に ATM を含む点
@@ -13,11 +13,7 @@
    - low_confidence: Overture のデータセットが確からしさが低いとした行（exclude_reason = low_confidence）
    重複をまとめた行（int_overture_duplicate）と閉店の手がかりのある行は、place と place_excluded で決める。 #}
 
-with scope as (
-    select distinct city_code from {{ ref('int_registry_establishment') }}
-),
-
-defunct as (
+with defunct as (
     select * from read_csv('reference/places/defunct_brands.csv', header = true, all_varchar = true)
 )
 
@@ -50,4 +46,4 @@ select
         when o.exclude_reason = 'low_confidence' then 'low_confidence'
     end as pre_exclude_reason
 from {{ ref('raw_overture') }} as o
-where o.city_code in (select city_code from scope)
+where o.city_code is not null

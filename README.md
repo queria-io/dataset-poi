@@ -2,7 +2,7 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
-範囲は東京都と大阪府（`POI_PREFECTURES` で都道府県コードを切り替える）。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
+範囲は全国（`POI_PREFECTURES` で都道府県コードを絞れる）。台帳の無い区市町村も範囲に入り、公的な施設一覧・公式の店舗一覧・地図データの行を載せる。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
 `places.place_unverified` が区画が別の店に替わった台帳の店、`places.place_excluded` が載せなかった Overture の行と理由、
 `places.match_candidate` が AI に判定させる組の候補。
 
@@ -20,13 +20,15 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
   ほかの根拠の行より閉店した店が混じりやすくなります。`is_open` は NULL です。営業の確かな店だけを使うときは、この行を除いてください
 - `industry_code_source` が `ai` の行は、業種（`industry_code`・`category_group`）を AI が店名・地図データの分類・
   Web サイトの URL から付けました。飲食の細分類（`food_kind`）は、どの行も AI が付けたものです。どちらも誤りを含みます
+- 店の台帳（食品の営業許可など）を読んだ区市町村は一部です。`city_registry_kinds` が NULL の区市町村では、飲食店などは公式の店舗一覧と地図データだけで載せていて、
+  個人店の多くは `map_data` の行になります
 - 台帳は、廃業・廃止の届けが出た店を除いて配布されます。届けを出さずに閉めた店は残ります
 - 誤りに気づいたら、queria.io のこのデータセットのページから通報してください
 
 ## 構成
 
 - `pipelines/sources.py`: 材料を `queria.connect()` で読み、`data/sources/*.parquet` に落とす
-  - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定は `13,27`）
+  - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定の `all` は全国）
   - 台帳: 東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
     ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）
   - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、東京都だけ `metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、範囲の都道府県の行を同じく足す
@@ -39,7 +41,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
   - `int_candidate_pair`: 同じ店かもしれない組を作り、電話番号・住所・名称・ローマ字を比べる
   - `int_registry_match`: 同じ店とみなす組を決め、1 つの Overture の行を取り合う店を振り分ける
   - `int_alltheplaces_match`: Overture の行と AllThePlaces の店の対応
-  - `int_overture_store`: 台帳のある区市町村の Overture の行と、行だけで決まる除外の理由
+  - `int_overture_store`: 範囲の都道府県の Overture の行と、行だけで決まる除外の理由
   - `int_overture_duplicate`: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複
   - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
   - `int_alltheplaces_registry` / `int_alltheplaces_only`: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てるか、公式の店舗一覧だけを根拠にした新しい行にする
