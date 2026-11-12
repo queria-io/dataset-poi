@@ -10,6 +10,9 @@
    取り直しと開業を区別できないので、var food_permit_reissue_from（2021-06-01）以降の新規の許可日は使わない。
    更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。 #}
 
+{#- 区別した値を並べてつなぐのは string_agg(distinct … order by …) ではなく list で書く。全国の 100 万店を
+    複数のスレッドでまとめると、string_agg の distinct と order by の状態がメモリに収まらない #}
+
 with permit as (
     select * from {{ ref('int_registry_permit') }}
 ),
@@ -32,7 +35,7 @@ establishment as (
         -- 座標が細かい行の座標を採る
         arg_min(struct_pack(lat, lon, is_coarse_location), is_coarse_location::int) filter (where lat is not null) as location,
         bool_or(is_valid) as is_valid,
-        string_agg(distinct registry_kind, ', ' order by registry_kind) as registry_kinds,
+        nullif(array_to_string(list_sort(list_distinct(list(registry_kind))), ', '), '') as registry_kinds,
         case
             when bool_or(permit_industry_code in ('75', '78', '81', '83', '85')) then min(permit_industry_code) filter (
                 where permit_industry_code in ('75', '78', '81', '83', '85'))
@@ -42,7 +45,7 @@ establishment as (
                 when '76' then 1 when '77' then 2 when '58' then 3 when '60' then 4 else 5 end)
                 filter (where permit_industry_code is not null)
         end as industry_code,
-        string_agg(distinct application_type, ' / ' order by application_type) as application_types,
+        nullif(array_to_string(list_sort(list_distinct(list(application_type))), ' / '), '') as application_types,
         {%- set opening_permit %}
             registry_kind = 'sanitation'
             or (application_type = '新規' and permit_date < date '{{ var("food_permit_reissue_from") }}')
@@ -57,14 +60,14 @@ establishment as (
         mode(building) as building,
         count(*) as permit_count,
         count(*) filter (where is_valid) as valid_permit_count,
-        string_agg(distinct business_type, ' / ' order by business_type) as business_types,
+        nullif(array_to_string(list_sort(list_distinct(list(business_type))), ' / '), '') as business_types,
         max(permit_date) as permit_date_latest,
         min(permit_date) as permit_date_first,
         max(expire_date) as expire_date_latest,
         max(source_as_of) as source_as_of,
         any_value(registry_source) as registry_source,
-        string_agg(distinct source, ' / ' order by source) as registry_sources,
-        string_agg(distinct license_id, ', ' order by license_id) as registry_license_ids,
+        nullif(array_to_string(list_sort(list_distinct(list(source))), ' / '), '') as registry_sources,
+        nullif(array_to_string(list_sort(list_distinct(list(license_id))), ', '), '') as registry_license_ids,
         arg_min(name_norm, source_rank * 1000 + length(name_norm)) as name_norm,
         arg_min(name_core, source_rank * 1000 + length(name_norm)) as name_core,
         arg_min(has_brand, source_rank * 1000 + length(name_norm)) as has_brand,
