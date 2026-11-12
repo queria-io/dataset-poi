@@ -2,7 +2,7 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [docs/design.md](docs/design.md)。
 
-範囲は東京都。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
+範囲は東京都と大阪府（`POI_PREFECTURES` で都道府県コードを切り替える）。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
 `places.place_unverified` が区画が別の店に替わった台帳の店、`places.place_excluded` が載せなかった Overture の行と理由、
 `places.match_candidate` が AI に判定させる組の候補。
 
@@ -26,12 +26,14 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 ## 構成
 
 - `pipelines/sources.py`: 材料を `queria.connect()` で読み、`data/sources/*.parquet` に落とす
-  - 台帳: `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）
-  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、`metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、東京都の行を同じく足す
+  - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定は `13,27`）
+  - 台帳: 東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
+    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）
+  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、東京都だけ `metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、範囲の都道府県の行を同じく足す
     台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
-  - Overture: `overturemaps.places.place`（prefecture_code = 13）と `overturemaps.places.category`
-  - AllThePlaces: `alltheplaces.places.place`（東京都の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す
-- `pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。値ごとに 1 度だけ計算して表に結合する
+  - Overture: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
+  - AllThePlaces: `alltheplaces.places.place`（範囲の都道府県の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す
+- `pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算して表に結合する
 - `models/places/intermediate/`: 突き合わせ
   - `int_registry_establishment`: 台帳の許可を店ごとにまとめる
   - `int_candidate_pair`: 同じ店かもしれない組を作り、電話番号・住所・名称・ローマ字を比べる
@@ -51,8 +53,8 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
-- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、東京都の点を取る
-- `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる。`--cities` で全業種の表
+- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、範囲の都道府県の点を取る。ファイル名に範囲の都道府県コードを入れるので、範囲を変えると取り直す
+- `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる（分母の表は東京都の区市町村だけ）。`--cities` で全業種の表
   （状態 × 分類、中分類ごとのセンサス比、除外の理由、開業日）も出す
 
 ## ビルド

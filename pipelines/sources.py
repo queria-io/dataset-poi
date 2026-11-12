@@ -1,6 +1,11 @@
 """突き合わせの材料を Queria から読み、正規化した列を足して parquet に落とす。
 
-材料はどれも Queria で公開しているデータセットで、queria.connect() で読む。範囲は東京都。
+材料はどれも Queria で公開しているデータセットで、queria.connect() で読む。範囲は PREFECTURES の都道府県
+（環境変数 POI_PREFECTURES でカンマ区切りの都道府県コードを渡す）。
+
+- 台帳（東京都以外）: japan_facilities.food.permit のうち、自治体（区市町村か都道府県）が自分の区域について公開した行。
+  取得元の名前が区市町村名か都道府県名で始まる行だけを読む（ほかの自治体の一覧に混ざった行を除く）。住所の無い行と
+  「市内一円」の行（露店・自動車）は位置が決まらないので読まない。住所は都道府県名と区市町村名から書き直す
 
 - 台帳（registry.parquet）: 1 行が許可・届出 1 件。registry_kind が food（食品）か sanitation（環境衛生）
   - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて
@@ -34,6 +39,7 @@
 
 import json
 import logging
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -43,16 +49,22 @@ import queria
 from queria.auth import resolve_token
 
 from pipelines import normalize
-from pipelines.overture_history import OUTPUT_DIR as HISTORY_DIR
-from pipelines.overture_history import download_overture_history
+from pipelines.overture_history import bbox_condition, download_overture_history
 
 logger = logging.getLogger("pipelines")
 
 OUTPUT_DIR = Path("data/sources")
 ALLTHEPLACES_EXTRA_DIR = Path("data/alltheplaces_extra")
 
-# 駅名を読む範囲。東京都の本土と、都境をまたぐ駅名が店名に入る隣県の縁まで
-STATION_BBOX = {"xmin": 138.9, "xmax": 140.0, "ymin": 35.45, "ymax": 35.95}
+# 範囲の都道府県コード。東京都は都の台帳と区の台帳を読み、ほかは japan_facilities.food.permit の区市町村の台帳を読む
+PREFECTURES = [c.strip() for c in os.environ.get("POI_PREFECTURES", "13,27").split(",") if c.strip()]
+TOKYO = "13"
+
+# 駅名を読む範囲は、範囲の都道府県の区域の外接矩形を、境をまたぐ駅名が店名に入る隣県の縁まで広げたもの。
+# 東京都は島しょまで含めると外接矩形が広がりすぎるので、本土と隣県の縁の矩形を使う
+STATION_MARGIN = 0.1
+# 東京都の本土と隣県の縁。駅名と AllThePlaces はこの矩形で読む（AllThePlaces は本土の行だけを使う）
+MAINLAND_BBOX = {TOKYO: (138.9, 35.45, 140.0, 35.95)}
 
 REGISTRY_WARDS = """
 select
@@ -80,6 +92,39 @@ from japan_facilities.food.permit
 where prefecture = '東京都'
   and city like '%区'
   and city <> '中野区'
+"""
+
+REGISTRY_CITIES = """
+select
+    'japan_facilities' as registry_source,
+    'food' as registry_kind,
+    source,
+    prefecture,
+    city as city_name,
+    name,
+    case
+        when replace(address, '　', '') like prefecture || '%' then address
+        when replace(address, '　', '') like city || '%' then prefecture || address
+        else prefecture || city || address
+    end as address,
+    phone,
+    business_type,
+    case when license_no like '%届%' then '届出' else '許可' end as permit_type,
+    cast(null as varchar) as application_type,
+    license_no,
+    license_date as permit_date,
+    expire_date,
+    cast(null as date) as source_as_of,
+    lat,
+    lon,
+    coalesce(geocoding_level <= 3, false) as is_coarse_location,
+    license_id
+from japan_facilities.food.permit
+where prefecture in ({prefectures})
+  -- 取得元の名前の頭が区市町村名か都道府県名の行。含むだけで見ると「東大阪市…」の一覧の大阪市の行も通る
+  and (starts_with(source, city) or starts_with(source, prefecture))
+  and nullif(trim(address), '') is not null
+  and address not like '%一円%'
 """
 
 REGISTRY_TAMA = """
@@ -131,10 +176,12 @@ select
 from metro_tokyo.hokenjo.sanitation_facility
 """
 
+# 全国の公的な施設一覧。{codes} は範囲の都道府県コード、{prefix_like} は学校の行政区域コードの頭の条件
 FACILITY_LIST = """
 with kaigo as (
     select
         establishment_number,
+        any_value(prefecture_code) as pref_code,
         any_value(name) as name,
         any_value(address) as address,
         any_value(phone) as phone,
@@ -143,10 +190,33 @@ with kaigo as (
         any_value(latitude) as lat,
         any_value(longitude) as lon
     from mhlw.kaigo.establishment
-    where prefecture_code = '13'
+    where prefecture_code in ({codes})
     group by establishment_number
-),
-ods_preschool as (
+)
+-- 列の並びは最初の select に合わせる
+select
+    'facility_list' as registry_source, 'facility_list' as registry_kind, 'care' as list_group, pref_code,
+    '厚生労働省 介護サービス情報公表システム' as source, city_code, name, address, phone,
+    '介護サービス事業所(' || services || ')' as business_type, establishment_number as license_no,
+    lat, lon, false as is_coarse_location, 'JP-PDL-1.0' as license_id
+from kaigo
+union all
+select
+    'facility_list', 'facility_list', 'school', left(admin_code, 2), '国土数値情報 学校', left(admin_code, 5), school_name,
+    address, null, '学校(' || school_class || ')', school_code, st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
+from nlftp.facility.school
+where left(admin_code, 2) in ({codes}) and coalesce(school_status, '') not in ('休校中', '廃校')
+union all
+select
+    'facility_list', 'facility_list', 'medical', prefecture_code, '厚生労働省 医療情報ネット', city_code, name, address, null,
+    '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
+from mhlw.iryo_joho_net.facility
+where prefecture_code in ({codes})
+"""
+
+# 東京都だけの公的な施設一覧（都の社会福祉施設等一覧と、区市町村の自治体標準オープンデータセット）
+FACILITY_LIST_TOKYO = """
+with ods_preschool as (
     select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
         facility_id
     from metro_tokyo.ods.preschool
@@ -162,46 +232,28 @@ ods_public as (
     select left(local_government_code, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
     from hino.ods.public_facility
 )
--- 列の並びは最初の select に合わせる
 select
-    'facility_list' as registry_source, 'facility_list' as registry_kind, 'care' as list_group,
-    '厚生労働省 介護サービス情報公表システム' as source, city_code, name, address, phone,
-    '介護サービス事業所(' || services || ')' as business_type, establishment_number as license_no,
-    lat, lon, false as is_coarse_location, 'JP-PDL-1.0' as license_id
-from kaigo
-union all
-select
-    'facility_list', 'facility_list', 'school', '国土数値情報 学校', left(admin_code, 5), school_name, address, null,
-    '学校(' || school_class || ')', school_code, st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
-from nlftp.facility.school
-where admin_code like '13%' and coalesce(school_status, '') not in ('休校中', '廃校')
-union all
-select
-    'facility_list', 'facility_list', 'childcare', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
-    '認可保育所', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+    'facility_list' as registry_source, 'facility_list' as registry_kind, 'childcare' as list_group, '13' as pref_code,
+    '東京都福祉局 社会福祉施設等一覧' as source, null as city_code, name, address, phone_number as phone,
+    '認可保育所' as business_type, null as license_no, geo_lat as lat, geo_lon as lon,
+    coalesce(geo_level = 'machiaza', false) as is_coarse_location, 'CC-BY-4.0' as license_id
 from metro_tokyo.childcare.nursery_school
 union all
 select
-    'facility_list', 'facility_list', 'childcare', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
+    'facility_list', 'facility_list', 'childcare', '13', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
     '児童館', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
 from metro_tokyo.childcare.children_center
 union all
 select
-    'facility_list', 'facility_list', 'childcare', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
+    'facility_list', 'facility_list', 'childcare', '13', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
     '子育て施設(' || coalesce(facility_type, '') || ')', facility_id, geo_lat, geo_lon,
     coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
 from ods_preschool
 union all
 select
-    'facility_list', 'facility_list', 'public', '区市町村 公共施設一覧', city_code, name, address, phone_number,
+    'facility_list', 'facility_list', 'public', '13', '区市町村 公共施設一覧', city_code, name, address, phone_number,
     '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
 from ods_public
-union all
-select
-    'facility_list', 'facility_list', 'medical', '厚生労働省 医療情報ネット', city_code, name, address, null,
-    '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
-from mhlw.iryo_joho_net.facility
-where prefecture_code = '13'
 """
 
 OVERTURE = """
@@ -225,6 +277,7 @@ select
     p.source_licenses,
     p.latitude,
     p.longitude,
+    p.prefecture_code as pref_code,
     left(p.local_government_code, 5) as city_code,
     p.release,
     p.exclude_reason,
@@ -234,31 +287,35 @@ left join overturemaps.places.category as c1
     on c1.basic_category = p.basic_category and c1.taxonomy_primary = p.taxonomy_primary
 left join overturemaps.places.category as c0
     on c0.basic_category = p.basic_category and c0.taxonomy_primary is null
-where p.prefecture_code = '13'
+where p.prefecture_code in ({codes})
 """
 
 # 宅地建物取引業者（法人の本店）。mlit.license.real_estate_broker が Queria に公開されていれば FACILITY_LIST に足す。
-# 座標が無いので、Overture の行とは名称・住所で突き合わせる。東京都の住所の行だけを読む
+# 座標が無いので、Overture の行とは名称・住所で突き合わせる。範囲の都道府県の住所の行だけを読む
 REAL_ESTATE_BROKER = """
 select
-    'facility_list', 'facility_list', 'real_estate', '国土交通省 建設業者・宅建業者等企業情報検索システム', null, name, address,
-    null, '宅地建物取引業者', license_code, null, null, false, 'JP-PDL-1.0'
-from mlit.license.real_estate_broker
-where address like '東京都%'
+    'facility_list', 'facility_list', 'real_estate', p.pref_code,
+    '国土交通省 建設業者・宅建業者等企業情報検索システム', null, b.name, b.address,
+    null, '宅地建物取引業者', b.license_code, null, null, false, 'JP-PDL-1.0'
+from mlit.license.real_estate_broker as b
+join (values {prefecture_values}) as p(pref_code, prefecture) on b.address like p.prefecture || '%'
 """
 
-TOKYO_AREA = """
-select left(local_government_code, 5) as city_code, geometry
+# 範囲の都道府県の区市町村の区域（東京都は島しょを含む）。政令指定都市は区の区域と重なるので、市の区域を除いて区の区域を使う
+AREA = """
+select prefecture_code as pref_code, left(local_government_code, 5) as city_code, geometry
 from overturemaps.divisions.division_area
-where prefecture_code = '13' and is_municipality and is_land
+where prefecture_code in ({codes}) and is_municipality and is_land
+  and left(local_government_code, 5) not in (
+      select m.lg_code_5
+      from lg_code.main.mart_lg_code as m
+      join lg_code.main.mart_lg_code as w
+          on w.pref_code = m.pref_code and w.code_type = 'ward' and starts_with(w.city, m.city)
+      where m.pref_code in ({codes}) and m.code_type = 'municipality'
+  )
 """
 
 ALLTHEPLACES = """
-with tokyo as (
-    select left(local_government_code, 5) as city_code, geometry
-    from overturemaps.divisions.division_area
-    where prefecture_code = '13' and is_municipality and is_land
-)
 select
     a.place_id,
     a.spider,
@@ -274,12 +331,21 @@ select
     a.website,
     a.lat,
     a.lon,
-    tokyo.city_code,
+    area.pref_code,
+    area.city_code,
     a.run_date
 from alltheplaces.places.place as a
-join tokyo on st_contains(tokyo.geometry, a.geometry)
-where a.lon between 138.9 and 140.0 and a.lat between 35.45 and 35.95
+join '{area}' as area on st_contains(area.geometry, a.geometry)
 """
+
+
+# 台帳の取り込み。範囲に東京都が無ければ registry_wards などは作らない
+REGISTRY_EXTRACTS = (
+    "registry_wards",
+    "registry_tama",
+    "registry_sanitation",
+    "registry_cities",
+)
 
 
 def connect() -> queria.Connection:
@@ -296,39 +362,106 @@ def table_exists(conn: queria.Connection, datasource: str, schema: str, table: s
     return True
 
 
-def tokyo_municipalities(conn: queria.Connection) -> list[tuple[str, str]]:
-    return conn.sql(
-        """
-        select lg_code_5, city
+Municipality = tuple[str, str, str]  # (区市町村コード 5 桁, 名称, 都道府県コード)
+
+
+def municipalities(
+    conn: queria.Connection,
+) -> tuple[list[Municipality], dict[str, str]]:
+    """範囲の都道府県の区市町村（政令指定都市の区を含む）と、都道府県コードから都道府県名への対応"""
+    codes = sql_list(PREFECTURES)
+    rows = conn.sql(
+        f"""
+        select lg_code_5, city, pref_code
         from lg_code.main.mart_lg_code
-        where pref_code = '13' and code_type = 'municipality'
+        where pref_code in ({codes}) and code_type in ('municipality', 'ward')
         """
     ).fetchall()
+    prefectures = conn.sql(
+        f"""
+        select pref_code, prefecture
+        from lg_code.main.mart_lg_code
+        where pref_code in ({codes}) and code_type = 'prefecture'
+        """
+    ).fetchall()
+    return rows, dict(prefectures)
 
 
-def station_names(conn: queria.Connection) -> list[str]:
+def sql_list(values: list[str]) -> str:
+    return ", ".join("'" + v.replace("'", "''") + "'" for v in values)
+
+
+def area_bboxes(area: Path) -> dict[str, tuple[float, float, float, float]]:
+    """都道府県コードごとの区域の外接矩形（xmin, ymin, xmax, ymax）"""
+    con = duckdb.connect()
+    con.execute("install spatial; load spatial")
+    rows = con.execute(
+        f"""
+        select pref_code, min(st_xmin(geometry)), min(st_ymin(geometry)), max(st_xmax(geometry)), max(st_ymax(geometry))
+        from '{area}'
+        group by pref_code
+        """
+    ).fetchall()
+    return {pref: tuple(box) for pref, *box in rows}
+
+
+def station_names(conn: queria.Connection, bboxes: dict[str, tuple[float, float, float, float]]) -> list[str]:
+    boxes = [
+        MAINLAND_BBOX[pref]
+        if pref in MAINLAND_BBOX
+        else (xmin - STATION_MARGIN, ymin - STATION_MARGIN, xmax + STATION_MARGIN, ymax + STATION_MARGIN)
+        for pref, (xmin, ymin, xmax, ymax) in bboxes.items()
+    ]
     rows = conn.sql(
         f"""
         select distinct station_name
         from nlftp.railway.station
-        where st_x(st_centroid(geometry)) between {STATION_BBOX["xmin"]} and {STATION_BBOX["xmax"]}
-          and st_y(st_centroid(geometry)) between {STATION_BBOX["ymin"]} and {STATION_BBOX["ymax"]}
+        where {bbox_condition(boxes, "st_x(st_centroid(geometry))", "st_y(st_centroid(geometry))")}
         """
     ).fetchall()
     return [r[0] for r in rows if r[0]]
 
 
-def city_finder(municipalities: list[tuple[str, str]]):
-    by_name = sorted(municipalities, key=lambda m: -len(m[1]))
+def city_finder(municipalities: list[Municipality], prefectures: dict[str, str]):
+    """住所の頭の区市町村名から区市町村コードを読む関数を作る。
 
-    def city_of_address(address: str) -> str | None:
-        """住所の頭の区市町村名からコードを読む。都の台帳で city_code が空の行（座標の付かない住所）に使う"""
-        a = unicodedata.normalize("NFKC", address).strip()
-        a = re.sub(r"^(東京都)+", "", a)
-        a = re.sub(r"^西多摩郡", "", a)
-        for code, name in by_name:
-            if a.startswith(name):
+    都道府県名が頭にあればその都道府県で、無ければ pref_code の都道府県で探す。区市町村名は長いものから比べ、
+    政令指定都市の区は「大阪市北区」でも、市名を省いた「北区」でも読む。市名を省いた区名が同じ都道府県に 2 つ
+    以上ある（大阪市北区と堺市北区）ときと、政令指定都市の名前の後に区名が読めないときは決めない（NULL）"""
+    wards: dict[str, list[tuple[str, str]]] = {}
+    for code, name, _ in municipalities:
+        if (m := re.match(r"^(.+?市)(.+区)$", name)) is not None:
+            wards.setdefault(m.group(1), []).append((code, m.group(2)))
+    by_pref: dict[str, list[tuple[str, str]]] = {}
+    for code, name, pref in municipalities:
+        by_pref.setdefault(pref, []).append((code, name))
+        if (m := re.match(r"^.+?市(.+区)$", name)) is not None:
+            by_pref.setdefault(pref, []).append((code, m.group(1)))
+    unique = {
+        pref: sorted(
+            ((code, name) for code, name in rows if sum(1 for _, n in rows if n == name) == 1),
+            key=lambda m: -len(m[1]),
+        )
+        for pref, rows in by_pref.items()
+    }
+    pref_by_name = {name: code for code, name in prefectures.items()}
+    # 「東京都東京都…」のように都道府県名が重なる台帳もある
+    pref_pattern = re.compile("^(" + "|".join(re.escape(n) for n in pref_by_name) + ")+")
+    county = re.compile(f"^(?:{normalize.COUNTY})")
+
+    def city_of_address(address: str, pref_code: str | None) -> str | None:
+        a = unicodedata.normalize("NFKC", address).replace("　", "").replace(" ", "").strip()
+        if (m := pref_pattern.match(a)) is not None:
+            pref_code = pref_by_name[m.group(1)]
+            a = a[m.end() :]
+        a = county.sub("", a, count=1)
+        for code, name in unique.get(pref_code or "", []):
+            if not a.startswith(name):
+                continue
+            if name not in wards:
                 return code
+            rest = a[len(name) :]
+            return next((c for c, ward in wards[name] if rest.startswith(ward)), None)
         return None
 
     return city_of_address
@@ -357,33 +490,47 @@ def name_columns(alias: str, prefix: str = "") -> str:
 
 def download_sources() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    codes = sql_list(PREFECTURES)
     with connect() as conn:
         conn.execute("set enable_progress_bar = false")
-        municipalities = tokyo_municipalities(conn)
-        stations = station_names(conn)
-        logger.info("municipalities: %d, station names: %d", len(municipalities), len(stations))
-        normalize.configure([name for _, name in municipalities], stations)
+        cities, prefectures = municipalities(conn)
+        area = OUTPUT_DIR / "_area.parquet"
+        conn.execute(f"copy ({AREA.format(codes=codes)}) to '{area}' (format parquet, compression zstd)")
+        bboxes = area_bboxes(area)
+        stations = {pref: station_names(conn, {pref: box}) for pref, box in bboxes.items()}
+        logger.info("prefectures: %s, municipalities: %d", PREFECTURES, len(cities))
 
-        facility_list = FACILITY_LIST
+        facility_list = FACILITY_LIST.format(codes=codes)
+        if TOKYO in PREFECTURES:
+            facility_list += f"union all by name select * from ({FACILITY_LIST_TOKYO})"
         if table_exists(conn, "mlit", "license", "real_estate_broker"):
-            facility_list += "union all" + REAL_ESTATE_BROKER
+            values = ", ".join(f"({sql_list([c])}, {sql_list([n])})" for c, n in prefectures.items())
+            facility_list += "union all" + REAL_ESTATE_BROKER.format(prefecture_values=values)
+        other_prefectures = [n for c, n in prefectures.items() if c != TOKYO]
         extracts = {
-            "registry_wards": REGISTRY_WARDS,
-            "registry_tama": REGISTRY_TAMA,
-            "registry_sanitation": REGISTRY_SANITATION,
             "facility_list": facility_list,
-            "overture": OVERTURE,
-            "alltheplaces": ALLTHEPLACES,
-            "tokyo_area": TOKYO_AREA,
+            "overture": OVERTURE.format(codes=codes),
+            "alltheplaces": ALLTHEPLACES.format(area=area)
+            + f" where {bbox_condition([MAINLAND_BBOX.get(p, box) for p, box in bboxes.items()], 'a.lon', 'a.lat')}",
         }
+        if TOKYO in PREFECTURES:
+            extracts |= {
+                "registry_wards": REGISTRY_WARDS,
+                "registry_tama": REGISTRY_TAMA,
+                "registry_sanitation": REGISTRY_SANITATION,
+            }
+        if other_prefectures:
+            extracts["registry_cities"] = REGISTRY_CITIES.format(prefectures=sql_list(other_prefectures))
+        for name in REGISTRY_EXTRACTS:
+            (OUTPUT_DIR / f"_{name}.parquet").unlink(missing_ok=True)
         for name, query in extracts.items():
             path = OUTPUT_DIR / f"_{name}.parquet"
             conn.execute(f"copy ({query}) to '{path}' (format parquet, compression zstd)")
             logger.info("%s: fetched", name)
 
     current_release = duckdb.sql(f"select max(release) from '{OUTPUT_DIR}/_overture.parquet'").fetchone()[0]
-    download_overture_history(current_release, OUTPUT_DIR / "_tokyo_area.parquet")
-    normalize_sources(municipalities)
+    history = download_overture_history(current_release, area, bboxes)
+    normalize_sources(cities, prefectures, stations, history)
 
 
 def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
@@ -415,6 +562,7 @@ def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
             f->>'$.properties.website' as website,
             (f->>'$.geometry.coordinates[1]')::double as lat,
             (f->>'$.geometry.coordinates[0]')::double as lon,
+            t.pref_code,
             t.city_code,
             current_date as run_date
         from (
@@ -431,96 +579,156 @@ def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
                 when f->>'$.properties.craft' is not null then 'craft'
             end as category_key
         ) as k
-        join '{OUTPUT_DIR}/_tokyo_area.parquet' as t
+        join '{OUTPUT_DIR}/_area.parquet' as t
             on st_contains(t.geometry, st_point((f->>'$.geometry.coordinates[0]')::double,
                 (f->>'$.geometry.coordinates[1]')::double))
     """
 
 
-def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
-    """取り込んだ行に正規化した列を足す。正規化は値ごとに 1 度だけ Python で計算し、表に結合する"""
+def configure_prefecture(cities: list[Municipality], prefecture: str, stations: list[str]) -> None:
+    """名称・住所の正規化を 1 つの都道府県の区市町村名と駅名で設定する。ほかの都道府県の駅名（大阪の「本町」）を
+    東京の店名から外さないよう、都道府県ごとに設定し直して計算する"""
+    names = [name for _, name, _ in cities]
+    wards = [m.group(1) for name in names if (m := re.match(r"^.+?市(.+区)$", name))]
+    normalize.configure(names + wards, stations, [prefecture])
+
+
+def normalize_sources(
+    cities: list[Municipality],
+    prefectures: dict[str, str],
+    stations: dict[str, list[str]],
+    history: list[Path],
+) -> None:
+    """取り込んだ行に正規化した列を足す。正規化は都道府県ごと・値ごとに 1 度だけ Python で計算し、表に結合する"""
     con = duckdb.connect()
     con.execute("set enable_progress_bar = false")
-    con.execute("create table municipality (city_code varchar, city_name varchar)")
-    con.executemany("insert into municipality values (?, ?)", municipalities)
-    for name in ("registry_wards", "registry_tama", "registry_sanitation", "facility_list", "overture"):
+    con.execute("create table municipality (city_code varchar, city_name varchar, pref_code varchar)")
+    con.executemany("insert into municipality values (?, ?, ?)", cities)
+    con.execute(
+        r"""
+        create table ward as
+        select city_code, regexp_extract(city_name, '^(.+?市).+区$', 1) as parent_name
+        from municipality
+        where regexp_matches(city_name, '^.+?市.+区$')
+        """
+    )
+    con.execute("create table prefecture (pref_code varchar, prefecture varchar)")
+    con.executemany("insert into prefecture values (?, ?)", list(prefectures.items()))
+    registries = [n for n in REGISTRY_EXTRACTS if (OUTPUT_DIR / f"_{n}.parquet").exists()]
+    for name in (*registries, "facility_list", "overture"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
     con.execute(f"create view alltheplaces as {alltheplaces_query(con)}")
-    history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
-        con.execute(f"create view overture_history as select * from read_parquet({[str(p) for p in history]})")
+        # 過去のリリースの点に、区域から都道府県を付ける
+        con.execute("install spatial; load spatial")
+        con.execute(
+            f"""
+            create table overture_history as
+            select h.*, a.pref_code
+            from read_parquet({[str(p) for p in history]}) as h
+            join '{OUTPUT_DIR}/_area.parquet' as a on st_contains(a.geometry, st_point(h.longitude, h.latitude))
+            """
+        )
     else:
         con.execute("create view overture_history as select * from overture limit 0")
+
+    # 台帳を 1 つの形にする。pref_code は住所から区市町村を読むときの都道府県
+    parts = {
+        "registry_wards": "select w.* exclude (city_name), '13' as pref_code, m.city_code"
+        " from registry_wards as w left join municipality as m on m.pref_code = '13' and m.city_name = w.city_name",
+        "registry_tama": "select *, '13' as pref_code from registry_tama",
+        "registry_sanitation": "select *, '13' as pref_code from registry_sanitation",
+        "registry_cities": "select c.* exclude (prefecture, city_name), p.pref_code, m.city_code as name_city_code"
+        " from registry_cities as c join prefecture as p using (prefecture)"
+        " left join municipality as m on m.pref_code = p.pref_code and m.city_name = c.city_name",
+    }
+    con.execute(
+        "create view registry_raw as "
+        + " union all by name ".join(
+            [parts[n] for n in registries]
+            # 東京都の台帳が無い範囲でも列をそろえる（building は環境衛生の台帳だけにある）
+            + [
+                "select *, cast(null as varchar) as name_city_code, cast(null as varchar) as building from facility_list"
+            ]
+        )
+    )
 
     def distinct(query: str) -> list:
         return [r[0] for r in con.execute(query).fetchall() if r[0]]
 
-    names = distinct(
+    names = con.execute(
         """
-        select name from registry_wards union select name from registry_tama union select name from registry_sanitation
-        union select name from facility_list
-        union select coalesce(name_ja, name) from overture union select name from overture
-        union select coalesce(brand, name) from alltheplaces
-        union select coalesce(brand, name) || coalesce(branch, '') from alltheplaces
-        union select name from overture_history
+        select pref_code, name from registry_raw
+        union select pref_code, coalesce(name_ja, name) from overture union select pref_code, name from overture
+        union select pref_code, coalesce(brand, name) from alltheplaces
+        union select pref_code, coalesce(brand, name) || coalesce(branch, '') from alltheplaces
+        union select pref_code, name from overture_history
         """
-    )
-    write_lookup(con, "name_lookup", [{"name": n, **normalize.name_features(n)} for n in names])
-    logger.info("names: %d", len(names))
+    ).fetchall()
+    addresses = con.execute(
+        """
+        select distinct pref_code, address from registry_raw where address is not null
+        union select pref_code, address from overture where address is not null
+        union select pref_code, address_locality from overture where address_locality is not null
+        """
+    ).fetchall()
+    city_of_address = city_finder(cities, prefectures)
+    name_rows, address_rows = [], []
+    for pref, prefecture in prefectures.items():
+        configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
+        name_rows += [{"pref_code": pref, "name": n, **normalize.name_features(n)} for p, n in names if p == pref and n]
+        address_rows += [
+            {
+                "pref_code": pref,
+                "address": a,
+                "address_city_code": city_of_address(a, pref),
+                **normalize.address_features(a),
+            }
+            for p, a in addresses
+            if p == pref
+        ]
+    write_lookup(con, "name_lookup", name_rows)
+    logger.info("names: %d", len(name_rows))
+    write_lookup(con, "address_lookup", address_rows)
+    logger.info("addresses: %d", len(address_rows))
 
-    city_of_address = city_finder(municipalities)
-    addresses = distinct(
-        """
-        select address from registry_wards union select address from registry_tama
-        union select address from registry_sanitation union select address from facility_list
-        union select address from overture union select address_locality from overture
-        """
-    )
-    write_lookup(
-        con,
-        "address_lookup",
-        [{"address": a, "address_city_code": city_of_address(a), **normalize.address_features(a)} for a in addresses],
-    )
-    logger.info("addresses: %d", len(addresses))
-
-    phones = distinct(
-        """
-        select phone from registry_wards union select phone from registry_tama
-        union select phone from registry_sanitation union select phone from facility_list
-        union select phone from alltheplaces
-        """
-    )
+    phones = distinct("select phone from registry_raw union select phone from alltheplaces")
     write_lookup(
         con,
         "phone_lookup",
         [
             # 23 区の台帳には市外局番の無い 8 桁の番号がある
-            {"phone": p, "phone_key": normalize.phone_key(p), "phone_key_ward": normalize.phone_key(p, "03")}
+            {
+                "phone": p,
+                "phone_key": normalize.phone_key(p),
+                "phone_key_ward": normalize.phone_key(p, "03"),
+            }
             for p in phones
         ],
     )
     overture_phones = distinct("select distinct phones from overture")
-    write_lookup(con, "phones_lookup", [{"phones": p, "phone_keys": normalize.phone_keys(p)} for p in overture_phones])
+    write_lookup(
+        con,
+        "phones_lookup",
+        [{"phones": p, "phone_keys": normalize.phone_keys(p)} for p in overture_phones],
+    )
 
     rows = write(
         con,
         f"""
         with registry as (
-            select w.* exclude (city_name), m.city_code
-            from registry_wards as w
-            left join municipality as m using (city_name)
-            union all by name
-            select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
-            from registry_tama as t
-            left join address_lookup as a using (address)
-            union all by name
-            select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
-            from registry_sanitation as t
-            left join address_lookup as a using (address)
-            union all by name
-            select t.* exclude (city_code), coalesce(t.city_code, a.address_city_code) as city_code
-            from facility_list as t
-            left join address_lookup as a using (address)
+            -- 一覧の区市町村コードが政令指定都市の市のコード（学校の 27100 など）で、住所からその市の区が読めるときは区にする。
+            -- Overture と区域は区のコードなので、市のコードのままだと突き合わせにも範囲にも入らない
+            select
+                r.* exclude (city_code, name_city_code),
+                case
+                    when wa.parent_name = pm.city_name then a.address_city_code
+                    else coalesce(r.city_code, a.address_city_code, r.name_city_code)
+                end as city_code
+            from registry_raw as r
+            left join address_lookup as a using (pref_code, address)
+            left join ward as wa on wa.city_code = a.address_city_code
+            left join municipality as pm on pm.city_code = r.city_code
         )
         select
             registry.*,
@@ -532,10 +740,10 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             a.address_text,
             case when registry.city_code like '131%' then p.phone_key_ward else p.phone_key end as phone_key
         from registry
-        left join municipality using (city_code)
-        left join name_lookup as n using (name)
-        left join address_lookup as a using (address)
-        left join phone_lookup as p using (phone)
+        left join municipality on municipality.city_code = registry.city_code
+        left join name_lookup as n on n.pref_code = registry.pref_code and n.name = registry.name
+        left join address_lookup as a on a.pref_code = registry.pref_code and a.address = registry.address
+        left join phone_lookup as p on p.phone = registry.phone
         """,
         OUTPUT_DIR / "registry.parquet",
     )
@@ -550,17 +758,22 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             {name_columns("n2", "alt_")},
             n.name_romaji,
             -- 住所（無ければ address_locality）の頭の区市町村名から読んだコード。位置の区市町村（city_code）と
-            -- 食い違う行を見分ける
-            coalesce(a.address_city_code, l.address_city_code) as address_city_code,
+            -- 食い違う行を見分ける。同じ政令指定都市の別の区のときは、区境の近くの書き方の揺れとして位置の区にそろえる
+            case
+                when wa.parent_name = wc.parent_name then o.city_code
+                else coalesce(a.address_city_code, l.address_city_code)
+            end as address_city_code,
             a.address_town,
             a.address_numbers,
             p.phone_keys
         from overture as o
-        left join name_lookup as n on n.name = coalesce(o.name_ja, o.name)
-        left join name_lookup as n2 on n2.name = o.name
-        left join address_lookup as a using (address)
-        left join address_lookup as l on l.address = o.address_locality
-        left join phones_lookup as p using (phones)
+        left join name_lookup as n on n.pref_code = o.pref_code and n.name = coalesce(o.name_ja, o.name)
+        left join name_lookup as n2 on n2.pref_code = o.pref_code and n2.name = o.name
+        left join address_lookup as a on a.pref_code = o.pref_code and a.address = o.address
+        left join address_lookup as l on l.pref_code = o.pref_code and l.address = o.address_locality
+        left join ward as wa on wa.city_code = coalesce(a.address_city_code, l.address_city_code)
+        left join ward as wc on wc.city_code = o.city_code
+        left join phones_lookup as p on p.phones = o.phones
         """,
         OUTPUT_DIR / "overture.parquet",
     )
@@ -575,9 +788,10 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
             {name_columns("n2", "branch_")},
             p.phone_key
         from alltheplaces as a
-        left join name_lookup as n on n.name = coalesce(a.brand, a.name)
-        left join name_lookup as n2 on n2.name = coalesce(a.brand, a.name) || coalesce(a.branch, '')
-        left join phone_lookup as p using (phone)
+        left join name_lookup as n on n.pref_code = a.pref_code and n.name = coalesce(a.brand, a.name)
+        left join name_lookup as n2
+            on n2.pref_code = a.pref_code and n2.name = coalesce(a.brand, a.name) || coalesce(a.branch, '')
+        left join phone_lookup as p on p.phone = a.phone
         """,
         OUTPUT_DIR / "alltheplaces.parquet",
     )
@@ -588,7 +802,7 @@ def normalize_sources(municipalities: list[tuple[str, str]]) -> None:
         f"""
         select h.id, h.name, h.basic_category, h.latitude, h.longitude, h.release, {name_columns("n")}
         from overture_history as h
-        left join name_lookup as n using (name)
+        left join name_lookup as n on n.pref_code = h.pref_code and n.name = h.name
         """,
         OUTPUT_DIR / "overture_history.parquet",
     )

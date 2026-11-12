@@ -17,23 +17,34 @@ from functools import cache
 
 import pykakasi
 
-# 東京都の区市町村名（lg_code から読む）。住所の頭から外し、店名の語尾の地名として外す
+# 範囲の都道府県の区市町村名（lg_code から読む）。政令指定都市の区は「大阪市北区」と「北区」の両方。
+# 住所の頭から外し、店名の語尾の地名として外す
 _city_names: list[str] = []
+# 範囲の都道府県名。住所の頭から外す
+_prefecture_names: list[str] = []
 # 駅名（国土数値情報の駅）。店名の「〇〇駅」と、語尾の「〇〇店」の地名として外す
 _station_names: list[str] = []
 _place_re: re.Pattern | None = None
 _city_prefix_re: re.Pattern | None = None
 
 
-def configure(city_names: list[str], station_names: list[str]) -> None:
+def configure(city_names: list[str], station_names: list[str], prefecture_names: list[str]) -> None:
     global _place_re, _city_prefix_re
     _city_names[:] = sorted(set(city_names), key=len, reverse=True)
+    _prefecture_names[:] = sorted(set(prefecture_names), key=len, reverse=True)
+    # 設定を変えたら、前の設定で計算した値を捨てる
+    name_norm.cache_clear()
+    _address_key.cache_clear()
     _station_names[:] = sorted(
         {unicodedata.normalize("NFKC", s).lower() for s in station_names if len(s) >= 2},
         key=len,
         reverse=True,
     )
-    city_short = sorted({re.sub(r"[区市町村]$", "", n) for n in _city_names if len(n) >= 3}, key=len, reverse=True)
+    city_short = sorted(
+        {re.sub(r"[区市町村]$", "", n) for n in _city_names if len(n) >= 3},
+        key=len,
+        reverse=True,
+    )
     stations = "|".join(re.escape(s) for s in _station_names)
     branch_places = "|".join([re.escape(s) for s in _station_names] + [re.escape(c) for c in city_short])
     _place_re = re.compile(
@@ -45,8 +56,12 @@ def configure(city_names: list[str], station_names: list[str]) -> None:
         + f"|(?:{branch_places})(?=(?:駅前|南口|北口|東口|西口|中央口)?(?:店|支店|本店)$)"
         + ")"
     )
-    prefix = "|".join(re.escape(n) for n in ["東京都", "西多摩郡", *_city_names])
+    prefix = "|".join([*(re.escape(n) for n in [*_prefecture_names, *_city_names]), COUNTY])
     _city_prefix_re = re.compile(rf"^(?:[\s,]*(?:{prefix}))+[\s,]*")
+
+
+# 郡名（「西多摩郡」「泉南郡」）。lg_code に郡の行は無いので、町村名の前に付く形で外す
+COUNTY = r"[^\s\d0-9,]{1,4}郡(?=[^\s\d0-9,]{1,5}[町村])"
 
 
 CORP = re.compile(
@@ -117,7 +132,10 @@ def romaji(norm: str | None) -> str | None:
 
 
 KANJI_NUM = str.maketrans("一二三四五六七八九", "123456789")
-_ADDR_NUMS = re.compile(r"\d+(?:(?:丁目\s?|番地の|番地|番|号|の|\s?chome[-‐−－]?|[-‐−－])\d+)*", re.IGNORECASE)
+_ADDR_NUMS = re.compile(
+    r"\d+(?:(?:丁目\s?|番地の|番地|番|号|の|\s?chome[-‐−－]?|[-‐−－])\d+)*",
+    re.IGNORECASE,
+)
 
 
 @cache
@@ -132,7 +150,11 @@ def _address_key(address: str | None) -> tuple[str | None, tuple[str, ...]] | No
     a = _city_prefix_re.sub("", a.replace("　", " ").strip())
     a = a.replace("ヶ", "が").replace("ケ", "が").replace("大字", "").replace("ッ", "ツ")
     a = re.sub(r"^字", "", a)
-    a = re.sub(r"([一二三四五六七八九])丁目", lambda m: m.group(1).translate(KANJI_NUM) + "丁目", a)
+    a = re.sub(
+        r"([一二三四五六七八九])丁目",
+        lambda m: m.group(1).translate(KANJI_NUM) + "丁目",
+        a,
+    )
     m = _ADDR_NUMS.search(a)
     if not m:
         return None
