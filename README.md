@@ -53,7 +53,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
-- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、範囲の都道府県の点を取る。範囲を変えたら data/history/ を消して取り直す
+- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、範囲の都道府県の点を取る。ファイル名に範囲の都道府県コードを入れるので、範囲を変えると取り直す
 - `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる（分母の表は東京都の区市町村だけ）。`--cities` で全業種の表
   （状態 × 分類、中分類ごとのセンサス比、除外の理由、開業日）も出す
 

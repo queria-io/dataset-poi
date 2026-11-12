@@ -4,7 +4,7 @@
 （環境変数 POI_PREFECTURES でカンマ区切りの都道府県コードを渡す）。
 
 - 台帳（東京都以外）: japan_facilities.food.permit のうち、自治体（区市町村か都道府県）が自分の区域について公開した行。
-  取得元の名前に区市町村名か都道府県名を含む行だけを読む（ほかの自治体の一覧に混ざった行を除く）。住所の無い行と
+  取得元の名前が区市町村名か都道府県名で始まる行だけを読む（ほかの自治体の一覧に混ざった行を除く）。住所の無い行と
   「市内一円」の行（露店・自動車）は位置が決まらないので読まない。住所は都道府県名と区市町村名から書き直す
 
 - 台帳（registry.parquet）: 1 行が許可・届出 1 件。registry_kind が food（食品）か sanitation（環境衛生）
@@ -49,8 +49,7 @@ import queria
 from queria.auth import resolve_token
 
 from pipelines import normalize
-from pipelines.overture_history import OUTPUT_DIR as HISTORY_DIR
-from pipelines.overture_history import download_overture_history
+from pipelines.overture_history import bbox_condition, download_overture_history
 
 logger = logging.getLogger("pipelines")
 
@@ -64,7 +63,8 @@ TOKYO = "13"
 # 駅名を読む範囲は、範囲の都道府県の区域の外接矩形を、境をまたぐ駅名が店名に入る隣県の縁まで広げたもの。
 # 東京都は島しょまで含めると外接矩形が広がりすぎるので、本土と隣県の縁の矩形を使う
 STATION_MARGIN = 0.1
-STATION_BBOX = {TOKYO: (138.9, 35.45, 140.0, 35.95)}
+# 東京都の本土と隣県の縁。駅名と AllThePlaces はこの矩形で読む（AllThePlaces は本土の行だけを使う）
+MAINLAND_BBOX = {TOKYO: (138.9, 35.45, 140.0, 35.95)}
 
 REGISTRY_WARDS = """
 select
@@ -121,7 +121,8 @@ select
     license_id
 from japan_facilities.food.permit
 where prefecture in ({prefectures})
-  and (strpos(source, city) > 0 or strpos(source, prefecture) > 0)
+  -- 取得元の名前の頭が区市町村名か都道府県名の行。含むだけで見ると「東大阪市…」の一覧の大阪市の行も通る
+  and (starts_with(source, city) or starts_with(source, prefecture))
   and nullif(trim(address), '') is not null
   and address not like '%一円%'
 """
@@ -300,7 +301,7 @@ from mlit.license.real_estate_broker as b
 join (values {prefecture_values}) as p(pref_code, prefecture) on b.address like p.prefecture || '%'
 """
 
-# 範囲の都道府県の区市町村の区域。島しょは範囲の外。政令指定都市は区の区域と重なるので、市の区域を除いて区の区域を使う
+# 範囲の都道府県の区市町村の区域（東京都は島しょを含む）。政令指定都市は区の区域と重なるので、市の区域を除いて区の区域を使う
 AREA = """
 select prefecture_code as pref_code, left(local_government_code, 5) as city_code, geometry
 from overturemaps.divisions.division_area
@@ -334,7 +335,7 @@ select
     area.city_code,
     a.run_date
 from alltheplaces.places.place as a
-join area on st_contains(area.geometry, a.geometry)
+join '{area}' as area on st_contains(area.geometry, a.geometry)
 """
 
 
@@ -390,17 +391,6 @@ def sql_list(values: list[str]) -> str:
     return ", ".join("'" + v.replace("'", "''") + "'" for v in values)
 
 
-def bbox_condition(bboxes: list[tuple[float, float, float, float]], x: str, y: str) -> str:
-    """外接矩形のどれかに入る条件。行グループの統計で読み飛ばすのに使う"""
-    return (
-        "("
-        + " or ".join(
-            f"({x} between {xmin} and {xmax} and {y} between {ymin} and {ymax})" for xmin, ymin, xmax, ymax in bboxes
-        )
-        + ")"
-    )
-
-
 def area_bboxes(area: Path) -> dict[str, tuple[float, float, float, float]]:
     """都道府県コードごとの区域の外接矩形（xmin, ymin, xmax, ymax）"""
     con = duckdb.connect()
@@ -417,8 +407,8 @@ def area_bboxes(area: Path) -> dict[str, tuple[float, float, float, float]]:
 
 def station_names(conn: queria.Connection, bboxes: dict[str, tuple[float, float, float, float]]) -> list[str]:
     boxes = [
-        STATION_BBOX[pref]
-        if pref in STATION_BBOX
+        MAINLAND_BBOX[pref]
+        if pref in MAINLAND_BBOX
         else (xmin - STATION_MARGIN, ymin - STATION_MARGIN, xmax + STATION_MARGIN, ymax + STATION_MARGIN)
         for pref, (xmin, ymin, xmax, ymax) in bboxes.items()
     ]
@@ -457,14 +447,14 @@ def city_finder(municipalities: list[Municipality], prefectures: dict[str, str])
     pref_by_name = {name: code for code, name in prefectures.items()}
     # 「東京都東京都…」のように都道府県名が重なる台帳もある
     pref_pattern = re.compile("^(" + "|".join(re.escape(n) for n in pref_by_name) + ")+")
-    county = re.compile(normalize.COUNTY)
+    county = re.compile(f"^(?:{normalize.COUNTY})")
 
     def city_of_address(address: str, pref_code: str | None) -> str | None:
         a = unicodedata.normalize("NFKC", address).replace("　", "").replace(" ", "").strip()
         if (m := pref_pattern.match(a)) is not None:
             pref_code = pref_by_name[m.group(1)]
             a = a[m.end() :]
-        a = county.sub("", a, count=1) if county.match(a) else a
+        a = county.sub("", a, count=1)
         for code, name in unique.get(pref_code or "", []):
             if not a.startswith(name):
                 continue
@@ -520,8 +510,8 @@ def download_sources() -> None:
         extracts = {
             "facility_list": facility_list,
             "overture": OVERTURE.format(codes=codes),
-            "alltheplaces": f"with area as ({AREA.format(codes=codes)}) {ALLTHEPLACES}"
-            + f" where {bbox_condition(list(bboxes.values()), 'a.lon', 'a.lat')}",
+            "alltheplaces": ALLTHEPLACES.format(area=area)
+            + f" where {bbox_condition([MAINLAND_BBOX.get(p, box) for p, box in bboxes.items()], 'a.lon', 'a.lat')}",
         }
         if TOKYO in PREFECTURES:
             extracts |= {
@@ -539,8 +529,8 @@ def download_sources() -> None:
             logger.info("%s: fetched", name)
 
     current_release = duckdb.sql(f"select max(release) from '{OUTPUT_DIR}/_overture.parquet'").fetchone()[0]
-    download_overture_history(current_release, area, list(bboxes.values()))
-    normalize_sources(cities, prefectures, stations)
+    history = download_overture_history(current_release, area, bboxes)
+    normalize_sources(cities, prefectures, stations, history)
 
 
 def alltheplaces_query(con: duckdb.DuckDBPyConnection) -> str:
@@ -603,7 +593,12 @@ def configure_prefecture(cities: list[Municipality], prefecture: str, stations: 
     normalize.configure(names + wards, stations, [prefecture])
 
 
-def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], stations: dict[str, list[str]]) -> None:
+def normalize_sources(
+    cities: list[Municipality],
+    prefectures: dict[str, str],
+    stations: dict[str, list[str]],
+    history: list[Path],
+) -> None:
     """取り込んだ行に正規化した列を足す。正規化は都道府県ごと・値ごとに 1 度だけ Python で計算し、表に結合する"""
     con = duckdb.connect()
     con.execute("set enable_progress_bar = false")
@@ -623,7 +618,6 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
     for name in (*registries, "facility_list", "overture"):
         con.execute(f"create view {name} as select * from '{OUTPUT_DIR}/_{name}.parquet'")
     con.execute(f"create view alltheplaces as {alltheplaces_query(con)}")
-    history = sorted(HISTORY_DIR.glob("overture_*.parquet"))
     if history:
         # 過去のリリースの点に、区域から都道府県を付ける
         con.execute("install spatial; load spatial")
@@ -723,11 +717,18 @@ def normalize_sources(cities: list[Municipality], prefectures: dict[str, str], s
         con,
         f"""
         with registry as (
+            -- 一覧の区市町村コードが政令指定都市の市のコード（学校の 27100 など）で、住所からその市の区が読めるときは区にする。
+            -- Overture と区域は区のコードなので、市のコードのままだと突き合わせにも範囲にも入らない
             select
                 r.* exclude (city_code, name_city_code),
-                coalesce(r.city_code, a.address_city_code, r.name_city_code) as city_code
+                case
+                    when wa.parent_name = pm.city_name then a.address_city_code
+                    else coalesce(r.city_code, a.address_city_code, r.name_city_code)
+                end as city_code
             from registry_raw as r
             left join address_lookup as a using (pref_code, address)
+            left join ward as wa on wa.city_code = a.address_city_code
+            left join municipality as pm on pm.city_code = r.city_code
         )
         select
             registry.*,

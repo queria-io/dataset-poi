@@ -4,7 +4,7 @@
 Overture は配布元に直近 2 か月ほどのリリースしか残さないので、取れるのはバケットに残っているものだけ。
 同じ日の再リリース（.N）は最後のものだけを取る。最新のリリースは overturemaps.places.place にあるので取らない。
 
-出力: data/history/overture_<release>.parquet（id・名称・位置・リリース）。一度取ったリリースは取り直さない。
+出力: data/history/overture_<release>_<都道府県コード>.parquet（id・名称・位置・リリース）。一度取ったリリースと範囲の組は取り直さない。
 """
 
 import logging
@@ -39,12 +39,23 @@ def releases() -> list[str]:
     return [f"{day}.{n}" for day, n in sorted(latest_per_day.items())]
 
 
+def bbox_condition(bboxes: list[tuple[float, float, float, float]], x: str, y: str) -> str:
+    """外接矩形（xmin, ymin, xmax, ymax）のどれかに入る条件。行グループの統計で読み飛ばすのに使う"""
+    return (
+        "("
+        + " or ".join(
+            f"({x} between {xmin} and {xmax} and {y} between {ymin} and {ymax})" for xmin, ymin, xmax, ymax in bboxes
+        )
+        + ")"
+    )
+
+
 def download_overture_history(
-    current_release: str, area: Path, bboxes: list[tuple[float, float, float, float]]
+    current_release: str, area: Path, bboxes: dict[str, tuple[float, float, float, float]]
 ) -> list[Path]:
     """current_release より前のリリースを取る。area は範囲の区市町村の区域（geometry 列）の parquet、
-    bboxes はその都道府県ごとの外接矩形（xmin, ymin, xmax, ymax）。外接矩形は区域で絞る前に、行グループの統計で
-    読み飛ばすのに使う。範囲を変えたときは、取り直すために data/history/ を消す"""
+    bboxes は都道府県コードごとの外接矩形（xmin, ymin, xmax, ymax）。外接矩形は区域で絞る前に、行グループの統計で
+    読み飛ばすのに使う。ファイル名に範囲の都道府県コードを入れるので、範囲を変えると取り直す"""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     for extension in ("httpfs", "spatial"):
@@ -54,15 +65,13 @@ def download_overture_history(
     con.execute(f"SET s3_region = '{REGION}'")
     con.execute(f"CREATE SECRET overture (TYPE s3, PROVIDER config, REGION '{REGION}')")
     con.execute(f"create table area as select geometry from '{area}'")
-    in_bbox = " or ".join(
-        f"(p.bbox.xmin between {xmin} and {xmax} and p.bbox.ymin between {ymin} and {ymax})"
-        for xmin, ymin, xmax, ymax in bboxes
-    )
+    in_bbox = bbox_condition(list(bboxes.values()), "p.bbox.xmin", "p.bbox.ymin")
+    scope = "-".join(sorted(bboxes))
     paths = []
     for release in releases():
         if release >= current_release:
             continue
-        output = OUTPUT_DIR / f"overture_{release}.parquet"
+        output = OUTPUT_DIR / f"overture_{release}_{scope}.parquet"
         paths.append(output)
         if output.exists():
             continue
@@ -78,7 +87,7 @@ def download_overture_history(
                     st_x(p.geometry) as longitude,
                     '{release}' as release
                 from read_parquet('{source}', hive_partitioning = false) as p
-                where ({in_bbox})
+                where {in_bbox}
                   and p.addresses[1].country = 'JP'
                   and exists (select 1 from area where st_contains(area.geometry, p.geometry))
             ) to '{output}' (format parquet, compression zstd)
