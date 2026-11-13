@@ -31,7 +31,7 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
   - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定の `all` は全国）
   - 台帳: 東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
     ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）
-  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、東京都だけ `metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`mlit.license.real_estate_broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、範囲の都道府県の行を同じく足す
+  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、東京都だけ `metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`etsuran.real_estate.broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、範囲の都道府県の行を同じく足す
     台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
   - Overture: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
   - AllThePlaces: `alltheplaces.places.place`（範囲の都道府県の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す

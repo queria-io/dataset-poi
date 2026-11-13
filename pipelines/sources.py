@@ -298,14 +298,14 @@ left join overturemaps.places.category as c0
 where p.prefecture_code in ({codes})
 """
 
-# 宅地建物取引業者（法人の本店）。mlit.license.real_estate_broker が Queria に公開されていれば FACILITY_LIST に足す。
+# 宅地建物取引業者（法人の本店）。etsuran.real_estate.broker が Queria に公開されていれば FACILITY_LIST に足す。
 # 座標が無いので、Overture の行とは名称・住所で突き合わせる。範囲の都道府県の住所の行だけを読む
 REAL_ESTATE_BROKER = """
 select
     'facility_list', 'facility_list', 'real_estate', p.pref_code,
     '国土交通省 建設業者・宅建業者等企業情報検索システム', null, b.name, b.address,
     null, '宅地建物取引業者', b.license_code, null, null, false, 'JP-PDL-1.0'
-from mlit.license.real_estate_broker as b
+from etsuran.real_estate.broker as b
 join (values {prefecture_values}) as p(pref_code, prefecture) on b.address like p.prefecture || '%'
 """
 
@@ -515,7 +515,7 @@ def download_sources() -> None:
         facility_list = FACILITY_LIST.format(codes=codes)
         if TOKYO in PREFECTURES:
             facility_list += f"union all by name select * from ({FACILITY_LIST_TOKYO})"
-        if table_exists(conn, "mlit", "license", "real_estate_broker"):
+        if table_exists(conn, "etsuran", "real_estate", "broker"):
             values = ", ".join(f"({sql_list([c])}, {sql_list([n])})" for c, n in prefectures.items())
             facility_list += "union all" + REAL_ESTATE_BROKER.format(prefecture_values=values)
         other_prefectures = [n for c, n in prefectures.items() if c != TOKYO]
