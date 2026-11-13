@@ -43,7 +43,7 @@ fields:
   annotations: { queria: { semantic: { role: entity, name: city } } }
 - name: city_registry_kinds
   title: 区市町村の台帳
-  description: この行の区市町村について突き合わせに使った店の台帳の種類（food は食品の営業許可・届出、sanitation は理容所・美容所・クリーニング所・旅館）。NULL の区市町村は台帳が無く、飲食店などは公式の店舗一覧（AllThePlaces）と地図データ（Overture Maps）だけで載せている。台帳で営業を確かめた店に絞るときは、この列が NULL でない区市町村を使う
+  description: この行の区市町村を管轄する保健所の台帳として突き合わせに使った種類（food は食品の営業許可・届出、sanitation は理容所・美容所・クリーニング所・旅館）。NULL の区市町村は台帳が無く、飲食店などは公式の店舗一覧（AllThePlaces）と地図データ（Overture Maps）だけで載せている。都道府県の台帳は、保健所設置市・特別区（独自の保健所を持つ市と東京 23 区）には数えない。台帳で営業を確認した店に絞るときは、この列が NULL でない区市町村を使う
 - name: name
   title: 名称
   description: 台帳・一覧の名称。台帳・一覧に無い行で公式の店舗一覧（AllThePlaces）と対応したものは、一覧のブランドと支店名。それ以外は Overture の名称（日本語があればそれ）

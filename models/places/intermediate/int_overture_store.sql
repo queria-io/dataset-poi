@@ -11,7 +11,10 @@
    - out_of_city: 住所の区市町村と、位置の区市町村が食い違う。住所が日本語で区市町村名が読めるときだけ見る
    - duplicate: Overture のデータセットが重複とした行（overturemaps.places.place の exclude_reason = duplicate）
    - low_confidence: Overture のデータセットが確からしさが低いとした行（exclude_reason = low_confidence）
-   重複をまとめた行（int_overture_duplicate）と閉店の手がかりのある行は、place と place_excluded で決める。 #}
+   has_closed_signal は閉店の手がかり。Overture が閉店（operating_status = permanently_closed）としているか、Web サイトの
+   ドメインが引けないかトップページが 404・410 で（int_website_check の website_gone）、AllThePlaces の店とも対応が付かない。
+   重複のまとめ先にしない判定（int_overture_duplicate）と除外の理由（int_overture_disposition）の両方がこの列を使う。
+   重複をまとめた行（int_overture_duplicate）は、place と place_excluded で決める。 #}
 
 with defunct as (
     select * from read_csv('reference/places/defunct_brands.csv', header = true, all_varchar = true)
@@ -44,6 +47,10 @@ select
         when o.address_city_code is not null and o.address_city_code <> o.city_code then 'out_of_city'
         when o.exclude_reason = 'duplicate' then 'duplicate'
         when o.exclude_reason = 'low_confidence' then 'low_confidence'
-    end as pre_exclude_reason
+    end as pre_exclude_reason,
+    coalesce(o.operating_status = 'permanently_closed', false)
+        or (coalesce(w.website_gone, false)
+            and not exists (select 1 from {{ ref('int_alltheplaces_match') }} as a where a.overture_id = o.id)) as has_closed_signal
 from {{ ref('raw_overture') }} as o
+left join {{ ref('int_website_check') }} as w on w.overture_id = o.id
 where o.city_code is not null

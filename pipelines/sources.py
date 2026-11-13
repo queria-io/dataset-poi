@@ -37,8 +37,10 @@
 正規化の中身は pipelines/normalize.py にある。
 """
 
+import itertools
 import json
 import logging
+import operator
 import os
 import re
 import unicodedata
@@ -666,32 +668,45 @@ def normalize_sources(
     def distinct(query: str) -> list:
         return [r[0] for r in con.execute(query).fetchall() if r[0]]
 
+    # 都道府県の順に並べて読み、都道府県ごとに正規化を設定し直す。都道府県ごとに全体を走査し直さない
     names = con.execute(
         """
-        select pref_code, name from registry_raw
-        union select pref_code, coalesce(name_ja, name) from overture union select pref_code, name from overture
-        union select pref_code, coalesce(brand, name) from alltheplaces
-        union select pref_code, coalesce(brand, name) || coalesce(branch, '') from alltheplaces
-        union select pref_code, name from overture_history
+        select pref_code, name from (
+            select pref_code, name from registry_raw
+            union select pref_code, coalesce(name_ja, name) from overture union select pref_code, name from overture
+            union select pref_code, coalesce(brand, name) from alltheplaces
+            union select pref_code, coalesce(brand, name) || coalesce(branch, '') from alltheplaces
+            union select pref_code, name from overture_history
+        )
+        order by pref_code
         """
     ).fetchall()
     addresses = con.execute(
         """
-        select distinct pref_code, address from registry_raw where address is not null
-        union select pref_code, address from overture where address is not null
-        union select pref_code, address_locality from overture where address_locality is not null
+        select pref_code, address from (
+            select distinct pref_code, address from registry_raw where address is not null
+            union select pref_code, address from overture where address is not null
+            union select pref_code, address_locality from overture where address_locality is not null
+        )
+        order by pref_code
         """
     ).fetchall()
     city_of_address = city_finder(cities, prefectures)
 
+    def by_prefecture(rows: list[tuple[str, str]]):
+        """範囲の都道府県ごとに正規化を設定し、その都道府県の値を返す"""
+        for pref, group in itertools.groupby(rows, key=operator.itemgetter(0)):
+            if pref not in prefectures:
+                continue
+            configure_prefecture([c for c in cities if c[2] == pref], prefectures[pref], stations[pref])
+            yield pref, (v for _, v in group)
+
     def name_rows():
-        for pref, prefecture in prefectures.items():
-            configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
-            yield from ({"pref_code": pref, "name": n, **normalize.name_features(n)} for p, n in names if p == pref and n)
+        for pref, values in by_prefecture(names):
+            yield from ({"pref_code": pref, "name": n, **normalize.name_features(n)} for n in values if n)
 
     def address_rows():
-        for pref, prefecture in prefectures.items():
-            configure_prefecture([c for c in cities if c[2] == pref], prefecture, stations[pref])
+        for pref, values in by_prefecture(addresses):
             yield from (
                 {
                     "pref_code": pref,
@@ -699,8 +714,7 @@ def normalize_sources(
                     "address_city_code": city_of_address(a, pref),
                     **normalize.address_features(a),
                 }
-                for p, a in addresses
-                if p == pref
+                for a in values
             )
 
     logger.info("names: %d", write_lookup(con, "name_lookup", name_rows()))

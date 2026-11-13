@@ -40,9 +40,10 @@ establishment as (
             when bool_or(permit_industry_code in ('75', '78', '81', '83', '85')) then min(permit_industry_code) filter (
                 where permit_industry_code in ('75', '78', '81', '83', '85'))
             when bool_or(is_retail_chain) then '58'
-            -- 順位の無い分類（宅地建物取引業者の 68 など）も残すよう、else を置く。arg_min は順位が NULL の行を見ない
-            else arg_min(permit_industry_code, case permit_industry_code
-                when '76' then 1 when '77' then 2 when '58' then 3 when '60' then 4 else 5 end)
+            -- 順位の無い分類（宅地建物取引業者の 68 など）も残すよう、else を置く。arg_min は順位が NULL の行を見ない。
+            -- 同じ順位の分類が複数あるときは、ビルドごとに変わらないようコードの小さい方を採る
+            else arg_min(permit_industry_code, (case permit_industry_code
+                when '76' then 1 when '77' then 2 when '58' then 3 when '60' then 4 else 5 end, permit_industry_code))
                 filter (where permit_industry_code is not null)
         end as industry_code,
         nullif(array_to_string(list_sort(list_distinct(list(application_type))), ' / '), '') as application_types,
