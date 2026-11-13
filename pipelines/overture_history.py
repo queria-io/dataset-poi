@@ -76,6 +76,8 @@ def download_overture_history(
         paths.append(output)
         if output.exists():
             continue
+        # 途中で止まると壊れたファイルが残り、次の実行がそれを使うので、一時ファイルに書いてから名前を変える
+        partial = output.with_suffix(".parquet.partial")
         source = f"s3://{BUCKET}/release/{release}/theme=places/type=place/*.parquet"
         con.execute(
             f"""
@@ -92,9 +94,10 @@ def download_overture_history(
                 join area on st_contains(area.geometry, p.geometry)
                 where {in_bbox}
                   and p.addresses[1].country = 'JP'
-            ) to '{output}' (format parquet, compression zstd)
+            ) to '{partial}' (format parquet, compression zstd)
             """
         )
+        partial.replace(output)
         rows = con.execute(f"select count(*) from '{output}'").fetchone()[0]
         logger.info("overture %s: %d rows in the area", release, rows)
     return paths
