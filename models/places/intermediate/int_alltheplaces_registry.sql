@@ -48,8 +48,12 @@ pair as (
         ) as branch_same,
         a.phone_key is not null and a.phone_key = r.phone_key as phone_same,
         length(a.name_core) >= 2 and contains(r.name_norm, a.name_core) as brand_in_name
-    from atp as a
-    join reg as r on abs(a.lat - r.lat) < 0.0025 and abs(a.lon - r.lon) < 0.003
+    -- 約 280m 四方の格子 3×3 の中だけを結合する。範囲の条件だけの結合は全国では終わらない
+    from atp as a, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+    join reg as r
+        on floor(r.lat / 0.0025)::int = floor(a.lat / 0.0025)::int + dy
+        and floor(r.lon / 0.003)::int = floor(a.lon / 0.003)::int + dx
+    where abs(a.lat - r.lat) < 0.0025 and abs(a.lon - r.lon) < 0.003
 )
 
 select alltheplaces_id, alltheplaces_brand, spider, poi_id, round(distance_m, 1) as distance_m

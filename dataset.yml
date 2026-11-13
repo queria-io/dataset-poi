@@ -16,10 +16,13 @@ description: |-
   業種を AI で付けた行（industry_code_source が ai）は、業種に誤りを含みます。誤りに気づいたら、queria.io のこのデータセットの
   ページから通報してください。
 
-  範囲は東京都と大阪府の、台帳のある区市町村。東京都は台帳のある 23 区（中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区）と、
-  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）。台帳は 23 区が食品の営業許可、
-  多摩・島しょが食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
-  大阪府は大阪市・堺市・東大阪市・豊中市で、台帳は食品の営業許可。
+  範囲は全国の区市町村。公的な施設一覧・公式の店舗一覧・地図データはすべての区市町村にあり、店の台帳は一部の区市町村にだけある。
+  台帳を読んだ区市町村は city_registry_kinds 列が NULL でない行で分かる。台帳の無い区市町村の飲食店などは、公式の店舗一覧と
+  地図データだけで載せている。
+  東京都の台帳は、23 区のうち中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区の食品の営業許可と、
+  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）の食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
+  ほかの道府県は区市町村か都道府県が公開する食品の営業許可台帳で、福島・熊本・鹿児島・岐阜・沖縄・三重はほぼ全域、
+  ほかは大阪市・堺市・神戸市・札幌市・京都市など一部の市。
 
   出典:
   - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
@@ -42,7 +45,7 @@ description: |-
   As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
   You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は東京都・大阪府のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は日本国内のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
 keywords:
   - POI
   - 店舗
@@ -96,8 +99,7 @@ contributors:
     path: https://opensource.foursquare.com/os-places/
     roles: [rightsHolder]
 
-# 東京都の全国地方公共団体コード
-spatial_coverage: ["130001"]
+spatial_coverage: [JP]
 update_frequency: monthly
 
 schemas:

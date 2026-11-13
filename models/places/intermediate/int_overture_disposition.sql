@@ -17,7 +17,7 @@ dup as (
 ),
 
 -- Overture のデータセットが重複とした行の、元の行が載る poi_id。元の行も重複なら、そのまとめ先。
--- 元の行が台帳のある区市町村の外にあるときは、載る先が無いので NULL
+-- 元の行が範囲の都道府県の外にあるときは、載る先が無いので NULL
 overture_dup_target as (
     select
         s.overture_id,

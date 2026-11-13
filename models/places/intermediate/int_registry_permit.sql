@@ -5,7 +5,7 @@
      集団給食・自動車（キッチンカー）・自動販売機・行商・菓子以外の製造業は除く
    - 環境衛生: 理容所・美容所・クリーニング所・旅館。店を持たないクリーニングの無店舗取次店は除く
    - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設。
-     食品と環境衛生の台帳のある区市町村の行だけを残す
+     食品と環境衛生の台帳の無い区市町村の行も残す
    is_out_of_scope は店舗データの範囲の外の施設。区市町村の公共施設一覧にある土地（用地・市有地・敷地・進入路・
    防火水槽）、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場と、もう使っていない施設（名前が
    「旧」で始まる）。is_store にせず、place_excluded に out_of_scope で残す
@@ -73,9 +73,6 @@ with permit as (
         coalesce(business_type, '') as bt
     from {{ ref('raw_registry') }}
     where city_code is not null and name_norm is not null
-      and (registry_kind <> 'facility_list' or city_code in (
-          select distinct city_code from {{ ref('raw_registry') }} where registry_kind <> 'facility_list'
-      ))
 ),
 
 typed as (

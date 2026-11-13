@@ -1,6 +1,6 @@
 {# Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店。place に status = official_store の行として載せる。
    人のいない設備と、ブランドも名称も無い店を除き、分類（category_key=category）から産業分類の中分類が決まる店だけを残す
-   （reference/places/alltheplaces_category_industry.csv）。範囲は台帳のある区市町村。
+   （reference/places/alltheplaces_category_industry.csv）。範囲は範囲の都道府県の区市町村。
    同じ名称（AllThePlaces の name）の店が 50m 以内に複数あれば 1 つにする（同じ販売店が扱うブランドごとに載る自動車の店）。 #}
 
 with industry as (
@@ -13,7 +13,7 @@ atp as (
     join industry as i on i.category = a.category_key || '=' || a.category
     -- ブランドも名称も無い店（支店名だけの店）は、どの店か分からないので載せない
     where not coalesce(a.is_unattended, false) and a.lat is not null and a.name_norm is not null
-      and a.city_code in (select distinct city_code from {{ ref('int_registry_establishment') }})
+      and a.city_code is not null
       and a.place_id not in (select alltheplaces_id from {{ ref('int_alltheplaces_match') }})
       and a.place_id not in (select alltheplaces_id from {{ ref('int_alltheplaces_registry') }})
 )

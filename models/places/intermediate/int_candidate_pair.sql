@@ -27,18 +27,30 @@ near as (
     join ov as o using (cell_y, cell_x)
 ),
 
+-- coarse は約 800m 四方の格子 3×3 の中で屋号を比べる。チェーンの屋号は全国で数万行あり、屋号だけで結合すると組が膨らむ
+coarse_reg as (
+    select r.establishment_id, r.name_core, r.lat, r.lon,
+        floor(r.lat / 0.0075)::int + dy as coarse_y, floor(r.lon / 0.009)::int + dx as coarse_x
+    from reg as r, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+    where r.is_coarse_location and r.has_brand
+),
+
+coarse_ov as (
+    select o.id, o.name_core, o.alt_name_core, o.latitude, o.longitude,
+        floor(o.latitude / 0.0075)::int as coarse_y, floor(o.longitude / 0.009)::int as coarse_x
+    from ov as o
+),
+
 coarse as (
     select r.establishment_id, o.id as overture_id
-    from reg as r
-    join ov as o on o.name_core = r.name_core
-    where r.is_coarse_location and r.has_brand
-      and abs(o.latitude - r.lat) < 0.0075 and abs(o.longitude - r.lon) < 0.009
+    from coarse_reg as r
+    join coarse_ov as o using (name_core, coarse_y, coarse_x)
+    where abs(o.latitude - r.lat) < 0.0075 and abs(o.longitude - r.lon) < 0.009
     union all
     select r.establishment_id, o.id as overture_id
-    from reg as r
-    join ov as o on o.alt_name_core = r.name_core
-    where r.is_coarse_location and r.has_brand
-      and abs(o.latitude - r.lat) < 0.0075 and abs(o.longitude - r.lon) < 0.009
+    from coarse_reg as r
+    join coarse_ov as o on o.alt_name_core = r.name_core and o.coarse_y = r.coarse_y and o.coarse_x = r.coarse_x
+    where abs(o.latitude - r.lat) < 0.0075 and abs(o.longitude - r.lon) < 0.009
 ),
 
 same_address as (
@@ -84,8 +96,10 @@ shared_phone as (
     having count(distinct id) >= 3
 ),
 
+-- 組の重複は、比べて残った組だけで除く。全国では near だけで数億組になり、比べる前に distinct を取ると
+-- 一時ファイルが数十 GB になる
 pair as (
-    select distinct establishment_id, overture_id
+    select establishment_id, overture_id
     from (
         select * from near
         union all select * from coarse
@@ -152,3 +166,4 @@ compared as (
 select *
 from compared
 where phone_equal or name_same or romaji_same
+qualify row_number() over (partition by establishment_id, overture_id) = 1

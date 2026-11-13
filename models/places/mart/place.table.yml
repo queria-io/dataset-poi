@@ -1,7 +1,7 @@
 schema: places
 name: place
 title: 店・施設
-description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設を載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。地図データだけが根拠の行（publish_basis が map_data）は台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすい。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）、地図データ（Overture Maps）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces）、map_only は台帳・一覧・AllThePlaces のどれにも無い Overture の行（店でないもの・閉店の手がかりがあるもの・重複は places.place_excluded に除く）。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。map_only は NULL。範囲は台帳のある区市町村。東京都は 23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ。大阪府は大阪市・堺市・東大阪市・豊中市。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
+description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設を載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。地図データだけが根拠の行（publish_basis が map_data）は台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすい。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）、地図データ（Overture Maps）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces）、map_only は台帳・一覧・AllThePlaces のどれにも無い Overture の行（店でないもの・閉店の手がかりがあるもの・重複は places.place_excluded に除く）。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。map_only は NULL。範囲は全国の区市町村。店の台帳を読んだ区市町村は city_registry_kinds が NULL でないもので、東京都は 23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ。ほかの道府県は、区市町村か都道府県が食品の営業許可台帳を公開しているところ（沖縄・鹿児島・熊本・岐阜・福島・三重などはほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など）。台帳の無い区市町村の飲食店などは、公式の店舗一覧と地図データだけで載せている。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
 keywords:
 - POI
 - 店舗
@@ -41,6 +41,9 @@ fields:
   title: 全国地方公共団体コード
   description: 6 桁（検査数字つき）。city_code に検査数字を付けたもの
   annotations: { queria: { semantic: { role: entity, name: city } } }
+- name: city_registry_kinds
+  title: 区市町村の台帳
+  description: この行の区市町村について突き合わせに使った店の台帳の種類（food は食品の営業許可・届出、sanitation は理容所・美容所・クリーニング所・旅館）。NULL の区市町村は台帳が無く、飲食店などは公式の店舗一覧（AllThePlaces）と地図データ（Overture Maps）だけで載せている。台帳で営業を確かめた店に絞るときは、この列が NULL でない区市町村を使う
 - name: name
   title: 名称
   description: 台帳・一覧の名称。台帳・一覧に無い行で公式の店舗一覧（AllThePlaces）と対応したものは、一覧のブランドと支店名。それ以外は Overture の名称（日本語があればそれ）

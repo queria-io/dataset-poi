@@ -65,8 +65,9 @@ def download_overture_history(
     con.execute(f"SET s3_region = '{REGION}'")
     con.execute(f"CREATE SECRET overture (TYPE s3, PROVIDER config, REGION '{REGION}')")
     con.execute(f"create table area as select geometry from '{area}'")
+    # 全国の範囲では都道府県コードを並べると長くなるので all と書く
+    scope = "all" if len(bboxes) == 47 else "-".join(sorted(bboxes))
     in_bbox = bbox_condition(list(bboxes.values()), "p.bbox.xmin", "p.bbox.ymin")
-    scope = "-".join(sorted(bboxes))
     paths = []
     for release in releases():
         if release >= current_release:
@@ -87,9 +88,10 @@ def download_overture_history(
                     st_x(p.geometry) as longitude,
                     '{release}' as release
                 from read_parquet('{source}', hive_partitioning = false) as p
+                -- 区域とは結合で突き合わせる（区域どうしは重ならない）。exists にすると点ごとに全区域を比べる
+                join area on st_contains(area.geometry, p.geometry)
                 where {in_bbox}
                   and p.addresses[1].country = 'JP'
-                  and exists (select 1 from area where st_contains(area.geometry, p.geometry))
             ) to '{output}' (format parquet, compression zstd)
             """
         )

@@ -15,7 +15,8 @@
      当てはまるときは近い方にまとめる
    ただし AllThePlaces の別の店と対応の付いた行どうしと、台帳の別の店と対応の付いた行どうしはまとめない。
    相手が複数あれば一番強い相手を採り、相手もまとめられているときはその先までたどる。
-   対象は台帳のある区市町村の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）の無い行。 #}
+   対象は範囲の都道府県の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）も
+   閉店の手がかり（int_overture_disposition の closed_signal）も無い行。 #}
 
 with match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
@@ -57,7 +58,11 @@ node as (
     join {{ ref('raw_overture') }} as o on o.id = s.overture_id
     left join registry_used as r using (overture_id)
     left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
-    where r.poi_id is not null or s.pre_exclude_reason is null
+    left join {{ ref('int_website_check') }} as w using (overture_id)
+    -- 閉店の手がかりのある行（int_overture_disposition の closed_signal）は place に載らないので、まとめ先にしない
+    where r.poi_id is not null
+       or (s.pre_exclude_reason is null
+           and not (coalesce(o.operating_status = 'permanently_closed', false) or (coalesce(w.website_gone, false) and a.alltheplaces_id is null)))
 ),
 
 candidate as (
@@ -74,11 +79,14 @@ edge_registry_name as (
         null as dst_overture_id,
         {{ distance_m('c.latitude', 'c.longitude', 'r.lat', 'r.lon') }} as distance_m,
         'registry_name' as rule
-    from candidate as c
+    -- 約 200m 四方の格子 3×3 の中だけを結合する。範囲の条件だけの結合は全国では終わらない
+    from candidate as c, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
     join {{ ref('int_registry_establishment') }} as r
-        on abs(c.latitude - r.lat) < 0.002 and abs(c.longitude - r.lon) < 0.0025
+        on floor(r.lat / 0.002)::int = floor(c.latitude / 0.002)::int + dy
+        and floor(r.lon / 0.0025)::int = floor(c.longitude / 0.0025)::int + dx
     join reg_poi as p using (establishment_id)
-    where not r.is_coarse_location
+    where abs(c.latitude - r.lat) < 0.002 and abs(c.longitude - r.lon) < 0.0025
+      and not r.is_coarse_location
       and c.has_brand and length(c.name_core) >= 4 and length(r.name_core) >= 4
       and (
           -- 支店名の無い Overture の点（名称が屋号だけ）が、台帳・一覧の名称の頭か末尾に当たる
@@ -128,9 +136,17 @@ near as (
         join node_phone as np using (phone_key)
         where cp.overture_id in (select overture_id from candidate) and cp.overture_id <> np.overture_id
         union all
+        -- 同じ名称の行は、約 200m 四方の格子 3×3 の中だけを結合する。チェーンの名称は全国で数万行あり、名称だけで結合すると
+        -- 組が数十億になる
         select c.overture_id, n.overture_id, false
-        from candidate as c
-        join node as n using (name_norm)
+        from (
+            select overture_id, name_norm, floor(latitude / 0.002)::int + dy as cell_y, floor(longitude / 0.0025)::int + dx as cell_x
+            from candidate, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+        ) as c
+        join (
+            select overture_id, name_norm, floor(latitude / 0.002)::int as cell_y, floor(longitude / 0.0025)::int as cell_x
+            from node
+        ) as n using (name_norm, cell_y, cell_x)
         where c.overture_id <> n.overture_id
     ) as x
     join candidate as c on c.overture_id = x.c_id
