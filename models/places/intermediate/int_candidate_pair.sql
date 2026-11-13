@@ -27,7 +27,7 @@ near as (
     join ov as o using (cell_y, cell_x)
 ),
 
--- coarse は約 800m 四方の格子 3×3 の中で屋号を比べる。チェーンの屋号は全国で数万行あり、屋号だけで結合すると組が膨らむ
+-- coarse は約 800m 四方の格子 3×3 の中で屋号を比較する。チェーンの屋号は全国で数万行あり、屋号だけで結合すると組が膨らむ
 coarse_reg as (
     select r.establishment_id, r.name_core, r.lat, r.lon,
         floor(r.lat / 0.0075)::int + dy as coarse_y, floor(r.lon / 0.009)::int + dx as coarse_x
@@ -96,7 +96,7 @@ shared_phone as (
     having count(distinct id) >= 3
 ),
 
--- 組の重複は、比べて残った組だけで除く。全国では near だけで数億組になり、比べる前に distinct を取ると
+-- 組の重複は、比較して残った組だけで除く。全国では near だけで数億組になり、比較する前に distinct を取ると
 -- 一時ファイルが数十 GB になる
 pair as (
     select establishment_id, overture_id

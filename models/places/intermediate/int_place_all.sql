@@ -124,12 +124,27 @@ registry_gone as (
       and s.poi_id not in (select md5('registry:' || establishment_id) from reg where is_valid)
 ),
 
--- 区市町村ごとに、突き合わせに使った店の台帳の種類。台帳の無い区市町村では、飲食店などは地図データと公式の店舗一覧だけになる
+-- 区市町村ごとに、その区市町村を管轄する保健所の台帳として読んだ種類。台帳の無い区市町村では、飲食店などは
+-- 地図データと公式の店舗一覧だけになる。
+-- 取得元の名前に区市町村名（政令指定都市の区は市名）を含む台帳は、その区市町村の台帳とする。含まない台帳は都道府県の台帳で、
+-- 保健所設置市・特別区（reference/places/health_center_cities.csv）の店は都道府県の保健所の管轄ではないので数えない。
+-- 都道府県の台帳に保健所設置市の住所の店が数件混じっても、その市を「台帳あり」にしない
+health_center_city as (
+    select * from read_csv('reference/places/health_center_cities.csv', header = true, all_varchar = true)
+),
+
 city_registry as (
-    select city_code, string_agg(distinct registry_kind, ', ' order by registry_kind) as city_registry_kinds
-    from {{ ref('raw_registry') }}
-    where registry_kind <> 'facility_list' and city_code is not null
-    group by city_code
+    select r.city_code, string_agg(distinct r.registry_kind, ', ' order by r.registry_kind) as city_registry_kinds
+    from (
+        select *, coalesce(nullif(regexp_extract(city_name, '^(.+?市).+区$', 1), ''), city_name) as jurisdiction_name
+        from {{ ref('raw_registry') }}
+        where registry_kind <> 'facility_list' and city_code is not null
+    ) as r
+    where contains(r.source, r.jurisdiction_name)
+       or not exists (
+           select 1 from health_center_city as h where h.pref_code = r.pref_code and h.city = r.jurisdiction_name
+       )
+    group by r.city_code
 ),
 
 place as (

@@ -29,15 +29,23 @@ contained as (
       and p.registry_name_core is not null and p.overture_name_core is not null
 ),
 
+-- 約 330m 四方の格子 3×3 の中だけを結合する。範囲の条件だけの結合は全国の Overture の行と総当たりになる
 same_brand_near as (
     select c.establishment_id, c.overture_id
-    from contained as c
-    join ov as o
-        on o.id <> c.overture_id
-        and abs(o.latitude - c.overture_latitude) < 0.003
-        and abs(o.longitude - c.overture_longitude) < 0.004
-        and (starts_with(o.name_core, c.brand) or starts_with(o.alt_name_core, c.brand))
-    where {{ distance_m('c.overture_latitude', 'c.overture_longitude', 'o.latitude', 'o.longitude') }} <= 300
+    from (
+        select c.*, floor(c.overture_latitude / 0.003)::int + dy as near_y, floor(c.overture_longitude / 0.004)::int + dx as near_x
+        from contained as c, range(-1, 2) as y(dy), range(-1, 2) as x(dx)
+    ) as c
+    join (
+        select id, name_core, alt_name_core, latitude, longitude,
+            floor(latitude / 0.003)::int as near_y, floor(longitude / 0.004)::int as near_x
+        from ov
+    ) as o using (near_y, near_x)
+    where o.id <> c.overture_id
+      and abs(o.latitude - c.overture_latitude) < 0.003
+      and abs(o.longitude - c.overture_longitude) < 0.004
+      and (starts_with(o.name_core, c.brand) or starts_with(o.alt_name_core, c.brand))
+      and {{ distance_m('c.overture_latitude', 'c.overture_longitude', 'o.latitude', 'o.longitude') }} <= 300
     group by all
 ),
 

@@ -16,7 +16,7 @@
    ただし AllThePlaces の別の店と対応の付いた行どうしと、台帳の別の店と対応の付いた行どうしはまとめない。
    相手が複数あれば一番強い相手を採り、相手もまとめられているときはその先までたどる。
    対象は範囲の都道府県の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）も
-   閉店の手がかり（int_overture_disposition の closed_signal）も無い行。 #}
+   閉店の手がかり（int_overture_store の has_closed_signal）も無い行。 #}
 
 with match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
@@ -58,11 +58,8 @@ node as (
     join {{ ref('raw_overture') }} as o on o.id = s.overture_id
     left join registry_used as r using (overture_id)
     left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
-    left join {{ ref('int_website_check') }} as w using (overture_id)
-    -- 閉店の手がかりのある行（int_overture_disposition の closed_signal）は place に載らないので、まとめ先にしない
-    where r.poi_id is not null
-       or (s.pre_exclude_reason is null
-           and not (coalesce(o.operating_status = 'permanently_closed', false) or (coalesce(w.website_gone, false) and a.alltheplaces_id is null)))
+    -- 閉店の手がかりのある行（int_overture_store の has_closed_signal）は place に載らないので、まとめ先にしない
+    where r.poi_id is not null or (s.pre_exclude_reason is null and not s.has_closed_signal)
 ),
 
 candidate as (

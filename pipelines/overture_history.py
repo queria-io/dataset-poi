@@ -88,7 +88,7 @@ def download_overture_history(
                     st_x(p.geometry) as longitude,
                     '{release}' as release
                 from read_parquet('{source}', hive_partitioning = false) as p
-                -- 区域とは結合で突き合わせる（区域どうしは重ならない）。exists にすると点ごとに全区域を比べる
+                -- 区域とは結合で照合する（区域どうしは重ならない）。exists にすると点ごとに全区域と比較する
                 join area on st_contains(area.geometry, p.geometry)
                 where {in_bbox}
                   and p.addresses[1].country = 'JP'
