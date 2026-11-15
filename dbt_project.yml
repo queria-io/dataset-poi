@@ -20,9 +20,10 @@ models:
     places:
       raw:
         +materialized: table
-      # 突き合わせの途中の表。候補の組は数百万行になるので、使い回すものだけ実体化する
-      intermediate:
-        +materialized: table
+      # stg は raw をそのまま渡す。名称・住所・電話番号の正規化は取得のとき（pipelines/normalize.py）に済ませている
+      stg:
+        +materialized: view
+      # 公開する表と、突き合わせの途中の表（int_*、公開しない）
       mart:
         +materialized: table
 

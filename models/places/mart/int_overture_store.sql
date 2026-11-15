@@ -51,6 +51,6 @@ select
     coalesce(o.operating_status = 'permanently_closed', false)
         or (coalesce(w.website_gone, false)
             and not exists (select 1 from {{ ref('int_alltheplaces_match') }} as a where a.overture_id = o.id)) as has_closed_signal
-from {{ ref('raw_overture') }} as o
+from {{ ref('stg_overture') }} as o
 left join {{ ref('int_website_check') }} as w on w.overture_id = o.id
 where o.city_code is not null

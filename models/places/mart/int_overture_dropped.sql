@@ -7,8 +7,8 @@
    同じ店のものとみなせて（name_same）200m 以内のもの。 #}
 
 with history as (
-    select * from {{ ref('raw_overture_history') }}
-    where id not in (select id from {{ ref('raw_overture') }})
+    select * from {{ ref('stg_overture_history') }}
+    where id not in (select id from {{ ref('stg_overture') }})
 ),
 
 reg as (
@@ -43,7 +43,7 @@ by_snapshot as (
         columns = {'poi_id': 'varchar', 'status': 'varchar', 'overture_id': 'varchar', 'overture_release': 'varchar'}
     ) as s
     where s.overture_id is not null
-      and s.overture_id not in (select id from {{ ref('raw_overture') }})
+      and s.overture_id not in (select id from {{ ref('stg_overture') }})
 )
 
 select md5('registry:' || establishment_id) as poi_id, overture_id, release
