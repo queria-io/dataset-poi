@@ -1,6 +1,0 @@
-schema: places
-name: int_alltheplaces_match
-description: Overture の行と AllThePlaces の店の対応。
-annotations:
-  queria:
-    published: false

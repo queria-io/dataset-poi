@@ -1,6 +1,0 @@
-schema: places
-name: int_place_all
-description: place と place_unverified を合わせた 1 行 1 店の表。
-annotations:
-  queria:
-    published: false

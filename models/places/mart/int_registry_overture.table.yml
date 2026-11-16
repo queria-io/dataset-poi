@@ -1,6 +1,0 @@
-schema: places
-name: int_registry_overture
-description: 台帳の店と対応の付いた Overture の行と、その店の poi_id。
-annotations:
-  queria:
-    published: false

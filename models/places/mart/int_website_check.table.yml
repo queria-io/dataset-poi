@@ -1,6 +1,0 @@
-schema: places
-name: int_website_check
-description: Overture の行ごとの Web サイトの状態。
-annotations:
-  queria:
-    published: false
