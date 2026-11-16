@@ -43,7 +43,7 @@ with reg as (
 ),
 
 ov as (
-    select * from {{ ref('raw_overture') }}
+    select * from {{ ref('stg_overture') }}
 ),
 
 -- 電話番号・名称・ローマ字で付いた対応と、AI の判定で付いた対応
@@ -137,7 +137,7 @@ city_registry as (
     select r.city_code, string_agg(distinct r.registry_kind, ', ' order by r.registry_kind) as city_registry_kinds
     from (
         select *, coalesce(nullif(regexp_extract(city_name, '^(.+?市).+区$', 1), ''), city_name) as jurisdiction_name
-        from {{ ref('raw_registry') }}
+        from {{ ref('stg_registry') }}
         where registry_kind <> 'facility_list' and city_code is not null
     ) as r
     where contains(r.source, r.jurisdiction_name)
@@ -335,7 +335,7 @@ select
 from place as p
 left join ov as o on o.id = p.overture_id
 left join {{ ref('int_alltheplaces_match') }} as a on a.overture_id = p.overture_id
-left join {{ ref('raw_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
+left join {{ ref('stg_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
 left join (
     select * from {{ ref('int_alltheplaces_registry') }}
     qualify row_number() over (partition by poi_id order by distance_m, alltheplaces_id) = 1

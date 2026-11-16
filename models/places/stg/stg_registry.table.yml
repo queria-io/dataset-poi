@@ -1,0 +1,4 @@
+schema: places
+name: stg_registry
+description: raw_registry をそのまま渡すビュー。突き合わせの表（mart）はここから読む。
+annotations: { queria: { published: false } }

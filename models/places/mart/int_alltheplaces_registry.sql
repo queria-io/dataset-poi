@@ -9,7 +9,7 @@
 
 with atp as (
     select *
-    from {{ ref('raw_alltheplaces') }}
+    from {{ ref('stg_alltheplaces') }}
     where not coalesce(is_unattended, false) and name_norm is not null
       and place_id not in (select alltheplaces_id from {{ ref('int_alltheplaces_match') }})
 ),

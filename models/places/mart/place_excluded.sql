@@ -45,7 +45,7 @@ select
     a.alltheplaces_id,
     st_point(o.longitude, o.latitude) as geometry
 from {{ ref('int_overture_disposition') }} as d
-join {{ ref('raw_overture') }} as o on o.id = d.overture_id
+join {{ ref('stg_overture') }} as o on o.id = d.overture_id
 left join {{ ref('int_website_check') }} as w using (overture_id)
 left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
 where d.exclude_reason is not null
