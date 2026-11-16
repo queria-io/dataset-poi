@@ -1,6 +1,0 @@
-schema: places
-name: int_ai_match
-description: AI の判定で付いた台帳の店と Overture の行の対応。
-annotations:
-  queria:
-    published: false

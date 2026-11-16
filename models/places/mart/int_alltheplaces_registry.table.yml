@@ -1,6 +1,0 @@
-schema: places
-name: int_alltheplaces_registry
-description: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てたもの。
-annotations:
-  queria:
-    published: false
