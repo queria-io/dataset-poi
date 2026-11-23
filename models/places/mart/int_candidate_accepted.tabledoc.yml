@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 台帳の店と Overture の行の組のうち、同じ店とみなす組。
+listed: false

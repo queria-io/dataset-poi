@@ -2,7 +2,6 @@ version: 2
 
 models:
 - name: place
-  description: 1 行 1 店。飲食店営業の許可と Overture の行を突き合わせた結果。
   access: public
   columns:
   - name: poi_id
@@ -65,7 +64,6 @@ models:
   - name: duplicate_count
     data_tests: [not_null]
 - name: place_excluded
-  description: place に載せなかった Overture の行と範囲の外の一覧の施設、載せなかった理由。
   access: public
   columns:
   - name: poi_id
@@ -102,7 +100,6 @@ models:
         arguments:
           values: *category_groups
 - name: place_unverified
-  description: 公開しない行。区画が別の店に替わった台帳の店で、ほかの根拠が無いもの。
   columns:
   - name: poi_id
     data_tests: [not_null, unique]
@@ -117,7 +114,6 @@ models:
         arguments:
           values: [true]
 - name: match_candidate
-  description: AI に同じ店かを判定させる、台帳の店と Overture の行の組の候補。
   access: public
   columns:
   - name: registry_poi_id
@@ -130,18 +126,14 @@ models:
   - name: overture_id
     data_tests: [not_null]
 - name: int_registry_establishment
-  description: 台帳の飲食店営業の許可を、名称と住所で店ごとにまとめたもの。
   columns:
   - name: establishment_id
     data_tests: [not_null, unique]
   - name: city_code
     data_tests: [not_null]
 - name: int_overture_place
-  description: 突き合わせの相手にする Overture の行。
 - name: int_candidate_pair
-  description: 台帳の店と Overture の行の、同じ店かもしれない組と、比べた結果。
 - name: int_registry_match
-  description: 台帳の店と Overture の行の対応。
   columns:
   - name: establishment_id
     data_tests: [not_null, unique]
@@ -151,25 +143,19 @@ models:
         arguments:
           values: [matched, merged, expired]
 - name: int_alltheplaces_match
-  description: Overture の行と AllThePlaces の店の対応。
   columns:
   - name: overture_id
     data_tests: [not_null, unique]
 - name: int_ai_match
-  description: AI の判定で付いた台帳の店と Overture の行の対応。
   columns:
   - name: establishment_id
     data_tests: [not_null, unique]
   - name: overture_id
     data_tests: [not_null, unique]
 - name: int_registry_permit
-  description: 台帳の許可・届出の 1 件ごとに、まとめる先の店と、飲食店営業か・有効かを付けたもの。
 - name: int_registry_dropped
-  description: 前の版の台帳にあって、今の台帳に無い飲食店営業の許可。
 - name: int_overture_dropped
-  description: 前のリリースにあって最新のリリースから消えた Overture の点と、同じ店に見える台帳の店の組。
 - name: int_website_check
-  description: Overture の行ごとの Web サイトの状態。
   columns:
   - name: overture_id
     data_tests: [not_null, unique]
