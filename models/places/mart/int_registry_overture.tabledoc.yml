@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 台帳の店と対応の付いた Overture の行と、その店の poi_id。
+listed: false

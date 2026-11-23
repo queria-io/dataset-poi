@@ -16,10 +16,9 @@ jobs:
   sync:
     # Queria のトークンを GitHub Actions の OIDC で取る (dataset-shared の scripts/queria_token.py)
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
       id-token: write
-    uses: queria-io/dataset-shared/.github/workflows/sync.yml@3152e2a8a30c350f15e5ab15d7a55847fdf0679c
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@8572caf169e07ce5a0c6e9e88c68c45d1dccf1a2
     with:
       dataset_name: poi
     secrets:

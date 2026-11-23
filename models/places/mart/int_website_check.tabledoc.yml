@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: Overture の行ごとの Web サイトの状態。
+listed: false

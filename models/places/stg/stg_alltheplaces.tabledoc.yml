@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: raw_alltheplaces をそのまま渡すビュー。突き合わせの表（mart）はここから読む。
+listed: false

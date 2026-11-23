@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: place と place_unverified を合わせた 1 行 1 店の表。
+listed: false
