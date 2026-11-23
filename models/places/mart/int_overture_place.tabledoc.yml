@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 description: 突き合わせの相手にする Overture の行。
-listed: false
+hidden: true

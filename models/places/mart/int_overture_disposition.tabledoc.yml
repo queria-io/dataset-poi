@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 description: 台帳と対応の付かない Overture の行を載せるか、除外の理由。
-listed: false
+hidden: true

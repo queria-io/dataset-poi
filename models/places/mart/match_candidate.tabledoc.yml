@@ -13,7 +13,7 @@ columns:
   - name: city_code
     title: 市区町村コード
     description: 5 桁（検査数字なし）。台帳の所在地の市区町村
-    entity: {type: foreign, name: city}
+    entity: city
   - name: registry_name
     title: 台帳の名称
   - name: registry_address
@@ -33,4 +33,4 @@ columns:
     title: Overture の産業分類（中分類）
   - name: distance_m
     title: 距離（m）
-listed: false
+hidden: true

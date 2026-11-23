@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 description: 台帳の飲食店営業の許可を、名称と住所で店ごとにまとめたもの。
-listed: false
+hidden: true

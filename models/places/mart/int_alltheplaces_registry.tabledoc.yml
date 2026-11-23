@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 description: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てたもの。
-listed: false
+hidden: true
