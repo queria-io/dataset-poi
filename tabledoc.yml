@@ -68,42 +68,42 @@ licenses:
 sources:
   - id: food
     title: Japan Food Facilities
-    path: https://food.japan-facilities.com/
+    url: https://food.japan-facilities.com/
   - id: tokyo-hokenjo-daicho
     title: 東京都（保健医療局）食品関係営業許可台帳・環境衛生施設台帳
-    path: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+    url: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
   - id: kaigo-kouhyou_opendata
     title: 介護サービス情報公表システム オープンデータ
-    path: https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html
+    url: https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html
   - id: newpage_43373
     title: 医療情報ネット オープンデータ
-    path: https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html
+    url: https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html
   - id: ksjtmplt-p29-2021
     title: 国土数値情報（学校データ）
-    path: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html
+    url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html
   - id: places
     title: Overture Maps places
-    path: https://docs.overturemaps.org/guides/places/
+    url: https://docs.overturemaps.org/guides/places/
   - id: alltheplaces
     title: AllThePlaces
-    path: https://www.alltheplaces.xyz/
+    url: https://www.alltheplaces.xyz/
 
 contributors:
   - id: food
     title: Japan Food Facilities
-    path: https://food.japan-facilities.com/
+    url: https://food.japan-facilities.com/
     roles: [rightsHolder]
   - id: hokeniryo
     title: 東京都保健医療局
-    path: https://www.hokeniryo.metro.tokyo.lg.jp/
+    url: https://www.hokeniryo.metro.tokyo.lg.jp/
     roles: [rightsHolder]
   - id: overturemaps
     title: Overture Maps Foundation
-    path: https://overturemaps.org/
+    url: https://overturemaps.org/
     roles: [rightsHolder]
   - id: os-places
     title: Foursquare Labs, Inc.
-    path: https://opensource.foursquare.com/os-places/
+    url: https://opensource.foursquare.com/os-places/
     roles: [rightsHolder]
 
 spatial_coverage: [JP]

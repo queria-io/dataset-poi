@@ -25,10 +25,10 @@ columns:
   - name: city_code
     title: 市区町村コード
     description: 5 桁（検査数字なし）。Overture の位置の市区町村
-    entity: {type: foreign, name: city}
+    entity: city
   - name: local_government_code
     title: 全国地方公共団体コード
-    entity: {type: foreign, name: city}
+    entity: city
   - name: address_city_code
     title: 住所の市区町村コード
     description: Overture の住所（無ければ address_locality）の頭の区市町村名から読んだコード。読めなければ NULL
@@ -69,4 +69,4 @@ columns:
     title: AllThePlaces の ID
   - name: geometry
     title: ジオメトリ
-listed: false
+hidden: true

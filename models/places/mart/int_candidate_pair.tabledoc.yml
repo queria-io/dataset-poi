@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 description: 台帳の店と Overture の行の、同じ店かもしれない組と、比べた結果。
-listed: false
+hidden: true
