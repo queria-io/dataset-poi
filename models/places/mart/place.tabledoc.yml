@@ -109,7 +109,6 @@ columns:
   - name: business_types
     title: 許可の業種
     description: 台帳の業種。1 店が複数の許可を持つときは「 / 」区切り
-    dimension: categorical
   - name: permit_count
     title: 許可の数
     description: この店にまとめた台帳の許可の数
