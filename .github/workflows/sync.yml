@@ -21,5 +21,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: poi
+      # 全国のビルドは 90 分を超える (12/1 の run 46602477763 は 90 分で 78 モデル中 38 まで。
+      # 取得 33 分、int_alltheplaces_match 23 分、int_candidate_pair 32 分)
+      timeout_minutes: 300
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
