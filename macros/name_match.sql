@@ -42,3 +42,11 @@
 {% macro distance_m(lat1, lon1, lat2, lon2) -%}
     6371000 * radians(sqrt(power(({{ lon2 }} - {{ lon1 }}) * cos(radians({{ lat1 }})), 2) + power({{ lat2 }} - {{ lat1 }}, 2)))
 {%- endmacro %}
+
+{# 電話番号を数字だけにする。+81 は 0 に戻す（「+81 (0)42-…」の国番号の後の 0 も落とす）。桁数は呼び手が確かめる #}
+{% macro phone_digits(phone) -%}
+    case
+        when ltrim({{ phone }}) like '+81%' then '0' || ltrim(substr(regexp_replace({{ phone }}, '[^0-9]', '', 'g'), 3), '0')
+        else regexp_replace({{ phone }}, '[^0-9]', '', 'g')
+    end
+{%- endmacro %}

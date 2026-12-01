@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: Foursquare OS Places の範囲の都道府県の外接矩形に入る行。店の実在の裏付けに使う。
+hidden: true
