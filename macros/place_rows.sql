@@ -6,11 +6,19 @@ select
     d.industry_detail_code,
     n.industry_detail_name,
     d.industry_detail_source,
+    len(f.existence_sources) as existence_source_count,
+    f.existence_sources,
+    f.foursquare_place_id,
+    f.foursquare_match_rule,
+    f.foursquare_refreshed_on,
+    f.foursquare_closed_on,
+    f.foursquare_flags,
     a.geometry
 from {{ ref('int_place_all') }} as a
 left join {{ ref('int_place_industry_detail') }} as d using (poi_id)
 left join read_csv('reference/places/industry_detail.csv', header = true, all_varchar = true) as n
     using (industry_detail_code)
+left join {{ ref('int_place_foursquare') }} as f using (poi_id)
 where {{ condition }}
 order by st_hilbert(
     coalesce(a.longitude, 0), coalesce(a.latitude, 0),

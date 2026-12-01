@@ -185,6 +185,27 @@ columns:
     title: 細分類の出典
     description: registry（台帳・一覧の業種）/ name（名称・Overture の名称・AllThePlaces のブランドに当たった語）/ alltheplaces（公式の店舗一覧の分類）/ overture（Overture の分類 taxonomy_primary）
     dimension: categorical
+  - name: existence_source_count
+    title: 実在の出典の数
+    description: existence_sources の数（0〜4）。出典が多いほど、別々の情報源がこの店を載せている。今も営業していることの保証ではない
+  - name: existence_sources
+    title: 実在の出典
+    description: この店を載せている独立した情報源の一覧。registry（台帳か公的な施設一覧）/ official_store_list（AllThePlaces の公式の店舗）/ overture（Overture Maps。Foursquare から取り込んだ行だけのときは数えない）/ foursquare（Foursquare OS Places で閉店になっていない行）
+  - name: foursquare_place_id
+    title: Foursquare の ID
+    description: 同じ店とみなした Foursquare OS Places の行（foursquare.places.place の fsq_place_id）。電話番号が同じで 500m 以内か、名称が同じで 100m 以内の行。複数あれば閉店でない行、確かめた日の新しい行の順に採る
+  - name: foursquare_match_rule
+    title: Foursquare との対応の付け方
+    description: phone（電話番号）/ name（名称と位置）
+  - name: foursquare_refreshed_on
+    title: Foursquare が確かめた日
+    description: Foursquare がこの場所の情報を最後に確かめた日（date_refreshed）
+  - name: foursquare_closed_on
+    title: Foursquare の閉店日
+    description: Foursquare が閉店・廃止と判定した日（date_closed）。営業中なら NULL
+  - name: foursquare_flags
+    title: Foursquare の未確認の報告
+    description: Foursquare の利用者の報告で付き、配布元がまだ裏付けていない印（closed・doesnt_exist など）。「, 」区切り
   - name: geometry
     title: ジオメトリ
     description: latitude / longitude の POINT

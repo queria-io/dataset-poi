@@ -1,0 +1,18 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 店ごとの実在の裏付け。同じ店とみなした Foursquare の行と、独立した出典の一覧。place と place_unverified が poi_id で結合する。
+hidden: true
+columns:
+  - name: poi_id
+    title: ID
+  - name: foursquare_place_id
+    title: Foursquare の ID
+  - name: foursquare_match_rule
+    title: Foursquare との対応の付け方
+  - name: foursquare_refreshed_on
+    title: Foursquare が確かめた日
+  - name: foursquare_closed_on
+    title: Foursquare の閉店日
+  - name: foursquare_flags
+    title: Foursquare の未確認の報告
+  - name: existence_sources
+    title: 実在の出典

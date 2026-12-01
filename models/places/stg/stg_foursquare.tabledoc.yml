@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: raw_foursquare をそのまま渡すビュー。int_place_foursquare はここから読む。
+hidden: true

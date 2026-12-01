@@ -37,6 +37,9 @@
   data/alltheplaces_extra/ に AllThePlaces のスパイダーの出力（scrapy crawl -O の GeoJSON）を置くと、同じ形にして足す。
   上流に入る前のスパイダーを手元で回した結果を、上流と同じ扱い（official_store_list の根拠）で読むため
 
+- Foursquare（foursquare.parquet）: foursquare.places.place のうち、位置が範囲の都道府県の外接矩形に入る行。
+  店の実在の裏付け（int_place_foursquare）に使う。配布元が最後に確かめた日（date_refreshed）と閉店の日（date_closed）を読む
+
 - Overture の過去のリリース（overture_history.parquet）: 配布元に残っている前のリリースの範囲の都道府県の点。
   閉店の手がかりに使う。取り方は pipelines/overture_history.py にある
 
@@ -413,6 +416,21 @@ join '{area}' as area on st_contains(area.geometry, a.geometry)
 """
 
 
+FOURSQUARE = """
+select
+    f.fsq_place_id,
+    f.name,
+    f.tel,
+    f.latitude,
+    f.longitude,
+    f.date_refreshed,
+    f.date_closed,
+    f.unresolved_flags
+from foursquare.places.place as f
+where {condition}
+"""
+
+
 # 台帳の取り込み。範囲に東京都が無ければ registry_wards などは作らない
 REGISTRY_EXTRACTS = (
     "registry_wards",
@@ -610,6 +628,12 @@ def download_sources() -> None:
             f"copy ({LANDMARK_LIST.format(codes=codes, area=area)}) to '{landmark}' (format parquet, compression zstd)"
         )
         logger.info("landmark_list: fetched")
+        foursquare = OUTPUT_DIR / "foursquare.parquet"
+        condition = bbox_condition(list(bboxes.values()), "f.longitude", "f.latitude")
+        conn.execute(
+            f"copy ({FOURSQUARE.format(condition=condition)}) to '{foursquare}' (format parquet, compression zstd)"
+        )
+        logger.info("foursquare: fetched")
 
     current_release = duckdb.sql(f"select max(release) from '{OUTPUT_DIR}/_overture.parquet'").fetchone()[0]
     history = download_overture_history(current_release, area, bboxes)

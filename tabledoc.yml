@@ -5,6 +5,8 @@ description: |-
   保健所の台帳と Overture Maps の施設データを突き合わせ、店・施設を 1 行 1 店で持つ表。
   有効な営業許可を根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
   AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
+  Foursquare OS Places にある店は、その ID と、Foursquare が最後に確かめた日・閉店の日を付けた。店を載せている独立した出典の
+  数（existence_source_count）で、実在の裏付けの多さを比べられる。
   公的な施設一覧（介護サービス事業所・障害福祉サービス等事業所・医療機関と薬局・学校・福祉施設・市区町村役場と公的集会施設・
   認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
   店でない場所（ATM・駐車場・公園・寺社・史跡などの Overture Maps の行と、バス停・湖沼・指定緊急避難場所）は places.landmark に載せた。
@@ -37,10 +39,11 @@ description: |-
   - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧。東京都の行だけ）
   - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
   - AllThePlaces（https://www.alltheplaces.xyz/）
+  - Foursquare OS Places（https://opensource.foursquare.com/os-places/）
   Queria が上の材料を突き合わせて作成した。
 
   Overture Maps 由来の列は、提供元ごとにライセンスが違う。各行の overture_source_licenses 列が、その行に適用されるライセンスを示す。
-  Foursquare 由来のデータ（Apache-2.0）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
+  Foursquare 由来のデータ（Apache-2.0。Overture Maps の Foursquare の行と、foursquare_* の列）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
 
   © 2026 Foursquare Labs, Inc. All rights reserved.
   The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
@@ -112,6 +115,9 @@ sources:
   - id: alltheplaces
     title: AllThePlaces
     url: https://www.alltheplaces.xyz/
+  - id: foursquare-os-places
+    title: Foursquare OS Places
+    url: https://opensource.foursquare.com/os-places/
 
 contributors:
   - id: food
