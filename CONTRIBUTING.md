@@ -24,12 +24,8 @@
   - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
   - `int_alltheplaces_registry` / `int_alltheplaces_only`: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てるか、公式の店舗一覧だけを根拠にした新しい行にする
 - `models/places/mart/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
-- `models/places/mart/`: `place`・`place_unverified`・`place_excluded`・`match_candidate`
+- `models/places/mart/`: `place`・`place_unverified`・`place_excluded`
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
-- `models/places/mart/int_ai_match`: `match_candidate` の組を AI が同じ店と判定した対応。`place` に足す
-- `scripts/ai_judge.py`: `match_candidate` の組を Cloudflare Workers AI（cf CLI）で判定し、`reference/places/ai_judgment.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
-- `models/places/mart/int_ai_category`: AI が付けた店の業種。台帳の無い店と、台帳の業種が業態を表さない店（一般飲食店・細分の無い飲食店営業・業種の空の台帳）の `industry_code`・`category_group` を置き換え、飲食の細分類（`food_kind`）を付ける
-- `scripts/ai_category.py`: 台帳の無い店と台帳の業種が飲食店営業か空の店に、Cloudflare Workers AI（cf CLI）で業種を付け、`reference/places/ai_category.jsonl` に書き足す。入力のハッシュで判定済みの店を飛ばす
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
@@ -65,10 +61,4 @@ DBT_PROFILES_DIR=<dir> uv run dbt build
 PYTHONPATH=. uv run python scripts/check_websites.py <dir>/poi.duckdb --cities 13212
 DBT_PROFILES_DIR=<dir> uv run dbt build -s int_website_check+
 PYTHONPATH=. uv run python scripts/coverage.py <dir>/poi.duckdb --cities 13212
-```
-
-AI の判定は費用がかかるので、ビルドとは別に回す。判定したら dbt をもう一度回すと `place` に入る。
-
-```bash
-CLOUDFLARE_ACCOUNT_ID=<アカウント ID> PYTHONPATH=. uv run python scripts/ai_judge.py <dir>/poi.duckdb --cities 13102 --max-yen 500
 ```

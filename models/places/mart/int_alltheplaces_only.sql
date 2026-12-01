@@ -22,6 +22,7 @@ select
     a.place_id as alltheplaces_id,
     a.spider,
     a.brand as alltheplaces_brand,
+    a.category_key || '=' || a.category as alltheplaces_category,
     -- 支店名があればブランドと支店名、無ければ AllThePlaces の名称（自動車の販売店の「Volkswagen 日野万願寺」など）
     case when a.branch is not null and a.brand is not null then a.brand || ' ' || a.branch else coalesce(a.name, a.brand) end
         as name,

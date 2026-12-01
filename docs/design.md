@@ -41,14 +41,12 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 
 ## 突き合わせ
 
-台帳の 1 許可と Overture の 1 行を対応させる。決めきれない組だけを最後に AI で判定する。
+台帳の 1 許可と Overture の 1 行を、次の規則で対応させる。どれにも当たらない組は対応させない。
 
 1. 電話番号: 正規化した番号が一致し、200m 以内
 2. 名称: 全角英数字を半角に、法人格と記号・空白（全角空白を含む）を除いて小文字にした名称が、
    一方に他方が含まれ、200m 以内。台帳の座標が町字の代表点までのもの（粗いもの）は 800m 以内で完全一致に限る
 3. 読み: 台帳の名称と Overture の名称をどちらもローマ字にして 2 と同じ比べ方をする（「銀座ひらやま」と「Ginza Hirayama」）
-4. AI 判定: 1〜3 で対応の付かない台帳の行と、50m 以内にある対応の付かない Overture の行の組。
-   名称・住所・分類を渡して同じ店かを答えさせる
 
 ## 公開する行
 
@@ -134,10 +132,8 @@ reference/places/alltheplaces_category_industry.csv にある。
 - industry_code: 日本標準産業分類の中分類。台帳の店は業種から決める（旅館 75、理容所・美容所・クリーニング所 78、
   学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、
   コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
-  台帳から決まらなければ Overture の分類（overturemaps.places.category）から当てる。
-  台帳の無い店と、台帳の業種が業態を表さない店（一般飲食店・細分の無い飲食店営業・業種の空の台帳）は、AI（Cloudflare Workers AI）が店名・Overture の名称と分類・
-  台帳の業種・Web サイトの URL から付けた業種で置き換える（scripts/ai_category.py、industry_code_source = ai）。
-  一般飲食店は業態を表さないので、飲食の細分類（food_kind: カフェ・喫茶、ラーメンなど 21 種）も AI で付ける
+  台帳から決まらなければ、対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）から当てる。
+  それも無ければ Overture の分類（overturemaps.places.category）から当てる
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
   保育所・児童館は教育、公共施設一覧の施設は公共にする
 
