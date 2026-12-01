@@ -23,6 +23,12 @@
   - medical: 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局（mhlw.iryo_joho_net.facility）。電話番号の列は無い
   - public: 区市町村の公共施設一覧（metro_tokyo.ods.public_facility、hino.ods.public_facility）。一覧には土地や
     公園・駐車場も載っている。店舗データの範囲の外のものは int_registry_permit が見分け、place_excluded に残す
+  - disability: 障害福祉サービス等事業所（mhlw.shougai.establishment）。事業所番号ごとに 1 行にする
+  - medical_nlftp: 国土数値情報の医療機関（nlftp.facility.medical_institution）。医療情報ネットに無い医療機関を補う
+  - public_nlftp: 国土数値情報の市区町村役場等及び公的集会施設（nlftp.facility.public_facility）
+  - welfare: 国土数値情報の福祉施設（nlftp.facility.welfare）。介護・障害福祉の事業所の一覧に載る種類を除く
+- 店でない場所の公的な一覧（landmark_list.parquet）: バス停（nlftp.transit.bus_stop）、湖沼（nlftp.water.lake）、
+  指定緊急避難場所（gsi.main.emergency_evacuation_site）。places.landmark に載せる
 - Overture（overture.parquet）: overturemaps.places.place の範囲の都道府県の行に、
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
@@ -220,6 +226,65 @@ select
     '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
 from mhlw.iryo_joho_net.facility
 where prefecture_code in ({codes})
+union all
+-- 障害福祉サービス等事業所。1 行は事業所 × サービス種類なので、事業所番号ごとに 1 行にする。city_code は指定した
+-- 自治体のコードなので使わず、住所から決める
+select
+    'facility_list', 'facility_list', 'disability', any_value(prefecture_code),
+    '厚生労働省 障害福祉サービス等情報公表システム', null, arg_min(name, service_type),
+    arg_min(address_city || coalesce(address_detail, ''), service_type), arg_min(phone, service_type),
+    '障害福祉サービス事業所(' || string_agg(distinct service_type, '・' order by service_type) || ')',
+    establishment_number, arg_min(latitude, service_type), arg_min(longitude, service_type), false, 'JP-PDL-1.0'
+from mhlw.shougai.establishment
+where prefecture_code in ({codes}) and latitude is not null
+group by establishment_number
+union all
+-- 国土数値情報の医療機関。医療情報ネットに載っていない医療機関を補う（同じ医療機関は int_registry_permit で 1 店にまとめる）
+select
+    'facility_list', 'facility_list', 'medical_nlftp', area.pref_code, '国土数値情報 医療機関', area.city_code,
+    m.institution_name, m.address, null, '医療機関(' || m.medical_class || ')', null,
+    st_y(m.geometry), st_x(m.geometry), false, 'CC-BY-4.0'
+from nlftp.facility.medical_institution as m
+join '{area}' as area on st_contains(area.geometry, m.geometry)
+union all
+select
+    'facility_list', 'facility_list', 'public_nlftp', left(admin_code, 2), '国土数値情報 市区町村役場等及び公的集会施設',
+    left(admin_code, 5), facility_name, address, null, '公共施設(' || facility_class || ')', null,
+    st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
+from nlftp.facility.public_facility
+where left(admin_code, 2) in ({codes})
+union all
+-- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
+select
+    'facility_list', 'facility_list', 'welfare', left(admin_code, 2), '国土数値情報 福祉施設', left(admin_code, 5),
+    institution_name, coalesce(prefecture, '') || coalesce(city, '') || coalesce(address, ''), null,
+    '福祉施設(' || coalesce(minor_class, middle_class) || ')', null, st_y(geometry), st_x(geometry),
+    coalesce(position_accuracy_code <> 1, false), 'CC-BY-4.0'
+from nlftp.facility.welfare
+where left(admin_code, 2) in ({codes})
+  and middle_class not in (
+      '介護保険等の施設', '老人デイサービスセンター', '老人短期入所施設',
+      '障害者サービス施設', '障害者支援施設', '児童発達支援センター', '障害児入所施設'
+  )
+"""
+
+# 店でない場所の公的な一覧（バス停・湖沼・指定緊急避難場所）。places.landmark に載せる。
+# 位置で範囲の区市町村を決める。湖沼は面の中の 1 点にする
+LANDMARK_LIST = """
+select 'bus' as source, null as source_id, b.stop_name as name, null as address, area.city_code,
+    st_y(b.geometry) as lat, st_x(b.geometry) as lon, 'CC-BY-4.0' as license_id
+from nlftp.transit.bus_stop as b
+join '{area}' as area on st_contains(area.geometry, b.geometry)
+where b.prefecture_code in ({codes})
+union all
+select 'lake', null, l.lake_name, null, area.city_code,
+    st_y(st_pointonsurface(l.geometry)), st_x(st_pointonsurface(l.geometry)), 'CC-BY-4.0'
+from nlftp.water.lake as l
+join '{area}' as area on st_contains(area.geometry, st_pointonsurface(l.geometry))
+union all
+select 'evacuation', e.site_id, e.site_name, null, area.city_code, st_y(e.geometry), st_x(e.geometry), 'JP-GSI-PDL-1.0'
+from gsi.main.emergency_evacuation_site as e
+join '{area}' as area on st_contains(area.geometry, e.geometry)
 """
 
 # 東京都だけの公的な施設一覧（都の社会福祉施設等一覧と、区市町村の自治体標準オープンデータセット）
@@ -512,7 +577,7 @@ def download_sources() -> None:
         stations = {pref: station_names(conn, {pref: box}) for pref, box in bboxes.items()}
         logger.info("prefectures: %s, municipalities: %d", PREFECTURES, len(cities))
 
-        facility_list = FACILITY_LIST.format(codes=codes)
+        facility_list = FACILITY_LIST.format(codes=codes, area=area)
         if TOKYO in PREFECTURES:
             facility_list += f"union all by name select * from ({FACILITY_LIST_TOKYO})"
         if table_exists(conn, "etsuran", "real_estate", "broker"):
@@ -539,6 +604,11 @@ def download_sources() -> None:
             path = OUTPUT_DIR / f"_{name}.parquet"
             conn.execute(f"copy ({query}) to '{path}' (format parquet, compression zstd)")
             logger.info("%s: fetched", name)
+        landmark = OUTPUT_DIR / "landmark_list.parquet"
+        conn.execute(
+            f"copy ({LANDMARK_LIST.format(codes=codes, area=area)}) to '{landmark}' (format parquet, compression zstd)"
+        )
+        logger.info("landmark_list: fetched")
 
     current_release = duckdb.sql(f"select max(release) from '{OUTPUT_DIR}/_overture.parquet'").fetchone()[0]
     history = download_overture_history(current_release, area, bboxes)

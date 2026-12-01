@@ -24,7 +24,7 @@
   - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
   - `int_alltheplaces_registry` / `int_alltheplaces_only`: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てるか、公式の店舗一覧だけを根拠にした新しい行にする
 - `models/places/mart/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
-- `models/places/mart/`: `place`・`place_unverified`・`place_excluded`
+- `models/places/mart/`: `place`・`landmark`（公開）、`place_unverified`・`place_excluded`
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）

@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 店でない場所
+description: |-
+  places.place に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
+  Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。
+  台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません。
+  ほかに、国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます。
+sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho]
+columns:
+  - name: source
+    title: 出典の種類
+    description: overture（Overture Maps）/ bus（国土数値情報 バス停留所）/ lake（国土数値情報 湖沼）/ evacuation（国土地理院 指定緊急避難場所）
+    dimension: categorical
+  - name: source_id
+    title: 出典のコード
+    description: overture は GERS ID、evacuation は共通 ID。バス停・湖沼は出典にコードが無いので NULL
+  - name: name
+    title: 名称
+  - name: address
+    title: 住所
+    description: Overture の行の住所。一覧の行は NULL
+  - name: city_code
+    title: 市区町村コード（5 桁）
+    description: 位置が入る区市町村
+  - name: local_government_code
+    title: 地方公共団体コード（6 桁）
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+    description: 湖沼は面の中の 1 点
+  - name: basic_category
+    title: Overture の分類
+    description: Overture の行の basic_category。一覧の行は NULL
+    dimension: categorical
+  - name: overture_confidence
+    title: Overture の確からしさ
+  - name: license_ids
+    title: ライセンス
+    description: Overture の行は提供元ごとのライセンス、一覧の行は一覧のライセンス
+  - name: geometry
+    title: 位置

@@ -77,14 +77,21 @@ establishment as (
         arg_min(name_romaji, source_rank * 1000 + length(name_norm)) as name_romaji,
         arg_min(address_town, source_rank * 1000 + length(name_norm)) as address_town,
         arg_min(address_numbers, source_rank * 1000 + length(name_norm)) as address_numbers,
-        mode(address_text) as address_text
+        mode(address_text) as address_text,
+        -- 公的な施設一覧の行を含む店は、名称・住所を採る一覧（source_rank が先の行）の種類とコード（学校コード・事業所番号・
+        -- 医療情報ネットの ID など。コードの無い一覧は NULL）
+        arg_min(struct_pack(list_group := list_group, license_no := license_no),
+            struct_pack(r := source_rank, g := list_group, c := coalesce(license_no, '')))
+            filter (where registry_kind = 'facility_list') as list_row
     from permit
     where is_store
     group by establishment_id, city_code
 )
 
 select
-    * exclude (location),
+    * exclude (location, list_row),
+    list_row.list_group as list_source,
+    list_row.license_no as list_code,
     location.lat as lat,
     location.lon as lon,
     coalesce(location.is_coarse_location, false) as is_coarse_location

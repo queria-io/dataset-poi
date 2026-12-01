@@ -170,6 +170,8 @@ place as (
         x.opened_on,
         x.opened_on_basis,
         x.building,
+        x.list_source,
+        x.list_code,
         x.overture_id,
         x.match_rule,
         x.match_distance_m
@@ -316,6 +318,8 @@ select
     coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) as alltheplaces_id,
     coalesce(a.alltheplaces_brand, ar.alltheplaces_brand, p.list_alltheplaces_brand) as alltheplaces_brand,
     coalesce(atp_r.category_key || '=' || atp_r.category, p.list_alltheplaces_category) as alltheplaces_category,
+    p.list_source,
+    p.list_code,
     coalesce(dc.duplicate_count, 0) as duplicate_count,
     p.match_rule,
     round(p.match_distance_m, 1) as match_distance_m,
