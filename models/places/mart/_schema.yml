@@ -1,6 +1,19 @@
 version: 2
 
 models:
+- name: landmark
+  access: public
+  columns:
+  - name: source
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [overture, bus, lake, evacuation]
+  - name: name
+    data_tests: [not_null]
+  - name: latitude
+    data_tests: [not_null]
 - name: place
   access: public
   columns:

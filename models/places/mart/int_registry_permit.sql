@@ -4,7 +4,8 @@
      乳類・野菜果物・弁当・米穀類・その他の食料・飲料販売業）と菓子製造業（パン屋・菓子屋の製造小売）。
      集団給食・自動車（キッチンカー）・自動販売機・行商・菓子以外の製造業は除く
    - 環境衛生: 理容所・美容所・クリーニング所・旅館。店を持たないクリーニングの無店舗取次店は除く
-   - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設。
+   - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・障害福祉サービス等事業所・学校・医療機関・福祉施設・
+     保育所・児童館・子育て施設・公共施設。
      食品と環境衛生の台帳の無い区市町村の行も残す
    is_out_of_scope は店舗データの範囲の外の施設。区市町村の公共施設一覧にある土地（用地・市有地・敷地・進入路・
    防火水槽）、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場と、もう使っていない施設（名前が
@@ -23,8 +24,8 @@
      菓子製造業。百貨店・総合スーパーの届出は食品スーパーにも出ているので、各種商品小売業（56）ではなく 58 にする
    - 76 飲食店: それ以外の飲食店営業と喫茶店営業
    - 81 学校教育: 学校と、子育て施設のうち幼稚園
-   - 85 社会保険・社会福祉・介護事業: 介護サービス事業所、保育所・児童館・子育て施設（幼稚園を除く）
-   - 83 医療業: 医療情報ネットの病院・診療所・歯科診療所・助産所
+   - 85 社会保険・社会福祉・介護事業: 介護サービス事業所、障害福祉サービス等事業所、福祉施設、保育所・児童館・子育て施設（幼稚園を除く）
+   - 83 医療業: 医療情報ネットと国土数値情報の病院・診療所・歯科診療所・助産所
    - 60 その他の小売業: 医療情報ネットの薬局（医薬品小売）
    - 公共施設は施設の種類が一覧に無いので NULL
    is_retail_chain はコンビニと百貨店・総合スーパーの届出。中で調理して飲食店営業の許可も持つ店を、飲食店ではなく
@@ -39,7 +40,7 @@
    同じ区市町村で、電話番号と住所（町名と番地）が同じで、名称の頭の 4 文字以上が同じ店は、名称の短い方の店にまとめる。 #}
 
 {%- set out_of_scope -%}
-    coalesce(list_group = 'public' and regexp_matches(
+    coalesce(list_group in ('public', 'public_nlftp') and regexp_matches(
         name,
         '駐車場|駐輪場|車庫|倉庫|保管庫|トイレ|置場|用地|市有地|区有地|敷地|地内|進入路|水槽|火の見|公園|緑地|広場|児童遊園|緑道|^旧'
     ), false)
@@ -83,11 +84,11 @@ typed as (
         not {{ out_of_scope }} and not {{ not_public }} and {{ store_rule }} as is_store,
         case
             when list_group = 'school' or (list_group = 'childcare' and bt like '%幼稚園%') then '81'
-            when list_group in ('care', 'childcare') then '85'
+            when list_group in ('care', 'childcare', 'disability', 'welfare') then '85'
             when list_group = 'medical' and bt like '%薬局%' then '60'
-            when list_group = 'medical' then '83'
+            when list_group in ('medical', 'medical_nlftp') then '83'
             when list_group = 'real_estate' then '68'
-            when list_group = 'public' then null
+            when list_group in ('public', 'public_nlftp') then null
             when registry_kind = 'sanitation' and bt like '旅館%' then '75'
             when registry_kind = 'sanitation' then '78'
             when business_type is null then null
@@ -102,7 +103,9 @@ typed as (
     from permit
 ),
 
-{%- set list_rank = "case source when '国土数値情報 学校' then 1 when '厚生労働省 介護サービス情報公表システム' then 1 when '東京都福祉局 社会福祉施設等一覧' then 2 else 3 end" %}
+{#- 同じ施設が複数の一覧に載るときに名称・住所・コードを採る順。コードを持つ国の一覧 > 都の一覧 > 区市町村の一覧 >
+    コードの無い国土数値情報の一覧 -#}
+{%- set list_rank = "case when source in ('国土数値情報 学校', '厚生労働省 介護サービス情報公表システム', '厚生労働省 医療情報ネット', '厚生労働省 障害福祉サービス等情報公表システム') then 1 when source = '東京都福祉局 社会福祉施設等一覧' then 2 when source like '国土数値情報%' then 4 else 3 end" %}
 
 keyed as (
     select

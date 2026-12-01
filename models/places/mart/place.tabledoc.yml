@@ -157,6 +157,13 @@ columns:
     title: AllThePlaces の分類
     description: 対応の付いた AllThePlaces の店の分類（OpenStreetMap のタグの形。shop=convenience、amenity=pharmacy など）。対応の付いていない行は NULL
     dimension: categorical
+  - name: list_source
+    title: 公的な施設一覧の種類
+    description: 公的な施設一覧に載る施設は、名称・住所を採った一覧の種類。care（介護サービス事業所）/ disability（障害福祉サービス等事業所）/ school（学校）/ medical（医療情報ネット）/ medical_nlftp（国土数値情報の医療機関）/ public_nlftp（国土数値情報の市区町村役場等及び公的集会施設）/ welfare（国土数値情報の福祉施設）/ childcare（東京都の保育所・児童館・子育て施設）/ public（東京都の区市町村の公共施設一覧）/ real_estate（宅地建物取引業者）。一覧に無い店は NULL
+    dimension: categorical
+  - name: list_code
+    title: 公的な施設一覧のコード
+    description: list_source の一覧での施設のコード。介護・障害福祉は事業所番号、学校は学校コード、医療情報ネットは ID、区市町村の一覧は施設 ID。コードの無い一覧（国土数値情報の医療機関・公共施設・福祉施設、東京都の社会福祉施設等一覧）は NULL
   - name: duplicate_count
     title: まとめた重複の数
     description: この行と同じ店の重複としてまとめ、places.place_excluded に duplicate で残した Overture の行の数
