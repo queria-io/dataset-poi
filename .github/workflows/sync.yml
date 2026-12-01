@@ -24,5 +24,7 @@ jobs:
       # 全国のビルドは 90 分を超える (12/1 の run 46602477763 は 90 分で 78 モデル中 38 まで。
       # 取得 33 分、int_alltheplaces_match 23 分、int_candidate_pair 32 分)
       timeout_minutes: 300
+      # int_overture_duplicate が DuckDB の一時ファイルでランナーの空き (6.2 GiB) を使い切る (run 46637422184)
+      free_disk: true
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
