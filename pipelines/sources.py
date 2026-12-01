@@ -257,7 +257,8 @@ union all
 -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
 select
     'facility_list', 'facility_list', 'welfare', left(admin_code, 2), '国土数値情報 福祉施設', left(admin_code, 5),
-    institution_name, coalesce(prefecture, '') || coalesce(city, '') || coalesce(address, ''), null,
+    -- 住所は一覧のまま（市区町村名を省いた所在地）。場所検索の場所の ID がこの住所から作られる
+    institution_name, address, null,
     '福祉施設(' || coalesce(minor_class, middle_class) || ')', null, st_y(geometry), st_x(geometry),
     coalesce(position_accuracy_code <> 1, false), 'CC-BY-4.0'
 from nlftp.facility.welfare
