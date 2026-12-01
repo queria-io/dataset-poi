@@ -16,7 +16,6 @@ reg as (
     from {{ ref('int_registry_establishment') }} as r
     where r.is_valid and r.lat is not null
       and r.establishment_id not in (select establishment_id from {{ ref('int_registry_match') }})
-      and r.establishment_id not in (select establishment_id from {{ ref('int_ai_match') }})
 ),
 
 reg_cell as (

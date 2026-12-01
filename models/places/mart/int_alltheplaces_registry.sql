@@ -16,8 +16,6 @@ with atp as (
 
 match as (
     select establishment_id, merged_into from {{ ref('int_registry_match') }}
-    union all by name
-    select establishment_id, merged_into from {{ ref('int_ai_match') }}
 ),
 
 reg as (

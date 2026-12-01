@@ -20,8 +20,6 @@
 
 with match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
-    union all by name
-    select establishment_id, role, merged_into from {{ ref('int_ai_match') }}
 ),
 
 -- 台帳の店が place に載るときの poi_id。まとめた店（merged）は取った店の行になる

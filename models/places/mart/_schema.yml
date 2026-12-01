@@ -31,15 +31,7 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [registry, overture, rule, ai, alltheplaces]
-  - name: food_kind
-    data_tests:
-    - accepted_values:
-        arguments:
-          values: [カフェ・喫茶, ラーメン, そば・うどん, 寿司, 和食, 焼肉, 焼き鳥・串, 居酒屋, バー・スナック, 中華, 洋食, イタリアン, フレンチ, エスニック, ファストフード, ファミレス, 定食・食堂, カレー, 弁当・惣菜, パン・スイーツ, その他]
-    - not_null:
-        config:
-          where: "industry_code_source = 'ai' and category_group = '飲食'"
+          values: [registry, overture, rule, alltheplaces]
   - name: non_restaurant_kind
     data_tests:
     - accepted_values:
@@ -113,18 +105,6 @@ models:
     - accepted_values:
         arguments:
           values: [true]
-- name: match_candidate
-  access: public
-  columns:
-  - name: registry_poi_id
-    data_tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('int_place_all')
-          field: poi_id
-  - name: overture_id
-    data_tests: [not_null]
 - name: int_registry_establishment
   columns:
   - name: establishment_id
@@ -144,12 +124,6 @@ models:
           values: [matched, merged, expired]
 - name: int_alltheplaces_match
   columns:
-  - name: overture_id
-    data_tests: [not_null, unique]
-- name: int_ai_match
-  columns:
-  - name: establishment_id
-    data_tests: [not_null, unique]
   - name: overture_id
     data_tests: [not_null, unique]
 - name: int_registry_permit

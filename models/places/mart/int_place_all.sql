@@ -22,19 +22,15 @@
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）/ map_data（台帳の無い Overture の行）。
    publish_basis はその先頭で、NULL の行（registry_replaced の台帳の店）は公開しない。
    Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
-   confirmed には、電話番号・名称・ローマ字で対応の付かなかった店を AI の判定で Overture に当てたもの
-   （match_rule = ai）も入る。営業中とみなすのは confirmed・registry_only・official_store（is_open が真）。closed は偽、map_only は
+   営業中とみなすのは confirmed・registry_only・official_store（is_open が真）。closed は偽、map_only は
    地図データに載っているだけで営業が決まらないので NULL。
    状態とは別に、閉店の手がかりを closure_signal に持つ。手がかりが立っても状態は変えない。
    - overture_dropped: 店と同じ店に見える Overture の点が、前のリリースにあって最新のリリースから消えた
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
    - registry_dropped: 前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった
-   industry_code は台帳の業種から決めた産業分類の中分類（int_registry_establishment）。台帳から決まらなければ Overture の分類。
-   台帳の無い店と、台帳の業種が業態を表さない店（一般飲食店・細分の無い飲食店営業・業種の空の台帳）は、AI が店名・
-   Overture の分類・Web サイトの URL から付けた業種（int_ai_category）で置き換え、industry_code_source を ai にする。
-   category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。AI で付けた行は AI の分類。
-   food_kind は飲食の細分類（カフェ・ラーメンなど）。category_group が飲食で AI の判定がある行に付ける
-   （台帳の業種で分類を決めた行にも付く）。
+   industry_code は産業分類の中分類。台帳・一覧の業種から決めたもの（int_registry_establishment）> 対応の付いた
+   AllThePlaces の店の分類から決めたもの（reference/places/alltheplaces_category_industry.csv）> Overture の分類 の順に採る。
+   category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
    duplicate_count は、この行にまとめた Overture の重複の行の数（place_excluded の duplicate）。
    範囲は範囲の都道府県のすべての区市町村。台帳の無い区市町村は、公的な施設一覧・公式の店舗一覧・地図データの行になる。 #}
 
@@ -46,11 +42,14 @@ ov as (
     select * from {{ ref('stg_overture') }}
 ),
 
--- 電話番号・名称・ローマ字で付いた対応と、AI の判定で付いた対応
+-- 電話番号・名称・ローマ字で付いた対応
 match as (
     select * from {{ ref('int_registry_match') }}
-    union all by name
-    select * from {{ ref('int_ai_match') }}
+),
+
+-- AllThePlaces の分類から決める産業分類の中分類
+alltheplaces_industry as (
+    select * from read_csv('reference/places/alltheplaces_category_industry.csv', header = true, all_varchar = true)
 ),
 
 -- まとめた店（同じ店の別の許可）の許可の数・業種・日付・出典を、取った店に足す
@@ -195,7 +194,8 @@ place as (
         x.website as list_website,
         x.industry_code as list_industry_code,
         x.alltheplaces_id as list_alltheplaces_id,
-        x.alltheplaces_brand as list_alltheplaces_brand
+        x.alltheplaces_brand as list_alltheplaces_brand,
+        x.alltheplaces_category as list_alltheplaces_category
     from {{ ref('int_alltheplaces_only') }} as x
 )
 
@@ -252,7 +252,7 @@ select
     o.basic_category,
     {#- 飲食店営業の許可を持つが、客が食事に来る店ではないもの。カラオケは娯楽業（80）、施設の中の食堂は
         産業分類を決めずに分類を「その他」にする -#}
-    {%- set base_industry = "coalesce(p.registry_industry_code, o.industry_code, p.list_industry_code)" %}
+    {%- set base_industry = "coalesce(p.registry_industry_code, atp_i.industry_code, p.list_industry_code, o.industry_code)" %}
     {%- set non_restaurant %}
         case
             when {{ base_industry }} in ('76', '77')
@@ -266,36 +266,25 @@ select
         end
     {%- endset %}
     {{ non_restaurant }} as non_restaurant_kind,
-    {#- AI の業種で置き換える行: 台帳の無い店と、台帳の業種が業態を表さない店（多摩の「飲食店営業(一般飲食店)」、
-        23 区の細分の無い「飲食店営業」、業種の空の台帳）だけの店。non_restaurant_kind の規則が先 -#}
-    {%- set use_ai %}
-        ({{ non_restaurant }} is null and ai.poi_id is not null
-            and (p.registry_kinds is null
-                or trim(regexp_replace(coalesce(p.business_types, ''), '飲食店営業(\(一般飲食店\))?|/| ', '', 'g')) = ''))
-    {%- endset %}
     case
-        when {{ use_ai }} then ai.industry_code
         when {{ non_restaurant }} = 'karaoke' then '80'
         when {{ non_restaurant }} = 'facility_canteen' then null
         else {{ base_industry }}
     end as industry_code,
     case
         when {{ non_restaurant }} is not null then 'rule'
-        when {{ use_ai }} then 'ai'
         when p.registry_industry_code is not null then 'registry'
+        when coalesce(atp_i.industry_code, p.list_industry_code) is not null then 'alltheplaces'
         when o.industry_code is not null then 'overture'
-        when p.list_industry_code is not null then 'alltheplaces'
     end as industry_code_source,
     {%- set final_group %}
         case
-            when {{ use_ai }} then ai.category_group
             when {{ non_restaurant }} = 'karaoke' then '娯楽'
             when {{ non_restaurant }} = 'facility_canteen' then 'その他'
             else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
         end
     {%- endset %}
     {{ final_group }} as category_group,
-    case when {{ final_group }} = '飲食' then ai.food_kind end as food_kind,
     o.industry_code as overture_industry_code,
     p.registry_kinds,
     p.business_types,
@@ -326,6 +315,7 @@ select
     ), '') as closure_signal,
     coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) as alltheplaces_id,
     coalesce(a.alltheplaces_brand, ar.alltheplaces_brand, p.list_alltheplaces_brand) as alltheplaces_brand,
+    coalesce(atp_r.category_key || '=' || atp_r.category, p.list_alltheplaces_category) as alltheplaces_category,
     coalesce(dc.duplicate_count, 0) as duplicate_count,
     p.match_rule,
     round(p.match_distance_m, 1) as match_distance_m,
@@ -346,7 +336,8 @@ left join (
 left join {{ ref('int_website_check') }} as w on w.overture_id = p.overture_id
 left join registry_gone as g on g.overture_id = p.overture_id
 left join duplicate as dc on dc.poi_id = p.poi_id
-left join {{ ref('int_ai_category') }} as ai on ai.poi_id = p.poi_id
+left join {{ ref('stg_alltheplaces') }} as atp_r on atp_r.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id)
+left join alltheplaces_industry as atp_i on atp_i.category = atp_r.category_key || '=' || atp_r.category
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 left join city_registry as cr on cr.city_code = coalesce(p.city_code, o.city_code)
 order by st_hilbert(
