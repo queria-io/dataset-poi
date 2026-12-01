@@ -15,6 +15,7 @@
    （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
    non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
    カラオケは産業分類を 80（娯楽）に、施設の中の食堂は産業分類を NULL・分類を「その他」にする。
+   名称がドラッグストアのチェーンで、台帳の食肉・乳類の販売業の届出から 58 になった店は 60 にする（industry_code_source は rule）。
    台帳の許可日・確認日からの年数は、公開から外す理由に使わない。台帳は廃業・廃止の届けが出れば行が消え、
    長く続く店ほど日付が古い（環境衛生の台帳には更新の制度が無く、都の食品の台帳の「更新」の行は当初の許可日）。
    年数は permit_age_years に持ち、古い店の営業の割合は抜き取りで後から確かめる。
@@ -268,13 +269,22 @@ select
         end
     {%- endset %}
     {{ non_restaurant }} as non_restaurant_kind,
+    {#- ドラッグストアは食品の台帳に食肉・乳類の販売業の届出を出すので、台帳の業種からは 58 になる。
+        名称がドラッグストアのチェーンなら 60（その他の小売業）にする -#}
+    {%- set drugstore %}
+        ({{ base_industry }} = '58' and regexp_matches(
+            coalesce(p.name, o.name_ja, o.name, ''),
+            'ドラッグ|マツモトキヨシ|マツキヨ|ウエルシア|ツルハ|スギ薬局|サンドラッグ|ココカラファイン|コスモス薬品|クリエイト|カワチ薬品|セイムス|キリン堂|トモズ|クスリのアオキ|ゲンキー|サツドラ'
+        ))
+    {%- endset %}
     case
         when {{ non_restaurant }} = 'karaoke' then '80'
         when {{ non_restaurant }} = 'facility_canteen' then null
+        when {{ drugstore }} then '60'
         else {{ base_industry }}
     end as industry_code,
     case
-        when {{ non_restaurant }} is not null then 'rule'
+        when {{ non_restaurant }} is not null or {{ drugstore }} then 'rule'
         when p.registry_industry_code is not null then 'registry'
         when coalesce(atp_i.industry_code, p.list_industry_code) is not null then 'alltheplaces'
         when o.industry_code is not null then 'overture'
@@ -283,6 +293,7 @@ select
         case
             when {{ non_restaurant }} = 'karaoke' then '娯楽'
             when {{ non_restaurant }} = 'facility_canteen' then 'その他'
+            when {{ drugstore }} then 'その他小売'
             else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
         end
     {%- endset %}

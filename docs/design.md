@@ -136,6 +136,22 @@ reference/places/alltheplaces_category_industry.csv にある。
   それも無ければ Overture の分類（overturemaps.places.category）から当てる
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
   保育所・児童館は教育、公共施設一覧の施設は公共にする
+- industry_detail_code: 日本標準産業分類の細分類（4 桁、平成 25 年改定）。経済センサス‐活動調査（令和 3 年）と同じ改定にし、
+  中分類（industry_code）の内訳にする。頭 2 桁が industry_code と違う細分類は採らない。決まらなければ NULL。
+  次の順に決め、同じ段で複数の規則に当たれば reference/places/industry_detail_rule.csv の priority の小さいものを採る（int_place_industry_detail）
+  1. 台帳・一覧の業種: 環境衛生の台帳の種別（理容所・美容所・クリーニング所・旅館の営業の種類）、医療機関の種類（歯科診療所・助産所・薬局）、
+     学校の種類、介護サービスの種類、保育所・児童館、飲食店営業の括弧に書かれた業態（「飲食店営業(すし屋)」）
+  2. 名称の規則: 名称・Overture の名称・AllThePlaces のブランドに、業態の語（「そば」「鮨」「焼鳥」「スナック」）か
+     チェーンの名前（「スターバックス」「すき家」）が入っているもの。規則は日本標準産業分類の細分類の例示に合わせる
+     （ホルモン焼・ジンギスカンはその他の専門料理店、おでん屋・ダイニングバーは酒場）
+  3. 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv の industry_detail_code）
+  4. Overture の分類 taxonomy_primary（reference/places/overture_industry_detail.csv）。japanese_restaurant・restaurant
+     のように業態の分からない分類は当てない
+  5. 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類・米穀類・乳類・弁当の販売業）。
+     スーパーも食肉・魚介類の販売業の届出を出すので、名称と分類で決まらないときだけ使う
+
+  食品の台帳は大半が「飲食店営業」だけで業態を書かないので、飲食店の細分類は名称と Overture の分類で決まる。
+  屋号だけの店（「千寿庵」）は決まらない。病院・診療所は有床か無床かが一覧に無いので決めない
 
 ## 1 行の決め方
 

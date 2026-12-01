@@ -50,6 +50,16 @@ models:
     - accepted_values:
         arguments:
           values: [karaoke, facility_canteen]
+  - name: industry_detail_source
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [registry, name, alltheplaces, overture]
+  - name: industry_detail_name
+    data_tests:
+    - not_null:
+        config:
+          where: industry_detail_code is not null
   - name: registry_replaced
     data_tests:
     - not_null

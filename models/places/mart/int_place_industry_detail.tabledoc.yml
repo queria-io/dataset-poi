@@ -1,0 +1,10 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 店ごとの日本標準産業分類の細分類（平成 25 年改定）。細分類の決まった店だけの行。place と place_unverified が poi_id で結合する。
+hidden: true
+columns:
+  - name: poi_id
+    title: ID
+  - name: industry_detail_code
+    title: 産業分類（細分類）
+  - name: industry_detail_source
+    title: 細分類の出典
