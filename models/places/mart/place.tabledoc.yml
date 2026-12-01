@@ -173,6 +173,18 @@ columns:
   - name: match_distance_m
     title: 対応の距離（m）
     description: 台帳の座標と Overture の位置の距離。台帳に座標の無い店は NULL
+  - name: industry_detail_code
+    title: 産業分類（細分類）
+    description: 日本標準産業分類（平成 25 年改定）の細分類（4 桁）。経済センサス‐活動調査（令和 3 年）と同じ改定で、頭 2 桁は industry_code と同じ。頭 3 桁は小分類。台帳・一覧の業種（環境衛生の台帳の種別、医療機関・学校・介護サービス・保育の一覧の種類、「飲食店営業(すし屋)」のような業態）> 名称とチェーンの名前の規則（「そば」「鮨」「焼鳥」「スターバックス」など）> 公式の店舗一覧（AllThePlaces）の分類 > Overture の分類 の順に決める。規則は reference/places/industry_detail_rule.csv にある。決まらなければ NULL（屋号だけの飲食店、病院・診療所、障害福祉の事業所、公共施設など）。名称の規則は名称に業態を書いた店にしか当たらず、規則の当たり方は業態で違うので、細分類ごとの件数を比べるときは industry_detail_source も見る
+    dimension: categorical
+  - name: industry_detail_name
+    title: 産業分類（細分類）の名称
+    description: industry_detail_code の日本標準産業分類での名称
+    dimension: categorical
+  - name: industry_detail_source
+    title: 細分類の出典
+    description: registry（台帳・一覧の業種）/ name（名称・Overture の名称・AllThePlaces のブランドに当たった語）/ alltheplaces（公式の店舗一覧の分類）/ overture（Overture の分類 taxonomy_primary）
+    dimension: categorical
   - name: geometry
     title: ジオメトリ
     description: latitude / longitude の POINT
