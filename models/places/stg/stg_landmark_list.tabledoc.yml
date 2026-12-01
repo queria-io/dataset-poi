@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: raw_landmark_list をそのまま渡すビュー。places.landmark はここから読む。
+hidden: true

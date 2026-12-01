@@ -2,7 +2,7 @@
 
 保健所の営業許可台帳と Overture Maps などを突き合わせた店舗・施設の統合データセット。設計は [design.md](docs/design.md)。
 
-範囲は全国（`POI_PREFECTURES` で都道府県コードを絞れる）。台帳の無い区市町村も範囲に入り、公的な施設一覧・公式の店舗一覧・地図データの行を載せる。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）だけ。ほかは公開しない作業用の表で、
+範囲は全国（`POI_PREFECTURES` で都道府県コードを絞れる）。台帳の無い区市町村も範囲に入り、公的な施設一覧・公式の店舗一覧・地図データの行を載せる。Queria に公開する表は `places.place`（出典のある店・施設の 1 行 1 店）と `places.landmark`（ATM・駐車場・公園・寺社などの店でない場所と、バス停・湖沼・指定緊急避難場所）。ほかは公開しない作業用の表で、
 `places.place_unverified` が区画が別の店に替わった台帳の店、`places.place_excluded` が載せなかった Overture の行と理由。
 
 根拠（`publish_basis`）は registry（食品・環境衛生の台帳）/ public_facility_list（公的な施設一覧）/
