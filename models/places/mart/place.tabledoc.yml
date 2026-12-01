@@ -78,7 +78,7 @@ columns:
     dimension: categorical
   - name: industry_code_source
     title: 産業分類の出典
-    description: registry（台帳・一覧の業種）/ overture（Overture の分類）/ rule（non_restaurant_kind の規則で決めた）/ alltheplaces（公式の店舗一覧の分類から当てた）
+    description: registry（台帳・一覧の業種）/ overture（Overture の分類）/ rule（non_restaurant_kind の規則か、台帳の食品の販売業の届出から 58 になったドラッグストアのチェーンを 60 にする規則で決めた）/ alltheplaces（公式の店舗一覧の分類から当てた）
   - name: non_restaurant_kind
     title: 飲食店でない飲食店営業
     description: 飲食店営業の許可を持つが、客が食事に来る店ではないもの。karaoke（カラオケ。産業分類を 80 娯楽業にする）/ facility_canteen（作業所・大学・事業所・病院などの施設の中の食堂。産業分類を NULL、分類を「その他」にする）
