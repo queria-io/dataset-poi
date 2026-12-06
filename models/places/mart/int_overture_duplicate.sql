@@ -18,7 +18,7 @@
    対象は範囲の都道府県の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）も
    閉店の手がかり（int_overture_store の has_closed_signal）も無い行。 #}
 
-with match as (
+with recursive match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
 ),
 
@@ -193,16 +193,18 @@ best as (
     ) = 1
 ),
 
-hop2 as (
-    select b.src, b.src_poi, coalesce(n.dst_poi, b.dst_poi) as dst_poi, b.rule, b.distance_m
-    from best as b
-    left join best as n on n.src_poi = b.dst_poi
+-- まとめ先もまとめられているときは、まとめられていない行までたどる。相手は必ず自分より強いので輪にならない
+chain as (
+    select src, src_poi, dst_poi, rule, distance_m, 1 as depth from best
+    union all
+    select c.src, c.src_poi, n.dst_poi, c.rule, c.distance_m, c.depth + 1
+    from chain as c
+    join best as n on n.src_poi = c.dst_poi
 ),
 
-hop3 as (
-    select b.src, b.src_poi, coalesce(n.dst_poi, b.dst_poi) as dst_poi, b.rule, b.distance_m
-    from hop2 as b
-    left join best as n on n.src_poi = b.dst_poi
+resolved as (
+    select * from chain
+    qualify row_number() over (partition by src order by depth desc) = 1
 )
 
 select
@@ -211,4 +213,4 @@ select
     dst_poi as duplicate_of,
     rule as duplicate_rule,
     round(distance_m, 1) as duplicate_distance_m
-from hop3
+from resolved
