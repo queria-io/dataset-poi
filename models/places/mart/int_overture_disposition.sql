@@ -3,7 +3,8 @@
    - unattended / no_industry / out_of_city / duplicate / low_confidence: 行だけで決まる理由（int_overture_store）。
      Overture のデータセットが重複とした行（duplicate）は、重複の元の行が載る poi_id を duplicate_of に持つ
    - duplicate: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複（int_overture_duplicate）
-   - closed_signal: 閉店の手がかりがある（int_overture_store の has_closed_signal） #}
+   - closed_signal: 閉店の手がかりがある（int_overture_store の has_closed_signal）
+   - not_in_official_list: 全店の公式一覧があるチェーンの、一覧に無い店（int_overture_store の not_in_official_list） #}
 
 with store as (
     select s.*
@@ -27,6 +28,7 @@ overture_dup_target as (
     left join dup as d on d.overture_id = s.overture_duplicate_of
     left join {{ ref('int_overture_store') }} as t on t.overture_id = s.overture_duplicate_of
     where s.pre_exclude_reason = 'duplicate'
+
 )
 
 select
@@ -39,6 +41,7 @@ select
         when s.pre_exclude_reason is not null then s.pre_exclude_reason
         when d.overture_id is not null then 'duplicate'
         when s.has_closed_signal then 'closed_signal'
+        when s.not_in_official_list then 'not_in_official_list'
     end as exclude_reason,
     case
         when s.pre_exclude_reason = 'duplicate' then t.duplicate_of

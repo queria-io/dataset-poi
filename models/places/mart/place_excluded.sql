@@ -13,7 +13,9 @@
    - not_public: 会社の中の売店・食堂など、一般の客が入れない食品の台帳の店（int_registry_permit の is_not_public）。
      同じ店にまとめた別の許可が店として載るもの（百貨店の社員食堂と食品売場）は除く。Overture の列は NULL
    - not_store: 駅・バス停・空港やロビーのラウンジなど、店でない交通の施設
-   - defunct_brand: ブランドが無くなった店（reference/places/defunct_brands.csv） #}
+   - defunct_brand: ブランドが無くなった店（reference/places/defunct_brands.csv）
+   - not_in_official_list: 公式の店舗一覧が全店を載せているチェーンの名前なのに、一覧の店が近くに無い（閉店した店か、
+     位置のずれた二重の点。reference/places/complete_chains.csv） #}
 
 with overture_row as (
 
