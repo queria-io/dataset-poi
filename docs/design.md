@@ -181,6 +181,7 @@ reference/places/alltheplaces_category_industry.csv にある。
 | duplicate | 別の行と同じ店の重複 |
 | low_confidence | Overture のデータセットが確からしさが低いとした |
 | closed_signal | Overture が閉店としているか、Web サイトのドメインが引けないかトップページが 404・410（AllThePlaces に無い行） |
+| not_in_official_list | 公式の店舗一覧が全店を載せているチェーン（reference/places/complete_chains.csv）の名前なのに、AllThePlaces のそのブランドの店と対応が付かず、300m 以内にそのブランドの店も無い。閉店した店か、位置のずれた二重の点。範囲の都道府県でそのブランドの一覧の店が名前の当たる行の半分に満たないときは、一覧の取得が欠けたとみて当てはめない |
 | out_of_scope | 区市町村の公共施設一覧の土地・公園・緑地・駐車場など（Overture の行ではなく一覧の施設） |
 | not_public | 一般の客が入れない食品の台帳の店。業種から見て店になる許可のうち、名称に社員・職員・社内・統括センターを含むか、事業所を含み福祉・支援・介護・障害・就労・ホーム・保育を含まないもの（会社の中の売店・食堂）。同じ店にまとめた別の許可が店として載るものは除く |
 

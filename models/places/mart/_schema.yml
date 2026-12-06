@@ -97,7 +97,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope, not_public, not_store, defunct_brand]
+          values: [unattended, no_industry, out_of_city, duplicate, low_confidence, closed_signal, out_of_scope, not_public, not_store, defunct_brand, not_in_official_list]
   - name: duplicate_of
     data_tests:
     - not_null:
