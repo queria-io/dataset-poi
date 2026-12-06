@@ -144,4 +144,5 @@ schemas:
     title: 店
 
 documents:
+  - docs/quality.md
   - docs/design.md
