@@ -5,7 +5,7 @@
    - registry: 台帳の店と同じ店とみなせる組（int_candidate_accepted）なのに、振り分けでその店に取られなかった行。
      まとめ先はその店
    - alltheplaces: AllThePlaces の同じ店と対応の付いた行どうし
-   - phone: 電話番号が同じで、名称が同じ店のものとみなせて（name_same）200m 以内
+   - phone: 電話番号が同じで、名称が同じ店のものとみなせて（name_same。片方がローマ字の名称なら romaji_same）200m 以内
    - name: 正規化した名称（name_norm、支店名まで含む）が同じで 100m 以内
    - registry_name: 支店名の無い Overture の点（名称が屋号 name_core だけ、4 文字以上）が台帳・一覧の店の名称（name_norm）の
      頭か末尾に当たるか、屋号だけの台帳・一覧の名称が Overture の名称の末尾に当たり、台帳・一覧の座標から 150m 以内
@@ -49,6 +49,7 @@ node as (
         o.name_core,
         o.has_brand,
         o.name_bigrams,
+        o.romaji_core,
         o.phone_keys,
         o.latitude,
         o.longitude
@@ -123,7 +124,7 @@ near as (
         n.confidence as dst_confidence,
         n.overture_id as dst_overture_id,
         {{ distance_m('c.latitude', 'c.longitude', 'n.latitude', 'n.longitude') }} as distance_m,
-        case when x.by_phone and {{ name_same('c.', 'n.') }} then 'phone' when c.name_norm = n.name_norm then 'name' end
+        case when x.by_phone and ({{ name_same('c.', 'n.') }} or {{ romaji_same('c.', 'n.') }}) then 'phone' when c.name_norm = n.name_norm then 'name' end
             as rule
     from (
         select cp.overture_id as c_id, np.overture_id as n_id, true as by_phone
