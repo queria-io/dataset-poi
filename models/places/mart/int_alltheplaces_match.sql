@@ -4,7 +4,16 @@
      Overture の名称に含まれる
    - 250m 以内にあり、支店名まで含めた名称（4 文字以上）が Overture の名称と同じ店のものとみなせるか、含まれる。
      公式の店舗一覧の位置は地図の中心などで店から 200m ほどずれることがあり（ITTO 個別指導学院）、支店名まで
-     一致すれば別の店と取り違えにくいので、距離を広げる #}
+     一致すれば別の店と取り違えにくいので、距離を広げる
+   支店名で当てるのは、Overture の名称にブランド名も入っているときだけ。支店名は入っている建物の名前のことが多く
+   （「ファミリーマート 那覇市立病院店」「ユニクロ イーアス沖縄豊崎店」）、ブランド名が無いと建物そのものや
+   同じ建物の別の店に当たる #}
+
+{#- Overture の名称に AllThePlaces のブランド名（屋号）が入っている #}
+{%- set brand_in_overture -%}
+    coalesce(length(a.name_core) >= 2
+        and (contains(o.name_norm, a.name_core) or contains(o.alt_name_norm, a.name_core)), false)
+{%- endset %}
 
 with atp as (
     select
@@ -29,10 +38,10 @@ pair as (
         o.id as overture_id,
         {{ distance_m('a.lat', 'a.lon', 'o.latitude', 'o.longitude') }} as distance_m,
         {{ name_same('a.', 'o.') }} or {{ name_same('a.', 'o.alt_') }}
-            or {{ name_same('a.branch_', 'o.') }} or {{ name_same('a.branch_', 'o.alt_') }}
+            or ({{ brand_in_overture }} and ({{ name_same('a.branch_', 'o.') }} or {{ name_same('a.branch_', 'o.alt_') }}))
             or (length(a.name_norm) >= 2
                 and (contains(o.name_norm, a.name_norm) or contains(o.alt_name_norm, a.name_norm))) as name_same,
-        a.branch is not null and (
+        a.branch is not null and {{ brand_in_overture }} and (
             {{ name_same('a.branch_', 'o.') }} or {{ name_same('a.branch_', 'o.alt_') }}
             or (length(a.branch_name_core) >= 4
                 and (contains(o.name_norm, a.branch_name_core) or contains(o.alt_name_norm, a.branch_name_core)))

@@ -157,6 +157,10 @@ columns:
     title: AllThePlaces の分類
     description: 対応の付いた AllThePlaces の店の分類（OpenStreetMap のタグの形。shop=convenience、amenity=pharmacy など）。対応の付いていない行は NULL
     dimension: categorical
+  - name: opening_hours
+    title: 営業時間
+    description: 対応の付いた AllThePlaces の店の営業時間。各社の公式サイトの店舗検索に載っているものを、OpenStreetMap の opening_hours の書き方（Mo-Fr 09:00-21:00; Sa,Su 10:00-20:00 など）のまま入れる。祝日や臨時の休みは入らないことがある。対応の付いていない行と、公式サイトに載っていない店は NULL
+    dimension: categorical
   - name: list_source
     title: 公的な施設一覧の種類
     description: 公的な施設一覧に載る施設は、名称・住所を採った一覧の種類。care（介護サービス事業所）/ disability（障害福祉サービス等事業所）/ school（学校）/ medical（医療情報ネット）/ medical_nlftp（国土数値情報の医療機関）/ public_nlftp（国土数値情報の市区町村役場等及び公的集会施設）/ welfare（国土数値情報の福祉施設）/ childcare（東京都の保育所・児童館・子育て施設）/ public（東京都の区市町村の公共施設一覧）/ real_estate（宅地建物取引業者）。一覧に無い店は NULL

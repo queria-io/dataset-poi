@@ -63,6 +63,19 @@ building as (
       )
 ),
 
+-- AllThePlaces のチェーンの店と対応の付いた Overture の行で、台帳・一覧の名称にそのブランド名が無い組。
+-- 病院・学校・駅ビルの中の店は支店名が建物の名前（「ファミリーマート 鹿児島市立病院店」）なので、名称の含み合いで
+-- 建物（病院）の一覧の行に当たってしまう
+other_brand as (
+    select p.establishment_id, p.overture_id
+    from pair as p
+    join {{ ref('int_alltheplaces_match') }} as m using (overture_id)
+    join {{ ref('stg_alltheplaces') }} as a on a.place_id = m.alltheplaces_id
+    where not p.name_equal
+      and length(a.name_core) >= 2
+      and not contains(coalesce(p.registry_name_norm, ''), a.name_core)
+),
+
 judged as (
     select
         p.*,
@@ -71,7 +84,7 @@ judged as (
                 and (p.distance_m <= 200 or (p.registry_has_no_location and p.overture_city_code = p.city_code))
                 and (not p.phone_is_shared or p.name_same or p.romaji_same)
                 and not (p.overture_is_host and not p.name_equal) then 'phone'
-            when b.overture_id is not null or s.overture_id is not null
+            when b.overture_id is not null or s.overture_id is not null or ob.overture_id is not null
                 or (p.overture_is_host and not p.name_equal) then null
             when p.name_same and (
                 p.address_equal
@@ -90,6 +103,7 @@ judged as (
     from pair as p
     left join same_brand_near as s using (establishment_id, overture_id)
     left join building as b using (establishment_id, overture_id)
+    left join other_brand as ob using (establishment_id, overture_id)
 )
 
 select * from judged where match_rule is not null
