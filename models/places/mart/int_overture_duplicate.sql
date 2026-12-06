@@ -57,8 +57,9 @@ node as (
     join {{ ref('stg_overture') }} as o on o.id = s.overture_id
     left join registry_used as r using (overture_id)
     left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
-    -- 閉店の手がかりのある行（int_overture_store の has_closed_signal）は place に載らないので、まとめ先にしない
-    where r.poi_id is not null or (s.pre_exclude_reason is null and not s.has_closed_signal)
+    -- 閉店の手がかりのある行と全店の一覧に無いチェーンの行（int_overture_store の has_closed_signal・not_in_official_list）は
+    -- place に載らないので、まとめ先にしない
+    where r.poi_id is not null or (s.pre_exclude_reason is null and not s.has_closed_signal and not s.not_in_official_list)
 ),
 
 candidate as (
