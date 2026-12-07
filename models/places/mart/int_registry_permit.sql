@@ -223,10 +223,14 @@ shop_target as (
 )
 
 select
-    coalesce(s.into_establishment_id, sh.into_establishment_id, st.into_establishment_id, k.own_establishment_id)
-        as establishment_id,
+    coalesce(
+        s.into_establishment_id, sh.into_establishment_id, sst.into_establishment_id, st.into_establishment_id,
+        k.own_establishment_id
+    ) as establishment_id,
     k.* exclude (bt, own_establishment_id)
 from keyed as k
 left join same_facility as s using (own_establishment_id)
 left join shop_target as sh using (own_establishment_id)
 left join stall_target as st using (own_establishment_id)
+-- 売店・部門のまとめ先が自治体の台帳の店にまとめられたときは、その店まで動かす
+left join shop_target as sst on sst.own_establishment_id = st.into_establishment_id
