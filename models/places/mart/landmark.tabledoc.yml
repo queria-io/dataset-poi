@@ -5,15 +5,17 @@ description: |-
   Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。
   台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません。
   ほかに、国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます。
-sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho]
+  Wikidata の項目のうち、ほかの行と対応が付かず、日本語版ウィキペディアに記事がある場所（行政区画・駅・学校・病院などを除く）も載せます。
+  Wikidata の項目と名前が同じで 300m 以内の行は、wikidata_id に QID を持ちます。
+sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho, wikidata]
 columns:
   - name: source
     title: 出典の種類
-    description: overture（Overture Maps）/ bus（国土数値情報 バス停留所）/ lake（国土数値情報 湖沼）/ evacuation（国土地理院 指定緊急避難場所）
+    description: overture（Overture Maps）/ bus（国土数値情報 バス停留所）/ lake（国土数値情報 湖沼）/ evacuation（国土地理院 指定緊急避難場所）/ wikidata（Wikidata）
     dimension: categorical
   - name: source_id
     title: 出典のコード
-    description: overture は GERS ID、evacuation は共通 ID。バス停・湖沼は出典にコードが無いので NULL
+    description: overture は GERS ID、evacuation は共通 ID、wikidata は QID。バス停・湖沼は出典にコードが無いので NULL
   - name: name
     title: 名称
   - name: address
@@ -42,5 +44,8 @@ columns:
   - name: license_ids
     title: ライセンス
     description: Overture の行は提供元ごとのライセンス、一覧の行は一覧のライセンス
+  - name: wikidata_id
+    title: Wikidata の QID
+    description: 対応する Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.item の id と結合できる。対応の無い行は NULL
   - name: geometry
     title: 位置

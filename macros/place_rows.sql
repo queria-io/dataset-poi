@@ -13,12 +13,14 @@ select
     f.foursquare_refreshed_on,
     f.foursquare_closed_on,
     f.foursquare_flags,
+    w.wikidata_id,
     a.geometry
 from {{ ref('int_place_all') }} as a
 left join {{ ref('int_place_industry_detail') }} as d using (poi_id)
 left join read_csv('reference/places/industry_detail.csv', header = true, all_varchar = true) as n
     using (industry_detail_code)
 left join {{ ref('int_place_foursquare') }} as f using (poi_id)
+left join {{ ref('int_wikidata_match') }} as w on w.target = 'place' and w.target_key = a.poi_id
 where {{ condition }}
 order by st_hilbert(
     coalesce(a.longitude, 0), coalesce(a.latitude, 0),

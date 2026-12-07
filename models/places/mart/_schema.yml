@@ -9,7 +9,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: [overture, bus, lake, evacuation]
+          values: [overture, bus, lake, evacuation, wikidata]
   - name: name
     data_tests: [not_null]
   - name: latitude
