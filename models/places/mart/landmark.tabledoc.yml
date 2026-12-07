@@ -33,6 +33,10 @@ columns:
     title: Overture の分類
     description: Overture の行の basic_category。一覧の行は NULL
     dimension: categorical
+  - name: unattended_kind
+    title: 人のいない設備の種類
+    description: 人のいない設備のときの種類。atm（ATM）/ parking（駐車場・駐輪場）/ locker（宅配ロッカー）/ kiosk（自動販売機・モバイルバッテリーなどの貸し出しの機械）/ photo_booth（証明写真機）/ other。設備でない場所は NULL。地図で設備を既定で出さないときは、この列で絞る
+    dimension: categorical
   - name: overture_confidence
     title: Overture の確からしさ
   - name: license_ids
