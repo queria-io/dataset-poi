@@ -4,53 +4,34 @@
      Overture のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は除く。
      人のいない設備は unattended_kind に種類を持つ（atm / parking / locker / kiosk（自動販売機・貸し出しの機械）/
      photo_booth / other）。地図で既定では出さないなど、使う側が選べるようにする
-   - bus / lake / evacuation: 国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所 #}
+   - bus / lake / evacuation: 国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所
+   - wikidata: Wikidata の項目のうち、店・ほかの行と対応が付かず、日本語版ウィキペディアに記事があり、廃止・閉鎖の日が無く、
+     行政区画・駅・学校などでない項目（国技館など、地図データで位置がずれて店でない場所に入らなかったもの）
+   Wikidata の項目と対応の付いた行は wikidata_id に QID を持つ（int_wikidata_match） #}
 
-with overture as (
-    select
-        'overture' as source,
-        o.id as source_id,
-        coalesce(o.name_ja, o.name) as name,
-        o.address,
-        o.city_code,
-        o.latitude,
-        o.longitude,
-        o.basic_category,
-        case
-            when s.pre_exclude_reason <> 'unattended' then null
-            when o.taxonomy_primary = 'atm' or o.basic_category = 'atm' then 'atm'
-            when o.basic_category = 'parking' then 'parking'
-            when o.taxonomy_primary = 'package_locker' then 'locker'
-            when o.taxonomy_primary = 'rental_kiosk' then 'kiosk'
-            when o.taxonomy_primary = 'photo_booth_rental' or coalesce(o.name, '') like '%証明写真%' then 'photo_booth'
-            else 'other'
-        end as unattended_kind,
-        o.confidence as overture_confidence,
-        o.source_licenses as license_ids
-    from {{ ref('int_overture_store') }} as s
-    join {{ ref('stg_overture') }} as o on o.id = s.overture_id
-    where s.pre_exclude_reason in ('unattended', 'no_industry')
-      and s.overture_exclude_reason is null
-      and not s.has_closed_signal
-      and coalesce(o.name_ja, o.name, '') <> ''
-      and s.overture_id not in (select overture_id from {{ ref('int_registry_overture') }})
+with matched as (
+    select target_key as landmark_key, wikidata_id
+    from {{ ref('int_wikidata_match') }}
+    where target = 'landmark'
 ),
 
-listed as (
+wikidata as (
     select
-        source,
-        source_id,
-        name,
-        address,
-        city_code,
-        lat as latitude,
-        lon as longitude,
+        'wikidata' as source,
+        w.wikidata_id as source_id,
+        w.name,
+        null as address,
+        w.city_code,
+        w.lat as latitude,
+        w.lon as longitude,
         null as basic_category,
         null as unattended_kind,
         null as overture_confidence,
-        license_id as license_ids
-    from {{ ref('stg_landmark_list') }}
-    where coalesce(name, '') <> ''
+        'CC0-1.0' as license_ids,
+        w.wikidata_id
+    from {{ ref('stg_wikidata') }} as w
+    where w.has_jawiki and not w.is_closed and w.is_landmark_kind
+      and w.wikidata_id not in (select wikidata_id from {{ ref('int_wikidata_match') }})
 )
 
 select
@@ -58,8 +39,10 @@ select
     {{ local_government_code('city_code') }} as local_government_code,
     st_point(longitude, latitude) as geometry
 from (
-    select * from overture
+    select c.* exclude (landmark_key), m.wikidata_id
+    from {{ ref('int_landmark_candidate') }} as c
+    left join matched as m using (landmark_key)
     union all by name
-    select * from listed
+    select * from wikidata
 )
 order by st_hilbert(longitude, latitude, {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.0, 'max_y': 46.0}::box_2d)

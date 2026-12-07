@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: Wikidata の項目のうち、座標と日本語の名前のある範囲の区市町村の項目。1 行が 1 項目。
+hidden: true

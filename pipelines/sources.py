@@ -35,6 +35,7 @@
   - welfare: 国土数値情報の福祉施設（nlftp.facility.welfare）。介護・障害福祉の事業所の一覧に載る種類を除く
 - 店でない場所の公的な一覧（landmark_list.parquet）: バス停（nlftp.transit.bus_stop）、湖沼（nlftp.water.lake）、
   指定緊急避難場所（gsi.main.emergency_evacuation_site）。places.landmark に載せる
+- Wikidata の項目（wikidata.parquet）: wikidata.items の座標と日本語の名前のある項目。places.landmark で使う
 - Overture（overture.parquet）: overturemaps.places.place の範囲の都道府県の行に、
   overturemaps.places.category の産業分類（中分類）を付けたもの。exclude_reason（low_confidence / duplicate）と
   duplicate_of も読む
@@ -358,6 +359,47 @@ union all
 select 'evacuation', e.site_id, e.site_name, null, area.city_code, st_y(e.geometry), st_x(e.geometry), 'JP-GSI-PDL-1.0'
 from gsi.main.emergency_evacuation_site as e
 join '{area}' as area on st_contains(area.geometry, e.geometry)
+"""
+
+# Wikidata の項目のうち、座標と日本語の名前のある範囲の区市町村の項目。places.landmark で既存の行に QID を付け、
+# 対応の付かない有名な場所（日本語版ウィキペディアの記事がある項目）を足す。座標は推奨のランクを先に採る
+WIKIDATA = """
+with coord as (
+    select id, latitude as lat, longitude as lon
+    from wikidata.items.statement
+    where property = 'P625' and snak_type = 'value' and rank <> 'deprecated' and latitude is not null
+    qualify row_number() over (partition by id order by rank = 'preferred' desc, ordinal) = 1
+),
+class as (
+    select s.id, list(distinct s.value) as classes, list(distinct l.text) filter (where l.text is not null) as class_names
+    from wikidata.items.statement as s
+    left join wikidata.items.label as l on l.id = s.value and l.language = 'ja' and l.kind = 'label'
+    where s.property = 'P31' and s.rank <> 'deprecated'
+    group by s.id
+),
+-- 廃止・解体の日（P576）か閉鎖の日（P3999）のある項目
+closed as (
+    select distinct id from wikidata.items.statement
+    where property in ('P576', 'P3999') and rank <> 'deprecated'
+),
+alias as (
+    select id, list(text order by ordinal) as aliases
+    from wikidata.items.label
+    where language = 'ja' and kind = 'alias'
+    group by id
+)
+select
+    i.id as wikidata_id, i.label_ja as name, coalesce(alias.aliases, []) as aliases, area.city_code, c.lat, c.lon,
+    coalesce(class.classes, []) as classes, coalesce(class.class_names, []) as class_names,
+    i.sitelink_count, j.id is not null as has_jawiki, closed.id is not null as is_closed
+from coord as c
+join wikidata.items.item as i using (id)
+join '{area}' as area on st_contains(area.geometry, st_point(c.lon, c.lat))
+left join class using (id)
+left join alias using (id)
+left join closed using (id)
+left join (select distinct id from wikidata.items.sitelink where site = 'jawiki') as j using (id)
+where i.label_ja is not null
 """
 
 # 東京都だけの公的な施設一覧（都の社会福祉施設等一覧と、区市町村の自治体標準オープンデータセット）
@@ -762,6 +804,9 @@ def download_sources() -> None:
         )
         conn.execute(f"copy ({query}) to '{brand_operator}' (format parquet, compression zstd)")
         logger.info("brand_operator: fetched")
+        wikidata = OUTPUT_DIR / "wikidata.parquet"
+        conn.execute(f"copy ({WIKIDATA.format(area=area)}) to '{wikidata}' (format parquet, compression zstd)")
+        logger.info("wikidata: fetched")
         foursquare = OUTPUT_DIR / "foursquare.parquet"
         condition = bbox_condition(list(bboxes.values()), "f.longitude", "f.latitude")
         conn.execute(
