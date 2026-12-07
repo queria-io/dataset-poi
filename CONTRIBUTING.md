@@ -15,6 +15,7 @@
     公的な施設一覧（`registry_kind = facility_list`）は `mhlw.kaigo.establishment`・`mhlw.iryo_joho_net.facility`・`mhlw.shougai.establishment`・`nlftp.facility.*`・`etsuran.real_estate.broker`、東京都だけ `metro_tokyo.childcare`・`metro_tokyo.ods`・`hino.ods`
   - `stg_overture`: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
   - `stg_alltheplaces`: `alltheplaces.places.place` と `raw_alltheplaces_extra` のうち、範囲の都道府県の本土の区市町村に入る行
+  - `stg_brand_operator`: AllThePlaces のブランドの Wikidata の項目から運営会社の法人番号をたどる
   - `stg_foursquare`・`stg_wikidata`・`stg_landmark_list`・`stg_municipality`・`stg_station_name`
 - `models/places/mart/int_*_lookup.py`（dbt の Python モデル）と `pipelines/lookup.py`・`pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算する。`int_registry`・`int_overture`・`int_alltheplaces`・`int_overture_history` が材料の行に結合する
 - `models/places/mart/` の `int_*`: 突き合わせ（公開しない）
