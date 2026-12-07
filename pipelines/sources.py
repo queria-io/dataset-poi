@@ -10,6 +10,9 @@
 - 台帳（全国）: mhlw.food.permit（食品衛生申請等システムの営業許可・届出）。電子申請された許可・届出だけが載る。
   業態は業種に「飲食店営業(居酒屋)」の形でつなぎ、廃業の届出のある行は廃業年月日を有効期限にする
 
+- 台帳（全国の一部）: sanitation.registry.facility（都道府県・市が公開する理容所・美容所・クリーニング所の一覧）。
+  公開した自治体の区域では台帳として数える
+
 - 台帳（registry.parquet）: 1 行が許可・届出 1 件。registry_kind が food（食品）か sanitation（環境衛生）
   - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて
     業種も有効期限も読めないので外す
@@ -227,6 +230,33 @@ select
     coalesce(geo_level = 'machiaza', false) as is_coarse_location,
     'CC-BY-4.0' as license_id
 from metro_tokyo.hokenjo.sanitation_facility
+"""
+
+# 都道府県・市が公開する理容所・美容所・クリーニング所の一覧（sanitation.registry.facility）。全件の一覧なので、
+# 公開した自治体の区域では台帳として数える。取得元の名前は公開した自治体の名前で始める（岐阜県と岐阜市は別の一覧）
+REGISTRY_SANITATION_LISTS = """
+select
+    'sanitation' as registry_source,
+    'sanitation' as registry_kind,
+    case when source_id = 'gifu' then jurisdiction else publisher end || ' 理容所・美容所・クリーニング所の一覧' as source,
+    regexp_extract(address, '^(東京都|北海道|京都府|大阪府|.{{2,3}}県)', 1) as prefecture,
+    cast(null as varchar) as city_name,
+    name,
+    address,
+    phone,
+    facility_type || coalesce('(' || business_form || ')', '') as business_type,
+    '届出' as permit_type,
+    cast(null as varchar) as application_type,
+    permit_number as license_no,
+    confirmed_date as permit_date,
+    cast(null as date) as expire_date,
+    as_of_date as source_as_of,
+    cast(null as double) as lat,
+    cast(null as double) as lon,
+    false as is_coarse_location,
+    license_id
+from sanitation.registry.facility
+where regexp_extract(address, '^(東京都|北海道|京都府|大阪府|.{{2,3}}県)', 1) in ({prefectures})
 """
 
 # 全国の公的な施設一覧。{codes} は範囲の都道府県コード、{prefix_like} は学校の行政区域コードの頭の条件
@@ -476,6 +506,7 @@ REGISTRY_EXTRACTS = (
     "registry_sanitation",
     "registry_cities",
     "registry_mhlw",
+    "registry_sanitation_lists",
 )
 
 
@@ -658,6 +689,10 @@ def download_sources() -> None:
             extracts["registry_cities"] = REGISTRY_CITIES.format(prefectures=sql_list(other_prefectures))
         if table_exists(conn, "mhlw", "food", "permit"):
             extracts["registry_mhlw"] = REGISTRY_MHLW.format(prefectures=sql_list(list(prefectures.values())))
+        if table_exists(conn, "sanitation", "registry", "facility"):
+            extracts["registry_sanitation_lists"] = REGISTRY_SANITATION_LISTS.format(
+                prefectures=sql_list(list(prefectures.values()))
+            )
         for name in REGISTRY_EXTRACTS:
             (OUTPUT_DIR / f"_{name}.parquet").unlink(missing_ok=True)
         for name, query in extracts.items():
@@ -792,6 +827,9 @@ def normalize_sources(
         " left join municipality as m on m.pref_code = p.pref_code and m.city_name = c.city_name",
         "registry_mhlw": "select r.* exclude (prefecture, city_name), p.pref_code, cast(null as varchar) as name_city_code"
         " from registry_mhlw as r join prefecture as p using (prefecture)",
+        "registry_sanitation_lists": "select r.* exclude (prefecture, city_name), p.pref_code,"
+        " cast(null as varchar) as name_city_code"
+        " from registry_sanitation_lists as r join prefecture as p using (prefecture)",
     }
     con.execute(
         "create view registry_raw as "
