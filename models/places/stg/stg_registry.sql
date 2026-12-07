@@ -3,7 +3,7 @@
    - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて業種も有効期限も読めないので外す
    - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
    - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
-   - 全国: mhlw.food.permit（食品衛生申請等システム。電子申請された許可・届出だけ）。廃業の届出のある行は廃業年月日を有効期限にする
+   - 全国: mhlw.food.permit（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする
    - 全国の一部: sanitation.registry.facility（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    営業者の氏名・住所・電話番号の列は読まない #}
@@ -185,7 +185,8 @@ mhlw as (
         cast(null as date) as source_as_of,
         latitude as lat,
         longitude as lon,
-        false as is_coarse_location,
+        -- 配布元に座標の無い行は所在地から geocoder で求めた座標。machiaza は町字の代表点
+        coalesce(geocoding_level = 'machiaza', false) as is_coarse_location,
         'JP-PDL-1.0' as license_id
     from mhlw.food.permit
     where jurisdiction_prefecture in (select prefecture from prefecture)
