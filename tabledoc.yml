@@ -31,6 +31,7 @@ description: |-
     取得元ごとの出典は各行の registry_sources 列にある
   - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
   - 厚生労働省 食品衛生申請等システム オープンデータ（https://i2fas.mhlw.go.jp/faspub/IO_S010303.do、公共データ利用規約 第1.0版）
+  - 理容所・美容所・クリーニング所の一覧: 長野県・岐阜県・岐阜市・横浜市のオープンデータ（queria/sanitation を経由。取得元ごとの出典は各行の registry_sources 列にある）
   - 東京都（保健医療局）環境衛生施設台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
   - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
   - 厚生労働省 医療情報ネット オープンデータ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html、公共データ利用規約 第1.0版）
