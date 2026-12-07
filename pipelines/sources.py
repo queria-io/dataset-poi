@@ -7,6 +7,9 @@
   取得元の名前が区市町村名か都道府県名で始まる行だけを読む（ほかの自治体の一覧に混ざった行を除く）。住所の無い行と
   「市内一円」の行（露店・自動車）は位置が決まらないので読まない。住所は都道府県名と区市町村名から書き直す
 
+- 台帳（全国）: mhlw.food.permit（食品衛生申請等システムの営業許可・届出）。電子申請された許可・届出だけが載る。
+  業態は業種に「飲食店営業(居酒屋)」の形でつなぎ、廃業の届出のある行は廃業年月日を有効期限にする
+
 - 台帳（registry.parquet）: 1 行が許可・届出 1 件。registry_kind が food（食品）か sanitation（環境衛生）
   - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて
     業種も有効期限も読めないので外す
@@ -142,6 +145,39 @@ where prefecture in ({prefectures})
   and (starts_with(source, city) or starts_with(source, prefecture))
   and nullif(trim(address), '') is not null
   and address not like '%一円%'
+"""
+
+# 食品衛生申請等システムの営業許可・届出（mhlw.food.permit）。全国の自治体の分を同じ形で読む。
+# 載るのはシステムで電子申請された許可・届出だけで、自治体の台帳（japan_facilities など）と重なる店は
+# 名称と住所で 1 店にまとまる。業態は「飲食店営業(居酒屋)」の形で業種につなぐ。
+# 廃業の届出のある行は、廃業年月日を有効期限にする（有効でない許可になる）
+REGISTRY_MHLW = """
+select
+    'mhlw' as registry_source,
+    'food' as registry_kind,
+    '食品衛生申請等システム（' || jurisdiction_prefecture || coalesce(jurisdiction_city, '') || '）' as source,
+    jurisdiction_prefecture as prefecture,
+    cast(null as varchar) as city_name,
+    name,
+    case
+        when regexp_matches(address, '^(東京都|北海道|京都府|大阪府|.{{2,3}}県)') then address
+        else jurisdiction_prefecture || address
+    end as address,
+    phone,
+    business_type || coalesce('(' || business_form || ')', '') as business_type,
+    regexp_replace(application_type, '\\(廃業\\)$', '') as permit_type,
+    cast(null as varchar) as application_type,
+    permit_number as license_no,
+    permit_date,
+    coalesce(closed_date, permit_expire_date) as expire_date,
+    cast(null as date) as source_as_of,
+    latitude as lat,
+    longitude as lon,
+    false as is_coarse_location,
+    'JP-PDL-1.0' as license_id
+from mhlw.food.permit
+where jurisdiction_prefecture in ({prefectures})
+  and address is not null
 """
 
 REGISTRY_TAMA = """
@@ -439,6 +475,7 @@ REGISTRY_EXTRACTS = (
     "registry_tama",
     "registry_sanitation",
     "registry_cities",
+    "registry_mhlw",
 )
 
 
@@ -619,6 +656,8 @@ def download_sources() -> None:
             }
         if other_prefectures:
             extracts["registry_cities"] = REGISTRY_CITIES.format(prefectures=sql_list(other_prefectures))
+        if table_exists(conn, "mhlw", "food", "permit"):
+            extracts["registry_mhlw"] = REGISTRY_MHLW.format(prefectures=sql_list(list(prefectures.values())))
         for name in REGISTRY_EXTRACTS:
             (OUTPUT_DIR / f"_{name}.parquet").unlink(missing_ok=True)
         for name, query in extracts.items():
@@ -751,6 +790,8 @@ def normalize_sources(
         "registry_cities": "select c.* exclude (prefecture, city_name), p.pref_code, m.city_code as name_city_code"
         " from registry_cities as c join prefecture as p using (prefecture)"
         " left join municipality as m on m.pref_code = p.pref_code and m.city_name = c.city_name",
+        "registry_mhlw": "select r.* exclude (prefecture, city_name), p.pref_code, cast(null as varchar) as name_city_code"
+        " from registry_mhlw as r join prefecture as p using (prefecture)",
     }
     con.execute(
         "create view registry_raw as "

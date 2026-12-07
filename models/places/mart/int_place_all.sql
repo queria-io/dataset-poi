@@ -139,7 +139,8 @@ city_registry as (
     from (
         select *, coalesce(nullif(regexp_extract(city_name, '^(.+?市).+区$', 1), ''), city_name) as jurisdiction_name
         from {{ ref('stg_registry') }}
-        where registry_kind <> 'facility_list' and city_code is not null
+        -- 食品衛生申請等システムは電子申請の分だけで区市町村の店をすべては載せないので、台帳ありにしない
+        where registry_kind <> 'facility_list' and registry_source <> 'mhlw' and city_code is not null
     ) as r
     where contains(r.source, r.jurisdiction_name)
        or not exists (
