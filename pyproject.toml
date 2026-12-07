@@ -10,4 +10,5 @@ dependencies = [
     # DuckDB の Python 関数が VARCHAR[] を返すのに要る
     "numpy>=2.0",
     "fdl-cli>=0.22.0",
+    "pyarrow>=26.0.1",
 ]

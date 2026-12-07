@@ -8,7 +8,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 
 ## 範囲（v0）
 
-- 地域: 全国（pipelines/sources.py の PREFECTURES、環境変数 POI_PREFECTURES。既定の all は 47 都道府県）。
+- 地域: 全国（macros/poi_area.sql の poi_prefectures()、環境変数 POI_PREFECTURES。既定の all は 47 都道府県）。
   公的な施設一覧（介護・医療と薬局・学校）・公式の店舗一覧（AllThePlaces）・地図データ（Overture）は全国にあるので、すべての区市町村を範囲にする。
   店の台帳は次の区市町村だけにあり、台帳のある区市町村は place の city_registry_kinds で分かる
   - 多摩（八王子市・町田市を除く）: metro_tokyo.hokenjo.food_establishment（都の台帳、電話番号あり）

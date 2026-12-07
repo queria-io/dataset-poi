@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: data/alltheplaces_extra/ に置いた AllThePlaces のスパイダーの出力（GeoJSON）を、alltheplaces.places.place と同じ列にしたもの。
+hidden: true

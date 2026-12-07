@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 正規化する名称の値（都道府県ごと）。
+hidden: true

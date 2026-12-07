@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 住所の値ごとの、区市町村コードと突き合わせに使う正規化の列。
+hidden: true
