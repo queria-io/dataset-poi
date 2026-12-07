@@ -1,5 +1,5 @@
 {# 細分類の決め方ごとの当たり具合。台帳・一覧の業種で決まった細分類（int_place_industry_candidate の段 1）を正解とし、
-   同じ店に名称の規則（name）・AllThePlaces の分類（alltheplaces）・Overture の分類（overture）が付けた細分類と比べる。
+   同じ店に名称の規則（name）・AllThePlaces の分類（alltheplaces）・Overture の分類（overture）・Foursquare の分類（foursquare）が付けた細分類と比べる。
    1 行が決め方と細分類の組 1 つ。
    - predicted / predicted_correct: その決め方がこの細分類を付けた店（正解のある店）の数と、そのうち正解と同じ数。
      割ると適合率（付けた細分類がどれだけ当たっているか）
@@ -22,7 +22,7 @@ guess as (
     select c.source, c.poi_id, c.industry_detail_code as predicted_code, t.actual_code
     from candidate as c
     join truth as t using (poi_id)
-    where c.rank in (2, 3, 4)
+    where c.rank in (2, 3, 4, 5)
 ),
 
 by_predicted as (

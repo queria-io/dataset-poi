@@ -54,7 +54,7 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [registry, name, alltheplaces, overture]
+          values: [registry, name, alltheplaces, overture, foursquare]
   - name: industry_detail_name
     data_tests:
     - not_null:

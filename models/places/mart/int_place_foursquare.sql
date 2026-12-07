@@ -54,6 +54,7 @@ select
     b.date_refreshed as foursquare_refreshed_on,
     b.date_closed as foursquare_closed_on,
     nullif(array_to_string(b.unresolved_flags, ', '), '') as foursquare_flags,
+    b.category_label as foursquare_category,
     list_filter([
         case when list_has_any(p.evidence, ['registry', 'public_facility_list']) then 'registry' end,
         case when p.alltheplaces_id is not null then 'official_store_list' end,

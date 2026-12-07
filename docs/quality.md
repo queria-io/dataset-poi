@@ -99,7 +99,7 @@
 
 ## 業種の当たり
 
-業種（`industry_code`・`industry_detail_code`）は、台帳・公的な施設一覧・公式の店舗一覧にあればその業種を、無ければ Overture Maps の分類から当てています。どこから当てたかは `industry_code_source` と `industry_detail_source` にあります。
+業種（`industry_code`・`industry_detail_code`）は、台帳・公的な施設一覧・公式の店舗一覧にあればその業種を、無ければ Overture Maps の分類から当てています。細分類は、それでも決まらなければ Foursquare の分類から当てています。どこから当てたかは `industry_code_source` と `industry_detail_source` にあります。
 
 2026 年 12 月に 13 種類 × 40 店を店名で目で確かめた結果では、レストラン・駐車場・銀行・ガソリンスタンド・ATM はほぼすべて当たり、カフェ・ホテル・コンビニは 1 割前後、公園・薬局は 2 割が外れていました。外れの多くは Overture Maps の分類から当てた店です。
 
