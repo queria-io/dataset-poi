@@ -19,7 +19,7 @@ columns:
     description: exclude_reason が duplicate の行の、まとめ先の poi_id。まとめ先は places.place・公開していない行・この表の行（Overture のデータセットが重複とした元の行が、確からしさが低いなどで除外されたとき）のどれか。元の行が範囲の外の区市町村にあるときは NULL
   - name: duplicate_rule
     title: まとめ方
-    description: registry（台帳・一覧の店と同じ店とみなせる）/ alltheplaces（AllThePlaces の同じ店）/ phone（電話番号が同じで名称が同じ店のものとみなせ 200m 以内）/ name（正規化した名称が同じで 100m 以内）。Overture のデータセットが重複とした行は NULL
+    description: registry（台帳・一覧の店と同じ店とみなせる）/ alltheplaces（AllThePlaces の同じ店）/ brand_alias（チェーンを略称の名前で載せた点を、300m 以内のそのチェーンの一覧の店にまとめた）/ phone（電話番号が同じで名称が同じ店のものとみなせ 200m 以内）/ name（正規化した名称が同じで 100m 以内）。Overture のデータセットが重複とした行は NULL
   - name: duplicate_distance_m
     title: まとめ先との距離（m）
   - name: city_code

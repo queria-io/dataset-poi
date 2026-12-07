@@ -13,6 +13,9 @@
      （「医療法人社団 土方クリニック」と「土方クリニック」）と、支店名の無いチェーンの点（「ファミリーマート」と
      「ファミリーマート 日野駅前店」）をまとめる。産業分類の中分類が食い違う組はまとめない。名称が台帳の別の店にも
      当てはまるときは近い方にまとめる
+   - brand_alias: チェーンを略称の名前で載せた行（int_overture_store の alias_spider、「スタバ」「KFC」）で、
+     AllThePlaces の店と対応が付かないもの。300m 以内で一番近い、そのチェーンの一覧の店にまとめる。名称が「店」で終わる行は、
+     支店名が名称に含まれる一覧の店にだけまとめる。近くに当てはまる一覧の店が無い行はまとめずに残す
    ただし AllThePlaces の別の店と対応の付いた行どうしと、台帳の別の店と対応の付いた行どうしはまとめない。
    相手が複数あれば一番強い相手を採り、相手もまとめられているときはその先までたどる。
    対象は範囲の都道府県の行のうち、台帳の店と対応の付いた行と、行だけで決まる除外の理由（int_overture_store）も
@@ -166,8 +169,51 @@ same_store as (
     join node as n on n.alltheplaces_id = c.alltheplaces_id and n.overture_id <> c.overture_id
 ),
 
+-- AllThePlaces の店が place に載るときの poi_id。Overture の行と対応すればその行、台帳の店と対応すればその店、
+-- どちらとも対応しなければ AllThePlaces の店の行
+atp_poi as (
+    select a.place_id as alltheplaces_id, a.spider, a.lat, a.lon,
+        regexp_replace(lower(coalesce(a.branch, '')), '[\s　]|店$', '', 'g') as branch_key,
+        coalesce(n.poi_id, r.poi_id, md5('alltheplaces:' || a.place_id)) as poi_id
+    from {{ ref('stg_alltheplaces') }} as a
+    left join (select alltheplaces_id, arg_min(poi_id, rank_class) as poi_id from node where alltheplaces_id is not null group by all) as n
+        on n.alltheplaces_id = a.place_id
+    left join {{ ref('int_alltheplaces_registry') }} as r on r.alltheplaces_id = a.place_id
+    where a.lat is not null
+      and (n.poi_id is not null or r.poi_id is not null
+           or a.place_id in (select alltheplaces_id from {{ ref('int_alltheplaces_only') }}))
+),
+
+edge_brand_alias as (
+    select
+        c.overture_id as src,
+        a.poi_id as dst_poi,
+        -- 一覧の店が台帳の店と対応していても、近い方を採るように強さをそろえる
+        1 as dst_rank_class,
+        1.0 as dst_confidence,
+        null as dst_overture_id,
+        {{ distance_m('c.latitude', 'c.longitude', 'a.lat', 'a.lon') }} as distance_m,
+        'brand_alias' as rule
+    from candidate as c
+    join {{ ref('int_overture_store') }} as s on s.overture_id = c.overture_id and s.alias_spider is not null
+    join {{ ref('stg_overture') }} as o on o.id = c.overture_id
+    join atp_poi as a
+        on a.spider = s.alias_spider
+        and abs(a.lat - c.latitude) < 0.003 and abs(a.lon - c.longitude) < 0.004
+    where c.alltheplaces_id is null
+      and {{ distance_m('c.latitude', 'c.longitude', 'a.lat', 'a.lon') }} <= 300
+      -- 支店名のある点（「ファミマ大崎駅西口ビル店」）は、その支店名を含む一覧の店（「大崎駅西口店」）にだけまとめる。
+      -- 支店名が一覧に無い点は別の店の可能性があるのでまとめない
+      and (
+          not regexp_matches(o.name, '店\s*$')
+          or (length(a.branch_key) >= 2 and contains(regexp_replace(lower(o.name), '[\s　]', '', 'g'), a.branch_key))
+      )
+),
+
 edge as (
     select * from edge_registry
+    union all
+    select * from edge_brand_alias
     union all
     select * from edge_registry_name
     union all
