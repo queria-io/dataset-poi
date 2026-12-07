@@ -6,7 +6,7 @@ columns:
     title: ID
   - name: rank
     title: 段
-    description: 1 台帳・一覧の業種 / 2 名称の規則 / 3 AllThePlaces の分類 / 4 Overture の分類 / 5 台帳の業種で決めきれないもの
+    description: 1 台帳・一覧の業種 / 2 名称の規則 / 3 AllThePlaces の分類 / 4 Overture の分類 / 5 Foursquare の分類 / 6 台帳の業種で決めきれないもの
   - name: source
     title: 決め方
   - name: industry_detail_code

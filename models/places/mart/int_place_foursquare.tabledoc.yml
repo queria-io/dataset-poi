@@ -14,5 +14,8 @@ columns:
     title: Foursquare の閉店日
   - name: foursquare_flags
     title: Foursquare の未確認の報告
+  - name: foursquare_category
+    title: Foursquare の分類
+    description: 対応の付いた Foursquare の行の一番目の分類（fsq_category_labels の先頭）。細分類の決め方の 5 段目に使う
   - name: existence_sources
     title: 実在の出典

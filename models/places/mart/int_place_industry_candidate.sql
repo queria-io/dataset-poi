@@ -9,7 +9,9 @@
    2. name: 名称・Overture の名称（日本語と既定）・AllThePlaces のブランドに当たる語（「そば」「鮨」「焼鳥」）とチェーンの名前
    3. alltheplaces: 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）
    4. overture: Overture の分類（taxonomy_primary、reference/places/overture_industry_detail.csv）
-   5. registry: 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類などの販売業）。スーパーも
+   5. foursquare: 対応の付いた Foursquare の行の分類（一番目の分類、reference/places/foursquare_industry_detail.csv）。
+      Overture の分類が「日本料理店」「レストラン」のように粗い店を埋める
+   6. registry: 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類などの販売業）。スーパーも
       食肉・魚介類の販売業の届出を出すので、名称と分類で決まらないときだけ使う
    病院・診療所（有床か無床か）、障害福祉の事業所、公共施設は一覧から細分類が決まらないので、名称の規則に当たらなければ NULL。 #}
 
@@ -94,7 +96,13 @@ candidate as (
     from place as p
     join overture_detail as d on d.taxonomy_primary = p.taxonomy_primary and left(d.industry_detail_code, 2) = p.industry_code
     union all
-    select poi_id, 5, 'registry', industry_detail_code from first_hit where target = 'registry_fallback'
+    select p.poi_id, 5, 'foursquare', d.industry_detail_code
+    from place as p
+    join {{ ref('int_place_foursquare') }} as f using (poi_id)
+    join read_csv('reference/places/foursquare_industry_detail.csv', header = true, all_varchar = true) as d
+        on d.category_label = f.foursquare_category and left(d.industry_detail_code, 2) = p.industry_code
+    union all
+    select poi_id, 6, 'registry', industry_detail_code from first_hit where target = 'registry_fallback'
 )
 
 select poi_id, rank, source, industry_detail_code from candidate

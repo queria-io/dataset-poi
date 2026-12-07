@@ -155,7 +155,9 @@ reference/places/alltheplaces_category_industry.csv にある。
   3. 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv の industry_detail_code）
   4. Overture の分類 taxonomy_primary（reference/places/overture_industry_detail.csv）。japanese_restaurant・restaurant
      のように業態の分からない分類は当てない
-  5. 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類・米穀類・乳類・弁当の販売業）。
+  5. 対応の付いた Foursquare の行の分類（reference/places/foursquare_industry_detail.csv）。Overture の分類が粗い店を埋める。
+     Japanese Restaurant・Restaurant のように業態の分からない分類は当てない
+  6. 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類・米穀類・乳類・弁当の販売業）。
      スーパーも食肉・魚介類の販売業の届出を出すので、名称と分類で決まらないときだけ使う
 
   食品の台帳は大半が「飲食店営業」だけで業態を書かないので、飲食店の細分類は名称と Overture の分類で決まる。
