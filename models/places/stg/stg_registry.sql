@@ -4,7 +4,7 @@
    - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
    - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
    - 全国: mhlw.food.permit（食品衛生申請等システム。電子申請された許可・届出だけ）。廃業の届出のある行は廃業年月日を有効期限にする
-   - 全国の一部: sanitation.registry.facility（都道府県・市の理容所・美容所・クリーニング所の一覧）
+   - 全国の一部: sanitation.registry.facility（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    営業者の氏名・住所・電話番号の列は読まない #}
 
@@ -208,9 +208,11 @@ sanitation_lists as (
         confirmed_date as permit_date,
         cast(null as date) as expire_date,
         as_of_date as source_as_of,
-        cast(null as double) as lat,
-        cast(null as double) as lon,
-        false as is_coarse_location,
+        -- 座標は所在地から geocoder で求めたもの。市区町村・都道府県の代表点は店の位置ではないので使わない
+        case when geocoding_level not in ('pref', 'city') then latitude end as lat,
+        case when geocoding_level not in ('pref', 'city') then longitude end as lon,
+        coalesce(geocoding_level = 'machiaza', false) as is_coarse_location,
+        case when geocoding_level <> 'pref' then city_code end as city_code,
         license_id
     from sanitation.registry.facility
     where regexp_extract(address, '^(東京都|北海道|京都府|大阪府|.{2,3}県)', 1) in (select prefecture from prefecture)
