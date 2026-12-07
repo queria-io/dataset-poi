@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: AllThePlaces のブランドの Wikidata の項目から、運営会社の法人番号を Wikidata の文でたどったもの。法人番号が 1 つに決まるブランドだけ。
+hidden: true

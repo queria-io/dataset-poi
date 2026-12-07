@@ -153,6 +153,16 @@ columns:
     description: Overture の行と同じ店とみなした AllThePlaces の店（alltheplaces.places.place の place_id）。各社の公式サイトの店舗検索に載っている店
   - name: alltheplaces_brand
     title: AllThePlaces のブランド
+  - name: brand_wikidata
+    title: ブランドの Wikidata ID
+    description: 対応の付いた AllThePlaces の店のブランドの Wikidata の項目（QID）。AllThePlaces の店と対応が付かなければ NULL
+  - name: operator_corporate_number
+    title: 運営会社の法人番号
+    description: ブランドの Wikidata の項目から、法人番号（P3225）を持つ項目をたどって決めた法人番号。ブランドの項目そのもの・運営者（P137）・所有者（P127）・親組織（P749）・そのブランドを持つ項目（P1716・P1830）の順に探し、1 つに決まるときだけ入る。フランチャイズの店では、店を営む加盟店ではなく本部の会社になる
+    entity: corporate_number
+  - name: operator_wikidata
+    title: 運営会社の Wikidata ID
+    description: operator_corporate_number を持つ Wikidata の項目（QID）
   - name: alltheplaces_category
     title: AllThePlaces の分類
     description: 対応の付いた AllThePlaces の店の分類（OpenStreetMap のタグの形。shop=convenience、amenity=pharmacy など）。対応の付いていない行は NULL

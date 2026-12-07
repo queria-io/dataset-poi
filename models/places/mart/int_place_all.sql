@@ -342,6 +342,9 @@ select
     coalesce(a.alltheplaces_brand, ar.alltheplaces_brand, p.list_alltheplaces_brand) as alltheplaces_brand,
     coalesce(atp_r.category_key || '=' || atp_r.category, p.list_alltheplaces_category) as alltheplaces_category,
     atp_h.opening_hours,
+    atp_h.brand_wikidata,
+    bo.corporate_number as operator_corporate_number,
+    bo.operator_wikidata,
     p.list_source,
     p.list_code,
     coalesce(dc.duplicate_count, 0) as duplicate_count,
@@ -367,6 +370,7 @@ left join duplicate as dc on dc.poi_id = p.poi_id
 left join {{ ref('stg_alltheplaces') }} as atp_r on atp_r.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id)
 left join {{ ref('stg_alltheplaces') }} as atp_h
     on atp_h.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id)
+left join {{ ref('raw_brand_operator') }} as bo on bo.brand_wikidata = atp_h.brand_wikidata
 left join alltheplaces_industry as atp_i on atp_i.category = atp_r.category_key || '=' || atp_r.category
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 left join city_registry as cr on cr.city_code = coalesce(p.city_code, o.city_code)
