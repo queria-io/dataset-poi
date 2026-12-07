@@ -1,0 +1,13 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 店ごとの日本標準産業分類の細分類の候補。1 行が店と決め方の段の組 1 つ。int_place_industry_detail が段の小さい候補を採る。
+hidden: true
+columns:
+  - name: poi_id
+    title: ID
+  - name: rank
+    title: 段
+    description: 1 台帳・一覧の業種 / 2 名称の規則 / 3 AllThePlaces の分類 / 4 Overture の分類 / 5 台帳の業種で決めきれないもの
+  - name: source
+    title: 決め方
+  - name: industry_detail_code
+    title: 産業分類（細分類）

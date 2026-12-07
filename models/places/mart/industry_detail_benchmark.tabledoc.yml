@@ -1,0 +1,28 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 細分類の当たり具合
+description: |-
+  店の産業分類（細分類）を名称・AllThePlaces の分類・Overture の分類から決めたとき、どれだけ当たっているかです。1 行が決め方と細分類の組 1 つです。
+
+  - 正解は、台帳・公的な施設一覧の業種から決まった細分類です（食品の台帳の「飲食店営業(すし屋)」など）。同じ店に名称などから付けた細分類と比べます
+  - `predicted_correct / predicted` が適合率（付けた細分類がどれだけ当たっているか）、`actual_found / actual` が再現率（その細分類の店をどれだけ拾えているか）です
+  - 正解のある店は台帳・一覧を持つ店に限られ、業種も飲食・理美容・宿泊・医療・介護・教育などに偏ります
+columns:
+  - name: source
+    title: 決め方
+    description: name（名称の規則）/ alltheplaces（AllThePlaces の分類）/ overture（Overture の分類）
+  - name: industry_detail_code
+    title: 産業分類（細分類）
+  - name: industry_detail_name
+    title: 細分類の名前
+  - name: predicted
+    title: 付けた数
+    description: この決め方がこの細分類を付けた店（正解のある店）の数
+  - name: predicted_correct
+    title: 当たった数
+    description: predicted のうち、正解と同じだった数
+  - name: actual
+    title: 正解の数
+    description: 正解がこの細分類の店のうち、この決め方が何かの細分類を付けた数
+  - name: actual_found
+    title: 拾えた数
+    description: actual のうち、この決め方が正解と同じ細分類を付けた数
