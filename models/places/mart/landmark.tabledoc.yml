@@ -3,7 +3,7 @@ title: 店でない場所
 description: |-
   places.place に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
   Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。
-  台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行、自動販売機と証明写真機は載せません。
+  台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません。
   ほかに、国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます。
 sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho]
 columns:
@@ -32,6 +32,10 @@ columns:
   - name: basic_category
     title: Overture の分類
     description: Overture の行の basic_category。一覧の行は NULL
+    dimension: categorical
+  - name: unattended_kind
+    title: 人のいない設備の種類
+    description: 人のいない設備のときの種類。atm（ATM）/ parking（駐車場・駐輪場）/ locker（宅配ロッカー）/ kiosk（自動販売機・モバイルバッテリーなどの貸し出しの機械）/ photo_booth（証明写真機）/ other。設備でない場所は NULL。地図で設備を既定で出さないときは、この列で絞る
     dimension: categorical
   - name: overture_confidence
     title: Overture の確からしさ
