@@ -1,8 +1,8 @@
-spider,alias_pattern,exclude_pattern,note
-starbucks_jp,(^|[^ァ-ヶ])(スタバ|すたば)($|[^ァ-ヶ]),,スタバ
-familymart_jp,^(ファミマ|ふぁみま),ランドリ,ファミマ
-kfc_jp,^kfc($|[^a-z]),,KFC
-coco_ichibanya_jp,(^|[^ァ-ヶ])ココイチ($|[^ァ-ヶ]),,ココイチ
-mister_donut_jp,(^|[^ァ-ヶ])ミスド($|[^ァ-ヶ]),,ミスド
-saizeriya,(^|[^ァ-ヶ])サイゼ($|[^ァ-ヶ]),,サイゼ
-matsukiyo_jp,(^|[^ァ-ヶ])マツキヨ($|[^ァ-ヶ]),,マツキヨ
+spider,brand,alias,alias_pattern,exclude_pattern
+starbucks_jp,スターバックス,スタバ|すたば,(^|[^ァ-ヶ])(スタバ|すたば)($|[^ァ-ヶ]),
+familymart_jp,ファミリーマート,ファミマ|ふぁみま,^(ファミマ|ふぁみま),ランドリ
+kfc_jp,ケンタッキーフライドチキン,(?i)kfc,^kfc($|[^a-z]),
+coco_ichibanya_jp,CoCo壱番屋,ココイチ,(^|[^ァ-ヶ])ココイチ($|[^ァ-ヶ]),
+mister_donut_jp,ミスタードーナツ,ミスド,(^|[^ァ-ヶ])ミスド($|[^ァ-ヶ]),
+saizeriya,サイゼリヤ,サイゼ,(^|[^ァ-ヶ])サイゼ($|[^ァ-ヶ]),
+matsukiyo_jp,マツモトキヨシ,マツキヨ,(^|[^ァ-ヶ])マツキヨ($|[^ァ-ヶ]),

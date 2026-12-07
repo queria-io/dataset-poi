@@ -232,10 +232,14 @@ select
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
     cr.city_registry_kinds,
     -- 公式の店舗一覧と対応した Overture の行は、一覧のブランドと支店名を名称にする（Overture の名称は「ワークマン」など
-    -- ブランドだけのことがある）
+    -- ブランドだけのことがある）。チェーンの略称の名称（「ファミマ虎ノ門四丁目店」、reference/places/brand_alias.csv）は
+    -- 略称を正式名に置き換える（「ファミリーマート 虎ノ門四丁目店」）
     coalesce(
         p.name,
         case when atp.brand is not null and atp.branch is not null then atp.brand || ' ' || atp.branch end,
+        case when ba.brand is not null then
+            trim(regexp_replace(regexp_replace(coalesce(o.name_ja, o.name), ba.alias, ba.brand || ' ', 'g'), '[\s　]+', ' ', 'g'))
+        end,
         o.name_ja,
         o.name
     ) as name,
@@ -353,6 +357,8 @@ from place as p
 left join ov as o on o.id = p.overture_id
 left join {{ ref('int_alltheplaces_match') }} as a on a.overture_id = p.overture_id
 left join {{ ref('stg_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
+left join {{ ref('int_overture_store') }} as os on os.overture_id = p.overture_id
+left join read_csv('reference/places/brand_alias.csv', header = true, all_varchar = true) as ba on ba.spider = os.alias_spider
 left join (
     select * from {{ ref('int_alltheplaces_registry') }}
     qualify row_number() over (partition by poi_id order by distance_m, alltheplaces_id) = 1
