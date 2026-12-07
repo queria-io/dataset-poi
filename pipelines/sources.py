@@ -426,7 +426,8 @@ select
     f.longitude,
     f.date_refreshed,
     f.date_closed,
-    f.unresolved_flags
+    f.unresolved_flags,
+    f.fsq_category_labels[1] as category_label
 from foursquare.places.place as f
 where {condition}
 """

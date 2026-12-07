@@ -9,7 +9,7 @@ description: |-
 columns:
   - name: source
     title: 決め方
-    description: name（名称の規則）/ alltheplaces（AllThePlaces の分類）/ overture（Overture の分類）
+    description: name（名称の規則）/ alltheplaces（AllThePlaces の分類）/ overture（Overture の分類）/ foursquare（Foursquare の分類）
   - name: industry_detail_code
     title: 産業分類（細分類）
   - name: industry_detail_name
