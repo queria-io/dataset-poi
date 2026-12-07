@@ -1,7 +1,7 @@
-spider,brand,name_pattern,alias_pattern,exclude_pattern,checked_on
-seven_eleven_jp,セブン-イレブン,^(セブンイレブン|7eleven),,,2026-12-06
-lawson_jp,ローソン,^(lawson)?ロソン,,ストア100,2026-12-06
-familymart_jp,ファミリーマート,^(familymart)?ファミリマト,^(ファミマ|ふぁみま),ランドリ,2026-12-06
-mcdonalds_jp,マクドナルド,^(mcdonalds)?マクドナルド,,,2026-12-06
-starbucks_jp,スターバックス,^(starbucks|スタバックス),(^|[^ァ-ヶ])(スタバ|すたば)($|[^ァ-ヶ]),,2026-12-06
-zensho_jp,すき家,^すき家,,,2026-12-06
+spider,brand,name_pattern,exclude_pattern,checked_on
+seven_eleven_jp,セブン-イレブン,^(セブンイレブン|7eleven),,2026-12-06
+lawson_jp,ローソン,^(lawson)?ロソン,ストア100,2026-12-06
+familymart_jp,ファミリーマート,^(familymart)?ファミリマト,,2026-12-06
+mcdonalds_jp,マクドナルド,^(mcdonalds)?マクドナルド,,2026-12-06
+starbucks_jp,スターバックス,^(starbucks|スタバックス),,2026-12-06
+zensho_jp,すき家,^すき家,,2026-12-06

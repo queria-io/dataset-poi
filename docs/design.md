@@ -129,7 +129,7 @@ reference/places/alltheplaces_category_industry.csv にある。
    産業分類の中分類が食い違う組は外す。法人格の付いた一覧の名称（「医療法人社団 土方クリニック」と「土方クリニック」）と、
    支店名の無いチェーンの点（「ファミリーマート」と「ファミリーマート 日野駅前店」）をまとめる
 3. AllThePlaces の同じ店と対応の付いた Overture の行どうし
-4. 全店の一覧があるチェーンを略称の名前（「スタバ」「ファミマ」、reference/places/complete_chains.csv の alias_pattern）で
+4. チェーンを略称の名前（「スタバ」「ファミマ」「KFC」、reference/places/brand_alias.csv）で
    載せた Overture の行で、AllThePlaces の店と対応が付かないもの。300m 以内で一番近いそのチェーンの一覧の店にまとめる。
    名称が「店」で終わる行（「ファミマ大崎駅西口ビル店」）は、支店名が名称に含まれる一覧の店（「大崎駅西口店」）にだけまとめる。
    近くに当てはまる一覧の店が無い行はまとめずに残す

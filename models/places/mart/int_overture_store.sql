@@ -19,8 +19,8 @@
    都道府県ごとに、AllThePlaces のそのブランドの店が名前の当たる Overture の行の半分に満たないときは、一覧の取得が
    欠けたとみて当てはめない。has_closed_signal と同じく、重複のまとめ先にしない判定と除外の理由の両方が使う。
    重複をまとめた行（int_overture_duplicate）は、place と place_excluded で決める。
-   alias_spider は、全店の一覧があるチェーンを略称の名前（「スタバ」「ファミマ」、complete_chains.csv の alias_pattern）で
-   載せた行のそのチェーン。int_overture_duplicate が近くの一覧の店にまとめる。 #}
+   alias_spider は、チェーンを略称の名前（「スタバ」「ファミマ」、reference/places/brand_alias.csv）で載せた行の、
+   そのチェーンの AllThePlaces のスパイダー。int_overture_duplicate が近くの一覧の店にまとめる。 #}
 
 with defunct as (
     select * from read_csv('reference/places/defunct_brands.csv', header = true, all_varchar = true)
@@ -40,15 +40,14 @@ chain_row as (
     where o.city_code is not null
 ),
 
--- 略称の名前の行。正式名の行（chain_row）とは別に持ち、除外せずに近くの一覧の店へまとめる
+-- チェーンを略称の名前（「スタバ」「ファミマ」、reference/places/brand_alias.csv）で載せた行。除外せずに、
+-- int_overture_duplicate が近くの一覧の店へまとめる
 alias_row as (
-    select o.id as overture_id, any_value(c.spider) as spider
+    select o.id as overture_id, any_value(b.spider) as spider
     from {{ ref('stg_overture') }} as o
-    join chain as c
-        on c.alias_pattern is not null
-        and regexp_matches(coalesce(o.name_norm, ''), c.alias_pattern)
-        and not regexp_matches(coalesce(o.name_norm, ''), c.name_pattern)
-        and (c.exclude_pattern is null or not regexp_matches(o.name_norm, c.exclude_pattern))
+    join read_csv('reference/places/brand_alias.csv', header = true, all_varchar = true) as b
+        on regexp_matches(coalesce(o.name_norm, ''), b.alias_pattern)
+        and (b.exclude_pattern is null or not regexp_matches(o.name_norm, b.exclude_pattern))
     where o.city_code is not null
     group by o.id
 ),
