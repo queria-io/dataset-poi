@@ -17,8 +17,8 @@
   - `stg_alltheplaces`: `alltheplaces.places.place` と `raw_alltheplaces_extra` のうち、範囲の都道府県の本土の区市町村に入る行
   - `stg_brand_operator`: AllThePlaces のブランドの Wikidata の項目から運営会社の法人番号をたどる
   - `stg_foursquare`・`stg_wikidata`・`stg_landmark_list`・`stg_municipality`・`stg_station_name`
-- `models/places/mart/int_*_lookup.py`（dbt の Python モデル）と `pipelines/lookup.py`・`pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算する。`int_registry`・`int_overture`・`int_alltheplaces`・`int_overture_history` が材料の行に結合する
-- `models/places/mart/` の `int_*`: 突き合わせ（公開しない）
+- `models/places/intermediate/int_*_lookup.py`（dbt の Python モデル）と `pipelines/lookup.py`・`pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算する。`int_registry`・`int_overture`・`int_alltheplaces`・`int_overture_history` が材料の行に結合する
+- `models/places/intermediate/` の `int_*`: 突き合わせ（公開しない）
   - `int_registry_establishment`: 台帳の許可を店ごとにまとめる
   - `int_candidate_pair`: 同じ店かもしれない組を作り、電話番号・住所・名称・ローマ字を比べる
   - `int_registry_match`: 同じ店とみなす組を決め、1 つの Overture の行を取り合う店を振り分ける
@@ -27,7 +27,7 @@
   - `int_overture_duplicate`: 台帳の店・AllThePlaces の店・別の Overture の行と同じ店の重複
   - `int_overture_disposition`: 台帳と対応の付かない Overture の行を map_only にするか、除外の理由
   - `int_alltheplaces_registry` / `int_alltheplaces_only`: Overture の行と対応の付かない AllThePlaces の店を、台帳・一覧の店に当てるか、公式の店舗一覧だけを根拠にした新しい行にする
-- `models/places/mart/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
+- `models/places/intermediate/int_place_all`: `place` と `place_unverified` を合わせた表。根拠の列（`evidence`・`publish_basis`）を付ける
 - `models/places/mart/`: `place`・`landmark`（公開）、`place_unverified`・`place_excluded`
 - `macros/category_group.sql`: 産業分類の中分類から利用者向けの分類（category_group）を決める
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。

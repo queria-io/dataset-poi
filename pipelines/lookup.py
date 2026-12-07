@@ -1,4 +1,4 @@
-"""名称・住所・電話番号の正規化の対応表を、dbt の Python モデル（models/places/mart/int_*_lookup.py）が作るための関数。
+"""名称・住所・電話番号の正規化の対応表を、dbt の Python モデル（models/places/intermediate/int_*_lookup.py）が作るための関数。
 
 正規化の中身は pipelines/normalize.py にある。名称と住所の正規化は都道府県ごとに区市町村名と駅名を設定し直して計算する。
 ほかの都道府県の駅名（大阪の「本町」）を東京の店名から外さないため。対応表は行が数百万になるので、1 行ずつ作って
