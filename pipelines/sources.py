@@ -44,6 +44,9 @@
   data/alltheplaces_extra/ に AllThePlaces のスパイダーの出力（scrapy crawl -O の GeoJSON）を置くと、同じ形にして足す。
   上流に入る前のスパイダーを手元で回した結果を、上流と同じ扱い（official_store_list の根拠）で読むため
 
+- ブランドの運営会社（brand_operator.parquet）: AllThePlaces のブランドの Wikidata の項目から、運営会社の法人番号を
+  wikidata.items の文（P3225・P137・P127・P749・P1716・P1830）でたどったもの。法人番号が 1 つに決まるブランドだけ
+
 - Foursquare（foursquare.parquet）: foursquare.places.place のうち、位置が範囲の都道府県の外接矩形に入る行。
   店の実在の裏付け（int_place_foursquare）に使う。配布元が最後に確かめた日（date_refreshed）と閉店の日（date_closed）を読む
 
@@ -525,6 +528,52 @@ join '{area}' as area on st_contains(area.geometry, a.geometry)
 """
 
 
+# AllThePlaces のブランド（brand:wikidata）から運営会社の法人番号（P3225）を引く（wikidata.items）。
+# 段の順に探し、最初に法人番号の見つかった段で法人番号が 1 つに決まるブランドだけを残す（2 つ以上なら決めない）:
+# 0 ブランドの項目そのもの、1 運営者（P137）、2 所有者（P127）、3 親組織（P749）、
+#   4 そのブランドをブランド（P1716）に持つ項目、5 そのブランドを所有物（P1830）に持つ項目
+BRAND_OPERATOR = """
+with brand as (
+    select distinct brand_wikidata as brand from alltheplaces.places.place where brand_wikidata like 'Q%'
+),
+st as (
+    select id, property, value, rank, ordinal
+    from wikidata.items.statement
+    where snak_type = 'value' and rank <> 'deprecated'
+      and property in ('P3225', 'P137', 'P127', 'P749', 'P1716', 'P1830')
+),
+corp as (
+    select id, value as corporate_number
+    from st
+    where property = 'P3225' and regexp_matches(value, '^\\d{{13}}$')
+    qualify row_number() over (partition by id order by rank = 'preferred' desc, ordinal) = 1
+),
+candidate as (
+    select brand, brand as operator, 0 as step, 'self' as relation from brand
+    union all
+    select s.id, s.value, case s.property when 'P137' then 1 when 'P127' then 2 else 3 end, s.property
+    from st as s join brand as b on s.id = b.brand
+    where s.property in ('P137', 'P127', 'P749')
+    union all
+    select s.value, s.id, case s.property when 'P1716' then 4 else 5 end, s.property
+    from st as s join brand as b on s.value = b.brand
+    where s.property in ('P1716', 'P1830')
+),
+hit as (
+    select c.*, corp.corporate_number
+    from candidate as c join corp on corp.id = c.operator
+    qualify step = min(step) over (partition by brand)
+)
+select
+    brand as brand_wikidata,
+    min(operator) as operator_wikidata,
+    any_value(corporate_number) as corporate_number,
+    min(relation) as relation
+from hit
+group by brand
+having count(distinct corporate_number) = 1
+"""
+
 FOURSQUARE = """
 select
     f.fsq_place_id,
@@ -746,6 +795,15 @@ def download_sources() -> None:
             f"copy ({LANDMARK_LIST.format(codes=codes, area=area)}) to '{landmark}' (format parquet, compression zstd)"
         )
         logger.info("landmark_list: fetched")
+        brand_operator = OUTPUT_DIR / "brand_operator.parquet"
+        query = (
+            BRAND_OPERATOR.format()
+            if table_exists(conn, "wikidata", "items", "statement")
+            else "select null::varchar as brand_wikidata, null::varchar as operator_wikidata,"
+            " null::varchar as corporate_number, null::varchar as relation limit 0"
+        )
+        conn.execute(f"copy ({query}) to '{brand_operator}' (format parquet, compression zstd)")
+        logger.info("brand_operator: fetched")
         wikidata = OUTPUT_DIR / "wikidata.parquet"
         conn.execute(f"copy ({WIKIDATA.format(area=area)}) to '{wikidata}' (format parquet, compression zstd)")
         logger.info("wikidata: fetched")
