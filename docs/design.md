@@ -139,7 +139,8 @@ reference/places/alltheplaces_category_industry.csv にある。
   学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、
   コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
   台帳から決まらなければ、対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）から当てる。
-  それも無ければ Overture の分類（overturemaps.places.category）から当てる
+  それも無ければ Overture の分類（overturemaps.places.category）から当てる。
+  名称がコンビニのチェーンで台帳の飲食店営業の許可から 76 になった店（店内調理の許可）は 58 にする
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
   保育所・児童館は教育、公共施設一覧の施設は公共にする
 - industry_detail_code: 日本標準産業分類の細分類（4 桁、平成 25 年改定）。経済センサス‐活動調査（令和 3 年）と同じ改定にし、
@@ -149,7 +150,8 @@ reference/places/alltheplaces_category_industry.csv にある。
      学校の種類、介護サービスの種類、保育所・児童館、飲食店営業の括弧に書かれた業態（「飲食店営業(すし屋)」）
   2. 名称の規則: 名称・Overture の名称・AllThePlaces のブランドに、業態の語（「そば」「鮨」「焼鳥」「スナック」）か
      チェーンの名前（「スターバックス」「すき家」）が入っているもの。規則は日本標準産業分類の細分類の例示に合わせる
-     （ホルモン焼・ジンギスカンはその他の専門料理店、おでん屋・ダイニングバーは酒場）
+     （ホルモン焼・ジンギスカンはその他の専門料理店、おでん屋・ダイニングバーは酒場）。全角の英数字は半角にしてから当てる（「ＢＡＲ」「Ｃａｆｅ」）。
+     カフェバー・メイドカフェ・ダーツカフェはバー（7661）にする
   3. 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv の industry_detail_code）
   4. Overture の分類 taxonomy_primary（reference/places/overture_industry_detail.csv）。japanese_restaurant・restaurant
      のように業態の分からない分類は当てない
@@ -158,6 +160,10 @@ reference/places/alltheplaces_category_industry.csv にある。
 
   食品の台帳は大半が「飲食店営業」だけで業態を書かないので、飲食店の細分類は名称と Overture の分類で決まる。
   屋号だけの店（「千寿庵」）は決まらない。病院・診療所は有床か無床かが一覧に無いので決めない
+
+  決め方の当たり具合は places.industry_detail_benchmark に出す。台帳・一覧の業種で決まった細分類を正解として、同じ店に
+  名称の規則・AllThePlaces の分類・Overture の分類が付けた細分類と比べ、細分類ごとの適合率と再現率を数える。
+  規則を直したら、この表で前後を比べる
 
 ## 1 行の決め方
 
