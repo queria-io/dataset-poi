@@ -2,7 +2,7 @@
    is_store は店（客が来る場所）の許可・届出。次のものを残す。
    - 食品: 飲食店営業（旧法の喫茶店営業を含む）と、店で売る販売業（コンビニ・百貨店とスーパー・食肉・魚介類・
      乳類・野菜果物・弁当・米穀類・その他の食料・飲料販売業）と菓子製造業（パン屋・菓子屋の製造小売）。
-     集団給食・自動車（キッチンカー）・自動販売機・行商・菓子以外の製造業は除く
+     集団給食・自動車（キッチンカー）・露店・屋台・仮設・臨時の営業・自動販売機・行商・菓子以外の製造業は除く
    - 環境衛生: 理容所・美容所・クリーニング所・旅館。店を持たないクリーニングの無店舗取次店は除く
    - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・障害福祉サービス等事業所・学校・医療機関・福祉施設・
      保育所・児童館・子育て施設・公共施設。
@@ -37,7 +37,9 @@
    載る）と、同じ list_group で名称の一方が他方を含むものは、一覧の優先順（国・都の一覧 > 区市町村の一覧）で先の行と
    同じ店にする。
    食品の台帳にも、同じ施設の売店・部門ごとに許可が出ている（動物園の売店、庭園の売店、作業所のパン部門と弁当部門）。
-   同じ区市町村で、電話番号と住所（町名と番地）が同じで、名称の頭の 4 文字以上が同じ店は、名称の短い方の店にまとめる。 #}
+   同じ区市町村で、電話番号と住所（町名と番地）が同じで、名称の頭の 4 文字以上が同じ店は、名称の短い方の店にまとめる。
+   食品衛生申請等システム（registry_source = mhlw）の許可は、同じ区市町村・同じ町名で、名称か電話番号が同じで名称の頭の
+   4 文字以上が同じ自治体の台帳の店があれば、番地の一方が他方の頭と同じとき（「渋谷:2」と「渋谷:2-19-15」）その店にまとめる。 #}
 
 {%- set out_of_scope -%}
     coalesce(list_group in ('public', 'public_nlftp') and regexp_matches(
@@ -59,7 +61,7 @@
         when registry_kind = 'facility_list' then true
         when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
         when business_type is null then permit_type = '許可'
-        when bt like '%自動車%' or bt like '%露店%' or bt like '%集団給食%' or bt like '%自動販売機%' then false
+        when regexp_matches(bt, '自動車|露店|キッチンカー|屋台|仮設|臨時|移動|営業車|販売車|給食|自動販売機') then false
         else bt like '飲食店営業%' or bt like '喫茶店営業%'
             or bt like 'コンビニエンスストア%' or bt like '百貨店、総合スーパー%'
             or bt like '食肉販売業%' or bt like '魚介類販売業%' or bt like '乳類販売業%'
@@ -181,11 +183,50 @@ stall_target as (
     select s.own_establishment_id, coalesce(t.into_establishment_id, s.into_establishment_id) as into_establishment_id
     from same_stall as s
     left join same_stall as t on t.own_establishment_id = s.into_establishment_id
+),
+
+-- 食品衛生申請等システムの行のうち、自治体の台帳にもある店。自治体の台帳は番地を丁目までしか書かないことがあるので、
+-- 同じ町名で番地の一方が他方の頭と同じなら同じ住所とみなす
+mhlw_row as (
+    select distinct own_establishment_id, city_code, name_norm, phone_key, address_town, address_numbers, registry_source
+    from keyed
+    where registry_kind = 'food' and address_town is not null
+),
+
+same_shop as (
+    select l.own_establishment_id, w.own_establishment_id as into_establishment_id
+    from mhlw_row as l
+    join mhlw_row as w
+        on w.city_code = l.city_code
+        and w.address_town = l.address_town
+        and w.registry_source <> 'mhlw'
+        and (w.name_norm = l.name_norm or w.phone_key = l.phone_key)
+    where l.registry_source = 'mhlw'
+        -- 自治体の台帳と名称・住所がそろってすでに同じ店のものは動かさない
+        and l.own_establishment_id not in (select own_establishment_id from mhlw_row where registry_source <> 'mhlw')
+        and (l.address_numbers[1:len(w.address_numbers)] = w.address_numbers
+            or w.address_numbers[1:len(l.address_numbers)] = l.address_numbers)
+        and len(list_filter(
+            range(1, least(length(w.name_norm), length(l.name_norm)) + 1),
+            i -> w.name_norm[:i] = l.name_norm[:i]
+        )) >= 4
+    qualify row_number() over (
+        partition by l.own_establishment_id
+        order by w.name_norm = l.name_norm desc, len(w.address_numbers) desc, w.own_establishment_id
+    ) = 1
+),
+
+shop_target as (
+    select s.own_establishment_id, coalesce(t.into_establishment_id, s.into_establishment_id) as into_establishment_id
+    from same_shop as s
+    left join stall_target as t on t.own_establishment_id = s.into_establishment_id
 )
 
 select
-    coalesce(s.into_establishment_id, st.into_establishment_id, k.own_establishment_id) as establishment_id,
+    coalesce(s.into_establishment_id, sh.into_establishment_id, st.into_establishment_id, k.own_establishment_id)
+        as establishment_id,
     k.* exclude (bt, own_establishment_id)
 from keyed as k
 left join same_facility as s using (own_establishment_id)
+left join shop_target as sh using (own_establishment_id)
 left join stall_target as st using (own_establishment_id)
