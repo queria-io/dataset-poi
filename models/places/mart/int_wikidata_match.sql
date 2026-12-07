@@ -9,7 +9,8 @@ with wikidata as (
 target as (
     select 'place' as target, poi_id as target_key, {{ name_key('name') }} as name_key, latitude, longitude
     from {{ ref('int_place_all') }}
-    where latitude is not null
+    -- 閉店した店に当てると、その項目が landmark にも載らなくなるので当てない
+    where latitude is not null and status <> 'closed'
     union all
     select 'landmark', landmark_key, {{ name_key('name') }}, latitude, longitude
     from {{ ref('int_landmark_candidate') }}
