@@ -158,9 +158,12 @@ def write_document(run_place: Run, place: str, run_census: Run) -> None:
 
 
 def queria_runner() -> Run:
-    from pipelines.sources import connect
+    import queria
+    from queria.auth import resolve_token
 
-    conn = connect()
+    # トークンがあればレート制限が上がる。無ければ匿名で読む（経済センサスは公開のデータセット）
+    token, _ = resolve_token()
+    conn = queria.connect(token=token)
     return lambda sql: [tuple(row) for row in conn.sql(sql).fetchall()]
 
 

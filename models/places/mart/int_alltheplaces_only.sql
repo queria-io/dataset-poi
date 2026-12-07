@@ -9,7 +9,7 @@ with industry as (
 
 atp as (
     select a.*, i.industry_code
-    from {{ ref('stg_alltheplaces') }} as a
+    from {{ ref('int_alltheplaces') }} as a
     join industry as i on i.category = a.category_key || '=' || a.category
     -- ブランドも名称も無い店（支店名だけの店）は、どの店か分からないので載せない
     where not coalesce(a.is_unattended, false) and a.lat is not null and a.name_norm is not null

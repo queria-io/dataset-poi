@@ -20,9 +20,10 @@ models:
     places:
       raw:
         +materialized: table
-      # stg は raw をそのまま渡す。名称・住所・電話番号の正規化は取得のとき（pipelines/normalize.py）に済ませている
+      # stg は材料の公開データセットから範囲の都道府県の行を取り出す。何度も読むので表にして、取り出しを 1 度にする。
+      # 名称・住所・電話番号の正規化は mart の int_*_lookup（Python モデル、pipelines/normalize.py）が足す
       stg:
-        +materialized: view
+        +materialized: table
       # 公開する表と、突き合わせの途中の表（int_*、公開しない）
       mart:
         +materialized: table

@@ -4,16 +4,19 @@
 
 ## 構成
 
-- `pipelines/sources.py`: 材料を `queria.connect()` で読み、`data/sources/*.parquet` に落とす
-  - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定の `all` は全国）
-  - 台帳: 東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
-    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）
-  - 公的な施設一覧: `mhlw.kaigo.establishment`、`mhlw.iryo_joho_net.facility`（医療機関・薬局）、`nlftp.facility.school`、東京都だけ `metro_tokyo.childcare`、`metro_tokyo.ods` と `hino.ods` の子育て施設・公共施設。`etsuran.real_estate.broker`（宅地建物取引業者の法人の本店）が Queria に公開されていれば、範囲の都道府県の行を同じく足す
-    台帳と同じ表（registry.parquet）に `registry_kind = facility_list` で入れ、台帳と同じく Overture と突き合わせる
-  - Overture: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
-  - AllThePlaces: `alltheplaces.places.place`（範囲の都道府県の本土の区市町村に入る行）。`data/alltheplaces_extra/` に AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）を置くと、同じ形にして足す
-- `pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算して表に結合する
-- `models/places/raw/`: 取得した Parquet をそのまま読む。`models/places/stg/` は raw をそのまま mart に渡す（正規化は取得のときに済ませている）
+- `profiles.yml`: 材料の公開データセットを読むだけで ATTACH する。他のデータセットの表は raw とみなし、stg で読む（dataset-shared の README「層の切り方」）
+  - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定の `all` は全国）。`macros/poi_area.sql` が範囲の区域・区市町村・外接矩形を作る
+- `models/places/raw/`: ファイルを読むモデル
+  - `raw_overture_history`: 配布元の S3 に残っている Overture の前のリリースから、範囲の都道府県の外接矩形の点を読む。S3 に届かない手元では `POI_OVERTURE_HISTORY=0` で読まない
+  - `raw_alltheplaces_extra`: `data/alltheplaces_extra/` に置いた AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）
+- `models/places/stg/`: 材料から範囲の都道府県の行を取り出す
+  - `stg_registry`: 台帳と公的な施設一覧を 1 つの形にする。東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
+    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）。全国の `mhlw.food.permit` と `sanitation.registry.facility`。
+    公的な施設一覧（`registry_kind = facility_list`）は `mhlw.kaigo.establishment`・`mhlw.iryo_joho_net.facility`・`mhlw.shougai.establishment`・`nlftp.facility.*`・`etsuran.real_estate.broker`、東京都だけ `metro_tokyo.childcare`・`metro_tokyo.ods`・`hino.ods`
+  - `stg_overture`: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
+  - `stg_alltheplaces`: `alltheplaces.places.place` と `raw_alltheplaces_extra` のうち、範囲の都道府県の本土の区市町村に入る行
+  - `stg_foursquare`・`stg_wikidata`・`stg_landmark_list`・`stg_municipality`・`stg_station_name`
+- `models/places/mart/int_*_lookup.py`（dbt の Python モデル）と `pipelines/lookup.py`・`pipelines/normalize.py`: 名称・住所・電話番号の正規化とローマ字化。都道府県ごとに、その都道府県の区市町村名と駅名で設定し直し、値ごとに 1 度だけ計算する。`int_registry`・`int_overture`・`int_alltheplaces`・`int_overture_history` が材料の行に結合する
 - `models/places/mart/` の `int_*`: 突き合わせ（公開しない）
   - `int_registry_establishment`: 台帳の許可を店ごとにまとめる
   - `int_candidate_pair`: 同じ店かもしれない組を作り、電話番号・住所・名称・ローマ字を比べる
@@ -29,7 +32,6 @@
 - `scripts/check_websites.py`: 営業中の行の Overture の Web サイトが開くかを確かめ、`reference/places/website_check.jsonl` に書き足す。
   `--cities` で区市町村を絞ると、台帳と対応の付かない Overture の行も確かめる（map_only と closed_signal の判定に使う）
 - `scripts/snapshot_history.py`: 台帳の許可と、Overture と対応の付いた行を `reference/history` に控える。台帳と Overture の過去の版は Queria にも配布元にもほとんど残らないので、次の版と比べるにはビルドのたびに控えておく
-- `pipelines/overture_history.py`: 配布元に残っている Overture の前のリリースから、範囲の都道府県の点を取る。ファイル名に範囲の都道府県コードを入れるので、範囲を変えると取り直す
 - `scripts/coverage.py`: 手元でビルドした表を区市町村ごとに数え、経済センサスと比べる（分母の表は東京都の区市町村だけ）。`--cities` で全業種の表
   （状態 × 分類、中分類ごとのセンサス比、除外の理由、開業日）も出す
 
@@ -43,20 +45,11 @@ bash scripts/build.sh
 `scripts/build.sh` は Queria に公開する。突き合わせの規則を直すあいだは、手元の DuckDB のファイルにビルドして確かめる。
 Queria には何も書かない。プロファイルはリポジトリの外に置く。
 
-```yaml
-# <dir>/profiles.yml
-poi:
-  target: local
-  outputs:
-    local:
-      type: duckdb
-      path: <dir>/poi.duckdb
-      threads: 4
-      extensions: [spatial]
-```
+リポジトリの `profiles.yml` を `<dir>/profiles.yml` に写し、`path` を `<dir>/poi.duckdb` に変えて、作業場（`FDL_WORKING`）の ATTACH を消す。
+材料のデータセットの ATTACH は残す。Python モデルが `pipelines` を読むので `PYTHONPATH=.` を付ける。
 
 ```bash
-uv run python -c "from pipelines.sources import download_sources; download_sources()"
+export POI_PREFECTURES=13 POI_OVERTURE_HISTORY=0 PYTHONPATH=.
 DBT_PROFILES_DIR=<dir> uv run dbt build
 PYTHONPATH=. uv run python scripts/check_websites.py <dir>/poi.duckdb --cities 13212
 DBT_PROFILES_DIR=<dir> uv run dbt build -s int_website_check+

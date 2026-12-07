@@ -1,14 +1,14 @@
 {# 前のリリースにあって最新のリリースから消えた Overture の点のうち、営業中とみなした台帳の店のどれかと
    同じ店に見えるもの。1 行が台帳の店と消えた点の組。
-   - 前のリリースの点: data/sources/overture_history.parquet（配布元に残っているリリースだけ）
+   - 前のリリースの点: int_overture_history（配布元の S3 に残っているリリースだけ、raw_overture_history）
    - reference/history/place_<release>.csv: ビルドのたびに scripts/snapshot_history.py が控える、
      営業中の行と Overture の点の対応。来月以降、対応していた点が消えたことをここから拾う
    台帳の店と消えた点の組は、Overture と対応の付いていない店（registry_only）について、屋号が同じか名称が
    同じ店のものとみなせて（name_same）200m 以内のもの。 #}
 
 with history as (
-    select * from {{ ref('stg_overture_history') }}
-    where id not in (select id from {{ ref('stg_overture') }})
+    select * from {{ ref('int_overture_history') }}
+    where id not in (select id from {{ ref('int_overture') }})
 ),
 
 reg as (
@@ -42,7 +42,7 @@ by_snapshot as (
         columns = {'poi_id': 'varchar', 'status': 'varchar', 'overture_id': 'varchar', 'overture_release': 'varchar'}
     ) as s
     where s.overture_id is not null
-      and s.overture_id not in (select id from {{ ref('stg_overture') }})
+      and s.overture_id not in (select id from {{ ref('int_overture') }})
 )
 
 select md5('registry:' || establishment_id) as poi_id, overture_id, release

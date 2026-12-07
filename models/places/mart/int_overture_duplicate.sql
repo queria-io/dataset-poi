@@ -57,7 +57,7 @@ node as (
         o.latitude,
         o.longitude
     from {{ ref('int_overture_store') }} as s
-    join {{ ref('stg_overture') }} as o on o.id = s.overture_id
+    join {{ ref('int_overture') }} as o on o.id = s.overture_id
     left join registry_used as r using (overture_id)
     left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
     -- 閉店の手がかりのある行と全店の一覧に無いチェーンの行（int_overture_store の has_closed_signal・not_in_official_list）は
@@ -175,7 +175,7 @@ atp_poi as (
     select a.place_id as alltheplaces_id, a.spider, a.lat, a.lon,
         regexp_replace(lower(coalesce(a.branch, '')), '[\s　]|店$', '', 'g') as branch_key,
         coalesce(n.poi_id, r.poi_id, md5('alltheplaces:' || a.place_id)) as poi_id
-    from {{ ref('stg_alltheplaces') }} as a
+    from {{ ref('int_alltheplaces') }} as a
     left join (select alltheplaces_id, arg_min(poi_id, rank_class) as poi_id from node where alltheplaces_id is not null group by all) as n
         on n.alltheplaces_id = a.place_id
     left join {{ ref('int_alltheplaces_registry') }} as r on r.alltheplaces_id = a.place_id
@@ -196,7 +196,7 @@ edge_brand_alias as (
         'brand_alias' as rule
     from candidate as c
     join {{ ref('int_overture_store') }} as s on s.overture_id = c.overture_id and s.alias_spider is not null
-    join {{ ref('stg_overture') }} as o on o.id = c.overture_id
+    join {{ ref('int_overture') }} as o on o.id = c.overture_id
     join atp_poi as a
         on a.spider = s.alias_spider
         and abs(a.lat - c.latitude) < 0.003 and abs(a.lon - c.longitude) < 0.004

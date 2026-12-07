@@ -23,7 +23,7 @@ with overture as (
         o.confidence as overture_confidence,
         o.source_licenses as license_ids
     from {{ ref('int_overture_store') }} as s
-    join {{ ref('stg_overture') }} as o on o.id = s.overture_id
+    join {{ ref('int_overture') }} as o on o.id = s.overture_id
     where s.pre_exclude_reason in ('unattended', 'no_industry')
       and s.overture_exclude_reason is null
       and not s.has_closed_signal

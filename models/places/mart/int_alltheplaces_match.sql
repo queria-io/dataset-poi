@@ -20,7 +20,7 @@ with atp as (
         *,
         floor(lat / 0.002)::int as cell_y,
         floor(lon / 0.0025)::int as cell_x
-    from {{ ref('stg_alltheplaces') }}
+    from {{ ref('int_alltheplaces') }}
     where not coalesce(is_unattended, false) and name_norm is not null
 ),
 

@@ -33,7 +33,7 @@ chain as (
 -- 全店の一覧があるチェーンの名前の行
 chain_row as (
     select o.id as overture_id, o.pref_code, c.spider, c.brand, o.latitude, o.longitude
-    from {{ ref('stg_overture') }} as o
+    from {{ ref('int_overture') }} as o
     join chain as c
         on regexp_matches(coalesce(o.name_norm, ''), c.name_pattern)
         and (c.exclude_pattern is null or not regexp_matches(o.name_norm, c.exclude_pattern))
@@ -44,7 +44,7 @@ chain_row as (
 -- int_overture_duplicate が近くの一覧の店へまとめる
 alias_row as (
     select o.id as overture_id, any_value(b.spider) as spider
-    from {{ ref('stg_overture') }} as o
+    from {{ ref('int_overture') }} as o
     join read_csv('reference/places/brand_alias.csv', header = true, all_varchar = true) as b
         on regexp_matches(coalesce(o.name_norm, ''), b.alias_pattern)
         and (b.exclude_pattern is null or not regexp_matches(o.name_norm, b.exclude_pattern))
@@ -55,7 +55,7 @@ alias_row as (
 chain_atp as (
     select a.pref_code, a.spider, a.brand, a.lat, a.lon,
         floor(a.lat / 0.002)::int as cell_y, floor(a.lon / 0.0025)::int as cell_x
-    from {{ ref('stg_alltheplaces') }} as a
+    from {{ ref('int_alltheplaces') }} as a
     join chain as c using (spider, brand)
 ),
 
@@ -125,7 +125,7 @@ select
             and not exists (select 1 from {{ ref('int_alltheplaces_match') }} as a where a.overture_id = o.id)) as has_closed_signal,
     n.overture_id is not null as not_in_official_list,
     ar.spider as alias_spider
-from {{ ref('stg_overture') }} as o
+from {{ ref('int_overture') }} as o
 left join {{ ref('int_website_check') }} as w on w.overture_id = o.id
 left join not_in_list as n on n.overture_id = o.id
 left join alias_row as ar on ar.overture_id = o.id

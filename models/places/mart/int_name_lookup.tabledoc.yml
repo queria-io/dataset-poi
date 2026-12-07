@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 名称の値ごとの、突き合わせに使う正規化の列。
+hidden: true

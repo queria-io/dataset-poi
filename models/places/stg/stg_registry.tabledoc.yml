@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: raw_registry をそのまま渡すビュー。突き合わせの表（mart）はここから読む。
+description: 範囲の都道府県の台帳（食品営業許可・届出、環境衛生施設）と公的な施設一覧を 1 つの形にしたもの。1 行が許可・届出か一覧の 1 件。
 hidden: true

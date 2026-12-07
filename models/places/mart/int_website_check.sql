@@ -22,7 +22,7 @@ latest as (
 
 site as (
     select id as overture_id, unnest(string_split(websites, ' ')) as url
-    from {{ ref('stg_overture') }}
+    from {{ ref('int_overture') }}
     where websites is not null
 )
 

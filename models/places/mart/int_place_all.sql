@@ -41,7 +41,7 @@ with reg as (
 ),
 
 ov as (
-    select * from {{ ref('stg_overture') }}
+    select * from {{ ref('int_overture') }}
 ),
 
 -- 電話番号・名称・ローマ字で付いた対応
@@ -138,7 +138,7 @@ city_registry as (
     select r.city_code, string_agg(distinct r.registry_kind, ', ' order by r.registry_kind) as city_registry_kinds
     from (
         select *, coalesce(nullif(regexp_extract(city_name, '^(.+?市).+区$', 1), ''), city_name) as jurisdiction_name
-        from {{ ref('stg_registry') }}
+        from {{ ref('int_registry') }}
         -- 食品衛生申請等システムは電子申請の分だけで区市町村の店をすべては載せないので、台帳ありにしない
         where registry_kind <> 'facility_list' and registry_source <> 'mhlw' and city_code is not null
     ) as r
@@ -353,7 +353,7 @@ select
 from place as p
 left join ov as o on o.id = p.overture_id
 left join {{ ref('int_alltheplaces_match') }} as a on a.overture_id = p.overture_id
-left join {{ ref('stg_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
+left join {{ ref('int_alltheplaces') }} as atp on atp.place_id = a.alltheplaces_id
 left join (
     select * from {{ ref('int_alltheplaces_registry') }}
     qualify row_number() over (partition by poi_id order by distance_m, alltheplaces_id) = 1
@@ -364,8 +364,8 @@ left join (
 left join {{ ref('int_website_check') }} as w on w.overture_id = p.overture_id
 left join registry_gone as g on g.overture_id = p.overture_id
 left join duplicate as dc on dc.poi_id = p.poi_id
-left join {{ ref('stg_alltheplaces') }} as atp_r on atp_r.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id)
-left join {{ ref('stg_alltheplaces') }} as atp_h
+left join {{ ref('int_alltheplaces') }} as atp_r on atp_r.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id)
+left join {{ ref('int_alltheplaces') }} as atp_h
     on atp_h.place_id = coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id)
 left join alltheplaces_industry as atp_i on atp_i.category = atp_r.category_key || '=' || atp_r.category
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id

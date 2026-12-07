@@ -74,7 +74,7 @@ with permit as (
     select
         *,
         coalesce(business_type, '') as bt
-    from {{ ref('stg_registry') }}
+    from {{ ref('int_registry') }}
     where city_code is not null and name_norm is not null
 ),
 

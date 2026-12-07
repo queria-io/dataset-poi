@@ -15,7 +15,7 @@ select
     ), false) as is_host,
     floor(latitude / 0.002)::int as cell_y,
     floor(longitude / 0.0025)::int as cell_x
-from {{ ref('stg_overture') }}
+from {{ ref('int_overture') }}
 where not is_unattended
   and coalesce(basic_category, '') not in ('atm', 'parking')
   and not regexp_matches(coalesce(alt_name_norm, ''), '(^|[^a-z])atm([^a-z]|$)|共同出張所|イーネット')

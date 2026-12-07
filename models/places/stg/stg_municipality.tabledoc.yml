@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 範囲の都道府県の区市町村（政令指定都市の区を含む）と都道府県名。
+hidden: true

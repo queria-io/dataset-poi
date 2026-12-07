@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: raw_alltheplaces をそのまま渡すビュー。突き合わせの表（mart）はここから読む。
+description: AllThePlaces の店のうち、位置が範囲の都道府県の区市町村に入る行。
 hidden: true

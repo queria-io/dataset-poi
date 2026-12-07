@@ -27,7 +27,7 @@ with place as (
         o.name_ja as overture_name_ja,
         o.taxonomy_primary
     from {{ ref('int_place_all') }} as p
-    left join {{ ref('stg_overture') }} as o on o.id = p.overture_id
+    left join {{ ref('int_overture') }} as o on o.id = p.overture_id
     where p.industry_code is not null
 ),
 

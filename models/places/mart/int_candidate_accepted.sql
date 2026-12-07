@@ -70,7 +70,7 @@ other_brand as (
     select p.establishment_id, p.overture_id
     from pair as p
     join {{ ref('int_alltheplaces_match') }} as m using (overture_id)
-    join {{ ref('stg_alltheplaces') }} as a on a.place_id = m.alltheplaces_id
+    join {{ ref('int_alltheplaces') }} as a on a.place_id = m.alltheplaces_id
     where not p.name_equal
       and length(a.name_core) >= 2
       and not contains(coalesce(p.registry_name_norm, ''), a.name_core)

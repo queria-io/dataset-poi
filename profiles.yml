@@ -33,3 +33,60 @@ poi:
             # 既定のままだと小さいテーブルがカタログの中に収まり parquet が
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
+        # 突き合わせの材料にする公開データセット。読むだけ。他のデータセットの表は raw とみなし、stg で読む
+        # (dataset-shared の README「層の切り方」)
+        - path: "ducklake:https://data.queria.io/datasets/queria/overturemaps/metadata.db"
+          alias: overturemaps
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/alltheplaces/metadata.db"
+          alias: alltheplaces
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/foursquare/metadata.db"
+          alias: foursquare
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/wikidata/metadata.db"
+          alias: wikidata
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/lg_code/metadata.db"
+          alias: lg_code
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/nlftp/metadata.db"
+          alias: nlftp
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/metadata.db"
+          alias: gsi
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/japan_facilities/metadata.db"
+          alias: japan_facilities
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/mhlw/metadata.db"
+          alias: mhlw
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/sanitation/metadata.db"
+          alias: sanitation
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/metro_tokyo/metadata.db"
+          alias: metro_tokyo
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/hino/metadata.db"
+          alias: hino
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/etsuran/metadata.db"
+          alias: etsuran
+          is_ducklake: true
+          read_only: true
+      # Overture の過去のリリース (raw_overture_history) を配布元の S3 から読む。匿名で読める
+      settings:
+        s3_region: us-west-2

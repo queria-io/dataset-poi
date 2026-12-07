@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 店でない場所の公的な一覧（国土数値情報のバス停留所・湖沼、国土地理院の指定緊急避難場所）の範囲の区市町村の行。
-hidden: true

@@ -1,3 +1,330 @@
-{# raw_registry を、突き合わせ（mart）が読む形で渡すビュー。名称・住所・電話番号の正規化は pipelines/normalize.py が取得のときに済ませている。 #}
+{# 範囲の都道府県の台帳（食品営業許可・届出、環境衛生施設）と公的な施設一覧を 1 つの形にしたもの。1 行が許可・届出か一覧の 1 件。
+   名称・住所・電話番号の正規化は int_registry が足す。pref_code は住所から区市町村を読むときの都道府県。
+   - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて業種も有効期限も読めないので外す
+   - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
+   - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
+   - 全国: mhlw.food.permit（食品衛生申請等システム。電子申請された許可・届出だけ）。廃業の届出のある行は廃業年月日を有効期限にする
+   - 全国の一部: sanitation.registry.facility（都道府県・市の理容所・美容所・クリーニング所の一覧）
+   - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
+   営業者の氏名・住所・電話番号の列は読まない #}
 
-select * from {{ ref('raw_registry') }}
+{% set tokyo = '13' in poi_prefectures() %}
+{% set others = poi_prefectures() | reject('equalto', '13') | list %}
+
+with municipality as {{ poi_municipality() }},
+prefecture as {{ poi_prefecture() }},
+{% if tokyo %}
+wards as (
+    select
+        'japan_facilities' as registry_source,
+        'food' as registry_kind,
+        source,
+        city as city_name,
+        name,
+        address,
+        phone,
+        business_type,
+        -- 渋谷区は業種が空で、許可番号の「渋保生食届第…」でしか許可と届出を分けられない
+        case when license_no like '%届%' then '届出' else '許可' end as permit_type,
+        cast(null as varchar) as application_type,
+        license_no,
+        license_date as permit_date,
+        expire_date,
+        cast(null as date) as source_as_of,
+        lat,
+        lon,
+        -- 3 は町字の代表点。NULL は元データの座標
+        coalesce(geocoding_level <= 3, false) as is_coarse_location,
+        license_id
+    from japan_facilities.food.permit
+    where prefecture = '東京都'
+      and city like '%区'
+      and city <> '中野区'
+),
+tama as (
+    select
+        'metro_tokyo' as registry_source,
+        'food' as registry_kind,
+        '東京都（保健医療局）食品関係営業許可台帳' as source,
+        city_code,
+        name,
+        address,
+        phone_number as phone,
+        business_type,
+        permit_type,
+        -- 新規 / 更新。届出は空
+        application_type,
+        cast(null as varchar) as license_no,
+        permit_date,
+        cast(null as date) as expire_date,
+        source_as_of,
+        geo_lat as lat,
+        geo_lon as lon,
+        coalesce(geo_level = 'machiaza', false) as is_coarse_location,
+        'CC-BY-4.0' as license_id
+    from metro_tokyo.hokenjo.food_establishment
+),
+tokyo_sanitation as (
+    select
+        'metro_tokyo' as registry_source,
+        'sanitation' as registry_kind,
+        '東京都（保健医療局）環境衛生施設台帳' as source,
+        city_code,
+        name,
+        address,
+        building,
+        phone_number as phone,
+        facility_type || coalesce('(' || business_form || ')', '') as business_type,
+        -- 旅館は許可、理容所・美容所・クリーニング所は開設の届出と確認
+        case when facility_type = '旅館' then '許可' else '届出' end as permit_type,
+        cast(null as varchar) as application_type,
+        permit_number as license_no,
+        permit_date,
+        cast(null as date) as expire_date,
+        source_as_of,
+        geo_lat as lat,
+        geo_lon as lon,
+        coalesce(geo_level = 'machiaza', false) as is_coarse_location,
+        'CC-BY-4.0' as license_id
+    from metro_tokyo.hokenjo.sanitation_facility
+),
+tokyo_list as (
+    with ods_preschool as (
+        select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
+            facility_id
+        from metro_tokyo.ods.preschool
+        union all by name
+        select left(local_government_code, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
+            facility_id
+        from hino.ods.preschool
+    ),
+    ods_public as (
+        select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
+        from metro_tokyo.ods.public_facility
+        union all by name
+        select left(local_government_code, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
+        from hino.ods.public_facility
+    )
+    select
+        'facility_list' as registry_source, 'facility_list' as registry_kind, 'childcare' as list_group, '13' as pref_code,
+        '東京都福祉局 社会福祉施設等一覧' as source, null as city_code, name, address, phone_number as phone,
+        '認可保育所' as business_type, null as license_no, geo_lat as lat, geo_lon as lon,
+        coalesce(geo_level = 'machiaza', false) as is_coarse_location, 'CC-BY-4.0' as license_id
+    from metro_tokyo.childcare.nursery_school
+    union all
+    select
+        'facility_list', 'facility_list', 'childcare', '13', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
+        '児童館', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+    from metro_tokyo.childcare.children_center
+    union all
+    select
+        'facility_list', 'facility_list', 'childcare', '13', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
+        '子育て施設(' || coalesce(facility_type, '') || ')', facility_id, geo_lat, geo_lon,
+        coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+    from ods_preschool
+    union all
+    select
+        'facility_list', 'facility_list', 'public', '13', '区市町村 公共施設一覧', city_code, name, address, phone_number,
+        '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+    from ods_public
+),
+{% endif %}
+{% if others %}
+cities as (
+    select
+        'japan_facilities' as registry_source,
+        'food' as registry_kind,
+        source,
+        prefecture,
+        city as city_name,
+        name,
+        case
+            when replace(address, '　', '') like prefecture || '%' then address
+            when replace(address, '　', '') like city || '%' then prefecture || address
+            else prefecture || city || address
+        end as address,
+        phone,
+        business_type,
+        case when license_no like '%届%' then '届出' else '許可' end as permit_type,
+        cast(null as varchar) as application_type,
+        license_no,
+        license_date as permit_date,
+        expire_date,
+        cast(null as date) as source_as_of,
+        lat,
+        lon,
+        coalesce(geocoding_level <= 3, false) as is_coarse_location,
+        license_id
+    from japan_facilities.food.permit
+    where prefecture in (select prefecture from prefecture where pref_code <> '13')
+      -- 取得元の名前の頭が区市町村名か都道府県名の行。含むだけで見ると「東大阪市…」の一覧の大阪市の行も通る
+      and (starts_with(source, city) or starts_with(source, prefecture))
+      and nullif(trim(address), '') is not null
+      and address not like '%一円%'
+),
+{% endif %}
+mhlw as (
+    select
+        'mhlw' as registry_source,
+        'food' as registry_kind,
+        '食品衛生申請等システム（' || jurisdiction_prefecture || coalesce(jurisdiction_city, '') || '）' as source,
+        jurisdiction_prefecture as prefecture,
+        cast(null as varchar) as city_name,
+        name,
+        case
+            when regexp_matches(address, '^(東京都|北海道|京都府|大阪府|.{2,3}県)') then address
+            else jurisdiction_prefecture || address
+        end as address,
+        phone,
+        business_type || coalesce('(' || business_form || ')', '') as business_type,
+        regexp_replace(application_type, '\(廃業\)$', '') as permit_type,
+        cast(null as varchar) as application_type,
+        permit_number as license_no,
+        permit_date,
+        coalesce(closed_date, permit_expire_date) as expire_date,
+        cast(null as date) as source_as_of,
+        latitude as lat,
+        longitude as lon,
+        false as is_coarse_location,
+        'JP-PDL-1.0' as license_id
+    from mhlw.food.permit
+    where jurisdiction_prefecture in (select prefecture from prefecture)
+      and address is not null
+),
+sanitation_lists as (
+    select
+        'sanitation' as registry_source,
+        'sanitation' as registry_kind,
+        case when source_id = 'gifu' then jurisdiction else publisher end || ' 理容所・美容所・クリーニング所の一覧' as source,
+        regexp_extract(address, '^(東京都|北海道|京都府|大阪府|.{2,3}県)', 1) as prefecture,
+        cast(null as varchar) as city_name,
+        name,
+        address,
+        phone,
+        facility_type || coalesce('(' || business_form || ')', '') as business_type,
+        '届出' as permit_type,
+        cast(null as varchar) as application_type,
+        permit_number as license_no,
+        confirmed_date as permit_date,
+        cast(null as date) as expire_date,
+        as_of_date as source_as_of,
+        cast(null as double) as lat,
+        cast(null as double) as lon,
+        false as is_coarse_location,
+        license_id
+    from sanitation.registry.facility
+    where regexp_extract(address, '^(東京都|北海道|京都府|大阪府|.{2,3}県)', 1) in (select prefecture from prefecture)
+),
+facility_list as (
+    with kaigo as (
+        select
+            establishment_number,
+            any_value(prefecture_code) as pref_code,
+            any_value(name) as name,
+            any_value(address) as address,
+            any_value(phone) as phone,
+            string_agg(distinct service_type, '・' order by service_type) as services,
+            any_value(left(city_code, 5)) as city_code,
+            any_value(latitude) as lat,
+            any_value(longitude) as lon
+        from mhlw.kaigo.establishment
+        where prefecture_code in ({{ poi_codes() }})
+        group by establishment_number
+    )
+    -- 列の並びは最初の select に合わせる
+    select
+        'facility_list' as registry_source, 'facility_list' as registry_kind, 'care' as list_group, pref_code,
+        '厚生労働省 介護サービス情報公表システム' as source, city_code, name, address, phone,
+        '介護サービス事業所(' || services || ')' as business_type, establishment_number as license_no,
+        lat, lon, false as is_coarse_location, 'JP-PDL-1.0' as license_id
+    from kaigo
+    union all
+    select
+        'facility_list', 'facility_list', 'school', left(admin_code, 2), '国土数値情報 学校', left(admin_code, 5), school_name,
+        address, null, '学校(' || school_class || ')', school_code, st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
+    from nlftp.facility.school
+    where left(admin_code, 2) in ({{ poi_codes() }}) and coalesce(school_status, '') not in ('休校中', '廃校')
+    union all
+    select
+        'facility_list', 'facility_list', 'medical', prefecture_code, '厚生労働省 医療情報ネット', city_code, name, address, null,
+        '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
+    from mhlw.iryo_joho_net.facility
+    where prefecture_code in ({{ poi_codes() }})
+    union all
+    -- 障害福祉サービス等事業所。1 行は事業所 × サービス種類なので、事業所番号ごとに 1 行にする。city_code は指定した
+    -- 自治体のコードなので使わず、住所から決める
+    select
+        'facility_list', 'facility_list', 'disability', any_value(prefecture_code),
+        '厚生労働省 障害福祉サービス等情報公表システム', null, arg_min(name, service_type),
+        arg_min(address_city || coalesce(address_detail, ''), service_type), arg_min(phone, service_type),
+        '障害福祉サービス事業所(' || string_agg(distinct service_type, '・' order by service_type) || ')',
+        establishment_number, arg_min(latitude, service_type), arg_min(longitude, service_type), false, 'JP-PDL-1.0'
+    from mhlw.shougai.establishment
+    where prefecture_code in ({{ poi_codes() }}) and latitude is not null
+    group by establishment_number
+    union all
+    -- 国土数値情報の医療機関。医療情報ネットに載っていない医療機関を補う（同じ医療機関は int_registry_permit で 1 店にまとめる）
+    select
+        'facility_list', 'facility_list', 'medical_nlftp', area.pref_code, '国土数値情報 医療機関', area.city_code,
+        m.institution_name, m.address, null, '医療機関(' || m.medical_class || ')', null,
+        st_y(m.geometry), st_x(m.geometry), false, 'CC-BY-4.0'
+    from nlftp.facility.medical_institution as m
+    join {{ poi_area() }} as area on st_contains(area.geometry, m.geometry)
+    union all
+    select
+        'facility_list', 'facility_list', 'public_nlftp', left(admin_code, 2), '国土数値情報 市区町村役場等及び公的集会施設',
+        left(admin_code, 5), facility_name, address, null, '公共施設(' || facility_class || ')', null,
+        st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
+    from nlftp.facility.public_facility
+    where left(admin_code, 2) in ({{ poi_codes() }})
+    union all
+    -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
+    select
+        'facility_list', 'facility_list', 'welfare', left(admin_code, 2), '国土数値情報 福祉施設', left(admin_code, 5),
+        -- 住所は一覧のまま（市区町村名を省いた所在地）。場所検索の場所の ID がこの住所から作られる
+        institution_name, address, null,
+        '福祉施設(' || coalesce(minor_class, middle_class) || ')', null, st_y(geometry), st_x(geometry),
+        coalesce(position_accuracy_code <> 1, false), 'CC-BY-4.0'
+    from nlftp.facility.welfare
+    where left(admin_code, 2) in ({{ poi_codes() }})
+      and middle_class not in (
+          '介護保険等の施設', '老人デイサービスセンター', '老人短期入所施設',
+          '障害者サービス施設', '障害者支援施設', '児童発達支援センター', '障害児入所施設'
+      )
+    union all
+    select
+        'facility_list', 'facility_list', 'real_estate', p.pref_code,
+        '国土交通省 建設業者・宅建業者等企業情報検索システム', null, b.name, b.address,
+        null, '宅地建物取引業者', b.license_code, null, null, false, 'JP-PDL-1.0'
+    from etsuran.real_estate.broker as b
+    join {{ poi_prefecture() }} as p on b.address like p.prefecture || '%'
+)
+{% if tokyo %}
+select w.* exclude (city_name), '13' as pref_code, m.city_code
+from wards as w
+left join municipality as m on m.pref_code = '13' and m.city_name = w.city_name
+union all by name
+select *, '13' as pref_code from tama
+union all by name
+select *, '13' as pref_code from tokyo_sanitation
+union all by name
+select *, cast(null as varchar) as name_city_code, cast(null as varchar) as building from tokyo_list
+union all by name
+{% endif %}
+{% if others %}
+select c.* exclude (prefecture, city_name), p.pref_code, m.city_code as name_city_code
+from cities as c
+join prefecture as p using (prefecture)
+left join municipality as m on m.pref_code = p.pref_code and m.city_name = c.city_name
+union all by name
+{% endif %}
+select r.* exclude (prefecture, city_name), p.pref_code, cast(null as varchar) as name_city_code
+from mhlw as r
+join prefecture as p using (prefecture)
+union all by name
+select r.* exclude (prefecture, city_name), p.pref_code, cast(null as varchar) as name_city_code
+from sanitation_lists as r
+join prefecture as p using (prefecture)
+union all by name
+-- 東京都の台帳が無い範囲でも列をそろえる（building は環境衛生の台帳だけにある）
+select *, cast(null as varchar) as name_city_code, cast(null as varchar) as building from facility_list

@@ -1,9 +1,7 @@
 version: 2
 
 models:
-- name: raw_registry
-- name: raw_overture
+- name: stg_overture
   columns:
   - name: id
     data_tests: [not_null, unique]
-- name: raw_alltheplaces
