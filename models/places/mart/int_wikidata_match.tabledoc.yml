@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: Wikidata の項目と、店（target が place、target_key が poi_id）・店でない場所（landmark、int_landmark_candidate の landmark_key）の対応。名前が同じで 300m 以内の、互いに最も近い組。
+hidden: true

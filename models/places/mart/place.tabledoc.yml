@@ -210,6 +210,9 @@ columns:
   - name: foursquare_flags
     title: Foursquare の未確認の報告
     description: Foursquare の利用者の報告で付き、配布元がまだ裏付けていない印（closed・doesnt_exist など）。「, 」区切り
+  - name: wikidata_id
+    title: Wikidata の QID
+    description: 名前が同じで 300m 以内の Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.item の id と結合できる。対応の無い行は NULL
   - name: geometry
     title: ジオメトリ
     description: latitude / longitude の POINT
