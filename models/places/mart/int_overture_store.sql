@@ -16,6 +16,8 @@
    重複のまとめ先にしない判定（int_overture_duplicate）と除外の理由（int_overture_disposition）の両方がこの列を使う。
    not_in_official_list は、公式の店舗一覧が全店を載せているチェーン（reference/places/complete_chains.csv）の名前なのに、
    AllThePlaces のそのブランドの店と対応が付かず、300m 以内にそのブランドの店も無い行。閉店した店か、位置のずれた二重の点。
+   略称の名前（「スタバ」「ファミマ」、alias_pattern）の行は、一覧の店と対応が付かなければ近くに店があっても当てる。
+   略称で登録した行は一覧の名前と対応が付かず、近くの一覧の店の二重になるため。
    都道府県ごとに、AllThePlaces のそのブランドの店が名前の当たる Overture の行の半分に満たないときは、一覧の取得が
    欠けたとみて当てはめない。has_closed_signal と同じく、重複のまとめ先にしない判定と除外の理由の両方が使う。
    重複をまとめた行（int_overture_duplicate）は、place と place_excluded で決める。 #}
@@ -30,10 +32,12 @@ chain as (
 
 -- 全店の一覧があるチェーンの名前の行
 chain_row as (
-    select o.id as overture_id, o.pref_code, c.spider, c.brand, o.latitude, o.longitude
+    select o.id as overture_id, o.pref_code, c.spider, c.brand, o.latitude, o.longitude,
+        not regexp_matches(coalesce(o.name_norm, ''), c.name_pattern) as is_alias
     from {{ ref('stg_overture') }} as o
     join chain as c
-        on regexp_matches(coalesce(o.name_norm, ''), c.name_pattern)
+        on (regexp_matches(coalesce(o.name_norm, ''), c.name_pattern)
+            or (c.alias_pattern is not null and regexp_matches(coalesce(o.name_norm, ''), c.alias_pattern)))
         and (c.exclude_pattern is null or not regexp_matches(o.name_norm, c.exclude_pattern))
     where o.city_code is not null
 ),
@@ -75,7 +79,7 @@ not_in_list as (
     from chain_row as r
     join chain_complete using (pref_code, spider, brand)
     where r.overture_id not in (select overture_id from {{ ref('int_alltheplaces_match') }})
-        and r.overture_id not in (select overture_id from chain_near)
+        and (r.is_alias or r.overture_id not in (select overture_id from chain_near))
 )
 
 select
