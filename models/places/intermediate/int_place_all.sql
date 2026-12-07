@@ -257,7 +257,27 @@ select
     o.basic_category,
     {#- 飲食店営業の許可を持つが、客が食事に来る店ではないもの。カラオケは娯楽業（80）、施設の中の食堂は
         産業分類を決めずに分類を「その他」にする -#}
-    {%- set base_industry = "coalesce(p.registry_industry_code, atp_i.industry_code, p.list_industry_code, o.industry_code)" %}
+    {#- 食品の許可は「その住所に飲食・食品の営業がある」ことを示すだけで、施設の主な用途は示さない。Overture が
+        宿泊施設・学校・病院・博物館・競技場・役所・寺社などとする行は、食品の許可の業種で上書きしない。
+        カテゴリは施設の種類がはっきりしたものだけにする（gaming_venue・arts_and_entertainment・wellness_service などは
+        飲食店が入っていることが多く、入れない） -#}
+    {%- set facility_industry %}
+        case
+            when p.registry_industry_code in ('09', '58', '76', '77')
+                and o.basic_category in (
+                    'hotel', 'resort', 'lodging', 'inn', 'bed_and_breakfast', 'private_lodging', 'campground',
+                    'elementary_school', 'middle_school', 'high_school', 'college_university', 'campus_building', 'preschool',
+                    'hospital', 'senior_living_facility',
+                    'museum', 'art_museum', 'history_museum', 'science_museum', 'aquarium', 'zoo', 'planetarium', 'library',
+                    'stadium_arena', 'golf_course', 'swimming_pool', 'amusement_park', 'movie_theater', 'theatre_venue',
+                    'government_office', 'police_station', 'fire_station', 'military_base', 'courthouse',
+                    'place_of_worship', 'buddhist_place_of_worship', 'christian_place_of_worship', 'shinto_shrine',
+                    'religious_landmark'
+                )
+                then o.industry_code
+        end
+    {%- endset %}
+    {%- set base_industry = "coalesce(" ~ facility_industry ~ ", p.registry_industry_code, atp_i.industry_code, p.list_industry_code, o.industry_code)" %}
     {%- set non_restaurant %}
         case
             when {{ base_industry }} in ('76', '77')
@@ -296,6 +316,7 @@ select
     end as industry_code,
     case
         when {{ non_restaurant }} is not null or {{ drugstore }} or {{ convenience }} then 'rule'
+        when {{ facility_industry }} is not null then 'overture'
         when p.registry_industry_code is not null then 'registry'
         when coalesce(atp_i.industry_code, p.list_industry_code) is not null then 'alltheplaces'
         when o.industry_code is not null then 'overture'
