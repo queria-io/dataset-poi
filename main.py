@@ -16,7 +16,7 @@ logger = logging.getLogger("pipelines")
 
 def dbt_build():
     dbt = dbtRunner()
-    for command in (["deps"], ["build"], ["docs", "generate"]):
+    for command in (["deps"], ["build"]):
         result = dbt.invoke(command)
         if not result.success:
             raise SystemExit(f"dbt {' '.join(command)} failed")
