@@ -11,7 +11,7 @@
   - `raw_alltheplaces_extra`: `data/alltheplaces_extra/` に置いた AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）
 - `models/places/stg/`: 材料から範囲の都道府県の行を取り出す
   - `stg_registry`: 台帳と公的な施設一覧を 1 つの形にする。東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.public_health_centers.food_establishments` と `metro_tokyo.public_health_centers.sanitation_facilities`（多摩・島しょ）。
-    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）。全国の `mhlw.food.permits` と `sanitation.registry.facility`。
+    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）。全国の `mhlw.food.permits` と `sanitation.registry.facilities`。
     公的な施設一覧（`registry_kind = facility_list`）は `mhlw.long_term_care.establishments`・`mhlw.medical_facilities.facilities`・`mhlw.disability_welfare.establishments`・`nlftp.facility.*`・`etsuran.real_estate.broker`、東京都だけ `metro_tokyo.childcare`・`metro_tokyo.ods`・`hino.ods`
   - `stg_overture`: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.categories`
   - `stg_alltheplaces`: `alltheplaces.places.place` と `raw_alltheplaces_extra` のうち、範囲の都道府県の本土の区市町村に入る行

@@ -17,7 +17,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
     三重はほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など、範囲は道府県ごとにまちまち。住所も座標も無い台帳（吹田市・枚方市）は Overture と突き合わせられないので読まない
   - 全国: 食品衛生申請等システムの営業許可・届出（mhlw.food.permits）。電子申請された許可・届出だけが載るので、区市町村の店をすべては
     載せない。自治体の台帳と同じ店は 1 店にまとめ、city_registry_kinds には数えない。露店・屋台・仮設・臨時・移動販売・給食は店にしない
-  - 理容所・美容所・クリーニング所: sanitation.registry.facility（都道府県・市が公開する全件の一覧。いまは長野県〔長野市・松本市を除く〕・
+  - 理容所・美容所・クリーニング所: sanitation.registry.facilities（都道府県・市が公開する全件の一覧。いまは長野県〔長野市・松本市を除く〕・
     岐阜県・岐阜市・横浜市）。公開した自治体の区域では city_registry_kinds に sanitation が入る
   - 政令指定都市の台帳は住所に市名の無い「北区…」の形で載るので、取得元の市名を頭に足して区を読む。Overture の住所の区が位置の
     区と食い違っても、同じ市の区どうしなら区境の近くの書き方の揺れとして out_of_city にしない
@@ -34,7 +34,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | --- | --- | --- |
 | 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
 | 食品衛生申請等システムの営業許可・届出（mhlw.food.permits） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標 | 公共データ利用規約（JP-PDL 1.0） |
-| 理容所・美容所・クリーニング所の一覧（sanitation.registry.facility） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
+| 理容所・美容所・クリーニング所の一覧（sanitation.registry.facilities） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
 | 東京都の環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
 | 介護サービス事業所（mhlw.long_term_care.establishments） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 医療機関・薬局（mhlw.medical_facilities.facilities、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |

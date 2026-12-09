@@ -12,7 +12,7 @@ with feature as (
 select
     (f->>'$.properties."@spider"') || '/' || (f->>'$.id') as place_id,
     f->>'$.properties."@spider"' as spider,
-    coalesce(f->>'$.properties."brand:ja"', f->>'$.properties.brand') as brand,
+    coalesce(f->>'$.properties."brand:ja"', f->>'$.properties.brand') as brand_name,
     f->>'$.properties."brand:wikidata"' as brand_wikidata,
     coalesce(f->>'$.properties."name:ja"', f->>'$.properties.name') as name,
     coalesce(f->>'$.properties."branch:ja"', f->>'$.properties.branch') as branch,
@@ -23,12 +23,12 @@ select
         f->>'$.properties."addr:full"',
         nullif(concat_ws(' ', f->>'$.properties."addr:province"', f->>'$.properties."addr:city"',
             f->>'$.properties."addr:street_address"'), '')
-    ) as address,
+    ) as full_address,
     f->>'$.properties.phone' as phone,
     f->>'$.properties.website' as website,
     f->>'$.properties.opening_hours' as opening_hours,
-    (f->>'$.geometry.coordinates[1]')::double as lat,
-    (f->>'$.geometry.coordinates[0]')::double as lon,
+    (f->>'$.geometry.coordinates[1]')::double as latitude,
+    (f->>'$.geometry.coordinates[0]')::double as longitude,
     current_date as run_date
 from feature
 cross join lateral (
@@ -43,9 +43,9 @@ cross join lateral (
 ) as k
 {% else %}
 select
-    null::varchar as place_id, null::varchar as spider, null::varchar as brand, null::varchar as brand_wikidata,
+    null::varchar as place_id, null::varchar as spider, null::varchar as brand_name, null::varchar as brand_wikidata,
     null::varchar as name, null::varchar as branch, null::varchar as category_key, null::varchar as category,
-    null::boolean as is_unattended, null::varchar as address, null::varchar as phone, null::varchar as website,
-    null::varchar as opening_hours, null::double as lat, null::double as lon, null::date as run_date
+    null::boolean as is_unattended, null::varchar as full_address, null::varchar as phone, null::varchar as website,
+    null::varchar as opening_hours, null::double as latitude, null::double as longitude, null::date as run_date
 limit 0
 {% endif %}
