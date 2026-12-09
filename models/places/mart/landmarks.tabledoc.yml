@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 店でない場所
-description: |-
-  places.places に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
-  Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。
-  台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません。
-  ほかに、国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます。
-  Wikidata の項目のうち、ほかの行と対応が付かず、日本語版ウィキペディアに記事がある場所（行政区画・駅・学校・病院などを除く）も載せます。
-  Wikidata の項目と名前が同じで 300m 以内の行は、wikidata_id に QID を持ちます。
+title:
+  ja: 店でない場所
+  en: Places that are not shops
+description:
+  ja: |-
+    `places.places` に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
+
+    - Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません
+    - 国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます
+    - Wikidata の項目のうち、ほかの行と対応が付かず、日本語版ウィキペディアに記事がある場所（行政区画・駅・学校・病院などを除く）も載せます
+    - Wikidata の項目と名前が同じで 300m 以内の行は、`wikidata_id` に QID を持ちます
+  en: |-
+    Places that are not in `places.places` but that people look for on a map. Each row is one place.
+
+    - Among Overture Maps rows, unattended facilities (ATMs, parking lots, and so on) and places that are not shops (parks, temples and shrines, historic sites, mountains, rivers, and so on) are included. Rows matched with a shop in a registry or list, rows that the Overture Maps dataset marked as duplicates or low confidence, and rows with signs of closure are not included.
+    - Bus stops and lakes from National Land Numerical Information, and designated emergency evacuation sites from the Geospatial Information Authority of Japan, are included.
+    - Wikidata items that are not matched with any other row and have an article in the Japanese Wikipedia (excluding administrative divisions, stations, schools, hospitals, and similar places) are also included.
+    - A row whose name is the same as a Wikidata item within 300 m has the QID in `wikidata_id`.
 sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho, wikidata]
 columns:
   - name: source
