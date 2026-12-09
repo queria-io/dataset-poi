@@ -8,7 +8,7 @@
       食品の台帳で飲食店営業の括弧に書かれた業態（「飲食店営業(すし屋)」）
    2. name: 名称・Overture の名称（日本語と既定）・AllThePlaces のブランドに当たる語（「そば」「鮨」「焼鳥」）とチェーンの名前
    3. alltheplaces: 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）
-   4. overture: Overture の分類（taxonomy_primary、reference/places/overture_industry_detail.csv）
+   4. overture: Overture の分類（taxonomy_primary、overturemaps の places.categories の細分類）
    5. foursquare: 対応の付いた Foursquare の行の分類（一番目の分類、reference/places/foursquare_industry_detail.csv）。
       Overture の分類が「日本料理店」「レストラン」のように粗い店を埋める
    6. registry: 台帳の業種のうち、それだけでは決めきれないもの（喫茶店営業、食肉・魚介類などの販売業）。スーパーも
@@ -80,7 +80,7 @@ alltheplaces_detail as (
 
 overture_detail as (
     select taxonomy_primary, industry_detail_code
-    from read_csv('reference/places/overture_industry_detail.csv', header = true, all_varchar = true)
+    from {{ ref('stg_overture_industry_detail') }}
 ),
 
 candidate as (
