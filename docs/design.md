@@ -163,7 +163,7 @@ reference/places/alltheplaces_category_industry.csv にある。
      （ホルモン焼・ジンギスカンはその他の専門料理店、おでん屋・ダイニングバーは酒場）。全角の英数字は半角にしてから当てる（「ＢＡＲ」「Ｃａｆｅ」）。
      カフェバー・メイドカフェ・ダーツカフェはバー（7661）にする
   3. 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv の industry_detail_code）
-  4. Overture の分類 taxonomy_primary（reference/places/overture_industry_detail.csv）。japanese_restaurant・restaurant
+  4. Overture の分類 taxonomy_primary（overturemaps の places.category の細分類）。japanese_restaurant・restaurant
      のように業態の分からない分類は当てない
   5. 対応の付いた Foursquare の行の分類（reference/places/foursquare_industry_detail.csv）。Overture の分類が粗い店を埋める。
      Japanese Restaurant・Restaurant のように業態の分からない分類は当てない

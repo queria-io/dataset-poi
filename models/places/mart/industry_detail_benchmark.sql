@@ -49,5 +49,5 @@ select
     coalesce(a.actual_found, 0) as actual_found
 from by_predicted as p
 full join by_actual as a using (source, industry_detail_code)
-left join read_csv('reference/places/industry_detail.csv', header = true, all_varchar = true) as d using (industry_detail_code)
+left join {{ ref('stg_industry_detail') }} as d using (industry_detail_code)
 order by source, industry_detail_code
