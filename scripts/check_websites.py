@@ -3,7 +3,7 @@
     PYTHONPATH=. uv run python scripts/check_websites.py <ビルドした DuckDB のファイル> [--max-age-days 30] [--cities 13212]
 
 --cities を付けると、確かめる行をその区市町村に絞り、台帳と対応の付かない Overture の行（行だけで決まる除外の
-理由の無いもの、places.int_overture_store）も確かめる。結果は place の map_only と place_excluded の closed_signal を決めるのに使う。
+理由の無いもの、places.int_overture_store）も確かめる。結果は places の map_only と excluded_places の closed_signal を決めるのに使う。
 
 HEAD を送り、通らなければ GET を送る。リダイレクトはたどり、最後の URL のドメインも記録する。
 status は次のどれか。
@@ -178,7 +178,7 @@ def main() -> None:
             """
             select distinct unnest(string_split(websites, ' ')) as url
             from (
-                select websites from places.place
+                select websites from places.places
                 where status = 'confirmed' and websites is not null
                   and (len($cities) = 0 or list_contains($cities, city_code))
                 union all

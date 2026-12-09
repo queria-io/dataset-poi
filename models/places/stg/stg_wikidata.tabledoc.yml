@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: raw_wikidata に、名前を比べる形と、places.landmark に足してよい種類かの印を足したビュー。
+description: raw_wikidata に、名前を比べる形と、places.landmarks に足してよい種類かの印を足したビュー。
 hidden: true

@@ -1,6 +1,6 @@
-"""公開する places.place の店の数を経済センサスの事業所数と比べ、docs/quality.md の数字を書き直す。
+"""公開する places.places の店の数を経済センサスの事業所数と比べ、docs/quality.md の数字を書き直す。
 
-main.py が dbt build の後に呼ぶ。店の数はビルドした place を dbt show で数え、経済センサスは Queria で
+main.py が dbt build の後に呼ぶ。店の数はビルドした places を dbt show で数え、経済センサスは Queria で
 公開している e_stat.economic_census を読む。数字は docs/quality.md の <!-- quality:<名前> --> と
 <!-- /quality:<名前> --> の間だけを書き換え、ほかの文は手で書いたまま残す。
 
@@ -184,7 +184,7 @@ def dbt_runner() -> Run:
 def update_from_build() -> None:
     # 文書の数字のために、ビルドしたデータの公開を止めない。直せなかったときは前の数字のまま残す
     try:
-        write_document(dbt_runner(), "{{ ref('place') }}", queria_runner())
+        write_document(dbt_runner(), "{{ ref('places') }}", queria_runner())
     # 取得元の不調・dbt の失敗のどちらでも、データの公開は続ける
     except Exception:
         logger.exception("quality: could not update %s; keeping the previous numbers", DOCUMENT)
@@ -197,7 +197,7 @@ def main(argv: Iterable[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.published:
         run = queria_runner()
-        write_document(run, "poi.places.place", run)
+        write_document(run, "poi.places.places", run)
     else:
         update_from_build()
 

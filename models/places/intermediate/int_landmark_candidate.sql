@@ -1,4 +1,4 @@
-{# places.landmark の元になる行（Overture の店でない場所と、公的な一覧の場所）。Wikidata の項目との対応（int_wikidata_match）に
+{# places.landmarks の元になる行（Overture の店でない場所と、公的な一覧の場所）。Wikidata の項目との対応（int_wikidata_match）に
    使うため、landmark から分けた。landmark_key は source と source_id（一覧でコードの無い行は名前と座標）から作る #}
 
 with overture as (
