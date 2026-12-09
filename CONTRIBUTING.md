@@ -10,10 +10,10 @@
   - `raw_overture_history`: 配布元の S3 に残っている Overture の前のリリースから、範囲の都道府県の外接矩形の点を読む。S3 に届かない手元では `POI_OVERTURE_HISTORY=0` で読まない
   - `raw_alltheplaces_extra`: `data/alltheplaces_extra/` に置いた AllThePlaces のスパイダーの出力（`scrapy crawl -O` の GeoJSON）
 - `models/places/stg/`: 材料から範囲の都道府県の行を取り出す
-  - `stg_registry`: 台帳と公的な施設一覧を 1 つの形にする。東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.hokenjo.food_establishment` と `metro_tokyo.hokenjo.sanitation_facility`（多摩・島しょ）。
-    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）。全国の `mhlw.food.permit` と `sanitation.registry.facility`。
-    公的な施設一覧（`registry_kind = facility_list`）は `mhlw.kaigo.establishment`・`mhlw.iryo_joho_net.facility`・`mhlw.shougai.establishment`・`nlftp.facility.*`・`etsuran.real_estate.broker`、東京都だけ `metro_tokyo.childcare`・`metro_tokyo.ods`・`hino.ods`
-  - `stg_overture`: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.category`
+  - `stg_registry`: 台帳と公的な施設一覧を 1 つの形にする。東京都は `japan_facilities.food.permit`（23 区）、`metro_tokyo.public_health_centers.food_establishments` と `metro_tokyo.public_health_centers.sanitation_facilities`（多摩・島しょ）。
+    ほかの道府県は `japan_facilities.food.permit` のうち、区市町村か都道府県が自分の区域について公開した行（住所の無い一覧と「市内一円」の行は読まない）。全国の `mhlw.food.permits` と `sanitation.registry.facility`。
+    公的な施設一覧（`registry_kind = facility_list`）は `mhlw.long_term_care.establishments`・`mhlw.medical_facilities.facilities`・`mhlw.disability_welfare.establishments`・`nlftp.facility.*`・`etsuran.real_estate.broker`、東京都だけ `metro_tokyo.childcare`・`metro_tokyo.ods`・`hino.ods`
+  - `stg_overture`: `overturemaps.places.place`（範囲の prefecture_code）と `overturemaps.places.categories`
   - `stg_alltheplaces`: `alltheplaces.places.place` と `raw_alltheplaces_extra` のうち、範囲の都道府県の本土の区市町村に入る行
   - `stg_brand_operator`: AllThePlaces のブランドの Wikidata の項目から運営会社の法人番号をたどる
   - `stg_foursquare`・`stg_wikidata`・`stg_landmark_list`・`stg_municipality`・`stg_station_name`

@@ -8,7 +8,7 @@ with brand as (
 ),
 st as (
     select id, property, value, rank, ordinal
-    from wikidata.items.statement
+    from wikidata.items.statements
     where snak_type = 'value' and rank <> 'deprecated'
       and property in ('P3225', 'P137', 'P127', 'P749', 'P1716', 'P1830')
 ),

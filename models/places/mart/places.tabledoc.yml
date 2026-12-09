@@ -153,7 +153,7 @@ columns:
     dimension: categorical
   - name: overture_industry_code
     title: Overture の産業分類（中分類）
-    description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.category による
+    description: Overture の分類から当てた日本標準産業分類の中分類（2 桁）。overturemaps.places.categories による
   - name: registry_kinds
     title: 台帳の種類
     description: food（食品の営業許可・届出）/ sanitation（環境衛生の台帳）/ facility_list（公的な施設一覧）。複数にある店は「, 」区切り
@@ -286,7 +286,7 @@ columns:
     description: Foursquare の利用者の報告で付き、配布元がまだ裏付けていない印（closed・doesnt_exist など）。「, 」区切り
   - name: wikidata_id
     title: Wikidata の QID
-    description: 名前が同じで 300m 以内の Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.item の id と結合できる。対応の無い行は NULL
+    description: 名前が同じで 300m 以内の Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
   - name: geometry
     title: ジオメトリ
     description: latitude / longitude の POINT

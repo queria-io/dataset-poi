@@ -124,11 +124,11 @@
 ```sql
 with census as (
     select industry_code, establishments
-    from e_stat.economic_census.establishment_industry
-    where area = '00000' and organization_code = '0' and industry_code in ('M', 'N', 'O', 'P')
+    from e_stat.economic_census.establishments_by_industry_and_city
+    where area_code = '00000' and organization_code = '0' and industry_code in ('M', 'N', 'O', 'P')
     union all
     select industry_code, establishments
-    from e_stat.economic_census.retail_municipality
+    from e_stat.economic_census.retail_establishments_by_city
     where area_level = 'national' and industry_level = 2
 ), places as (
     select

@@ -3,7 +3,7 @@
    - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて業種も有効期限も読めないので外す
    - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
    - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
-   - 全国: mhlw.food.permit（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする
+   - 全国: mhlw.food.permits（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする
    - 全国の一部: sanitation.registry.facility（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    営業者の氏名・住所・電話番号の列は読まない #}
@@ -58,11 +58,11 @@ tama as (
         permit_date,
         cast(null as date) as expire_date,
         source_as_of,
-        geo_lat as lat,
-        geo_lon as lon,
+        geo_latitude as lat,
+        geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location,
         'CC-BY-4.0' as license_id
-    from metro_tokyo.hokenjo.food_establishment
+    from metro_tokyo.public_health_centers.food_establishments
 ),
 tokyo_sanitation as (
     select
@@ -82,25 +82,25 @@ tokyo_sanitation as (
         permit_date,
         cast(null as date) as expire_date,
         source_as_of,
-        geo_lat as lat,
-        geo_lon as lon,
+        geo_latitude as lat,
+        geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location,
         'CC-BY-4.0' as license_id
-    from metro_tokyo.hokenjo.sanitation_facility
+    from metro_tokyo.public_health_centers.sanitation_facilities
 ),
 tokyo_list as (
     with ods_preschool as (
-        select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
+        select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level,
             facility_id
-        from metro_tokyo.ods.preschool
+        from metro_tokyo.ods.preschools
         union all by name
         select left(local_government_code, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
             facility_id
         from hino.ods.preschool
     ),
     ods_public as (
-        select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
-        from metro_tokyo.ods.public_facility
+        select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level, facility_id
+        from metro_tokyo.ods.public_facilities
         union all by name
         select left(local_government_code, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
         from hino.ods.public_facility
@@ -108,14 +108,14 @@ tokyo_list as (
     select
         'facility_list' as registry_source, 'facility_list' as registry_kind, 'childcare' as list_group, '13' as pref_code,
         '東京都福祉局 社会福祉施設等一覧' as source, null as city_code, name, address, phone_number as phone,
-        '認可保育所' as business_type, null as license_no, geo_lat as lat, geo_lon as lon,
+        '認可保育所' as business_type, null as license_no, geo_latitude as lat, geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location, 'CC-BY-4.0' as license_id
-    from metro_tokyo.childcare.nursery_school
+    from metro_tokyo.childcare.nursery_schools
     union all
     select
         'facility_list', 'facility_list', 'childcare', '13', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
-        '児童館', null, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
-    from metro_tokyo.childcare.children_center
+        '児童館', null, geo_latitude, geo_longitude, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
+    from metro_tokyo.childcare.children_centers
     union all
     select
         'facility_list', 'facility_list', 'childcare', '13', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
@@ -188,7 +188,7 @@ mhlw as (
         -- 配布元に座標の無い行は所在地から geocoder で求めた座標。machiaza は町字の代表点
         coalesce(geocoding_level = 'machiaza', false) as is_coarse_location,
         'JP-PDL-1.0' as license_id
-    from mhlw.food.permit
+    from mhlw.food.permits
     where jurisdiction_prefecture in (select prefecture from prefecture)
       and address is not null
 ),
@@ -230,7 +230,7 @@ facility_list as (
             any_value(left(city_code, 5)) as city_code,
             any_value(latitude) as lat,
             any_value(longitude) as lon
-        from mhlw.kaigo.establishment
+        from mhlw.long_term_care.establishments
         where prefecture_code in ({{ poi_codes() }})
         group by establishment_number
     )
@@ -243,15 +243,15 @@ facility_list as (
     from kaigo
     union all
     select
-        'facility_list', 'facility_list', 'school', left(admin_code, 2), '国土数値情報 学校', left(admin_code, 5), school_name,
+        'facility_list', 'facility_list', 'school', left(city_code, 2), '国土数値情報 学校', city_code, school_name,
         address, null, '学校(' || school_class || ')', school_code, st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
-    from nlftp.facility.school
-    where left(admin_code, 2) in ({{ poi_codes() }}) and coalesce(school_status, '') not in ('休校中', '廃校')
+    from nlftp.facility.schools
+    where left(city_code, 2) in ({{ poi_codes() }}) and coalesce(school_status, '') not in ('休校中', '廃校')
     union all
     select
         'facility_list', 'facility_list', 'medical', prefecture_code, '厚生労働省 医療情報ネット', city_code, name, address, null,
         '医療機関(' || facility_type || ')', id, latitude, longitude, false, 'JP-PDL-1.0'
-    from mhlw.iryo_joho_net.facility
+    from mhlw.medical_facilities.facilities
     where prefecture_code in ({{ poi_codes() }})
     union all
     -- 障害福祉サービス等事業所。1 行は事業所 × サービス種類なので、事業所番号ごとに 1 行にする。city_code は指定した
@@ -262,7 +262,7 @@ facility_list as (
         arg_min(address_city || coalesce(address_detail, ''), service_type), arg_min(phone, service_type),
         '障害福祉サービス事業所(' || string_agg(distinct service_type, '・' order by service_type) || ')',
         establishment_number, arg_min(latitude, service_type), arg_min(longitude, service_type), false, 'JP-PDL-1.0'
-    from mhlw.shougai.establishment
+    from mhlw.disability_welfare.establishments
     where prefecture_code in ({{ poi_codes() }}) and latitude is not null
     group by establishment_number
     union all
@@ -271,25 +271,25 @@ facility_list as (
         'facility_list', 'facility_list', 'medical_nlftp', area.pref_code, '国土数値情報 医療機関', area.city_code,
         m.institution_name, m.address, null, '医療機関(' || m.medical_class || ')', null,
         st_y(m.geometry), st_x(m.geometry), false, 'CC-BY-4.0'
-    from nlftp.facility.medical_institution as m
+    from nlftp.facility.medical_institutions as m
     join {{ poi_area() }} as area on st_contains(area.geometry, m.geometry)
     union all
     select
-        'facility_list', 'facility_list', 'public_nlftp', left(admin_code, 2), '国土数値情報 市区町村役場等及び公的集会施設',
-        left(admin_code, 5), facility_name, address, null, '公共施設(' || facility_class || ')', null,
+        'facility_list', 'facility_list', 'public_nlftp', left(city_code, 2), '国土数値情報 市区町村役場等及び公的集会施設',
+        city_code, facility_name, address, null, '公共施設(' || facility_class || ')', null,
         st_y(geometry), st_x(geometry), false, 'CC-BY-4.0'
-    from nlftp.facility.public_facility
-    where left(admin_code, 2) in ({{ poi_codes() }})
+    from nlftp.facility.public_facilities
+    where left(city_code, 2) in ({{ poi_codes() }})
     union all
     -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
     select
-        'facility_list', 'facility_list', 'welfare', left(admin_code, 2), '国土数値情報 福祉施設', left(admin_code, 5),
+        'facility_list', 'facility_list', 'welfare', left(city_code, 2), '国土数値情報 福祉施設', city_code,
         -- 住所は一覧のまま（市区町村名を省いた所在地）。場所検索の場所の ID がこの住所から作られる
         institution_name, address, null,
         '福祉施設(' || coalesce(minor_class, middle_class) || ')', null, st_y(geometry), st_x(geometry),
         coalesce(position_accuracy_code <> 1, false), 'CC-BY-4.0'
-    from nlftp.facility.welfare
-    where left(admin_code, 2) in ({{ poi_codes() }})
+    from nlftp.facility.welfare_facilities
+    where left(city_code, 2) in ({{ poi_codes() }})
       and middle_class not in (
           '介護保険等の施設', '老人デイサービスセンター', '老人短期入所施設',
           '障害者サービス施設', '障害者支援施設', '児童発達支援センター', '障害児入所施設'

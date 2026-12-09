@@ -71,12 +71,12 @@ def basis_counts(run: Run, place: str) -> Rows:
 def census_counts(run: Run) -> Rows:
     # (都道府県コード 2 桁（全国は 00）, 都道府県名, 表, industry_code, 事業所数)
     return run("""
-        select left(area, 2), area_name, 'establishment_industry', industry_code, establishments
-        from e_stat.economic_census.establishment_industry
+        select left(area_code, 2), area_name, 'establishment_industry', industry_code, establishments
+        from e_stat.economic_census.establishments_by_industry_and_city
         where organization_code = '0' and area_level in ('national', 'prefecture') and industry_code in ('M', 'N', 'O', 'P')
         union all
-        select left(area, 2), area_name, 'retail_municipality', industry_code, establishments
-        from e_stat.economic_census.retail_municipality
+        select left(area_code, 2), area_name, 'retail_municipality', industry_code, establishments
+        from e_stat.economic_census.retail_establishments_by_city
         where area_level in ('national', 'prefecture') and industry_level = 2
     """)
 

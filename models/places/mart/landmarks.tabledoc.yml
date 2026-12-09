@@ -56,6 +56,6 @@ columns:
     description: Overture の行は提供元ごとのライセンス、一覧の行は一覧のライセンス
   - name: wikidata_id
     title: Wikidata の QID
-    description: 対応する Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.item の id と結合できる。対応の無い行は NULL
+    description: 対応する Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
   - name: geometry
     title: 位置
