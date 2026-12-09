@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: places.landmark の元になる行（Overture の店でない場所と、公的な一覧の場所）。landmark_key は Wikidata の項目との対応に使うキー。
+description: places.landmarks の元になる行（Overture の店でない場所と、公的な一覧の場所）。landmark_key は Wikidata の項目との対応に使うキー。
 hidden: true

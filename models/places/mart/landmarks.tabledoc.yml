@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 店でない場所
 description: |-
-  places.place に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
+  places.places に載せない、地図で探す対象になる場所です。1 行が 1 か所です。
   Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。
   台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません。
   ほかに、国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます。
@@ -18,7 +18,7 @@ columns:
     description: overture は GERS ID、evacuation は共通 ID、wikidata は QID。バス停・湖沼は出典にコードが無いので NULL
   - name: name
     title: 名称
-  - name: address
+  - name: full_address
     title: 住所
     description: Overture の行の住所。一覧の行は NULL
   - name: city_code

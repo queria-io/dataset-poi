@@ -1,6 +1,6 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 店・施設
-description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設を載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。地図データだけが根拠の行（publish_basis が map_data）は台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすい。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）、地図データ（Overture Maps）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces）、map_only は台帳・一覧・AllThePlaces のどれにも無い Overture の行（店でないもの・閉店の手がかりがあるもの・重複は places.place_excluded に除く）。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。map_only は NULL。範囲は全国の区市町村。店の台帳を読んだ区市町村は city_registry_kinds が NULL でないもので、東京都は 23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ。ほかの道府県は、区市町村か都道府県が食品の営業許可台帳を公開しているところ（沖縄・鹿児島・熊本・岐阜・福島・三重などはほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など）。台帳の無い区市町村の飲食店などは、公式の店舗一覧と地図データだけで載せている。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
+description: 1 行が 1 店。台帳・公的な一覧・公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設を載せる。今も営業していることは保証しない。どの行も出典の時点の情報で、実際の営業の状況と合わないことがある。根拠の種類（publish_basis・evidence）と古さ（permit_age_years）で絞れる。地図データだけが根拠の行（publish_basis が map_data）は台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすい。誤りは queria.io のこのデータセットのページから通報できる。根拠（publish_basis）は、保健所の台帳（食品の営業許可・届出と、多摩・島しょの理容所・美容所・クリーニング所・旅館）、公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設）、AllThePlaces（各社の公式サイトの店舗検索）、地図データ（Overture Maps）のどれか。台帳と一覧を芯にして Overture Maps の施設と突き合わせ、状態（status）を付けた。confirmed は台帳・一覧にあり Overture と対応が付いた店、registry_only は台帳・一覧にあり Overture に無い店、closed は期限切れの許可にだけ対応が付いた Overture の行、official_store は台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces）、map_only は台帳・一覧・AllThePlaces のどれにも無い Overture の行（店でないもの・閉店の手がかりがあるもの・重複は places.excluded_places に除く）。is_open は、出典の時点で営業しているとみなせる confirmed・registry_only・official_store で真になる。map_only は NULL。範囲は全国の区市町村。店の台帳を読んだ区市町村は city_registry_kinds が NULL でないもので、東京都は 23 区のうち中央区・港区・新宿区・台東区・江東区・品川区・世田谷区・渋谷区と、八王子市・町田市を除く多摩・島しょ。ほかの道府県は、区市町村か都道府県が食品の営業許可台帳を公開しているところ（沖縄・鹿児島・熊本・岐阜・福島・三重などはほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など）。台帳の無い区市町村の飲食店などは、公式の店舗一覧と地図データだけで載せている。渋谷区の台帳は業種が空なので、飲食店営業以外の食品の許可（菓子製造業など）も入る。
 topics:
   - POI
   - 店舗
@@ -21,12 +21,12 @@ columns:
   - name: publish_basis
     title: 載せた根拠
     description: evidence の先頭。registry > public_facility_list > official_store_list > map_data の順
-  - name: registry_replaced
+  - name: is_registry_replaced
     title: 同じ区画が別の店に替わった
-    description: 同じ区画（建物名と号室か階まで同じ住所）に、この店の最新の許可日より後に別の店の新規の許可・届出が出た。閉店した見込みが高いので台帳を根拠に数えず、ほかの根拠が無ければ places.place_unverified に入る。この表では、公的な一覧か AllThePlaces の根拠がある行だけが真になる
-  - name: registry_replaced_on
+    description: 同じ区画（建物名と号室か階まで同じ住所）に、この店の最新の許可日より後に別の店の新規の許可・届出が出た。閉店した見込みが高いので台帳を根拠に数えず、ほかの根拠が無ければ places.unverified_places に入る。この表では、公的な一覧か AllThePlaces の根拠がある行だけが真になる
+  - name: registry_replaced_date
     title: 別の店の許可日
-    description: registry_replaced の別の店の最初の許可日
+    description: is_registry_replaced の別の店の最初の許可日
   - name: permit_age_years
     title: 許可からの年数
     description: 台帳の最新の許可日・確認日から今日までの年数。都の食品の台帳の「更新」の行は当初の許可日で、環境衛生の台帳は開設のときの確認日なので、長く続く店ほど大きい。公開から外す理由には使わない
@@ -47,10 +47,10 @@ columns:
   - name: name
     title: 名称
     description: 台帳・一覧の名称。台帳・一覧に無い行で公式の店舗一覧（AllThePlaces）と対応したものは、一覧のブランドと支店名。それ以外は Overture の名称（日本語があればそれ）
-  - name: name_romaji
+  - name: name_romanized
     title: 名称（ローマ字）
     description: 名称から法人格・記号・空白と語尾の駅名を外し、ヘボン式のローマ字にしたもの。長音の書き分けを潰してあるので、表示ではなく検索に使う
-  - name: address
+  - name: full_address
     title: 住所
     description: 台帳の所在地。台帳に無い行は Overture の住所
   - name: building
@@ -96,10 +96,10 @@ columns:
   - name: permit_application_types
     title: 許可の申請の種類
     description: 都の食品の台帳の「新規」「更新」。複数あるときは「 / 」区切り。届出と、申請の種類の無い台帳は NULL
-  - name: opened_on
+  - name: opened_date
     title: 開業日
     description: 店を今の営業者が開けた日とみなせる日。都の食品の台帳の新規の許可日（営業者が替わったときも新規の許可になる）と、環境衛生の台帳の確認・許可日のうち一番古いもの。2021-06-01 以降の新規の許可日は、法改正のあとの許可の取り直しと区別できないので使わない。更新の許可を持つ店は新規の許可日が台帳に残っていないので NULL。23 区の食品の台帳は申請の種類が無いので NULL
-  - name: opened_on_basis
+  - name: opened_date_basis
     title: 開業日の根拠
     description: food_permit_new（都の食品の台帳の新規の許可日）/ sanitation_permit（環境衛生の台帳の確認日・許可日）
   - name: business_types
@@ -156,13 +156,13 @@ columns:
   - name: brand_wikidata
     title: ブランドの Wikidata ID
     description: 対応の付いた AllThePlaces の店のブランドの Wikidata の項目（QID）。AllThePlaces の店と対応が付かなければ NULL
-  - name: operator_corporate_number
+  - name: operator_legal_entity_number
     title: 運営会社の法人番号
     description: ブランドの Wikidata の項目から、法人番号（P3225）を持つ項目をたどって決めた法人番号。ブランドの項目そのもの・運営者（P137）・所有者（P127）・親組織（P749）・そのブランドを持つ項目（P1716・P1830）の順に探し、1 つに決まるときだけ入る。フランチャイズの店では、店を営む加盟店ではなく本部の会社になる
     entity: corporate_number
   - name: operator_wikidata
     title: 運営会社の Wikidata ID
-    description: operator_corporate_number を持つ Wikidata の項目（QID）
+    description: operator_legal_entity_number を持つ Wikidata の項目（QID）
   - name: alltheplaces_category
     title: AllThePlaces の分類
     description: 対応の付いた AllThePlaces の店の分類（OpenStreetMap のタグの形。shop=convenience、amenity=pharmacy など）。対応の付いていない行は NULL
@@ -180,7 +180,7 @@ columns:
     description: list_source の一覧での施設のコード。介護・障害福祉は事業所番号、学校は学校コード、医療情報ネットは ID、区市町村の一覧は施設 ID。コードの無い一覧（国土数値情報の医療機関・公共施設・福祉施設、東京都の社会福祉施設等一覧）は NULL
   - name: duplicate_count
     title: まとめた重複の数
-    description: この行と同じ店の重複としてまとめ、places.place_excluded に duplicate で残した Overture の行の数
+    description: この行と同じ店の重複としてまとめ、places.excluded_places に duplicate で残した Overture の行の数
   - name: match_rule
     title: 対応の付け方
     description: phone（電話番号）/ name（名称）/ romaji（名称のローマ字）。対応の付いていない行は NULL
@@ -211,10 +211,10 @@ columns:
   - name: foursquare_match_rule
     title: Foursquare との対応の付け方
     description: phone（電話番号）/ name（名称と位置）
-  - name: foursquare_refreshed_on
+  - name: foursquare_refreshed_date
     title: Foursquare が確かめた日
     description: Foursquare がこの場所の情報を最後に確かめた日（date_refreshed）
-  - name: foursquare_closed_on
+  - name: foursquare_closed_date
     title: Foursquare の閉店日
     description: Foursquare が閉店・廃止と判定した日（date_closed）。営業中なら NULL
   - name: foursquare_flags

@@ -1,5 +1,5 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 店ごとの実在の裏付け。同じ店とみなした Foursquare の行と、独立した出典の一覧。place と place_unverified が poi_id で結合する。
+description: 店ごとの実在の裏付け。同じ店とみなした Foursquare の行と、独立した出典の一覧。places と unverified_places が poi_id で結合する。
 hidden: true
 columns:
   - name: poi_id

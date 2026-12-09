@@ -1,6 +1,6 @@
 {# 細分類は中分類の内訳で、規則の細分類は名称の表（reference/places/industry_detail.csv）にある #}
 select poi_id, industry_code, industry_detail_code
-from {{ ref('place') }}
+from {{ ref('places') }}
 where industry_detail_code is not null
   and (industry_code is null or left(industry_detail_code, 2) <> industry_code)
 union all

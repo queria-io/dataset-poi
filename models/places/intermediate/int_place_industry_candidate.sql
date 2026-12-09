@@ -1,5 +1,5 @@
 {# 店ごとの日本標準産業分類の細分類（4 桁、平成 25 年改定）の候補。1 行が店と出典の段の組 1 つ。
-   int_place_industry_detail が段（rank）の小さい候補を採り、industry_detail_benchmark が段どうしを突き合わせる。
+   int_place_industry_detail が段（rank）の小さい候補を採り、industry_detail_benchmarks が段どうしを突き合わせる。
    経済センサス‐活動調査（令和 3 年）と同じ改定で、
    中分類（industry_code）の内訳になる。細分類は industry_code の頭 2 桁と同じものだけを採り、決まらなければ行を作らない。
    採る順は次のとおりで、同じ段で複数の規則に当たれば priority の小さい規則を採る。規則は

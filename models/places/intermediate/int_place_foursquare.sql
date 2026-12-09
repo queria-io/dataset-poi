@@ -1,5 +1,5 @@
 {# 店ごとの実在の裏付け。同じ店とみなした Foursquare の行と、独立した出典の一覧（existence_sources）を持つ。
-   place と place_unverified が poi_id で結合する。
+   places と unverified_places が poi_id で結合する。
    Foursquare の行との対応は、電話番号（0 から始まる 10〜11 桁）が同じで 500m 以内か、名称が同じで 100m 以内。
    1 店に複数の行が対応したら、閉店でない行 > 配布元が確かめた日（date_refreshed）の新しい行 > 電話番号で対応した行 の順に 1 行を採る。
    出典は 1 つにつき 1 票で、次の順に並べる。

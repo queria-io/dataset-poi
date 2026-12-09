@@ -1,8 +1,16 @@
-{# place と place_unverified の行。int_place_all の行に細分類（int_place_industry_detail）を足し、
+{# places と unverified_places の行。int_place_all の行に細分類（int_place_industry_detail）を足し、
    int_place_all と同じヒルベルト曲線の順に並べる。condition は int_place_all の列（a.*）への条件 #}
 {% macro place_rows(condition) -%}
 select
-    a.* exclude (geometry),
+    a.* exclude (geometry) rename (
+        address as full_address,
+        name_romaji as name_romanized,
+        operator_corporate_number as operator_legal_entity_number,
+        opened_on as opened_date,
+        opened_on_basis as opened_date_basis,
+        registry_replaced as is_registry_replaced,
+        registry_replaced_on as registry_replaced_date
+    ),
     d.industry_detail_code,
     n.industry_detail_name,
     d.industry_detail_source,
@@ -10,8 +18,8 @@ select
     f.existence_sources,
     f.foursquare_place_id,
     f.foursquare_match_rule,
-    f.foursquare_refreshed_on,
-    f.foursquare_closed_on,
+    f.foursquare_refreshed_on as foursquare_refreshed_date,
+    f.foursquare_closed_on as foursquare_closed_date,
     f.foursquare_flags,
     w.wikidata_id,
     a.geometry

@@ -1,5 +1,5 @@
-{# place に載せなかった行。1 行が Overture の行 1 つか、公的な施設一覧の施設 1 つで、載せなかった理由（exclude_reason）を持つ。
-   範囲は place と同じ全国の区市町村で、台帳の店と対応の付かなかった Overture の行のうち除外の理由のあるものと、
+{# places に載せなかった行。1 行が Overture の行 1 つか、公的な施設一覧の施設 1 つで、載せなかった理由（exclude_reason）を持つ。
+   範囲は places と同じ全国の区市町村で、台帳の店と対応の付かなかった Overture の行のうち除外の理由のあるものと、
    店舗データの範囲の外の一覧の施設。
    理由の決め方は int_overture_store と int_overture_disposition にある。
    - unattended: 人のいない設備（ATM・駐車場・コインロッカーなど）
@@ -29,7 +29,7 @@ select
     {{ local_government_code('d.city_code') }} as local_government_code,
     o.address_city_code,
     coalesce(o.name_ja, o.name) as name,
-    o.address,
+    o.address as full_address,
     o.latitude,
     o.longitude,
     split_part(o.phones, ' ', 1) as phone,
@@ -60,7 +60,7 @@ out_of_scope as (
         any_value(city_code) as city_code,
         {{ local_government_code('any_value(city_code)') }} as local_government_code,
         any_value(name) as name,
-        any_value(address) as address,
+        any_value(address) as full_address,
         any_value(lat) as latitude,
         any_value(lon) as longitude,
         any_value(phone) as phone,

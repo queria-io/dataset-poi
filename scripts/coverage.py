@@ -1,8 +1,8 @@
-"""手元でビルドした places.place を区市町村ごとに数え、経済センサスの事業所数と比べる。
+"""手元でビルドした places.places を区市町村ごとに数え、経済センサスの事業所数と比べる。
 
     PYTHONPATH=. uv run python scripts/coverage.py <ビルドした DuckDB のファイル> [--cities 13212 ...]
 
-1 つ目の表: 公開の place の状態ごとの件数（confirmed / registry_only / closed / official_store）と台帳の網羅率
+1 つ目の表: 公開の places の状態ごとの件数（confirmed / registry_only / closed / official_store）と台帳の網羅率
 （有効な許可のある店のうち、Overture と対応が付いた confirmed の割合）
 
 2 つ目の表: 経済センサスとの比
@@ -23,14 +23,14 @@
   飲食店・持ち帰りの行を除いたときの比（food_service_without_signal_per_census）。手がかりだけでは閉店扱いにしない
 
 --cities を付けると、その区市町村について全業種の表も出す。
-- 利用者向けの分類（category_group）ごとの、公開の place と非公開の place_unverified の件数と、根拠の種類ごとの件数
-- 経済センサスの民営事業所数との比。営業中とみなす行（is_open が真）だけのものと、map_only と place_unverified を足したものを並べる。
+- 利用者向けの分類（category_group）ごとの、公開の places と非公開の unverified_places の件数と、根拠の種類ごとの件数
+- 経済センサスの民営事業所数との比。営業中とみなす行（is_open が真）だけのものと、map_only と unverified_places を足したものを並べる。
   中分類ごとと、category_group に近いまとまりごと（CENSUS_GROUP）に出す。
   分母は令和 3 年経済センサス‐活動調査（産業横断的集計 東京都概況）第 20 表「区市町村、産業中分類別民営事業所数」
   （東京都総務局）。reference/census/economic_census_2021_private_by_industry.csv に東京都の区市町村の行を置いた。
   民営だけなので、公務（98）・郵便局の一部などは分母に入らない
-- place_excluded の除外の理由ごとの件数
-- 開業日（opened_on）を持つ行の数と、根拠ごとの件数
+- excluded_places の除外の理由ごとの件数
+- 開業日（opened_date）を持つ行の数と、根拠ごとの件数
 
 ビルドの一部ではない。公開するものは何も書かない。
 """
@@ -51,7 +51,7 @@ with counts as (
         count(*) filter (where status = 'registry_only') as registry_only,
         count(*) filter (where status = 'closed') as closed,
         count(*) filter (where status = 'official_store') as official_store
-    from places.place as p
+    from places.places as p
     left join (select distinct city_code, city_name from places.int_registry_establishment) as r using (city_code)
     group by all
 )
@@ -99,7 +99,7 @@ select
         when p.overture_id is null and p.business_types is null then 'unknown_type'
         else 'food_service'
     end as kind
-from places.place as p
+from places.places as p
 where p.is_open
   -- 飲食店営業の許可のある店と、業種の無い台帳（渋谷区）の店だけを見る（理美容・食料品の販売だけの店は除く）
   and (p.business_types is null or p.business_types like '%飲食店営業%' or p.business_types like '%喫茶店営業%')
@@ -148,9 +148,9 @@ order by k.city_code
 """
 
 
-# 経済センサスの中分類を、place の category_group に近いまとまりに寄せる。センサスの側は Overture の基本カテゴリや
+# 経済センサスの中分類を、places の category_group に近いまとまりに寄せる。センサスの側は Overture の基本カテゴリや
 # 台帳の業種で分けられないので、78（理美容とクリーニング）と、59・60・89（自動車）は分けずに数える。
-# place の側も同じまとまりで、行の industry_code から数える（category_group では数えない）
+# places の側も同じまとまりで、行の industry_code から数える（category_group では数えない）
 CENSUS_GROUP = """
 case
     when industry_code in ('76', '77') then '飲食'
@@ -176,13 +176,13 @@ def city_tables(con: duckdb.DuckDBPyConnection, cities: list[str]) -> None:
     con.execute(
         """
         create temp table rows as
-        select *, true as is_public from places.place where city_code in (select city_code from city)
+        select *, true as is_public from places.places where city_code in (select city_code from city)
         union all by name
-        select *, false as is_public from places.place_unverified where city_code in (select city_code from city)
+        select *, false as is_public from places.unverified_places where city_code in (select city_code from city)
         """
     )
 
-    print("分類ごとの公開（place）と非公開（place_unverified）の件数。public_open は営業中とみなす行（is_open が真）")
+    print("分類ごとの公開（places）と非公開（unverified_places）の件数。public_open は営業中とみなす行（is_open が真）")
     con.sql(
         """
         select
@@ -259,12 +259,12 @@ def city_tables(con: duckdb.DuckDBPyConnection, cities: list[str]) -> None:
         """
     ).show(max_rows=100, max_width=250)
 
-    print("除外の理由（place_excluded）")
+    print("除外の理由（excluded_places）")
     con.sql(
         """
         select exclude_reason, count(*) as rows,
             count(*) filter (where overture_exclude_reason is not null) as from_overture_exclude_reason
-        from places.place_excluded
+        from places.excluded_places
         where city_code in (select city_code from city)
         group by all order by rows desc
         """
@@ -275,20 +275,20 @@ def city_tables(con: duckdb.DuckDBPyConnection, cities: list[str]) -> None:
         """
         select 'place' as source, count(*) as rows from rows where is_public and category_group is null
         union all
-        select 'place_unverified', count(*) from rows where not is_public and category_group is null
+        select 'unverified_places', count(*) from rows where not is_public and category_group is null
         union all
-        select 'place_excluded (no_industry)', count(*) from places.place_excluded
+        select 'excluded_places (no_industry)', count(*) from places.excluded_places
         where city_code in (select city_code from city) and exclude_reason = 'no_industry'
         """
     ).show()
 
-    print("開業日（opened_on）")
+    print("開業日（opened_date）")
     con.sql(
         """
-        select status, opened_on_basis, count(*) as rows, min(opened_on) as first, max(opened_on) as last,
-            count(*) filter (where opened_on >= current_date - interval 1 year) as within_1_year
+        select status, opened_date_basis, count(*) as rows, min(opened_date) as first, max(opened_date) as last,
+            count(*) filter (where opened_date >= current_date - interval 1 year) as within_1_year
         from rows
-        where opened_on is not null
+        where opened_date is not null
         group by all order by all
         """
     ).show()
