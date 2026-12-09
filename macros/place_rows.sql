@@ -6,6 +6,9 @@ select
     d.industry_detail_code,
     n.industry_detail_name,
     d.industry_detail_source,
+    a.publish_basis = 'map_data'
+        and a.industry_code in ('76', '77')
+        and coalesce(contains(a.city_registry_kinds, 'food'), false) as registry_unlisted,
     len(f.existence_sources) as existence_source_count,
     f.existence_sources,
     f.foursquare_place_id,

@@ -199,6 +199,10 @@ columns:
     title: 細分類の出典
     description: registry（台帳・一覧の業種）/ name（名称・Overture の名称・AllThePlaces のブランドに当たった語）/ alltheplaces（公式の店舗一覧の分類）/ overture（Overture の分類 taxonomy_primary）/ foursquare（Foursquare の分類 fsq_category_labels の 1 つ目、reference/places/foursquare_industry_detail.csv で変換）
     dimension: categorical
+  - name: registry_unlisted
+    title: 台帳にない飲食店
+    description: 店の区市町村の食品の営業許可台帳を読んでいて（city_registry_kinds に food を含む）、この店が地図データだけに載る飲食店（publish_basis が map_data、industry_code が 76 か 77）のとき true。それ以外は false
+    dimension: categorical
   - name: existence_source_count
     title: 実在の出典の数
     description: existence_sources の数（0〜4）。出典が多いほど、別々の情報源がこの店を載せている。今も営業していることの保証ではない
