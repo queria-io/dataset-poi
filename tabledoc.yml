@@ -1,59 +1,97 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: poi
-title: 営業中の店（統合 POI）
-description: |-
-  保健所の台帳と Overture Maps の施設データを突き合わせ、店・施設を 1 行 1 店で持つ表。
-  有効な営業許可を根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
-  AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
-  Foursquare OS Places にある店は、その ID と、Foursquare が最後に確かめた日・閉店の日を付けた。店を載せている独立した出典の
-  数（existence_source_count）で、実在の裏付けの多さを比べられる。
-  公的な施設一覧（介護サービス事業所・障害福祉サービス等事業所・医療機関と薬局・学校・福祉施設・市区町村役場と公的集会施設・
-  認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
-  店でない場所（ATM・駐車場・公園・寺社・史跡などの Overture Maps の行と、バス停・湖沼・指定緊急避難場所）は places.landmarks に載せた。
-  台帳・一覧に無い店は、Overture Maps の行を、店でないもの・閉店の手がかりがあるもの・重複を除いて載せた。
-  載せるのは、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店です。
-  今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。根拠の種類
-  （publish_basis・evidence）と、台帳の最新の許可日・確認日からの年数（permit_age_years）で絞れます。地図データだけが根拠の行
-  （publish_basis が map_data）は、台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすくなります。
-  業種を地図データの分類から当てた行（industry_code_source が overture）は、業種に誤りを含みます。誤りに気づいたら、
-  queria.io のこのデータセットのページから通報してください。
+title:
+  ja: 営業中の店（統合 POI）
+  en: Open Businesses (Integrated POI)
+description:
+  ja: |-
+    保健所の台帳と Overture Maps の施設データを突き合わせ、店・施設を 1 行 1 店で持つ表。
+    有効な営業許可を根拠にし、Overture Maps から位置・分類・電話番号・Web サイトを足した。
+    AllThePlaces（各社の公式サイトの店舗検索）にある店は、その ID とブランドを付けた。
+    Foursquare OS Places にある店は、その ID と、Foursquare が最後に確かめた日・閉店の日を付けた。店を載せている独立した出典の
+    数（existence_source_count）で、実在の裏付けの多さを比べられる。
+    公的な施設一覧（介護サービス事業所・障害福祉サービス等事業所・医療機関と薬局・学校・福祉施設・市区町村役場と公的集会施設・
+    認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
+    店でない場所（ATM・駐車場・公園・寺社・史跡などの Overture Maps の行と、バス停・湖沼・指定緊急避難場所）は places.landmarks に載せた。
+    台帳・一覧に無い店は、Overture Maps の行を、店でないもの・閉店の手がかりがあるもの・重複を除いて載せた。
+    載せるのは、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店です。
+    今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。根拠の種類
+    （publish_basis・evidence）と、台帳の最新の許可日・確認日からの年数（permit_age_years）で絞れます。地図データだけが根拠の行
+    （publish_basis が map_data）は、台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすくなります。
+    業種を地図データの分類から当てた行（industry_code_source が overture）は、業種に誤りを含みます。誤りに気づいたら、
+    queria.io のこのデータセットのページから通報してください。
 
-  範囲は全国の区市町村。公的な施設一覧・公式の店舗一覧・地図データはすべての区市町村にあり、店の台帳は一部の区市町村にだけある。
-  台帳を読んだ区市町村は city_registry_kinds 列が NULL でない行で判定できる。台帳の無い区市町村の飲食店などは、公式の店舗一覧と
-  地図データだけで載せている。
-  東京都の台帳は、23 区のうち中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区の食品の営業許可と、
-  都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）の食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
-  ほかの道府県は区市町村か都道府県が公開する食品の営業許可台帳で、福島・熊本・鹿児島・岐阜・沖縄・三重はほぼ全域、
-  ほかは大阪市・堺市・神戸市・札幌市・京都市など一部の市。
+    範囲は全国の区市町村。公的な施設一覧・公式の店舗一覧・地図データはすべての区市町村にあり、店の台帳は一部の区市町村にだけある。
+    台帳を読んだ区市町村は city_registry_kinds 列が NULL でない行で判定できる。台帳の無い区市町村の飲食店などは、公式の店舗一覧と
+    地図データだけで載せている。
+    東京都の台帳は、23 区のうち中央区・新宿区・港区・台東区・品川区・江東区・世田谷区・渋谷区の食品の営業許可と、
+    都の台帳が収録する多摩・島しょの市町村（八王子市・町田市を除く）の食品の営業許可・届出と理容所・美容所・クリーニング所・旅館。
+    ほかの道府県は区市町村か都道府県が公開する食品の営業許可台帳で、福島・熊本・鹿児島・岐阜・沖縄・三重はほぼ全域、
+    ほかは大阪市・堺市・神戸市・札幌市・京都市など一部の市。
 
-  出典:
-  - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
-    取得元ごとの出典は各行の registry_sources 列にある
-  - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
-  - 厚生労働省 食品衛生申請等システム オープンデータ（https://i2fas.mhlw.go.jp/faspub/IO_S010303.do、公共データ利用規約 第1.0版）
-  - 理容所・美容所・クリーニング所の一覧: 長野県・岐阜県・岐阜市・横浜市のオープンデータ（queria/sanitation を経由。取得元ごとの出典は各行の registry_sources 列にある）
-  - 東京都（保健医療局）環境衛生施設台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
-  - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
-  - 厚生労働省 医療情報ネット オープンデータ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html、公共データ利用規約 第1.0版）
-  - 国土数値情報（学校データ・医療機関データ・市区町村役場等及び公的集会施設データ・福祉施設データ・バス停留所データ・湖沼データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
-  - 厚生労働省 障害福祉サービス等情報公表システム オープンデータ
-  - 国土地理院 指定緊急避難場所データ（https://www.gsi.go.jp/bousaichiri/hinanbasho.html）
-  - Wikidata（https://www.wikidata.org/、CC0。queria/wikidata を経由）
-  - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧。東京都の行だけ）
-  - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
-  - AllThePlaces（https://www.alltheplaces.xyz/）
-  - Foursquare OS Places（https://opensource.foursquare.com/os-places/）
-  Queria が上の材料を突き合わせて作成した。
+    出典:
+    - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
+      取得元ごとの出典は各行の registry_sources 列にある
+    - 東京都（保健医療局）食品関係営業許可台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+    - 厚生労働省 食品衛生申請等システム オープンデータ（https://i2fas.mhlw.go.jp/faspub/IO_S010303.do、公共データ利用規約 第1.0版）
+    - 理容所・美容所・クリーニング所の一覧: 長野県・岐阜県・岐阜市・横浜市のオープンデータ（queria/sanitation を経由。取得元ごとの出典は各行の registry_sources 列にある）
+    - 東京都（保健医療局）環境衛生施設台帳 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+    - 厚生労働省 介護サービス情報公表システム オープンデータ（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）
+    - 厚生労働省 医療情報ネット オープンデータ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html、公共データ利用規約 第1.0版）
+    - 国土数値情報（学校データ・医療機関データ・市区町村役場等及び公的集会施設データ・福祉施設データ・バス停留所データ・湖沼データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
+    - 厚生労働省 障害福祉サービス等情報公表システム オープンデータ
+    - 国土地理院 指定緊急避難場所データ（https://www.gsi.go.jp/bousaichiri/hinanbasho.html）
+    - Wikidata（https://www.wikidata.org/、CC0。queria/wikidata を経由）
+    - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村と日野市の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧。東京都の行だけ）
+    - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
+    - AllThePlaces（https://www.alltheplaces.xyz/）
+    - Foursquare OS Places（https://opensource.foursquare.com/os-places/）
+    Queria が上の材料を突き合わせて作成した。
 
-  Overture Maps 由来の列は、提供元ごとにライセンスが違う。各行の overture_source_licenses 列が、その行に適用されるライセンスを示す。
-  Foursquare 由来のデータ（Apache-2.0。Overture Maps の Foursquare の行と、foursquare_* の列）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
+    Overture Maps 由来の列は、提供元ごとにライセンスが違う。各行の overture_source_licenses 列が、その行に適用されるライセンスを示す。
+    Foursquare 由来のデータ（Apache-2.0。Overture Maps の Foursquare の行と、foursquare_* の列）には次の NOTICE が適用される（https://opensource.foursquare.com/places-notice-txt/）。
 
-  © 2026 Foursquare Labs, Inc. All rights reserved.
-  The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
-  As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
-  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+    © 2026 Foursquare Labs, Inc. All rights reserved.
+    The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+    As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+    You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-  Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は日本国内のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+    Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は日本国内のレコードの抽出、列の選択、営業許可台帳との突き合わせを行った。
+  en: |-
+    A table that matches the health center registries with Overture Maps place data and holds shops and facilities at one row per shop. It is based on valid business permits, with location, category, phone number and website added from Overture Maps. Shops found in AllThePlaces (store locators on each company's official site) have its ID and brand. Shops found in Foursquare OS Places have its ID, the date Foursquare last confirmed the shop, and the date it closed. The number of independent sources that list a shop (existence_source_count) lets you compare how well its existence is supported. Public facility lists (long-term care service providers, disability welfare service providers, medical institutions and pharmacies, schools, welfare facilities, municipal offices and public meeting facilities, licensed nursery schools, children's centers, and child-care facilities and public facilities of cities, wards, towns and villages) are used as a core in the same way as the registries. Places that are not shops (Overture Maps rows such as ATMs, parking lots, parks, temples and shrines, and historic sites, as well as bus stops, lakes and designated emergency evacuation sites) are in places.landmarks. For shops not in a registry or list, Overture Maps rows are included, excluding rows that are not shops, rows with signs of closure, and duplicates. A shop is included if it appears in a health center registry, a public facility list, an official store list of a company, or map data (Overture Maps). The data does not guarantee that a shop is still open. Every row is information as of its source date and may differ from the actual business status. You can filter by the type of evidence (publish_basis, evidence) and by the number of years since the latest permit or confirmation date in the registry (permit_age_years). Rows supported only by map data (publish_basis is map_data) have not been confirmed as operating by a registry or list, and are more likely than other rows to include closed shops. Rows whose industry was inferred from the Overture Maps category (industry_code_source is overture) can contain industry errors. If you find an error, report it from this dataset's page on queria.io.
+
+    Coverage is the cities, wards, towns and villages nationwide. Public facility lists, official store lists and map data cover all municipalities, while shop registries exist only for some. You can tell which municipalities had a registry by rows where the city_registry_kinds column is not NULL. For restaurants and similar businesses in municipalities without a registry, rows come only from official store lists and map data.
+    The Tokyo registries cover food business permits for 8 of the 23 wards (Chuo, Shinjuku, Minato, Taito, Shinagawa, Koto, Setagaya and Shibuya), and, for the municipalities in the Tama and island areas that the Tokyo registry covers (excluding Hachioji and Machida), food business permits and notifications plus barbershops, beauty salons, cleaning facilities and inns.
+    For other prefectures, the registries are food business permit registries published by municipalities or prefectures: nearly all areas of Fukushima, Kumamoto, Kagoshima, Gifu, Okinawa and Mie, and some cities elsewhere such as Osaka, Sakai, Kobe, Sapporo and Kyoto.
+
+    Source:
+    - Food business permit registries: Japan Food Facilities (created by processing the food business permit open data published by each local government) https://food.japan-facilities.com/attribution.html
+      The source of each acquisition origin is in the registry_sources column of each row
+    - Tokyo Metropolitan Government (Bureau of Public Health and Medical Services) food business permit registry https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+    - Ministry of Health, Labour and Welfare Food Sanitation Application System open data (https://i2fas.mhlw.go.jp/faspub/IO_S010303.do, Public Data License 1.0)
+    - Lists of barbershops, beauty salons and cleaning facilities: open data of Nagano Prefecture, Gifu Prefecture, Gifu City and Yokohama City (via queria/sanitation. The source of each acquisition origin is in the registry_sources column of each row)
+    - Tokyo Metropolitan Government (Bureau of Public Health and Medical Services) environmental sanitation facility registry https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
+    - Ministry of Health, Labour and Welfare Long-term Care Service Information Publication System open data (https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html)
+    - Ministry of Health, Labour and Welfare Medical Information Net open data (https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html, Public Data License 1.0)
+    - National Land Numerical Information (school data, medical institution data, municipal office and public meeting facility data, welfare facility data, bus stop data and lake data), Ministry of Land, Infrastructure, Transport and Tourism (https://nlftp.mlit.go.jp/ksj/)
+    - Ministry of Health, Labour and Welfare Disability Welfare Service Information Publication System open data
+    - Geospatial Information Authority of Japan designated emergency evacuation site data (https://www.gsi.go.jp/bousaichiri/hinanbasho.html)
+    - Wikidata (https://www.wikidata.org/, CC0. Via queria/wikidata)
+    - Tokyo Metropolitan Government Bureau of Social Welfare list of social welfare facilities, and the local government standard open data sets of the municipalities in Tokyo and Hino City (lists of child-care facilities and public facilities. Tokyo rows only)
+    - Overture Maps Foundation, overturemaps.org (https://docs.overturemaps.org/attribution/)
+    - AllThePlaces (https://www.alltheplaces.xyz/)
+    - Foursquare OS Places (https://opensource.foursquare.com/os-places/)
+    Created by Queria by matching the materials above.
+
+    Columns derived from Overture Maps have different licenses by provider. The overture_source_licenses column of each row shows the license that applies to the row.
+    The following NOTICE applies to Foursquare-derived data (Apache-2.0; the Foursquare rows of Overture Maps and the foursquare_* columns) (https://opensource.foursquare.com/places-notice-txt/).
+
+    © 2026 Foursquare Labs, Inc. All rights reserved.
+    The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+    As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+    You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+    Notice of changes by Queria: For the Foursquare-derived data that the Overture Maps Foundation converted to the Overture schema, Queria extracted records in Japan, selected columns and matched them with the business permit registries.
 image: cover.png
 topics:
   - POI
@@ -150,7 +188,9 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: places
-    title: 店
+    title:
+      ja: 店
+      en: Shops
 
 documents:
   - docs/quality.md

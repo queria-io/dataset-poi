@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 細分類の当たり具合
-description: |-
-  店の産業分類（細分類）を名称・AllThePlaces の分類・Overture の分類から決めたとき、どれだけ当たっているかです。1 行が決め方と細分類の組 1 つです。
+title:
+  ja: 細分類の当たり具合
+  en: Accuracy of detailed industry classification
+description:
+  ja: |-
+    店の産業分類（細分類）を名称・AllThePlaces の分類・Overture の分類から決めたとき、どれだけ当たっているかです。1 行が決め方と細分類の組 1 つです。
 
-  - 正解は、台帳・公的な施設一覧の業種から決まった細分類です（食品の台帳の「飲食店営業(すし屋)」など）。同じ店に名称などから付けた細分類と比べます
-  - `predicted_correct / predicted` が適合率（付けた細分類がどれだけ当たっているか）、`actual_found / actual` が再現率（その細分類の店をどれだけ拾えているか）です
-  - 正解のある店は台帳・一覧を持つ店に限られ、業種も飲食・理美容・宿泊・医療・介護・教育などに偏ります
+    - 正解は、台帳・公的な施設一覧の業種から決まった細分類です（食品の台帳の「飲食店営業(すし屋)」など）。同じ店に名称などから付けた細分類と比べます
+    - `predicted_correct / predicted` が適合率（付けた細分類がどれだけ当たっているか）、`actual_found / actual` が再現率（その細分類の店をどれだけ拾えているか）です
+    - 正解のある店は台帳・一覧を持つ店に限られ、業種も飲食・理美容・宿泊・医療・介護・教育などに偏ります
+  en: |-
+    How accurate the detailed industry classification of shops is when it is assigned from the name, the AllThePlaces category, or the Overture category. Each row is one pair of an assignment method and a detailed classification.
+
+    - The correct answer is the detailed classification determined from the business type in the registry or public facility list (such as "restaurant business (sushi shop)" in the food registry). The classification assigned to the same shop from its name and other attributes is compared with it.
+    - `predicted_correct / predicted` is the precision (how many of the assigned classifications are correct), and `actual_found / actual` is the recall (how many shops of that classification were found).
+    - Shops with a correct answer are limited to those in a registry or list, and their business types are biased toward food service, hair and beauty, lodging, medical care, long-term care, and education.
 columns:
   - name: source
     title: 決め方
