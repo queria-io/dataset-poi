@@ -1,4 +1,4 @@
-{# 細分類は中分類の内訳で、規則の細分類は名称の表（reference/places/industry_detail.csv）にある #}
+{# 細分類は中分類の内訳で、規則と対応表の細分類は日本標準産業分類（平成 25 年改定）の細分類の表（stg_industry_detail）にある #}
 select poi_id, industry_code, industry_detail_code
 from {{ ref('place') }}
 where industry_detail_code is not null
@@ -10,12 +10,12 @@ from (
     from read_csv('reference/places/industry_detail_rule.csv', header = true, all_varchar = true)
     union
     select industry_detail_code
-    from read_csv('reference/places/overture_industry_detail.csv', header = true, all_varchar = true)
+    from {{ ref('stg_overture_industry_detail') }}
     union
     select industry_detail_code
     from read_csv('reference/places/alltheplaces_category_industry.csv', header = true, all_varchar = true)
     where industry_detail_code is not null
 ) as c
 where c.industry_detail_code not in (
-    select industry_detail_code from read_csv('reference/places/industry_detail.csv', header = true, all_varchar = true)
+    select industry_detail_code from {{ ref('stg_industry_detail') }}
 )
