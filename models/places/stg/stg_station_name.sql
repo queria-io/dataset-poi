@@ -13,7 +13,7 @@ with box(pref_code, xmin, ymin, xmax, ymax) as (
 ),
 station as (
     select distinct station_name, st_x(st_centroid(geometry)) as x, st_y(st_centroid(geometry)) as y
-    from nlftp.railway.station
+    from nlftp.railway.stations
     where station_name is not null
 )
 select distinct b.pref_code, s.station_name

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-- name: landmark
+- name: landmarks
   access: public
   columns:
   - name: source
@@ -14,7 +14,7 @@ models:
     data_tests: [not_null]
   - name: latitude
     data_tests: [not_null]
-- name: place
+- name: places
   access: public
   columns:
   - name: poi_id
@@ -62,7 +62,7 @@ models:
     - not_null:
         config:
           where: industry_detail_code is not null
-  - name: registry_replaced
+  - name: is_registry_replaced
     data_tests:
     - not_null
     - accepted_values:
@@ -70,17 +70,17 @@ models:
           values: [false]
         config:
           where: "publish_basis = 'registry'"
-  - name: opened_on_basis
+  - name: opened_date_basis
     data_tests:
     - accepted_values:
         arguments:
           values: [food_permit_new, sanitation_permit]
     - not_null:
         config:
-          where: opened_on is not null
+          where: opened_date is not null
   - name: duplicate_count
     data_tests: [not_null]
-- name: place_excluded
+- name: excluded_places
   access: public
   columns:
   - name: poi_id
@@ -116,7 +116,7 @@ models:
     - accepted_values:
         arguments:
           values: *category_groups
-- name: place_unverified
+- name: unverified_places
   columns:
   - name: poi_id
     data_tests: [not_null, unique]
@@ -125,7 +125,7 @@ models:
     - accepted_values:
         arguments:
           values: [registry_only, confirmed]
-  - name: registry_replaced
+  - name: is_registry_replaced
     data_tests:
     - accepted_values:
         arguments:

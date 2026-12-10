@@ -1,4 +1,4 @@
-{# 店でない場所。1 行が 1 か所。places.place に載せない場所のうち、地図で探す対象になるものを載せる。
+{# 店でない場所。1 行が 1 か所。places.places に載せない場所のうち、地図で探す対象になるものを載せる。
    - overture: Overture の行のうち、人のいない設備（ATM・駐車場など、int_overture_store の unattended）と、
      分類から産業分類が決まらないもの（公園・寺社・史跡・山・川など、no_industry）。台帳・一覧の店と対応の付いた行、
      Overture のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は除く。
@@ -35,7 +35,7 @@ wikidata as (
 )
 
 select
-    *,
+    * rename (address as full_address),
     {{ local_government_code('city_code') }} as local_government_code,
     st_point(longitude, latitude) as geometry
 from (

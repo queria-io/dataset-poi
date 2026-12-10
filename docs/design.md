@@ -10,22 +10,22 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 
 - 地域: 全国（macros/poi_area.sql の poi_prefectures()、環境変数 POI_PREFECTURES。既定の all は 47 都道府県）。
   公的な施設一覧（介護・医療と薬局・学校）・公式の店舗一覧（AllThePlaces）・地図データ（Overture）は全国にあるので、すべての区市町村を範囲にする。
-  店の台帳は次の区市町村だけにあり、台帳のある区市町村は place の city_registry_kinds で分かる
-  - 多摩（八王子市・町田市を除く）: metro_tokyo.hokenjo.food_establishment（都の台帳、電話番号あり）
+  店の台帳は次の区市町村だけにあり、台帳のある区市町村は places の city_registry_kinds で分かる
+  - 多摩（八王子市・町田市を除く）: metro_tokyo.public_health_centers.food_establishments（都の台帳、電話番号あり）
   - 23 区のうち japan_facilities.food.permit に区の台帳があるところ（中央区・新宿区・港区・台東区・世田谷区・品川区・江東区・渋谷区）
   - 東京都以外: japan_facilities.food.permit のうち、区市町村か都道府県が自分の区域について公開した台帳。福島・熊本・鹿児島・岐阜・沖縄・
     三重はほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など、範囲は道府県ごとにまちまち。住所も座標も無い台帳（吹田市・枚方市）は Overture と突き合わせられないので読まない
-  - 全国: 食品衛生申請等システムの営業許可・届出（mhlw.food.permit）。電子申請された許可・届出だけが載るので、区市町村の店をすべては
+  - 全国: 食品衛生申請等システムの営業許可・届出（mhlw.food.permits）。電子申請された許可・届出だけが載るので、区市町村の店をすべては
     載せない。自治体の台帳と同じ店は 1 店にまとめ、city_registry_kinds には数えない。露店・屋台・仮設・臨時・移動販売・給食は店にしない
-  - 理容所・美容所・クリーニング所: sanitation.registry.facility（都道府県・市が公開する全件の一覧。いまは長野県〔長野市・松本市を除く〕・
+  - 理容所・美容所・クリーニング所: sanitation.registry.facilities（都道府県・市が公開する全件の一覧。いまは長野県〔長野市・松本市を除く〕・
     岐阜県・岐阜市・横浜市）。公開した自治体の区域では city_registry_kinds に sanitation が入る
   - 政令指定都市の台帳は住所に市名の無い「北区…」の形で載るので、取得元の市名を頭に足して区を読む。Overture の住所の区が位置の
     区と食い違っても、同じ市の区どうしなら区境の近くの書き方の揺れとして out_of_city にしない
 - 業種: 全業種。公開するのは根拠のある行だけ（「公開する行」を参照）
   - 台帳のある業種: 食品の営業許可・届出のうち店のもの（飲食店営業と、コンビニ・スーパー・食料品の販売業・菓子製造業）。
-    多摩・島しょは環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility）の理容所・美容所・クリーニング所・旅館も
+    多摩・島しょは環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities）の理容所・美容所・クリーニング所・旅館も
   - 公的な施設一覧のある業種: 介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設
-  - 台帳・一覧の無い業種（小売・士業など）: Overture の行を、除外の理由（place_excluded）の無いものだけ公開する。
+  - 台帳・一覧の無い業種（小売・士業など）: Overture の行を、除外の理由（excluded_places）の無いものだけ公開する。
     根拠は地図データ（map_data）で、AllThePlaces の店と対応が付けば official_store_list
 
 ## 材料とライセンス
@@ -33,12 +33,12 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 材料 | 使う列 | ライセンス |
 | --- | --- | --- |
 | 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
-| 食品衛生申請等システムの営業許可・届出（mhlw.food.permit） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標 | 公共データ利用規約（JP-PDL 1.0） |
-| 理容所・美容所・クリーニング所の一覧（sanitation.registry.facility） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
-| 東京都の環境衛生施設台帳（metro_tokyo.hokenjo.sanitation_facility） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
-| 介護サービス事業所（mhlw.kaigo.establishment） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
-| 医療機関・薬局（mhlw.iryo_joho_net.facility、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |
-| 学校（nlftp.facility.school） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
+| 食品衛生申請等システムの営業許可・届出（mhlw.food.permits） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 理容所・美容所・クリーニング所の一覧（sanitation.registry.facilities） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
+| 東京都の環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
+| 介護サービス事業所（mhlw.long_term_care.establishments） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 医療機関・薬局（mhlw.medical_facilities.facilities、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
 | 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods・hino.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
@@ -60,7 +60,7 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 
 ## 公開する行
 
-公開の places.place には、台帳・一覧・公式の店舗に載っているという根拠のある行だけを載せる（期限切れの許可にだけ
+公開の places.places には、台帳・一覧・公式の店舗に載っているという根拠のある行だけを載せる（期限切れの許可にだけ
 対応の付いた closed の行も、台帳の根拠を持つので載せる。is_open は偽）。根拠の種類（evidence / publish_basis）は次のどれか。
 
 | 根拠 | 中身 |
@@ -68,12 +68,12 @@ OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名
 | registry | 食品の営業許可・届出、環境衛生の台帳 |
 | public_facility_list | 公的な施設一覧（介護サービス事業所・医療機関と薬局・学校・認可保育所・児童館・区市町村の子育て施設と公共施設） |
 | official_store_list | AllThePlaces（各社の公式サイトの店舗検索）の店 |
-| map_data | 台帳・一覧・AllThePlaces に無い Overture の行。除外の理由（place_excluded）の無いもの |
+| map_data | 台帳・一覧・AllThePlaces に無い Overture の行。除外の理由（excluded_places）の無いもの |
 | user_report_verified | 利用者の報告を確かめたもの（まだ無い） |
 
 map_data の行は、地図データに載っているだけで営業を確かめていない。is_open は NULL にし、点数や閾値で
 公開を絞らない。Web サイトが開くことと Overture の確からしさは、抜き取りで実在する割合を測るまで根拠にせず、列として持つ。
-非公開の places.place_unverified には、区画が別の店に替わった台帳の店（registry_replaced）で、ほかの根拠の無いものだけが残る。
+非公開の places.unverified_places には、区画が別の店に替わった台帳の店（is_registry_replaced）で、ほかの根拠の無いものだけが残る。
 
 台帳の許可日・確認日からの年数の線は使わない。台帳の古さでは非公開にしない。理由は次のとおり。
 
@@ -83,14 +83,14 @@ map_data の行は、地図データに載っているだけで営業を確か�
   1971 年・1980 年など）
 - 年数で外すと、競合の分析で大事な長く続く店を消してしまう
 
-年数は permit_age_years に持つ。閉店は、届けを出さずに閉めた店について、区画の入れ替わり（registry_replaced）・
+年数は permit_age_years に持つ。閉店は、届けを出さずに閉めた店について、区画の入れ替わり（is_registry_replaced）・
 公式サイトの消滅などの手がかりで扱う。古い店のうち営業している割合は、抜き取りで後から確かめる。比べる相手に
 経済センサスは使わない（時点・数え方・範囲が違い、正解ではないため）。
 
 公的な施設一覧は台帳と同じく一覧を芯にして Overture と突き合わせ、Overture に無い施設も registry_only として載せる。
 同じ施設が別の一覧に名前の書き方を変えて載るので、同じ区市町村・同じ種類の一覧の行で 150m 以内にあり、名称の一方が
 他方を含むものは 1 店にまとめる。区市町村の公共施設一覧には土地（用地・市有地など）と公園・緑地も載っているので、
-名前で見分け、places.place_excluded に out_of_scope で残す。
+名前で見分け、places.excluded_places に out_of_scope で残す。
 
 ## 飲食店営業の許可の扱い
 
@@ -99,7 +99,7 @@ map_data の行は、地図データに載っているだけで営業を確か�
 - カラオケ（名前か Overture の分類）は産業分類を 80（娯楽業）にする。作業所・大学・事業所・病院などの施設の中の食堂は
   産業分類を NULL、分類を「その他」にし、飲食の数に入れない（non_restaurant_kind）
 - 同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可・届出が出た店は、閉店した見込みが高いので
-  台帳を根拠に数えない（registry_replaced）。番地までの住所と建物名だけの住所は、同じ建物の別の区画のことがあるので見ない
+  台帳を根拠に数えない（is_registry_replaced）。番地までの住所と建物名だけの住所は、同じ建物の別の区画のことがあるので見ない
 
 ## 公式の店舗一覧の店の当て方
 
@@ -141,7 +141,7 @@ reference/places/alltheplaces_category_industry.csv にある。
    近くに当てはまる一覧の店が無い行はまとめずに残す
 5. 芯の無い行どうし: 電話番号が同じで名称（片方がローマ字ならローマ字にした名称）が同じ店のものとみなせて 200m 以内か、正規化した名称（支店名まで）が同じで 100m 以内
 
-まとめた行は places.place_excluded に duplicate として残し、まとめ先の poi_id を duplicate_of に持たせる。
+まとめた行は places.excluded_places に duplicate として残し、まとめ先の poi_id を duplicate_of に持たせる。
 
 ## 分類
 
@@ -149,7 +149,7 @@ reference/places/alltheplaces_category_industry.csv にある。
   学校・幼稚園 81、介護サービス事業所・保育所・児童館 85、飲食店営業 76、弁当屋・仕出し屋 77、
   コンビニ・スーパー・そうざい店・食料品の販売業・菓子製造業 58）。
   台帳から決まらなければ、対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）から当てる。
-  それも無ければ Overture の分類（overturemaps.places.category）から当てる。
+  それも無ければ Overture の分類（overturemaps.places.categories）から当てる。
   名称がコンビニのチェーンで台帳の飲食店営業の許可から 76 になった店（店内調理の許可）は 58 にする
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
   保育所・児童館は教育、公共施設一覧の施設は公共にする
@@ -163,7 +163,7 @@ reference/places/alltheplaces_category_industry.csv にある。
      （ホルモン焼・ジンギスカンはその他の専門料理店、おでん屋・ダイニングバーは酒場）。全角の英数字は半角にしてから当てる（「ＢＡＲ」「Ｃａｆｅ」）。
      カフェバー・メイドカフェ・ダーツカフェはバー（7661）にする
   3. 対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv の industry_detail_code）
-  4. Overture の分類 taxonomy_primary（overturemaps の places.category の細分類）。japanese_restaurant・restaurant
+  4. Overture の分類 taxonomy_primary（overturemaps の places.categories の細分類）。japanese_restaurant・restaurant
      のように業態の分からない分類は当てない
   5. 対応の付いた Foursquare の行の分類（reference/places/foursquare_industry_detail.csv）。Overture の分類が粗い店を埋める。
      Japanese Restaurant・Restaurant のように業態の分からない分類は当てない
@@ -173,7 +173,7 @@ reference/places/alltheplaces_category_industry.csv にある。
   食品の台帳は大半が「飲食店営業」だけで業態を書かないので、飲食店の細分類は名称と Overture の分類で決まる。
   屋号だけの店（「千寿庵」）は決まらない。病院・診療所は有床か無床かが一覧に無いので決めない
 
-  決め方の当たり具合は places.industry_detail_benchmark に出す。台帳・一覧の業種で決まった細分類を正解として、同じ店に
+  決め方の当たり具合は places.industry_detail_benchmarks に出す。台帳・一覧の業種で決まった細分類を正解として、同じ店に
   名称の規則・AllThePlaces の分類・Overture の分類が付けた細分類と比べ、細分類ごとの適合率と再現率を数える。
   規則を直したら、この表で前後を比べる
 
@@ -187,7 +187,7 @@ reference/places/alltheplaces_category_industry.csv にある。
 | official_store | 台帳と対応の付かない Overture の行のうち、AllThePlaces の店と対応の付いたものと、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces） | する |
 | map_only | 台帳と対応の付かない Overture の行のうち、除外の理由が無く AllThePlaces とも対応の付かないもの。根拠は map_data | 決めない（is_open は NULL） |
 
-台帳・一覧と対応の付かない Overture の行のうち、次の行は載せずに places.place_excluded に理由を付けて残す。
+台帳・一覧と対応の付かない Overture の行のうち、次の行は載せずに places.excluded_places に理由を付けて残す。
 
 | 理由 | 中身 |
 | --- | --- |
@@ -205,8 +205,8 @@ reference/places/alltheplaces_category_industry.csv にある。
 
 ## 開業日
 
-都の食品の台帳の新規の許可日と、環境衛生の台帳の確認日・許可日のうち一番古いものを opened_on に持つ。根拠は
-opened_on_basis。営業者が替わったときも新規の許可になるので、今の営業者が開けた日になる。更新の許可を持つ店は
+都の食品の台帳の新規の許可日と、環境衛生の台帳の確認日・許可日のうち一番古いものを opened_date に持つ。根拠は
+opened_date_basis。営業者が替わったときも新規の許可になるので、今の営業者が開けた日になる。更新の許可を持つ店は
 新規の許可日が台帳に残っていないので NULL にする。
 
 2021 年 6 月の食品衛生法の改正のあと、許可の期限を迎えた店は新しい区分で許可を取り直し、都の台帳には新規として

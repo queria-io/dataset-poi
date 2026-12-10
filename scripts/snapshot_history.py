@@ -37,13 +37,13 @@ def main(path: str) -> None:
         ) to '{registry}' (format parquet, compression zstd)
         """
     )
-    release = con.execute("select max(overture_release) from places.place").fetchone()[0]
+    release = con.execute("select max(overture_release) from places.places").fetchone()[0]
     place = OUTPUT_DIR / f"place_{release}.csv"
     con.execute(
         f"""
         copy (
             select poi_id, status, overture_id, overture_release
-            from places.place
+            from places.places
             where overture_id is not null and status <> 'map_only'
             order by poi_id
         ) to '{place}' (header)

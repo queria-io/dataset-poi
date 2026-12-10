@@ -1,6 +1,6 @@
 # 店のデータの品質
 
-`places.place` にどれだけの店が載っているか、どこまで信じてよいかを、国の統計との比と根拠の種類で示します。
+`places.places` にどれだけの店が載っているか、どこまで信じてよいかを、国の統計との比と根拠の種類で示します。
 表の数字はデータセットのビルドのたびに作り直しています。同じ数字はこのページの最後の SQL で出せます。
 
 ## 根拠の種類
@@ -113,7 +113,7 @@
 | `publish_basis` | 載せた根拠。`map_data` を除くと、台帳・一覧のどれかに載る店だけになります |
 | `existence_source_count` | 店を載せている独立した出典の数 |
 | `permit_age_years` | 台帳の最新の許可日・確認日からの年数 |
-| `foursquare_closed_on` | Foursquare OS Places が閉店とした日 |
+| `foursquare_closed_date` | Foursquare OS Places が閉店とした日 |
 | `closure_signal` | 閉店の手がかり（区画が別の店に替わった など） |
 
 現地で確かめた正解と比べた実在率は、まだ測っていません。
@@ -125,11 +125,11 @@
 ```sql
 with census as (
     select industry_code, establishments
-    from e_stat.economic_census.establishment_industry
-    where area = '00000' and organization_code = '0' and industry_code in ('M', 'N', 'O', 'P')
+    from e_stat.economic_census.establishments_by_industry_and_city
+    where area_code = '00000' and organization_code = '0' and industry_code in ('M', 'N', 'O', 'P')
     union all
     select industry_code, establishments
-    from e_stat.economic_census.retail_municipality
+    from e_stat.economic_census.retail_establishments_by_city
     where area_level = 'national' and industry_level = 2
 ), places as (
     select
@@ -142,7 +142,7 @@ with census as (
         end as industry_code,
         count(*) as places,
         count(*) filter (where publish_basis <> 'map_data') as places_with_registry_or_list
-    from poi.places.place
+    from poi.places.places
     where industry_detail_code is not null
     group by all
 )

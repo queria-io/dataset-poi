@@ -1,7 +1,7 @@
 {# 1 行 1 店。保健所の台帳（食品の営業許可・届出と、理容所・美容所・クリーニング所・旅館）と公的な施設一覧
    （介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設）を芯にして Overture の行を突き合わせた結果を、
    状態（status）ごとに持つ。台帳と一覧を合わせて「台帳」と書く。
-   根拠（evidence）のある行を公開の place に、無い行（registry_replaced の台帳の店）を非公開の place_unverified に分ける。
+   根拠（evidence）のある行を公開の places に、無い行（registry_replaced の台帳の店）を非公開の unverified_places に分ける。
    - confirmed: 有効な許可があり、Overture と対応が付いた。位置・Web サイトは Overture、名称・住所は台帳
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
    - closed: 期限切れの許可にだけ対応が付いた Overture の行
@@ -10,7 +10,7 @@
      （int_alltheplaces_only。位置・名称・分類は AllThePlaces）。台帳・一覧の店と対応の付いた AllThePlaces の店
      （int_alltheplaces_registry）は、その店の official_store_list の根拠になる
    - map_only: 台帳と対応の付かない Overture の行のうち、除外の理由が無く、AllThePlaces とも対応の付かないもの
-     （int_overture_disposition）。根拠は地図データ（map_data）だけ。除外した行は place_excluded にある
+     （int_overture_disposition）。根拠は地図データ（map_data）だけ。除外した行は excluded_places にある
    registry_replaced は、同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可が出た台帳の店
    （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
    non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
@@ -20,7 +20,7 @@
    台帳の許可日・確認日からの年数は、公開から外す理由に使わない。台帳は廃業・廃止の届けが出れば行が消え、
    長く続く店ほど日付が古い（環境衛生の台帳には更新の制度が無く、都の食品の台帳の「更新」の行は当初の許可日）。
    年数は permit_age_years に持ち、古い店の営業の割合は抜き取りで後から確かめる。
-   evidence は place に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
+   evidence は places に載せる根拠の種類（macros/category_group.sql の evidence_types）。registry（食品・環境衛生の台帳）/
    public_facility_list（公的な施設一覧）/ official_store_list（AllThePlaces）/ map_data（台帳の無い Overture の行）。
    publish_basis はその先頭で、NULL の行（registry_replaced の台帳の店）は公開しない。
    Web サイトの生死と Overture の確からしさは、根拠ではなく列として持つ。
@@ -33,7 +33,7 @@
    industry_code は産業分類の中分類。台帳・一覧の業種から決めたもの（int_registry_establishment）> 対応の付いた
    AllThePlaces の店の分類から決めたもの（reference/places/alltheplaces_category_industry.csv）> Overture の分類 の順に採る。
    category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
-   duplicate_count は、この行にまとめた Overture の重複の行の数（place_excluded の duplicate）。
+   duplicate_count は、この行にまとめた Overture の重複の行の数（excluded_places の duplicate）。
    範囲は範囲の都道府県のすべての区市町村。台帳の無い区市町村は、公的な施設一覧・公式の店舗一覧・地図データの行になる。 #}
 
 with reg as (

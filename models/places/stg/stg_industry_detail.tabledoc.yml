@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 日本標準産業分類（平成 25 年改定）の細分類のコードと名前。e_stat の code.industry から読む。
+description: 日本標準産業分類（平成 25 年改定）の細分類のコードと名前。e_stat の code.industries から読む。
 hidden: true

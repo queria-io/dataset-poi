@@ -43,7 +43,7 @@
      '金融', '生活サービス', '公共', 'その他']
 {%- endmacro %}
 
-{# place に載せる根拠の種類。publish_basis と evidence の値 #}
+{# places に載せる根拠の種類。publish_basis と evidence の値 #}
 {% macro evidence_types() -%}
     ['registry', 'public_facility_list', 'official_store_list', 'map_data', 'user_report_verified']
 {%- endmacro %}

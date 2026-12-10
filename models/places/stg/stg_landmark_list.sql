@@ -2,15 +2,15 @@
 
 select 'bus' as source, null as source_id, b.stop_name as name, null as address, area.city_code,
     st_y(b.geometry) as lat, st_x(b.geometry) as lon, 'CC-BY-4.0' as license_id
-from nlftp.transit.bus_stop as b
+from nlftp.transit.bus_stops as b
 join {{ poi_area() }} as area on st_contains(area.geometry, b.geometry)
 where b.prefecture_code in ({{ poi_codes() }})
 union all
 select 'lake', null, l.lake_name, null, area.city_code,
     st_y(st_pointonsurface(l.geometry)), st_x(st_pointonsurface(l.geometry)), 'CC-BY-4.0'
-from nlftp.water.lake as l
+from nlftp.water.lakes as l
 join {{ poi_area() }} as area on st_contains(area.geometry, st_pointonsurface(l.geometry))
 union all
 select 'evacuation', e.site_id, e.site_name, null, area.city_code, st_y(e.geometry), st_x(e.geometry), 'JP-GSI-PDL-1.0'
-from gsi.main.emergency_evacuation_site as e
+from gsi.disaster.emergency_evacuation_sites as e
 join {{ poi_area() }} as area on st_contains(area.geometry, e.geometry)

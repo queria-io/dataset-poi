@@ -32,6 +32,7 @@ models:
         +materialized: table
 
 vars:
+  public_names: true
   # 2021 年 6 月の食品衛生法の改正のあと、許可の取り直しも台帳に「新規」として載る。この日以降の新規の許可日は
   # 開業日に使わない
   food_permit_reissue_from: "2021-06-01"

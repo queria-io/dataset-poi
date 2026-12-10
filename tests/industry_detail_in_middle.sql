@@ -1,6 +1,6 @@
 {# 細分類は中分類の内訳で、規則と対応表の細分類は日本標準産業分類（平成 25 年改定）の細分類の表（stg_industry_detail）にある #}
 select poi_id, industry_code, industry_detail_code
-from {{ ref('place') }}
+from {{ ref('places') }}
 where industry_detail_code is not null
   and (industry_code is null or left(industry_detail_code, 2) <> industry_code)
 union all

@@ -25,7 +25,7 @@ with recursive match as (
     select establishment_id, role, merged_into from {{ ref('int_registry_match') }}
 ),
 
--- 台帳の店が place に載るときの poi_id。まとめた店（merged）は取った店の行になる
+-- 台帳の店が places に載るときの poi_id。まとめた店（merged）は取った店の行になる
 reg_poi as (
     select
         r.establishment_id,
@@ -61,7 +61,7 @@ node as (
     left join registry_used as r using (overture_id)
     left join {{ ref('int_alltheplaces_match') }} as a using (overture_id)
     -- 閉店の手がかりのある行と全店の一覧に無いチェーンの行（int_overture_store の has_closed_signal・not_in_official_list）は
-    -- place に載らないので、まとめ先にしない
+    -- places に載らないので、まとめ先にしない
     where r.poi_id is not null or (s.pre_exclude_reason is null and not s.has_closed_signal and not s.not_in_official_list)
 ),
 
@@ -169,7 +169,7 @@ same_store as (
     join node as n on n.alltheplaces_id = c.alltheplaces_id and n.overture_id <> c.overture_id
 ),
 
--- AllThePlaces の店が place に載るときの poi_id。Overture の行と対応すればその行、台帳の店と対応すればその店、
+-- AllThePlaces の店が places に載るときの poi_id。Overture の行と対応すればその行、台帳の店と対応すればその店、
 -- どちらとも対応しなければ AllThePlaces の店の行
 atp_poi as (
     select a.place_id as alltheplaces_id, a.spider, a.lat, a.lon,

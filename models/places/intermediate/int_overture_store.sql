@@ -18,7 +18,7 @@
    AllThePlaces のそのブランドの店と対応が付かず、300m 以内にそのブランドの店も無い行。閉店した店か、位置のずれた二重の点。
    都道府県ごとに、AllThePlaces のそのブランドの店が名前の当たる Overture の行の半分に満たないときは、一覧の取得が
    欠けたとみて当てはめない。has_closed_signal と同じく、重複のまとめ先にしない判定と除外の理由の両方が使う。
-   重複をまとめた行（int_overture_duplicate）は、place と place_excluded で決める。
+   重複をまとめた行（int_overture_duplicate）は、places と excluded_places で決める。
    alias_spider は、チェーンを略称の名前（「スタバ」「ファミマ」、reference/places/brand_alias.csv）で載せた行の、
    そのチェーンの AllThePlaces のスパイダー。int_overture_duplicate が近くの一覧の店にまとめる。 #}
 
