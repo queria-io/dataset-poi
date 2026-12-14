@@ -151,6 +151,9 @@ reference/places/alltheplaces_category_industry.csv にある。
   台帳から決まらなければ、対応の付いた AllThePlaces の店の分類（reference/places/alltheplaces_category_industry.csv）から当てる。
   それも無ければ Overture の分類（overturemaps.places.categories）から当てる。
   名称がコンビニのチェーンで台帳の飲食店営業の許可から 76 になった店（店内調理の許可）は 58 にする
+  76 になった店のうち、名称が持ち帰り弁当・宅配ピザ・配食のチェーン（ほっともっと・ドミノ・ピザーラなど）か、
+  業態を書いた名称（弁当・仕出し・デリバリー・テイクアウト・宅配など）の店は 77 にする。
+  食品の許可は 2021 年から弁当屋・仕出し屋を分けず、AllThePlaces・Overture でも fast_food・restaurant になるため
 - category_group: 地図で絞り込むための 15 の分類（macros/category_group.sql）。industry_code から決める。
   保育所・児童館は教育、公共施設一覧の施設は公共にする
 - industry_detail_code: 日本標準産業分類の細分類（4 桁、平成 25 年改定）。経済センサス‐活動調査（令和 3 年）と同じ改定にし、
