@@ -307,15 +307,24 @@ select
             'セブン.?イレブン|ファミリーマート|ファミマ|ローソン|ミニストップ|デイリーヤマザキ|ヤマザキデイリー|セイコーマート|ニューデイズ|ニューディズ|NewDays'
         ))
     {%- endset %}
+    {#- 持ち帰り弁当・宅配ピザ・仕出しの店は食品の台帳では「飲食店営業」で、AllThePlaces・Overture でも
+        fast_food・restaurant なので 76 になる。名称が持ち帰り・配達のチェーンか、業態を書いた名称なら 77 にする -#}
+    {%- set takeout %}
+        ({{ base_industry }} = '76' and regexp_matches(
+            coalesce(p.name, o.name_ja, o.name, '') || ' ' || coalesce(atp.brand, ''),
+            'ほっともっと|ほっかほっか亭|オリジン弁当|キッチンオリジン|かまどや|銀のさら|釜寅|小僧寿し|京樽|ドミノ|ピザーラ|ピザハット|ナポリの窯|ストロベリーコーンズ|ロイヤルハット|テンフォー|ピザポケット|ワタミの宅食|配食のふれあい|まごころ弁当|弁当|べんとう|仕出し|デリバリー|ケータリング|テイクアウト|持ち帰り|配食|宅配'
+        ))
+    {%- endset %}
     case
         when {{ non_restaurant }} = 'karaoke' then '80'
         when {{ non_restaurant }} = 'facility_canteen' then null
         when {{ drugstore }} then '60'
         when {{ convenience }} then '58'
+        when {{ takeout }} then '77'
         else {{ base_industry }}
     end as industry_code,
     case
-        when {{ non_restaurant }} is not null or {{ drugstore }} or {{ convenience }} then 'rule'
+        when {{ non_restaurant }} is not null or {{ drugstore }} or {{ convenience }} or {{ takeout }} then 'rule'
         when {{ facility_industry }} is not null then 'overture'
         when p.registry_industry_code is not null then 'registry'
         when coalesce(atp_i.industry_code, p.list_industry_code) is not null then 'alltheplaces'
@@ -327,6 +336,7 @@ select
             when {{ non_restaurant }} = 'facility_canteen' then 'その他'
             when {{ drugstore }} then 'その他小売'
             when {{ convenience }} then '食料品小売'
+            when {{ takeout }} then '飲食'
             else {{ category_group(base_industry, 'o.basic_category', 'p.business_types') }}
         end
     {%- endset %}
