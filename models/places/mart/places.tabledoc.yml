@@ -223,7 +223,7 @@ columns:
   - name: operator_legal_entity_number
     title: 運営会社の法人番号
     description: ブランドの Wikidata の項目から、法人番号（P3225）を持つ項目をたどって決めた法人番号。ブランドの項目そのもの・運営者（P137）・所有者（P127）・親組織（P749）・そのブランドを持つ項目（P1716・P1830）の順に探し、1 つに決まるときだけ入る。フランチャイズの店では、店を営む加盟店ではなく本部の会社になる
-    entity: corporate_number
+    entity: legal_entity
   - name: operator_wikidata
     title: 運営会社の Wikidata ID
     description: operator_legal_entity_number を持つ Wikidata の項目（QID）
