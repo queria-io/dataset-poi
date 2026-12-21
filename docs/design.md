@@ -39,7 +39,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 介護サービス事業所（mhlw.long_term_care.establishments） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 医療機関・薬局（mhlw.medical_facilities.facilities、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
-| 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods・hino.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
+| 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 

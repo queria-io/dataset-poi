@@ -93,17 +93,10 @@ tokyo_list as (
         select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level,
             facility_id
         from metro_tokyo.ods.preschools
-        union all by name
-        select left(local_government_code, 5) as city_code, name, address, phone_number, facility_type, geo_lat, geo_lon, geo_level,
-            facility_id
-        from hino.ods.preschool
     ),
     ods_public as (
         select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level, facility_id
         from metro_tokyo.ods.public_facilities
-        union all by name
-        select left(local_government_code, 5) as city_code, name, address, phone_number, geo_lat, geo_lon, geo_level, facility_id
-        from hino.ods.public_facility
     )
     select
         'facility_list' as registry_source, 'facility_list' as registry_kind, 'childcare' as list_group, '13' as pref_code,
