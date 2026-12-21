@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 前のビルドまでの店の状態の履歴。公開中の places.place_history か、それが無いときは公開中の全バージョンの店の表から作ったもの。
+hidden: true

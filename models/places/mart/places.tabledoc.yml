@@ -291,6 +291,9 @@ columns:
   - name: wikidata_id
     title: Wikidata の QID
     description: 名前が同じで 300m 以内の Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
+  - name: first_seen_at
+    title: 初めて載った時刻
+    description: この店を初めて載せたビルドの時刻（places.place_history の valid_from の最小）。店の開業の日ではない。2026-12-02 より前から載っていた店も 2026-12-02 以降の値になる
   - name: geometry
     title: ジオメトリ
     description: latitude / longitude の POINT
