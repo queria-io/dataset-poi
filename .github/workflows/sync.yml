@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # 毎月 3 日 05:00 JST。材料（台帳・Overture・AllThePlaces）の月ごとの更新のあと
-    - cron: "0 20 2 * *"
+    # 毎週土曜 05:00 JST。材料の AllThePlaces の毎週の更新（金曜 04:00 JST）のあと。
+    # places.place_history に週ごとの状態を残す
+    - cron: "0 20 * * 5"
   workflow_dispatch:
 
 concurrency:
