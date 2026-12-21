@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 店・施設の履歴
+  en: History of shops and facilities
+description:
+  ja: |-
+    1 行が、1 つの店・施設をある期間 `places.places` に載せていたときの状態です。`valid_from` から `valid_to` の前まで、この状態で載っていました。`valid_to` が NULL の行が今の状態です。
+
+    - 名称・住所・区市町村・位置・業種・細分類・状態（`status`）のどれかが変わると、前の行を閉じて新しい行を足します
+    - `places.places` から無くなった店は、最後の行の `valid_to` が無くなったビルドの時刻になります
+    - ある時刻に載っていた店の一覧は、`valid_from <= 時刻 and (valid_to is null or valid_to > 時刻)` で絞れます
+    - 記録はこのデータセットのビルドごとで、店の実際の開業・閉店の日ではありません。突き合わせの規則を直したビルドでも、状態が変わることがあります
+    - 2026-12-21 より前の行は、それまでに公開したこのデータセットのバージョンの `places` から作りました。最初の行は 2026-12-02 です
+  en: |-
+    Each row is the state of one shop or facility while it was in `places.places` for a period. It was listed in this state from `valid_from` until just before `valid_to`. Rows where `valid_to` is NULL are the current state.
+
+    - When the name, address, municipality, location, industry, detailed industry, or status (`status`) changes, the previous row is closed and a new row is added.
+    - For a shop that is no longer in `places.places`, `valid_to` of its last row is the time of the build in which it disappeared.
+    - To list the shops that were listed at a given time, filter with `valid_from <= time and (valid_to is null or valid_to > time)`.
+    - Rows are recorded per build of this dataset, not on the actual dates a shop opened or closed. A build that changes the matching rules can also change states.
+    - Rows before 2026-12-21 were made from `places` in the versions of this dataset published until then. The first rows are from 2026-12-02.
+topics:
+  - POI
+  - 店舗
+  - 履歴
+columns:
+  - name: poi_id
+    title: ID
+    description: places.places の poi_id
+  - name: valid_from
+    title: 載り始めた時刻
+    description: この状態で載ったビルドの時刻
+  - name: valid_to
+    title: 終わった時刻
+    description: 状態が変わったか表から無くなったビルドの時刻。今の状態は NULL
+  - name: name
+    title: 名称
+  - name: full_address
+    title: 住所
+  - name: city_code
+    title: 区市町村コード
+    description: 地方公共団体コードの上 5 桁
+  - name: latitude
+    title: 緯度
+    description: 小数 6 桁に丸めた値
+  - name: longitude
+    title: 経度
+    description: 小数 6 桁に丸めた値
+  - name: industry_code
+    title: 業種（中分類）
+    description: 日本標準産業分類の中分類のコード
+  - name: industry_detail_code
+    title: 業種（細分類）
+    description: 日本標準産業分類の細分類のコード
+  - name: status
+    title: 状態
+    description: confirmed / registry_only / closed / official_store / map_only
+    dimension: categorical
