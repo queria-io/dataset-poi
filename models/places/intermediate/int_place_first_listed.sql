@@ -1,7 +1,7 @@
 {# 店ごとの、同じ店とみなした出典の行のうちいちばん早く載った日。遅くともこの日には店があったことを表す。
    - foursquare: int_place_foursquare が対応させた行の登録日（date_created）
    - overture: overture_id の行が GERS の台帳で初めて現れたリリース（台帳は 2025-06-25 から）
-   - alltheplaces: alltheplaces_id の施設が履歴で初めて現れた実行
+   - alltheplaces: alltheplaces_id の施設（ID が変わったものを含む）が履歴で初めて現れた実行
    同じ日なら foursquare・overture・alltheplaces の順に採る #}
 
 with listed as (
