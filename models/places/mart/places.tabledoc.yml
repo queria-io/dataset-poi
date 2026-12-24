@@ -291,6 +291,12 @@ columns:
   - name: wikidata_id
     title: Wikidata の QID
     description: 名前が同じで 300m 以内の Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
+  - name: first_listed_date
+    title: 初めて載った日（出典）
+    description: 同じ店とみなした Foursquare・Overture・AllThePlaces の行のうち、いちばん早く載った日。遅くともこの日には店があったことを表す（開業日の上限の目安）。Foursquare は登録日（date_created）、Overture は GERS の台帳で初めて現れたリリース（2025-06-25 はその日かそれより前）、AllThePlaces は履歴の最初の実行。どれとも対応が無い店は NULL
+  - name: first_listed_source
+    title: 初めて載った日の出典
+    description: first_listed_date を採った出典。foursquare・overture・alltheplaces のどれか
   - name: first_seen_at
     title: 初めて載った時刻
     description: この店を初めて載せたビルドの時刻（places.place_history の valid_from の最小）。店の開業の日ではない。2026-12-02 より前から載っていた店も 2026-12-02 以降の値になる

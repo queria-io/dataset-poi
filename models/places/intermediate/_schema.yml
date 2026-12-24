@@ -29,3 +29,12 @@ models:
   columns:
   - name: overture_id
     data_tests: [not_null, unique]
+- name: int_place_first_listed
+  columns:
+  - name: poi_id
+    data_tests: [not_null, unique]
+  - name: first_listed_source
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [foursquare, overture, alltheplaces]

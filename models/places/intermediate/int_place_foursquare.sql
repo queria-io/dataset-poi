@@ -51,6 +51,7 @@ select
     p.poi_id,
     b.fsq_place_id as foursquare_place_id,
     b.foursquare_match_rule,
+    b.date_created as foursquare_created_on,
     b.date_refreshed as foursquare_refreshed_on,
     b.date_closed as foursquare_closed_on,
     nullif(array_to_string(b.unresolved_flags, ', '), '') as foursquare_flags,

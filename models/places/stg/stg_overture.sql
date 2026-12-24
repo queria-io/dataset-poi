@@ -24,6 +24,7 @@ select
     p.prefecture_code as pref_code,
     left(p.local_government_code, 5) as city_code,
     p.release,
+    p.first_seen_date as first_seen_on,
     p.exclude_reason,
     p.duplicate_of
 from overturemaps.places.place as p
