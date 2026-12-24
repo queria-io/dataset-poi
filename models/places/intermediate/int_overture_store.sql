@@ -11,8 +11,11 @@
    - out_of_city: 住所の区市町村と、位置の区市町村が食い違う。住所が日本語で区市町村名が読めるときだけ見る
    - duplicate: Overture のデータセットが重複とした行（overturemaps.places.place の exclude_reason = duplicate）
    - low_confidence: Overture のデータセットが確からしさが低いとした行（exclude_reason = low_confidence）
-   has_closed_signal は閉店の手がかり。Overture が閉店（operating_status = permanently_closed）としているか、Web サイトの
-   ドメインが引けないかトップページが 404・410 で（int_website_check の website_gone）、AllThePlaces の店とも対応が付かない。
+   has_closed_signal は閉店の手がかり。次のどれかに当たる。2 つ目と 3 つ目は、AllThePlaces の店と対応の付く行には当てない。
+   - Overture が閉店（operating_status = permanently_closed）としている
+   - Web サイトのドメインが引けないかトップページが 404・410（int_website_check の website_gone）
+   - Overture が Foursquare から取り込んだ行で、同じ店とみなした Foursquare の行が閉店（date_closed がある）で、
+     閉店でない行が無い。ほかの出典の行には Foursquare の閉店を当てない。同じ店とみなす条件は int_place_foursquare と同じ
    重複のまとめ先にしない判定（int_overture_duplicate）と除外の理由（int_overture_disposition）の両方がこの列を使う。
    not_in_official_list は、公式の店舗一覧が全店を載せているチェーン（reference/places/complete_chains.csv）の名前なのに、
    AllThePlaces のそのブランドの店と対応が付かず、300m 以内にそのブランドの店も無い行。閉店した店か、位置のずれた二重の点。
@@ -90,6 +93,38 @@ not_in_list as (
     join chain_complete using (pref_code, spider, brand)
     where r.overture_id not in (select overture_id from {{ ref('int_alltheplaces_match') }})
         and r.overture_id not in (select overture_id from chain_near)
+),
+
+foursquare_row as (
+    select id as overture_id, coalesce(name_ja, name) as name, latitude, longitude,
+        {{ phone_digits("split_part(phones, ' ', 1)") }} as phone_key
+    from {{ ref('int_overture') }}
+    where list_contains(string_split(source_datasets, ', '), 'Foursquare')
+),
+
+foursquare as (
+    select name, latitude, longitude, date_closed, {{ phone_digits('tel') }} as phone_key
+    from {{ ref('stg_foursquare') }}
+),
+
+foursquare_pair as (
+    select r.overture_id, f.date_closed
+    from foursquare_row as r
+    join foursquare as f on f.phone_key = r.phone_key
+    where length(r.phone_key) between 10 and 11 and r.phone_key like '0%'
+        and {{ distance_m('r.latitude', 'r.longitude', 'f.latitude', 'f.longitude') }} <= 500
+    union all
+    select r.overture_id, f.date_closed
+    from foursquare_row as r
+    join foursquare as f on f.name = r.name
+    where {{ distance_m('r.latitude', 'r.longitude', 'f.latitude', 'f.longitude') }} <= 100
+),
+
+foursquare_closed as (
+    select overture_id
+    from foursquare_pair
+    group by overture_id
+    having bool_and(date_closed is not null)
 )
 
 select
@@ -121,7 +156,7 @@ select
         when o.exclude_reason = 'low_confidence' then 'low_confidence'
     end as pre_exclude_reason,
     coalesce(o.operating_status = 'permanently_closed', false)
-        or (coalesce(w.website_gone, false)
+        or ((coalesce(w.website_gone, false) or fc.overture_id is not null)
             and not exists (select 1 from {{ ref('int_alltheplaces_match') }} as a where a.overture_id = o.id)) as has_closed_signal,
     n.overture_id is not null as not_in_official_list,
     ar.spider as alias_spider
@@ -129,4 +164,5 @@ from {{ ref('int_overture') }} as o
 left join {{ ref('int_website_check') }} as w on w.overture_id = o.id
 left join not_in_list as n on n.overture_id = o.id
 left join alias_row as ar on ar.overture_id = o.id
+left join foursquare_closed as fc on fc.overture_id = o.id
 where o.city_code is not null
