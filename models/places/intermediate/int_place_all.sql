@@ -58,7 +58,7 @@ alltheplaces_industry as (
 merged as (
     select
         m.merged_into as establishment_id,
-        sum(r.permit_count) as permit_count,
+        sum(r.permit_count)::bigint as permit_count,
         string_agg(r.business_types, ' / ') as business_types,
         max(r.permit_date_latest) as permit_date_latest,
         max(r.expire_date_latest) as expire_date_latest,
