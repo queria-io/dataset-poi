@@ -176,7 +176,7 @@ atp_poi as (
         regexp_replace(lower(coalesce(a.branch, '')), '[\s　]|店$', '', 'g') as branch_key,
         coalesce(n.poi_id, r.poi_id, md5('alltheplaces:' || a.place_id)) as poi_id
     from {{ ref('int_alltheplaces') }} as a
-    left join (select alltheplaces_id, arg_min(poi_id, rank_class) as poi_id from node where alltheplaces_id is not null group by all) as n
+    left join (select alltheplaces_id, arg_min(poi_id, struct_pack(r := rank_class, p := poi_id)) as poi_id from node where alltheplaces_id is not null group by all) as n
         on n.alltheplaces_id = a.place_id
     left join {{ ref('int_alltheplaces_registry') }} as r on r.alltheplaces_id = a.place_id
     where a.lat is not null
@@ -235,7 +235,7 @@ best as (
                 or (e.dst_confidence = c.confidence and e.dst_overture_id < c.overture_id)))
     qualify row_number() over (
         partition by e.src
-        order by e.dst_rank_class, e.dst_confidence desc, e.distance_m nulls last, e.dst_poi
+        order by e.dst_rank_class, e.dst_confidence desc, e.distance_m nulls last, e.dst_poi, e.rule
     ) = 1
 ),
 

@@ -9,6 +9,10 @@
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    営業者の氏名・住所・電話番号の列は読まない #}
 
+{#- 同じ事業所がサービスの種類ごとに名称・住所を変えて載る。ビルドごとに採る行が変わらないよう、サービスの種類・名称・住所の
+    順で先の行に決める -#}
+{%- set care_order = "struct_pack(s := service_type, n := name, a := coalesce(address, ''))" %}
+{%- set disability_order = "struct_pack(s := service_type, n := name, a := concat(address_city, address_detail))" %}
 {% set tokyo = '13' in poi_prefectures() %}
 {% set others = poi_prefectures() | reject('equalto', '13') | list %}
 
@@ -231,14 +235,14 @@ facility_list as (
     with kaigo as (
         select
             establishment_number,
-            any_value(prefecture_code) as pref_code,
-            any_value(name) as name,
-            any_value(address) as address,
-            any_value(phone) as phone,
+            min(prefecture_code) as pref_code,
+            arg_min(name, {{ care_order }}) as name,
+            arg_min(address, {{ care_order }}) as address,
+            arg_min(phone, {{ care_order }}) as phone,
             string_agg(distinct service_type, '・' order by service_type) as services,
-            any_value(left(city_code, 5)) as city_code,
-            any_value(latitude) as lat,
-            any_value(longitude) as lon
+            arg_min(left(city_code, 5), {{ care_order }}) as city_code,
+            arg_min(latitude, {{ care_order }}) as lat,
+            arg_min(longitude, {{ care_order }}) as lon
         from mhlw.long_term_care.establishments
         where prefecture_code in ({{ poi_codes() }})
         group by establishment_number
@@ -266,11 +270,11 @@ facility_list as (
     -- 障害福祉サービス等事業所。1 行は事業所 × サービス種類なので、事業所番号ごとに 1 行にする。city_code は指定した
     -- 自治体のコードなので使わず、住所から決める
     select
-        'facility_list', 'facility_list', 'disability', any_value(prefecture_code),
-        '厚生労働省 障害福祉サービス等情報公表システム', null, arg_min(name, service_type),
-        arg_min(address_city || coalesce(address_detail, ''), service_type), arg_min(phone, service_type),
+        'facility_list', 'facility_list', 'disability', min(prefecture_code),
+        '厚生労働省 障害福祉サービス等情報公表システム', null, arg_min(name, {{ disability_order }}),
+        arg_min(address_city || coalesce(address_detail, ''), {{ disability_order }}), arg_min(phone, {{ disability_order }}),
         '障害福祉サービス事業所(' || string_agg(distinct service_type, '・' order by service_type) || ')',
-        establishment_number, arg_min(latitude, service_type), arg_min(longitude, service_type), false, 'JP-PDL-1.0'
+        establishment_number, arg_min(latitude, {{ disability_order }}), arg_min(longitude, {{ disability_order }}), false, 'JP-PDL-1.0'
     from mhlw.disability_welfare.establishments
     where prefecture_code in ({{ poi_codes() }}) and latitude is not null
     group by establishment_number

@@ -31,7 +31,7 @@ select
     arg_min(c.status, case c.status when 'ok' then 1 when 'domain_changed' then 2 when 'not_found' then 3 else 4 end)
         as website_status,
     max(c.checked_at) as website_checked_at,
-    arg_min(c.final_url, case c.status when 'ok' then 1 when 'domain_changed' then 2 when 'not_found' then 3 else 4 end)
+    arg_min(c.final_url, struct_pack(r := case c.status when 'ok' then 1 when 'domain_changed' then 2 when 'not_found' then 3 else 4 end, u := c.final_url))
         as website_final_url,
     bool_and(
         c.status = 'not_found'
