@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 店ごとの、同じ店とみなした Foursquare・Overture・AllThePlaces の行のうちいちばん早く載った日と、その出典。
+hidden: true
