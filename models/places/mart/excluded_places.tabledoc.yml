@@ -18,7 +18,7 @@ description:
     - `out_of_city`: 住所の区市町村と位置の区市町村が食い違う行
     - `duplicate`: 別の行と同じ店の重複（まとめ先は `duplicate_of`）
     - `low_confidence`: Overture のデータセットが確からしさが低いとした行
-    - `closed_signal`: Overture が閉店としているか、Web サイトのドメインを解決できないかトップページが 404・410 の行
+    - `closed_signal`: Overture が閉店としているか、Web サイトのドメインを解決できないかトップページが 404・410 の行と、Foursquare 由来で Foursquare が閉店としている行
     - `not_in_official_list`: 公式の店舗一覧が全店を載せているチェーンの名前なのに、一覧の店が近くに無い行（閉店した店か、位置のずれた二重の点）
     - `out_of_scope`: 区市町村の公共施設一覧に載る土地（用地・市有地など）・公園・緑地・広場・駐車場・倉庫など、店舗データの範囲の外の施設
     - `not_public`: 一般の客が入れない会社の中の売店・食堂の台帳の店
@@ -39,7 +39,7 @@ description:
     - `out_of_city`: rows whose address municipality differs from the municipality of the location
     - `duplicate`: duplicates of the same shop as another row (the row they were merged into is in `duplicate_of`)
     - `low_confidence`: rows that the Overture dataset marked as low confidence
-    - `closed_signal`: rows that Overture marks as closed, whose website domain cannot be resolved, or whose top page returns 404 or 410
+    - `closed_signal`: rows that Overture marks as closed, whose website domain cannot be resolved, or whose top page returns 404 or 410, and Foursquare-derived rows that Foursquare marks as closed
     - `not_in_official_list`: rows with the name of a chain whose official store list has every shop, but no shop in the list is nearby (a closed shop, or a duplicate point at a shifted location)
     - `out_of_scope`: facilities outside the scope of the shop data, such as land (sites, municipal land), parks, green spaces, plazas, parking lots, and warehouses listed in municipal public facility lists
     - `not_public`: shops in registries that are stalls and canteens inside companies and are not open to the general public

@@ -7,7 +7,7 @@
    - out_of_city: 住所の区市町村と位置の区市町村が食い違う
    - duplicate: 別の行と同じ店の重複。まとめ先の poi_id を duplicate_of に持つ
    - low_confidence: Overture のデータセットが確からしさが低いとした
-   - closed_signal: Overture が閉店としているか、Web サイトが無くなっている
+   - closed_signal: Overture が閉店としているか、Web サイトが無くなっているか、Foursquare 由来の行を Foursquare が閉店としている
    - out_of_scope: 公共施設一覧の土地・公園・緑地・駐車場など、店舗データの範囲の外の施設（int_registry_permit の
      is_out_of_scope）。Overture の列は NULL
    - not_public: 会社の中の売店・食堂など、一般の客が入れない食品の台帳の店（int_registry_permit の is_not_public）。
