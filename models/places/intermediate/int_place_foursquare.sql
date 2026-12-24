@@ -5,8 +5,9 @@
    出典は 1 つにつき 1 票で、次の順に並べる。
    - registry: 台帳か公的な施設一覧（evidence の registry・public_facility_list）
    - official_store_list: AllThePlaces（alltheplaces_id）
-   - overture: 対応の付いた Overture の行。ライセンスが Apache-2.0 だけの行は Foursquare から取り込んだ行なので数えない
-     （Foursquare を 2 票に数えないため）
+   - overture: 対応の付いた Overture の行。Overture が Foursquare から取り込んだ行は数えない。AllThePlaces から取り込んだ行は、
+     official_store_list に数えた店では数えない（同じ出典を 2 票に数えないため）。取り込み元は source_datasets で見る。
+     ライセンスでは見分けられない（Overture が付け足した属性の CDLA-Permissive-2.0 がどの行にも並ぶ）
    - foursquare: 対応の付いた Foursquare の行が閉店でない
    閉店の手がかり（Foursquare の date_closed・unresolved_flags）は票と別の列に持つ。 #}
 
@@ -19,9 +20,12 @@ with p as (
         evidence,
         alltheplaces_id,
         overture_id,
-        overture_source_licenses,
         {{ phone_digits('phone') }} as phone_key
     from {{ ref('int_place_all') }}
+),
+o as (
+    select id as overture_id, string_split(coalesce(source_datasets, ''), ', ') as datasets
+    from {{ ref('stg_overture') }}
 ),
 f as (
     select *, {{ phone_digits('tel') }} as phone_key
@@ -61,10 +65,12 @@ select
         case when p.alltheplaces_id is not null then 'official_store_list' end,
         case
             when p.overture_id is not null
-                and len(list_filter(string_split(coalesce(p.overture_source_licenses, ''), ', '), x -> x not in ('', 'Apache-2.0'))) > 0
+                and not coalesce(list_contains(o.datasets, 'Foursquare'), false)
+                and not (p.alltheplaces_id is not null and coalesce(list_contains(o.datasets, 'AllThePlaces'), false))
             then 'overture'
         end,
         case when b.fsq_place_id is not null and b.date_closed is null then 'foursquare' end
     ], x -> x is not null) as existence_sources
 from p
 left join best as b using (poi_id)
+left join o on o.overture_id = p.overture_id
