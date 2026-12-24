@@ -9,7 +9,8 @@ select
         opened_on as opened_date,
         opened_on_basis as opened_date_basis,
         registry_replaced as is_registry_replaced,
-        registry_replaced_on as registry_replaced_date
+        registry_replaced_on as registry_replaced_date,
+        permit_closed_on as permit_closed_date
     ),
     d.industry_detail_code,
     n.industry_detail_name,

@@ -40,7 +40,7 @@ unit as (
 select
     a.establishment_id,
     any_value(a.unit_level) as unit_level,
-    arg_min(b.establishment_id, b.permit_date_first) as replaced_by,
+    arg_min(b.establishment_id, struct_pack(d := b.permit_date_first, e := b.establishment_id)) as replaced_by,
     min(b.permit_date_first) as replaced_on
 from unit as a
 join unit as b

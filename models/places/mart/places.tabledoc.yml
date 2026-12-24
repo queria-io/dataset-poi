@@ -178,6 +178,9 @@ columns:
   - name: permit_expire_date
     title: 有効期限
     description: 許可の有効期限のうち最も遅いもの。台帳に有効期限の無い区市町村（世田谷区・品川区・多摩・島しょ）は NULL
+  - name: permit_closed_date
+    title: 廃業の届出の日
+    description: 食品衛生申請等システムに廃業の届出があった日（廃業年月日）。同じシステムに有効な許可が残る店、食品以外の台帳・一覧に有効な行がある店、廃業の日以後の許可日がある店は NULL。廃業の届出は移転や営業者の変更でも出るので、店が閉まったことの確認ではない。届出の一覧は 2026 年 10 月分から
   - name: registry_sources
     title: 台帳の出典
     description: 台帳の取得元。複数あるときは「 / 」区切り
@@ -211,7 +214,7 @@ columns:
     title: Web サイトのリダイレクト先
   - name: closure_signal
     title: 閉店の手がかり
-    description: 立った手がかりを「, 」区切りで持つ。overture_dropped（同じ店に見える Overture の点が最新のリリースから消えた）/ website_not_found（Web サイトが 404・410 か、ドメインが解決できない）/ registry_dropped（前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった）。手がかりが立っても status は変えない。domain_changed はブランドやドメインの移行でも立つので手がかりにしない
+    description: 立った手がかりを「, 」区切りで持つ。overture_dropped（同じ店に見える Overture の点が最新のリリースから消えた）/ website_not_found（Web サイトが 404・410 か、ドメインが解決できない）/ registry_dropped（前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった）/ permit_closed（食品衛生申請等システムに廃業の届出がある。permit_closed_date が届出の日）。手がかりが立っても status は変えない。domain_changed はブランドやドメインの移行でも立つので手がかりにしない
   - name: alltheplaces_id
     title: AllThePlaces の ID
     description: Overture の行と同じ店とみなした AllThePlaces の店（alltheplaces.places.place の place_id）。各社の公式サイトの店舗検索に載っている店

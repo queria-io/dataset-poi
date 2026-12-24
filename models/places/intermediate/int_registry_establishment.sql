@@ -8,10 +8,18 @@
    営業者が替わったときも新規の許可になるので、その店を今の営業者が開けた日になる。
    2021 年 6 月の食品衛生法の改正のあと、許可の期限を迎えた店は新しい区分で許可を取り直し、台帳には新規として載る。
    取り直しと開業を区別できないので、var food_permit_reissue_from（2021-06-01）以降の新規の許可日は使わない。
-   更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。 #}
+   更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。
+   permit_closed_on は食品衛生申請等システムに廃業の届出があった日。届出は許可ごとに出るので、店の営業が続いている見込みの
+   あるときは NULL にする（同じシステムに有効な許可が残る、食品以外の台帳・一覧に有効な行がある、廃業の日以後の許可日がある）。
+   自治体の台帳は更新が遅く、廃業の後も許可が載っていることがあるので、廃業より前の許可が残っていても入れる。 #}
 
 {#- 区別した値を並べてつなぐのは string_agg(distinct … order by …) ではなく list で書く。全国の 100 万店を
     複数のスレッドでまとめると、string_agg の distinct と order by の状態がメモリに収まらない #}
+
+{#- 同じ順位の行が複数あるときに採る行がビルドごとに変わると、突き合わせの結果と place_history が中身の変化なしに変わる。
+    1 行を選ぶところは名称と住所まで見て順位を決め切り、最も多い値は、同数なら小さい方にする -#}
+{%- set list_order = "struct_pack(r := source_rank, n := name, a := coalesce(address, ''))" %}
+{%- set name_order = "struct_pack(r := source_rank * 1000 + length(name_norm), n := name, a := coalesce(address, ''))" %}
 
 with permit as (
     select * from {{ ref('int_registry_permit') }}
@@ -23,17 +31,19 @@ establishment as (
         city_code,
         any_value(city_name) as city_name,
         case
-            when bool_or(registry_kind = 'facility_list') then arg_min(name, source_rank)
+            when bool_or(registry_kind = 'facility_list') then arg_min(name, {{ list_order }})
             -- 同じ施設の売店をまとめた店は、名称の短い方（施設の名前に近い方）を採る
-            when count(distinct name_norm) > 1 then arg_min(name, length(name_norm))
-            else mode(name)
+            when count(distinct name_norm) > 1 then arg_min(name, struct_pack(r := length(name_norm), n := name))
+            else mode(name order by name)
         end as name,
-        case when bool_or(registry_kind = 'facility_list') then arg_min(address, source_rank) else mode(address) end
+        case when bool_or(registry_kind = 'facility_list') then arg_min(address, {{ list_order }})
+            else mode(address order by address) end
             as address,
-        mode(phone) filter (where phone_key is not null) as phone,
-        mode(phone_key) as phone_key,
+        mode(phone order by phone) filter (where phone_key is not null) as phone,
+        mode(phone_key order by phone_key) as phone_key,
         -- 座標が細かい行の座標を採る
-        arg_min(struct_pack(lat, lon, is_coarse_location), is_coarse_location::int) filter (where lat is not null) as location,
+        arg_min(struct_pack(lat, lon, is_coarse_location), struct_pack(c := is_coarse_location, r := source_rank, lat, lon))
+            filter (where lat is not null) as location,
         bool_or(is_valid) as is_valid,
         nullif(array_to_string(list_sort(list_distinct(list(registry_kind))), ', '), '') as registry_kinds,
         case
@@ -56,28 +66,33 @@ establishment as (
         end as opened_on,
         case when count(*) filter (where application_type = '更新') = 0
             then arg_min(case when registry_kind = 'sanitation' then 'sanitation_permit' else 'food_permit_new' end,
-                permit_date) filter (where {{ opening_permit }})
+                struct_pack(d := permit_date, k := registry_kind)) filter (where {{ opening_permit }})
         end as opened_on_basis,
-        mode(building) as building,
+        mode(building order by building) as building,
         count(*) as permit_count,
         count(*) filter (where is_valid) as valid_permit_count,
         nullif(array_to_string(list_sort(list_distinct(list(business_type))), ' / '), '') as business_types,
         max(permit_date) as permit_date_latest,
         min(permit_date) as permit_date_first,
         max(expire_date) as expire_date_latest,
+        case
+            when count(*) filter (where is_valid and (registry_source = 'mhlw' or registry_kind <> 'food')) = 0
+                and coalesce(max(permit_date) filter (where is_valid) < max(closed_date), true)
+                then max(closed_date)
+        end as permit_closed_on,
         max(source_as_of) as source_as_of,
-        any_value(registry_source) as registry_source,
+        min(registry_source) as registry_source,
         nullif(array_to_string(list_sort(list_distinct(list(source))), ' / '), '') as registry_sources,
         nullif(array_to_string(list_sort(list_distinct(list(license_id))), ', '), '') as registry_license_ids,
-        arg_min(name_norm, source_rank * 1000 + length(name_norm)) as name_norm,
-        arg_min(name_core, source_rank * 1000 + length(name_norm)) as name_core,
-        arg_min(has_brand, source_rank * 1000 + length(name_norm)) as has_brand,
-        arg_min(name_bigrams, source_rank * 1000 + length(name_norm)) as name_bigrams,
-        arg_min(romaji_core, source_rank * 1000 + length(name_norm)) as romaji_core,
-        arg_min(name_romaji, source_rank * 1000 + length(name_norm)) as name_romaji,
-        arg_min(address_town, source_rank * 1000 + length(name_norm)) as address_town,
-        arg_min(address_numbers, source_rank * 1000 + length(name_norm)) as address_numbers,
-        mode(address_text) as address_text,
+        arg_min(name_norm, {{ name_order }}) as name_norm,
+        arg_min(name_core, {{ name_order }}) as name_core,
+        arg_min(has_brand, {{ name_order }}) as has_brand,
+        arg_min(name_bigrams, {{ name_order }}) as name_bigrams,
+        arg_min(romaji_core, {{ name_order }}) as romaji_core,
+        arg_min(name_romaji, {{ name_order }}) as name_romaji,
+        arg_min(address_town, {{ name_order }}) as address_town,
+        arg_min(address_numbers, {{ name_order }}) as address_numbers,
+        mode(address_text order by address_text) as address_text,
         -- 公的な施設一覧の行を含む店は、名称・住所を採る一覧（source_rank が先の行）の種類とコード（学校コード・事業所番号・
         -- 医療情報ネットの ID など。コードの無い一覧は NULL）
         arg_min(struct_pack(list_group := list_group, license_no := license_no),

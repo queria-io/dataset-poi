@@ -33,7 +33,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 材料 | 使う列 | ライセンス |
 | --- | --- | --- |
 | 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
-| 食品衛生申請等システムの営業許可・届出（mhlw.food.permits） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標 | 公共データ利用規約（JP-PDL 1.0） |
+| 食品衛生申請等システムの営業許可・届出（mhlw.food.permits） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標。直近 1 か月より前の廃業は mhlw.food.closed_permits | 公共データ利用規約（JP-PDL 1.0） |
 | 理容所・美容所・クリーニング所の一覧（sanitation.registry.facilities） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
 | 東京都の環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
 | 介護サービス事業所（mhlw.long_term_care.establishments） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |

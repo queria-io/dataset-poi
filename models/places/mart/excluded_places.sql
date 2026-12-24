@@ -17,6 +17,9 @@
    - not_in_official_list: 公式の店舗一覧が全店を載せているチェーンの名前なのに、一覧の店が近くに無い（閉店した店か、
      位置のずれた二重の点。reference/places/complete_chains.csv） #}
 
+{#- まとめた許可のうち、名称などを採る行の順。ビルドごとに変わらないよう決め切る -#}
+{%- set row_order = "struct_pack(n := name, a := coalesce(address, ''), p := coalesce(phone, ''), y := lat, x := lon)" %}
+
 with overture_row as (
 
 select
@@ -59,12 +62,12 @@ out_of_scope as (
         case when bool_or(is_not_public) then 'not_public' else 'out_of_scope' end as exclude_reason,
         any_value(city_code) as city_code,
         {{ local_government_code('any_value(city_code)') }} as local_government_code,
-        any_value(name) as name,
-        any_value(address) as full_address,
-        any_value(lat) as latitude,
-        any_value(lon) as longitude,
-        any_value(phone) as phone,
-        string_agg(distinct source, ' / ') as registry_sources
+        arg_min(name, {{ row_order }}) as name,
+        arg_min(address, {{ row_order }}) as full_address,
+        arg_min(lat, {{ row_order }}) as latitude,
+        arg_min(lon, {{ row_order }}) as longitude,
+        arg_min(phone, {{ row_order }}) as phone,
+        string_agg(distinct source, ' / ' order by source) as registry_sources
     from {{ ref('int_registry_permit') }}
     group by establishment_id
     -- 同じ店にまとめた別の許可が店として載るものは除外しない（百貨店の社員食堂と食品売場など）

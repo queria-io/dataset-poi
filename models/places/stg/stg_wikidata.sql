@@ -10,7 +10,8 @@ with coord as (
     qualify row_number() over (partition by id order by rank = 'preferred' desc, ordinal) = 1
 ),
 class as (
-    select s.id, list(distinct s.value) as classes, list(distinct l.text) filter (where l.text is not null) as class_names
+    select s.id, list_sort(list(distinct s.value)) as classes,
+        list_sort(list(distinct l.text) filter (where l.text is not null)) as class_names
     from wikidata.items.statements as s
     left join wikidata.items.labels as l on l.id = s.value and l.language = 'ja' and l.kind = 'label'
     where s.property = 'P31' and s.rank <> 'deprecated'
