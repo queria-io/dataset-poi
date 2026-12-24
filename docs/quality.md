@@ -114,6 +114,7 @@
 | `existence_source_count` | 店を載せている独立した出典の数 |
 | `permit_age_years` | 台帳の最新の許可日・確認日からの年数 |
 | `foursquare_closed_date` | Foursquare OS Places が閉店とした日 |
+| `permit_closed_date` | 食品衛生申請等システムに廃業の届出があった日 |
 | `closure_signal` | 閉店の手がかり（区画が別の店に替わった など） |
 
 現地で確かめた正解と比べた実在率は、まだ測っていません。

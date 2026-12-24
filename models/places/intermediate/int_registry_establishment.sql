@@ -8,7 +8,10 @@
    営業者が替わったときも新規の許可になるので、その店を今の営業者が開けた日になる。
    2021 年 6 月の食品衛生法の改正のあと、許可の期限を迎えた店は新しい区分で許可を取り直し、台帳には新規として載る。
    取り直しと開業を区別できないので、var food_permit_reissue_from（2021-06-01）以降の新規の許可日は使わない。
-   更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。 #}
+   更新の許可を持つ店は、新規の許可が台帳から消えていて開けた日がわからないので NULL にする。
+   permit_closed_on は食品衛生申請等システムに廃業の届出があった日。届出は許可ごとに出るので、店の営業が続いている見込みの
+   あるときは NULL にする（同じシステムに有効な許可が残る、食品以外の台帳・一覧に有効な行がある、廃業の日以後の許可日がある）。
+   自治体の台帳は更新が遅く、廃業の後も許可が載っていることがあるので、廃業より前の許可が残っていても入れる。 #}
 
 {#- 区別した値を並べてつなぐのは string_agg(distinct … order by …) ではなく list で書く。全国の 100 万店を
     複数のスレッドでまとめると、string_agg の distinct と order by の状態がメモリに収まらない #}
@@ -65,6 +68,11 @@ establishment as (
         max(permit_date) as permit_date_latest,
         min(permit_date) as permit_date_first,
         max(expire_date) as expire_date_latest,
+        case
+            when count(*) filter (where is_valid and (registry_source = 'mhlw' or registry_kind <> 'food')) = 0
+                and coalesce(max(permit_date) filter (where is_valid) < max(closed_date), true)
+                then max(closed_date)
+        end as permit_closed_on,
         max(source_as_of) as source_as_of,
         any_value(registry_source) as registry_source,
         nullif(array_to_string(list_sort(list_distinct(list(source))), ' / '), '') as registry_sources,

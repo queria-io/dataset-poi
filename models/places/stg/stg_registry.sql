@@ -3,7 +3,8 @@
    - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて業種も有効期限も読めないので外す
    - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
    - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
-   - 全国: mhlw.food.permits（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする
+   - 全国: mhlw.food.permits（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする。
+     permits に載る廃業は直近 1 か月分だけなので、それより前の廃業は mhlw.food.closed_permits（電話番号は無い）から足す
    - 全国の一部: sanitation.registry.facilities（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    営業者の氏名・住所・電話番号の列は読まない #}
@@ -156,6 +157,20 @@ cities as (
       and address not like '%一円%'
 ),
 {% endif %}
+mhlw_permit as (
+    select * from mhlw.food.permits
+    union all by name
+    select *
+    from mhlw.food.closed_permits as c
+    where not exists (
+        select 1 from mhlw.food.permits as p
+        where p.jurisdiction_code = c.jurisdiction_code
+          and p.facility_id = c.facility_id
+          and p.business_type is not distinct from c.business_type
+          and p.permit_number is not distinct from c.permit_number
+          and p.closed_date is not distinct from c.closed_date
+    )
+),
 mhlw as (
     select
         'mhlw' as registry_source,
@@ -175,13 +190,14 @@ mhlw as (
         permit_number as license_no,
         permit_date,
         coalesce(closed_date, permit_expire_date) as expire_date,
+        closed_date,
         cast(null as date) as source_as_of,
         latitude as lat,
         longitude as lon,
         -- 配布元に座標の無い行は所在地から geocoder で求めた座標。machiaza は町字の代表点
         coalesce(geocoding_level = 'machiaza', false) as is_coarse_location,
         'JP-PDL-1.0' as license_id
-    from mhlw.food.permits
+    from mhlw_permit
     where jurisdiction_prefecture in (select prefecture from prefecture)
       and address is not null
 ),

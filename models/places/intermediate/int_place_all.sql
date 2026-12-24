@@ -30,6 +30,7 @@
    - overture_dropped: 店と同じ店に見える Overture の点が、前のリリースにあって最新のリリースから消えた
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
    - registry_dropped: 前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった
+   - permit_closed: 食品衛生申請等システムに廃業の届出がある（int_registry_establishment の permit_closed_on）
    industry_code は産業分類の中分類。台帳・一覧の業種から決めたもの（int_registry_establishment）> 対応の付いた
    AllThePlaces の店の分類から決めたもの（reference/places/alltheplaces_category_industry.csv）> Overture の分類 の順に採る。
    category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
@@ -165,6 +166,7 @@ place as (
         x.total_permit_count as permit_count,
         x.all_permit_date_latest as permit_date_latest,
         x.all_expire_date_latest as permit_expire_date,
+        x.permit_closed_on,
         x.all_registry_sources as registry_sources,
         x.all_registry_license_ids as registry_license_ids,
         x.registry_kinds,
@@ -350,6 +352,7 @@ select
     p.permit_count,
     p.permit_date_latest,
     p.permit_expire_date,
+    p.permit_closed_on,
     p.registry_sources,
     p.registry_license_ids,
     p.overture_id,
@@ -367,7 +370,8 @@ select
         case when o.id is null and d.poi_id is not null then 'overture_dropped' end,
         -- domain_changed は手がかりにしない。抜き取りで営業中の店に立った 3 件は、どれもブランドやドメインの移行だった
         case when w.website_status = 'not_found' then 'website_not_found' end,
-        case when g.overture_id is not null then 'registry_dropped' end
+        case when g.overture_id is not null then 'registry_dropped' end,
+        case when p.permit_closed_on is not null then 'permit_closed' end
     ), '') as closure_signal,
     coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) as alltheplaces_id,
     coalesce(a.alltheplaces_brand, ar.alltheplaces_brand, p.list_alltheplaces_brand) as alltheplaces_brand,
