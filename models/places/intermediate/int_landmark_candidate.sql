@@ -41,7 +41,7 @@ listed as (
         lat as latitude,
         lon as longitude,
         null as basic_category,
-        null as unattended_kind,
+        case when source = 'aed' then 'aed' end as unattended_kind,
         null as overture_confidence,
         license_id as license_ids
     from {{ ref('stg_landmark_list') }}
