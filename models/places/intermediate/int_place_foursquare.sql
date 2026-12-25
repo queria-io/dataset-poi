@@ -70,7 +70,7 @@ select
             then 'overture'
         end,
         case when b.fsq_place_id is not null and b.date_closed is null then 'foursquare' end
-    ], x -> x is not null) as existence_sources
+    ], lambda x: x is not null) as existence_sources
 from p
 left join best as b using (poi_id)
 left join o on o.overture_id = p.overture_id

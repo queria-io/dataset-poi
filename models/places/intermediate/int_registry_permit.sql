@@ -171,7 +171,7 @@ same_stall as (
         and (length(w.name_norm), w.own_establishment_id) < (length(l.name_norm), l.own_establishment_id)
     where len(list_filter(
         range(1, least(length(w.name_norm), length(l.name_norm)) + 1),
-        i -> w.name_norm[:i] = l.name_norm[:i]
+        lambda i: w.name_norm[:i] = l.name_norm[:i]
     )) >= 4
     qualify row_number() over (
         partition by l.own_establishment_id order by length(w.name_norm), w.own_establishment_id
@@ -208,7 +208,7 @@ same_shop as (
             or w.address_numbers[1:len(l.address_numbers)] = l.address_numbers)
         and len(list_filter(
             range(1, least(length(w.name_norm), length(l.name_norm)) + 1),
-            i -> w.name_norm[:i] = l.name_norm[:i]
+            lambda i: w.name_norm[:i] = l.name_norm[:i]
         )) >= 4
     qualify row_number() over (
         partition by l.own_establishment_id

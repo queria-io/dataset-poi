@@ -46,10 +46,10 @@ item as (
 select
     *,
     list_distinct(list_filter(
-        list_transform(list_prepend(name, aliases), x -> {{ name_key('x') }}),
-        x -> x is not null and length(x) >= 2
+        list_transform(list_prepend(name, aliases), lambda x: {{ name_key('x') }}),
+        lambda x: x is not null and length(x) >= 2
     )) as name_keys,
-    coalesce(not list_bool_or(list_transform(class_names, x -> regexp_matches(
+    coalesce(not list_bool_or(list_transform(class_names, lambda x: regexp_matches(
         x,
         '駅|停留場|停留所|信号場|学校|大学|カレッジ|病院|医療|診療所|市区町村|町丁|大字|字$|^日本の(市|町|村|区)$|郡$|都市|集落|地区'
         || '|特別区|道路|インターチェンジ|ジャンクション|パーキングエリア|企業|組織|戦闘|廃|郵便局|警察署|消防|交番'
