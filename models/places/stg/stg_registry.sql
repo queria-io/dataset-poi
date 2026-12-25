@@ -7,12 +7,17 @@
      permits に載る廃業は直近 1 か月分だけなので、それより前の廃業は mhlw.food.closed_permits（電話番号は無い）から足す
    - 全国の一部: sanitation.registry.facilities（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
-   営業者の氏名・住所・電話番号の列は読まない #}
+   営業者の氏名・住所・電話番号の列は読まない。名称の欄に営業者が入っている一覧（鹿児島県・鹿児島市・豊田市・福島市・高崎市）は、
+   法人・団体の名前の行だけ読む #}
 
 {#- 同じ事業所がサービスの種類ごとに名称・住所を変えて載る。ビルドごとに採る行が変わらないよう、サービスの種類・名称・住所の
     順で先の行に決める -#}
 {%- set care_order = "struct_pack(s := service_type, n := name, a := coalesce(address, ''))" %}
 {%- set disability_order = "struct_pack(s := service_type, n := name, a := concat(address_city, address_detail))" %}
+{#- 名称の欄に屋号でなく営業者（法人名か個人の氏名）が入っている一覧。取得元の名前の頭で見分ける -#}
+{%- set operator_named = "(starts_with(source, '鹿児島県 鹿児島県食品営業許可') or starts_with(source, '鹿児島市 食品営業許可全施設一覧') or starts_with(source, '豊田市 食品営業許可') or starts_with(source, '福島市食品営業許可') or starts_with(source, '高崎市食品営業許可'))" %}
+{%- set organization_pattern = "株式会社|有限会社|合同会社|合資会社|合名会社|法人|組合|公社|協会|連合会|㈱|㈲|（株）|\\(株\\)|（有）|\\(有\\)" %}
+{%- set organization_name = "trim(regexp_replace(name, '[ 　]*(（代）|\\(代\\)|㈹|代表|理事長|組合長|会長|社長|取締役).*$', ''), ' 　')" %}
 {% set tokyo = '13' in poi_prefectures() %}
 {% set others = poi_prefectures() | reject('equalto', '13') | list %}
 
@@ -135,7 +140,8 @@ cities as (
         source,
         prefecture,
         city as city_name,
-        name,
+        -- 福島市の一覧は法人名の後ろに代表者の肩書と氏名が付く。肩書から後ろを落とす
+        case when {{ operator_named }} then {{ organization_name }} else name end as name,
         case
             when replace(address, '　', '') like prefecture || '%' then address
             when replace(address, '　', '') like city || '%' then prefecture || address
@@ -159,6 +165,8 @@ cities as (
       and (starts_with(source, city) or starts_with(source, prefecture))
       and nullif(trim(address), '') is not null
       and address not like '%一円%'
+      -- 名称の欄が営業者の名前の一覧は、法人・団体と分かる名前の行だけ読む。個人の氏名を店名として載せない
+      and (not {{ operator_named }} or regexp_matches({{ organization_name }}, '{{ organization_pattern }}'))
 ),
 {% endif %}
 mhlw_permit as (
