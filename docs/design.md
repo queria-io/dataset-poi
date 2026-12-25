@@ -43,6 +43,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
 | 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
+| 東京都以外の区市町村の公共施設一覧（municipal_public_facility.ods.public_facility） | 名称・所在地・電話番号・座標・識別子。座標のある行だけ | CC BY 4.0 |
 | AED設置箇所一覧（municipal_aed.ods.aed） | 名称・所在地・座標・識別子 | CC BY 4.0 |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 
@@ -249,6 +250,17 @@ places.place_source_ids に、店・施設に対応する出典の ID を持つ�
 - 出典の ID から店を検索する表なので、source・source_id の順に並べる
 - poi_id が変わった店は、前のバージョンのこの表と今の表を source・source_id で結合して対応させる。
   名称と位置では対応させない
+
+## 運営会社
+
+places.places の operator_legal_entity_number に、店・施設を運営する法人の法人番号を持つ。決め方は
+operator_legal_entity_source に持つ。
+
+- brand: 公式の店舗一覧のブランドから、Wikidata の項目をたどって決めた会社（stg_brand_operator）。フランチャイズの店では本部の会社になる
+- registry: 食品衛生申請等システムの許可・届出の申請者と、介護サービス事業所・障害福祉サービス等事業所を運営する法人。
+  店にまとめた有効な行の法人番号が 1 つに決まるときだけ入れる。申請者の名前・住所は読まない
+- 両方あるときは brand にする
+- 名前から法人番号を推定しない
 
 ## 設備
 

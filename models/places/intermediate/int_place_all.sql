@@ -177,6 +177,7 @@ place as (
         x.building,
         x.list_source,
         x.list_code,
+        x.legal_entity_number as registry_legal_entity_number,
         x.overture_id,
         x.match_rule,
         x.match_distance_m
@@ -378,7 +379,9 @@ select
     coalesce(atp_r.category_key || '=' || atp_r.category, p.list_alltheplaces_category) as alltheplaces_category,
     atp_h.opening_hours,
     atp_h.brand_wikidata,
-    bo.corporate_number as operator_corporate_number,
+    coalesce(bo.corporate_number, p.registry_legal_entity_number) as operator_corporate_number,
+    case when bo.corporate_number is not null then 'brand'
+        when p.registry_legal_entity_number is not null then 'registry' end as operator_legal_entity_source,
     bo.operator_wikidata,
     p.list_source,
     p.list_code,

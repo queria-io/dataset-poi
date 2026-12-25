@@ -41,6 +41,11 @@ models:
 - name: places
   access: public
   columns:
+  - name: operator_legal_entity_source
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [brand, registry]
   - name: poi_id
     data_tests: [not_null, unique]
   - name: status

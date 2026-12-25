@@ -7,6 +7,7 @@
      permits に載る廃業は直近 1 か月分だけなので、それより前の廃業は mhlw.food.closed_permits（電話番号は無い）から足す
    - 全国の一部: sanitation.registry.facilities（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
+   legal_entity_number は運営者の法人番号（食品衛生申請等システムの申請者、介護・障害福祉の事業所を運営する法人）。
    営業者の氏名・住所・電話番号の列は読まない。名称の欄に営業者が入っている一覧（鹿児島県・鹿児島市・豊田市・福島市・高崎市）は、
    法人・団体の名前の行だけ読む #}
 
@@ -208,7 +209,9 @@ mhlw as (
         longitude as lon,
         -- 配布元に座標の無い行は所在地から geocoder で求めた座標。machiaza は町字の代表点
         coalesce(geocoding_level = 'machiaza', false) as is_coarse_location,
-        'JP-PDL-1.0' as license_id
+        'JP-PDL-1.0' as license_id,
+        -- 申請者が法人のときの法人番号。申請者の名前・住所は読まない
+        case when {{ is_legal_entity_number('legal_entity_number') }} then legal_entity_number end as legal_entity_number
     from mhlw_permit
     where jurisdiction_prefecture in (select prefecture from prefecture)
       and address is not null
@@ -302,6 +305,20 @@ facility_list as (
     from nlftp.facility.public_facilities
     where left(city_code, 2) in ({{ poi_codes() }})
     union all
+    -- 区市町村が公開した公共施設一覧（自治体標準オープンデータセット）。座標のある行を載せ、位置で区市町村を決める。
+    -- 東京都の行は metro_tokyo.ods.public_facilities から読むので、ここでは読まない
+    select
+        'facility_list', 'facility_list', 'public', area.pref_code, '区市町村 公共施設一覧', area.city_code,
+        f.name, f.address, f.phone, '公共施設', f.national_key, f.lat, f.lon, false, 'CC-BY-4.0'
+    from (
+        select national_key, "名称" as name, nullif("所在地_連結表記", '') as address, nullif("電話番号", '') as phone,
+            try_cast("緯度" as double) as lat, try_cast("経度" as double) as lon
+        from municipal_public_facility.ods.public_facility
+        where "名称" <> ''
+    ) as f
+    join {{ poi_area() }} as area on st_contains(area.geometry, st_point(f.lon, f.lat))
+    where area.pref_code <> '13' and f.lat between 20 and 46 and f.lon between 122 and 154
+    union all
     -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
     select
         'facility_list', 'facility_list', 'welfare', left(city_code, 2), '国土数値情報 福祉施設', city_code,
@@ -322,6 +339,20 @@ facility_list as (
         null, '宅地建物取引業者', b.license_code, null, null, false, 'JP-PDL-1.0'
     from etsuran.real_estate.broker as b
     join {{ poi_prefecture() }} as p on b.address like p.prefecture || '%'
+),
+-- 介護サービス事業所・障害福祉サービス等事業所を運営する法人の法人番号。事業所番号ごとに 1 つに決まるものだけを使う
+list_legal_entity as (
+    select 'care' as list_group, establishment_number, min(legal_entity_number) as legal_entity_number
+    from mhlw.long_term_care.establishments
+    where {{ is_legal_entity_number('legal_entity_number') }}
+    group by establishment_number
+    having count(distinct legal_entity_number) = 1
+    union all
+    select 'disability', establishment_number, min(legal_entity_number)
+    from mhlw.disability_welfare.establishments
+    where {{ is_legal_entity_number('legal_entity_number') }}
+    group by establishment_number
+    having count(distinct legal_entity_number) = 1
 )
 {% if tokyo %}
 select w.* exclude (city_name), '13' as pref_code, m.city_code
@@ -351,4 +382,6 @@ from sanitation_lists as r
 join prefecture as p using (prefecture)
 union all by name
 -- 東京都の台帳が無い範囲でも列をそろえる（building は環境衛生の台帳だけにある）
-select *, cast(null as varchar) as name_city_code, cast(null as varchar) as building from facility_list
+select f.*, cast(null as varchar) as name_city_code, cast(null as varchar) as building, e.legal_entity_number
+from facility_list as f
+left join list_legal_entity as e on e.list_group = f.list_group and e.establishment_number = f.license_no
