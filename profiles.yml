@@ -33,100 +33,102 @@ poi:
             # 既定のままだと小さいテーブルがカタログの中に収まり parquet が
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
+        # UPSTREAM_<名前> は main.py が決める、ビルドの始めの公開中のバージョン (versions/<ID>/)。
+        # ビルドの途中で材料が公開し直されても、始めと同じバージョンを読む
         # 突き合わせの材料にする公開データセット。読むだけ。他のデータセットの表は raw とみなし、stg で読む
         # (dataset-shared の README「層の切り方」)
-        - path: "ducklake:https://data.queria.io/datasets/queria/overturemaps/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/overturemaps/{{ env_var('UPSTREAM_OVERTUREMAPS', '') }}metadata.db"
           alias: overturemaps
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/overturemaps/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/{{ env_var('UPSTREAM_E_STAT', '') }}metadata.db"
           alias: e_stat
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/alltheplaces/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/alltheplaces/{{ env_var('UPSTREAM_ALLTHEPLACES', '') }}metadata.db"
           alias: alltheplaces
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/alltheplaces/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/foursquare/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/foursquare/{{ env_var('UPSTREAM_FOURSQUARE', '') }}metadata.db"
           alias: foursquare
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/foursquare/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/wikidata/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/wikidata/{{ env_var('UPSTREAM_WIKIDATA', '') }}metadata.db"
           alias: wikidata
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/wikidata/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/lg_code/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/lg_code/{{ env_var('UPSTREAM_LG_CODE', '') }}metadata.db"
           alias: lg_code
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/lg_code/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/nlftp/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/nlftp/{{ env_var('UPSTREAM_NLFTP', '') }}metadata.db"
           alias: nlftp
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/nlftp/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/{{ env_var('UPSTREAM_GSI', '') }}metadata.db"
           alias: gsi
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/gsi/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/japan_facilities/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/japan_facilities/{{ env_var('UPSTREAM_JAPAN_FACILITIES', '') }}metadata.db"
           alias: japan_facilities
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/japan_facilities/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/mhlw/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/mhlw/{{ env_var('UPSTREAM_MHLW', '') }}metadata.db"
           alias: mhlw
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/mhlw/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/sanitation/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/sanitation/{{ env_var('UPSTREAM_SANITATION', '') }}metadata.db"
           alias: sanitation
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/sanitation/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/metro_tokyo/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/metro_tokyo/{{ env_var('UPSTREAM_METRO_TOKYO', '') }}metadata.db"
           alias: metro_tokyo
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/metro_tokyo/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/municipal_aed/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/municipal_aed/{{ env_var('UPSTREAM_MUNICIPAL_AED', '') }}metadata.db"
           alias: municipal_aed
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/municipal_aed/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/etsuran/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/etsuran/{{ env_var('UPSTREAM_ETSURAN', '') }}metadata.db"
           alias: etsuran
           is_ducklake: true
           read_only: true
