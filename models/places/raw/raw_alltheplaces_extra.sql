@@ -1,13 +1,14 @@
 {# data/alltheplaces_extra/ に置いた AllThePlaces のスパイダーの出力（scrapy crawl -O の GeoJSON）を、
    alltheplaces.places.place と同じ列にしたもの。上流に入る前のスパイダーを手元で回した結果を、上流と同じ扱い
-   （official_store_list の根拠）で読むため。ファイルが無ければ 0 行 #}
+   （official_store_list の根拠）で読むため。ファイルが無ければ 0 行。
+   format を書かないと、DuckDB 2.0 は .geojson を feature ごとの行として読み、features が NULL になる #}
 
 {% set files = run_query("select count(*) from glob('data/alltheplaces_extra/*.geojson')").columns[0].values()[0] if execute else 0 %}
 
 {% if files %}
 with feature as (
     select unnest(features) as f
-    from read_json('data/alltheplaces_extra/*.geojson', columns = {features: 'JSON[]'}, maximum_object_size = 1000000000)
+    from read_json('data/alltheplaces_extra/*.geojson', format = 'unstructured', columns = {features: 'JSON[]'}, maximum_object_size = 1000000000)
 )
 select
     (f->>'$.properties."@spider"') || '/' || (f->>'$.id') as place_id,
