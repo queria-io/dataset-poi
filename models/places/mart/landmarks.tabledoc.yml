@@ -36,8 +36,10 @@ columns:
   - name: city_code
     title: 市区町村コード（5 桁）
     description: 位置が入る区市町村
+    entity: city
   - name: local_government_code
     title: 地方公共団体コード（6 桁）
+    entity: city
   - name: latitude
     title: 緯度
   - name: longitude
