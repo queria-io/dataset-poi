@@ -20,26 +20,3 @@
 - `not_public`: 一般の客が入れない会社の中の売店・食堂の台帳の店
 
 `out_of_scope` と `not_public` の行は、Overture の列が NULL です。
-
-## English
-
-Each row is one Overture Maps row or one facility from a public facility list. The table has the rows that were not put in `places.places`, with the reason for exclusion (`exclude_reason`). It covers two kinds of rows.
-
-- Overture rows in the same municipalities as `places.places` that are matched with neither a registry nor a public facility list and that have a reason for exclusion
-- Facilities in lists that are outside the scope of the shop data
-
-The reasons for exclusion are as follows.
-
-- `unattended`: unattended facilities (ATMs, parking lots, ID photo booths, and so on)
-- `not_store`: stations, bus stops, station offices, and lounges and waiting rooms at airports and lobbies
-- `defunct_brand`: shops of brands that no longer exist (Sunkus, Circle K, am/pm, and Coco Store)
-- `no_industry`: rows whose category does not determine a middle-level industry classification (including features such as rivers and bridges)
-- `out_of_city`: rows whose address municipality differs from the municipality of the location
-- `duplicate`: duplicates of the same shop as another row (the row they were merged into is in `duplicate_of`)
-- `low_confidence`: rows that the Overture dataset marked as low confidence
-- `closed_signal`: rows that Overture marks as closed, whose website domain cannot be resolved, or whose top page returns 404 or 410, and Foursquare-derived rows that Foursquare marks as closed
-- `not_in_official_list`: rows with the name of a chain whose official store list has every shop, but no shop in the list is nearby (a closed shop, or a duplicate point at a shifted location)
-- `out_of_scope`: facilities outside the scope of the shop data, such as land (sites, municipal land), parks, green spaces, plazas, parking lots, and warehouses listed in municipal public facility lists
-- `not_public`: shops in registries that are stalls and canteens inside companies and are not open to the general public
-
-For rows of `out_of_scope` and `not_public`, the Overture columns are NULL.
