@@ -235,6 +235,18 @@ places.place_history に、店ごとに載っていた期間とその間の状�
   状態が変わる。開業の日は opened_date に持つ
 - 古いバージョンを残すため、このデータセットと材料のデータセットの保持は「すべて残す」にする
 
+## 出典の ID
+
+places.place_source_ids に、店・施設に対応する出典の ID を持つ（1 行が 1 店の 1 つの出典の ID）。
+
+- 行は places の overture_id・foursquare_place_id・alltheplaces_id・wikidata_id・list_source と list_code から作る。
+  新しい突き合わせはしない
+- 重複として店にまとめた Overture の行（excluded_places の duplicate で、まとめ先が places にある行）の ID も、
+  まとめ先の店の行として持つ（is_merged_duplicate）
+- 出典の ID から店を検索する表なので、source・source_id の順に並べる
+- poi_id が変わった店は、前のバージョンのこの表と今の表を source・source_id で結合して対応させる。
+  名称と位置では対応させない
+
 ## 測り方
 
 - 正しさ: 区市ごとに抜き取り、営業中・閉店・重複を公式サイトや店の SNS で確かめる（口コミ・地図サイトは使わない）。
