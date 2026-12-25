@@ -43,6 +43,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
 | 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
+| AED設置箇所一覧（municipal_aed.ods.aed） | 名称・所在地・座標・識別子 | CC BY 4.0 |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 
 OpenStreetMap 由来のデータは混ぜない。営業者（個人）の氏名・住所は台帳にあっても持たない。
@@ -248,6 +249,16 @@ places.place_source_ids に、店・施設に対応する出典の ID を持つ�
 - 出典の ID から店を検索する表なので、source・source_id の順に並べる
 - poi_id が変わった店は、前のバージョンのこの表と今の表を source・source_id で結合して対応させる。
   名称と位置では対応させない
+
+## 設備
+
+AED は places.landmarks に、人のいない設備（unattended_kind が aed）として持つ（1 行が 1 台）。
+
+- 行は自治体の「AED設置箇所一覧」（municipal_aed.ods.aed）から作る。座標の無い行と、外部の人が使えない行は載せない
+- source_id は municipal_aed の national_key
+- 名称は設置先の施設の名前。名前が同じ形（name_key）で 300m 以内の店・施設（places.places）のうち、
+  最も近い 1 つを設置先として located_in_poi_id に持つ。相手が無い行は NULL にし、住所と位置だけでは決めない
+- AED の行は Wikidata の項目と対応させない（項目は設置先の施設に対応させる）
 
 ## 測り方
 

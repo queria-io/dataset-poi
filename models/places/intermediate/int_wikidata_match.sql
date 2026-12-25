@@ -1,5 +1,5 @@
 {# Wikidata の項目と、店（int_place_all）・店でない場所（int_landmark_candidate）の対応。名前（日本語のラベルか別名）が
-   同じ形（name_key）で、300m 以内の組を採る。項目にとっても行にとっても最も近い相手どうしの組だけを残す #}
+   同じ形（name_key）で、300m 以内の組を採る。AED の行は相手にしない。項目にとっても行にとっても最も近い相手どうしの組だけを残す #}
 
 with wikidata as (
     select wikidata_id, latitude, longitude, unnest(name_keys) as name_key
@@ -14,6 +14,8 @@ target as (
     union all
     select 'landmark', landmark_key, {{ name_key('name') }}, latitude, longitude
     from {{ ref('int_landmark_candidate') }}
+    -- AED の名称は設置先の施設の名前なので当てない（設置先の施設に当てる）
+    where source <> 'aed'
 ),
 
 pair as (

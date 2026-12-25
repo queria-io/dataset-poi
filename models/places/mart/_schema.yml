@@ -9,11 +9,17 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: [overture, bus, lake, evacuation, wikidata]
+          values: [overture, bus, lake, evacuation, aed, wikidata]
   - name: name
     data_tests: [not_null]
   - name: latitude
     data_tests: [not_null]
+  - name: located_in_poi_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('places')
+          field: poi_id
 - name: place_source_ids
   access: public
   columns:

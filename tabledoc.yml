@@ -12,7 +12,7 @@ description:
     数（existence_source_count）で、実在の裏付けの多さを比べられる。
     公的な施設一覧（介護サービス事業所・障害福祉サービス等事業所・医療機関と薬局・学校・福祉施設・市区町村役場と公的集会施設・
     認可保育所・児童館・区市町村の子育て施設と公共施設）も台帳と同じく芯にした。
-    店でない場所（ATM・駐車場・公園・寺社・史跡などの Overture Maps の行と、バス停・湖沼・指定緊急避難場所）は places.landmarks に載せた。
+    店でない場所（ATM・駐車場・公園・寺社・史跡などの Overture Maps の行と、バス停・湖沼・指定緊急避難場所・AED）は places.landmarks に載せた。
     台帳・一覧に無い店は、Overture Maps の行を、店でないもの・閉店の手がかりがあるもの・重複を除いて載せた。
     載せるのは、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店です。
     今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。根拠の種類
@@ -42,6 +42,7 @@ description:
     - 国土数値情報（学校データ・医療機関データ・市区町村役場等及び公的集会施設データ・福祉施設データ・バス停留所データ・湖沼データ）国土交通省（https://nlftp.mlit.go.jp/ksj/）
     - 厚生労働省 障害福祉サービス等情報公表システム オープンデータ
     - 国土地理院 指定緊急避難場所データ（https://www.gsi.go.jp/bousaichiri/hinanbasho.html）
+    - AED設置箇所一覧: 各自治体が公開したオープンデータ（queria/municipal_aed を経由、CC BY 4.0）
     - Wikidata（https://www.wikidata.org/、CC0。queria/wikidata を経由）
     - 東京都福祉局 社会福祉施設等一覧、東京都内の区市町村の自治体標準オープンデータセット（子育て施設一覧・公共施設一覧。東京都の行だけ）
     - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/）
@@ -77,6 +78,7 @@ description:
     - National Land Numerical Information (school data, medical institution data, municipal office and public meeting facility data, welfare facility data, bus stop data and lake data), Ministry of Land, Infrastructure, Transport and Tourism (https://nlftp.mlit.go.jp/ksj/)
     - Ministry of Health, Labour and Welfare Disability Welfare Service Information Publication System open data
     - Geospatial Information Authority of Japan designated emergency evacuation site data (https://www.gsi.go.jp/bousaichiri/hinanbasho.html)
+    - AED locations: open data published by each local government (via queria/municipal_aed, CC BY 4.0)
     - Wikidata (https://www.wikidata.org/, CC0. Via queria/wikidata)
     - Tokyo Metropolitan Government Bureau of Social Welfare list of social welfare facilities, and the local government standard open data sets of the municipalities in Tokyo and Hino City (lists of child-care facilities and public facilities. Tokyo rows only)
     - Overture Maps Foundation, overturemaps.org (https://docs.overturemaps.org/attribution/)
@@ -154,6 +156,9 @@ sources:
   - id: gsi-hinanbasho
     title: 指定緊急避難場所データ（国土地理院）
     url: https://www.gsi.go.jp/bousaichiri/hinanbasho.html
+  - id: municipal-aed
+    title: AED設置箇所一覧（全国の自治体）
+    url: https://queria.io/queria/municipal_aed
   - id: places
     title: Overture Maps places
     url: https://docs.overturemaps.org/guides/places/
