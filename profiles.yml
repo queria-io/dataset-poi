@@ -119,6 +119,13 @@ poi:
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/metro_tokyo/tables/"
             OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/municipal_aed/metadata.db"
+          alias: municipal_aed
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/municipal_aed/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/etsuran/metadata.db"
           alias: etsuran
           is_ducklake: true

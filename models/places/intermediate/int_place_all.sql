@@ -218,7 +218,7 @@ select
         case when coalesce(a.alltheplaces_id, ar.alltheplaces_id, p.list_alltheplaces_id) is not null
             then 'official_store_list' end,
         case when p.registry_kinds is null and p.overture_id is not null then 'map_data' end
-    ], x -> x is not null)
+    ], lambda x: x is not null)
     {%- endset %}
     {{ evidence }} as evidence,
     {{ evidence }}[1] as publish_basis,
@@ -229,7 +229,7 @@ select
     -- 地図データだけが根拠の map_only は、営業中とも閉店とも言わずに NULL にする
     case
         when p.status = 'closed' then false
-        when len(list_filter({{ evidence }}, x -> x <> 'map_data')) > 0 then true
+        when len(list_filter({{ evidence }}, lambda x: x <> 'map_data')) > 0 then true
     end as is_open,
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,

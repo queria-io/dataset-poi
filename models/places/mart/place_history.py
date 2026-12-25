@@ -7,7 +7,7 @@ def model(dbt, session):
     dbt.config(materialized="table")
     previous = dbt.ref("stg_place_history")  # noqa: F841 （SQL から名前で読む）
     places = dbt.ref("places")  # noqa: F841
-    built_at = dbt.ref("int_build_time").fetchone()[0]
+    built_at = dbt.ref("int_build_time").fetchall()[0][0]
     current = session.sql(history.current_sql("places"))  # noqa: F841
     at = f"timestamptz '{built_at.isoformat()}'"
     return session.sql(
