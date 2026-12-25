@@ -128,6 +128,13 @@ poi:
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/municipal_aed/tables/"
             OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/municipal_public_facility/{{ env_var('UPSTREAM_MUNICIPAL_PUBLIC_FACILITY', '') }}metadata.db"
+          alias: municipal_public_facility
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/municipal_public_facility/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/etsuran/{{ env_var('UPSTREAM_ETSURAN', '') }}metadata.db"
           alias: etsuran
           is_ducklake: true

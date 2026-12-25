@@ -302,6 +302,20 @@ facility_list as (
     from nlftp.facility.public_facilities
     where left(city_code, 2) in ({{ poi_codes() }})
     union all
+    -- 区市町村が公開した公共施設一覧（自治体標準オープンデータセット）。座標のある行を載せ、位置で区市町村を決める。
+    -- 東京都の行は metro_tokyo.ods.public_facilities から読むので、ここでは読まない
+    select
+        'facility_list', 'facility_list', 'public', area.pref_code, '区市町村 公共施設一覧', area.city_code,
+        f.name, f.address, f.phone, '公共施設', f.national_key, f.lat, f.lon, false, 'CC-BY-4.0'
+    from (
+        select national_key, "名称" as name, nullif("所在地_連結表記", '') as address, nullif("電話番号", '') as phone,
+            try_cast("緯度" as double) as lat, try_cast("経度" as double) as lon
+        from municipal_public_facility.ods.public_facility
+        where "名称" <> ''
+    ) as f
+    join {{ poi_area() }} as area on st_contains(area.geometry, st_point(f.lon, f.lat))
+    where area.pref_code <> '13' and f.lat between 20 and 46 and f.lon between 122 and 154
+    union all
     -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
     select
         'facility_list', 'facility_list', 'welfare', left(city_code, 2), '国土数値情報 福祉施設', city_code,

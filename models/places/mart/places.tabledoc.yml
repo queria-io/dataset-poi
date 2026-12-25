@@ -194,7 +194,7 @@ columns:
     dimension: categorical
   - name: list_source
     title: 公的な施設一覧の種類
-    description: 公的な施設一覧に載る施設は、名称・住所を採った一覧の種類。care（介護サービス事業所）/ disability（障害福祉サービス等事業所）/ school（学校）/ medical（医療情報ネット）/ medical_nlftp（国土数値情報の医療機関）/ public_nlftp（国土数値情報の市区町村役場等及び公的集会施設）/ welfare（国土数値情報の福祉施設）/ childcare（東京都の保育所・児童館・子育て施設）/ public（東京都の区市町村の公共施設一覧）/ real_estate（宅地建物取引業者）。一覧に無い店は NULL
+    description: 公的な施設一覧に載る施設は、名称・住所を採った一覧の種類。care（介護サービス事業所）/ disability（障害福祉サービス等事業所）/ school（学校）/ medical（医療情報ネット）/ medical_nlftp（国土数値情報の医療機関）/ public_nlftp（国土数値情報の市区町村役場等及び公的集会施設）/ welfare（国土数値情報の福祉施設）/ childcare（東京都の保育所・児童館・子育て施設）/ public（区市町村の公共施設一覧）/ real_estate（宅地建物取引業者）。一覧に無い店は NULL
     dimension: categorical
   - name: list_code
     title: 公的な施設一覧のコード

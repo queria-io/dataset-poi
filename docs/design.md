@@ -43,6 +43,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 | 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
 | 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
+| 東京都以外の区市町村の公共施設一覧（municipal_public_facility.ods.public_facility） | 名称・所在地・電話番号・座標・識別子。座標のある行だけ | CC BY 4.0 |
 | AED設置箇所一覧（municipal_aed.ods.aed） | 名称・所在地・座標・識別子 | CC BY 4.0 |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 
