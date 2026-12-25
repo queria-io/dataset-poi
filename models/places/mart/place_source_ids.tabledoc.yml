@@ -1,0 +1,38 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 店・施設の出典 ID
+  en: Source ids of shops and facilities
+description:
+  ja: |-
+    1 行が、`places.places` の 1 つの店・施設に対応する出典の ID 1 つです。1 つの店・施設は、出典ごとに複数の行を持てます。
+
+    - 出典の ID から店・施設を検索するときは、`source` と `source_id` で絞り、`poi_id` で `places.places` と結合します
+    - `places.places` の `overture_id`・`foursquare_place_id`・`alltheplaces_id`・`wikidata_id`・`list_code` と同じ対応です
+    - 重複として 1 つの店にまとめた Overture の行の ID も、まとめ先の店の行として収録します（`is_merged_duplicate` が true）
+    - 1 つの出典の ID が複数の店・施設に対応することがあります（Foursquare・Wikidata など）
+    - `poi_id` は、出典が ID を付け直したときや、別の出典の店と同じだと分かったときに変わります。前のバージョンの `poi_id` に対応する今の店は、前のバージョンのこの表と今の表を `source`・`source_id` で結合して検索できます
+  en: |-
+    Each row is one source id that corresponds to one shop or facility in `places.places`. A shop or facility can have several rows per source.
+
+    - To find a shop or facility by a source id, filter on `source` and `source_id`, then join `places.places` on `poi_id`.
+    - The rows hold the same matches as `overture_id`, `foursquare_place_id`, `alltheplaces_id`, `wikidata_id` and `list_code` in `places.places`.
+    - Ids of Overture rows that were merged into one shop as duplicates are also listed under the shop they were merged into (`is_merged_duplicate` is true).
+    - One source id can correspond to several shops or facilities (for example Foursquare and Wikidata ids).
+    - `poi_id` changes when a source reissues its ids, or when the shop is matched to one from another source. To find the current shop for a `poi_id` of an earlier version, join this table in that version with the current one on `source` and `source_id`.
+topics:
+  - POI
+  - 店舗
+  - 名寄せ
+columns:
+  - name: poi_id
+    title: ID
+    description: places.places の poi_id
+  - name: source
+    title: 出典の種類
+    description: overture（Overture Maps の GERS ID）/ foursquare（Foursquare OS Places の fsq_place_id）/ alltheplaces（AllThePlaces の place_id）/ wikidata（Wikidata の QID）/ 公的な施設一覧の種類（places.places の list_source と同じ値。care・disability・school・medical など）
+  - name: source_id
+    title: 出典の ID
+    description: 出典での ID。公的な施設一覧は一覧のコード（事業所番号・学校コードなど。places.places の list_code）
+  - name: is_merged_duplicate
+    title: まとめた重複
+    description: 重複として店にまとめた Overture の行の ID なら true。places.places の列に入っている ID は false

@@ -14,6 +14,24 @@ models:
     data_tests: [not_null]
   - name: latitude
     data_tests: [not_null]
+- name: place_source_ids
+  access: public
+  columns:
+  - name: poi_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('places')
+          field: poi_id
+  - name: source
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [overture, foursquare, alltheplaces, wikidata, care, disability, school, medical, childcare, public, real_estate]
+  - name: source_id
+    data_tests: [not_null]
 - name: places
   access: public
   columns:
