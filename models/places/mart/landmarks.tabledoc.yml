@@ -8,7 +8,7 @@ description:
 
     - Overture Maps の行のうち、人のいない設備（ATM・駐車場など）と、店でない場所（公園・寺社・史跡・山・川など）を載せます。台帳・一覧の店と対応の付いた行、Overture Maps のデータセットが重複・確からしさが低いとした行、閉店の手がかりのある行は載せません
     - 国土数値情報のバス停留所・湖沼と、国土地理院の指定緊急避難場所を載せます
-    - 自治体が公開した「AED設置箇所一覧」の AED を載せます。座標の無い行と、外部の人が使えない AED は載せません。名称は設置先の施設の名前です。名前が同じで 300m 以内の店・施設があるときは、最も近い 1 つを設置先として `located_in_poi_id` に持ちます
+    - 自治体が公開した「AED設置箇所一覧」の AED を載せます。座標の無い行、外部の人が使えない AED、個人の家に置かれた AED は載せません。名称は設置先の施設の名前です。名前が同じで 300m 以内の店・施設があるときは、最も近い 1 つを設置先として `located_in_poi_id` に持ちます
     - Wikidata の項目のうち、ほかの行と対応が付かず、日本語版ウィキペディアに記事がある場所（行政区画・駅・学校・病院などを除く）も載せます
     - Wikidata の項目と名前が同じで 300m 以内の行は、`wikidata_id` に QID を持ちます
   en: |-
@@ -16,7 +16,7 @@ description:
 
     - Among Overture Maps rows, unattended facilities (ATMs, parking lots, and so on) and places that are not shops (parks, temples and shrines, historic sites, mountains, rivers, and so on) are included. Rows matched with a shop in a registry or list, rows that the Overture Maps dataset marked as duplicates or low confidence, and rows with signs of closure are not included.
     - Bus stops and lakes from National Land Numerical Information, and designated emergency evacuation sites from the Geospatial Information Authority of Japan, are included.
-    - AEDs from the "AED locations" lists published by local governments are included. Rows without coordinates and AEDs that are not available to the public are not included. The name is the name of the facility where the AED is installed. When a shop or facility with the same name is within 300 m, the nearest one is in `located_in_poi_id` as the place where the AED is installed.
+    - AEDs from the "AED locations" lists published by local governments are included. Rows without coordinates, AEDs that are not available to the public, and AEDs installed in private homes are not included. The name is the name of the facility where the AED is installed. When a shop or facility with the same name is within 300 m, the nearest one is in `located_in_poi_id` as the place where the AED is installed.
     - Wikidata items that are not matched with any other row and have an article in the Japanese Wikipedia (excluding administrative divisions, stations, schools, hospitals, and similar places) are also included.
     - A row whose name is the same as a Wikidata item within 300 m has the QID in `wikidata_id`.
 sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho, municipal-aed, wikidata]

@@ -254,7 +254,7 @@ places.place_source_ids に、店・施設に対応する出典の ID を持つ�
 
 AED は places.landmarks に、人のいない設備（unattended_kind が aed）として持つ（1 行が 1 台）。
 
-- 行は自治体の「AED設置箇所一覧」（municipal_aed.ods.aed）から作る。座標の無い行と、外部の人が使えない行は載せない
+- 行は自治体の「AED設置箇所一覧」（municipal_aed.ods.aed）から作る。座標の無い行、外部の人が使えない行、個人の家に置かれた行（名称に「個人」とある行）は載せない
 - source_id は municipal_aed の national_key
 - 名称は設置先の施設の名前。名前が同じ形（name_key）で 300m 以内の店・施設（places.places）のうち、
   最も近い 1 つを設置先として located_in_poi_id に持つ。相手が無い行は NULL にし、住所と位置だけでは決めない
