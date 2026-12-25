@@ -251,6 +251,17 @@ places.place_source_ids に、店・施設に対応する出典の ID を持つ�
 - poi_id が変わった店は、前のバージョンのこの表と今の表を source・source_id で結合して対応させる。
   名称と位置では対応させない
 
+## 運営会社
+
+places.places の operator_legal_entity_number に、店・施設を運営する法人の法人番号を持つ。決め方は
+operator_legal_entity_source に持つ。
+
+- brand: 公式の店舗一覧のブランドから、Wikidata の項目をたどって決めた会社（stg_brand_operator）。フランチャイズの店では本部の会社になる
+- registry: 食品衛生申請等システムの許可・届出の申請者と、介護サービス事業所・障害福祉サービス等事業所を運営する法人。
+  店にまとめた有効な行の法人番号が 1 つに決まるときだけ入れる。申請者の名前・住所は読まない
+- 両方あるときは brand にする
+- 名前から法人番号を推定しない
+
 ## 設備
 
 AED は places.landmarks に、人のいない設備（unattended_kind が aed）として持つ（1 行が 1 台）。

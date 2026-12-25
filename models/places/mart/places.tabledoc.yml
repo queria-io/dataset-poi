@@ -179,11 +179,15 @@ columns:
     description: 対応の付いた AllThePlaces の店のブランドの Wikidata の項目（QID）。AllThePlaces の店と対応が付かなければ NULL
   - name: operator_legal_entity_number
     title: 運営会社の法人番号
-    description: ブランドの Wikidata の項目から、法人番号（P3225）を持つ項目をたどって決めた法人番号。ブランドの項目そのもの・運営者（P137）・所有者（P127）・親組織（P749）・そのブランドを持つ項目（P1716・P1830）の順に探し、1 つに決まるときだけ入る。フランチャイズの店では、店を営む加盟店ではなく本部の会社になる
+    description: 店・施設を運営する法人の法人番号。決め方は operator_legal_entity_source にある。brand はブランドの Wikidata の項目から、法人番号（P3225）を持つ項目をたどって決めた法人番号（ブランドの項目そのもの・運営者（P137）・所有者（P127）・親組織（P749）・そのブランドを持つ項目（P1716・P1830）の順に探し、1 つに決まるときだけ入る）。フランチャイズの店では、店を営む加盟店ではなく本部の会社になる。registry は許可・届出の申請者か、介護・障害福祉の事業所を運営する法人の法人番号（有効な行の法人番号が 1 つに決まるときだけ入る）。建物の所有者やチェーンの本部とは違うことがある。個人が営む店と、法人番号の無い一覧の店は NULL
     entity: legal_entity
+  - name: operator_legal_entity_source
+    title: 運営会社の法人番号の決め方
+    description: brand（ブランドの Wikidata の項目からたどった会社）/ registry（食品衛生申請等システムの許可・届出の申請者、介護サービス事業所・障害福祉サービス等事業所を運営する法人）。両方あるときは brand。法人番号の無い行は NULL
+    dimension: categorical
   - name: operator_wikidata
     title: 運営会社の Wikidata ID
-    description: operator_legal_entity_number を持つ Wikidata の項目（QID）
+    description: ブランドからたどった運営会社の Wikidata の項目（QID）。operator_legal_entity_source が brand の行だけに入る
   - name: alltheplaces_category
     title: AllThePlaces の分類
     description: 対応の付いた AllThePlaces の店の分類（OpenStreetMap のタグの形。shop=convenience、amenity=pharmacy など）。対応の付いていない行は NULL

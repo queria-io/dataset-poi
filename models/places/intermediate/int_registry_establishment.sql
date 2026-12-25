@@ -69,6 +69,9 @@ establishment as (
                 struct_pack(d := permit_date, k := registry_kind)) filter (where {{ opening_permit }})
         end as opened_on_basis,
         mode(building order by building) as building,
+        -- 有効な許可・一覧の行の法人番号が 1 つに決まるときだけ、店の運営者の法人番号にする
+        case when count(distinct legal_entity_number) filter (where is_valid) = 1
+            then min(legal_entity_number) filter (where is_valid) end as legal_entity_number,
         count(*) as permit_count,
         count(*) filter (where is_valid) as valid_permit_count,
         nullif(array_to_string(list_sort(list_distinct(list(business_type))), ' / '), '') as business_types,
