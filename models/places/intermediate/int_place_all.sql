@@ -33,7 +33,7 @@
    - overture_dropped: 店と同じ店に見える Overture の点が、前のリリースにあって最新のリリースから消えた
    - website_not_found: Overture の Web サイトが 404 / 410 か、ドメインが引けない（載せ先のページは見ない）
    - registry_dropped: 前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった
-   - permit_closed: 食品衛生申請等システムに廃業の届出がある（int_registry_establishment の permit_closed_on）
+   - permit_closed: 台帳に廃業日がある（int_registry_establishment の permit_closed_on）
    industry_code は産業分類の中分類。台帳・一覧の業種から決めたもの（int_registry_establishment）> 対応の付いた
    AllThePlaces の店の分類から決めたもの（reference/places/alltheplaces_category_industry.csv）> Overture の分類 の順に採る。
    category_group は industry_code から決めた利用者向けの分類（macros/category_group.sql）。
