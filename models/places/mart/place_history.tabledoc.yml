@@ -26,34 +26,70 @@ topics:
 columns:
   - name: poi_id
     title: ID
-    description: places.places の poi_id
+    description:
+      ja: places.places の poi_id
+      en: poi_id of places.places
   - name: valid_from
-    title: 載り始めた時刻
-    description: この状態で載ったビルドの時刻
+    title:
+      ja: 載り始めた時刻
+      en: Time first listed
+    description:
+      ja: この状態で載ったビルドの時刻
+      en: Time of the build in which it was listed in this state
   - name: valid_to
-    title: 終わった時刻
-    description: 状態が変わったか表から無くなったビルドの時刻。今の状態は NULL
+    title:
+      ja: 終わった時刻
+      en: End time of day
+    description:
+      ja: 状態が変わったか表から無くなったビルドの時刻。今の状態は NULL
+      en: Time of the build in which the state changed or the item disappeared from the table. NULL for the current state
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: full_address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: city_code
-    title: 区市町村コード
-    description: 地方公共団体コードの上 5 桁
+    title:
+      ja: 区市町村コード
+      en: Municipality code
+    description:
+      ja: 地方公共団体コードの上 5 桁
+      en: First 5 digits of the local government code
     entity: city
   - name: latitude
-    title: 緯度
-    description: 小数 6 桁に丸めた値
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 小数 6 桁に丸めた値
+      en: Value rounded to 6 decimal places
   - name: longitude
-    title: 経度
-    description: 小数 6 桁に丸めた値
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 小数 6 桁に丸めた値
+      en: Value rounded to 6 decimal places
   - name: industry_code
-    title: 業種（中分類）
-    description: 日本標準産業分類の中分類のコード
+    title:
+      ja: 業種（中分類）
+      en: Industry (middle classification)
+    description:
+      ja: 日本標準産業分類の中分類のコード
+      en: Japan Standard Industrial Classification intermediate group code
   - name: industry_detail_code
-    title: 業種（細分類）
-    description: 日本標準産業分類の細分類のコード
+    title:
+      ja: 業種（細分類）
+      en: Industry (detailed classification)
+    description:
+      ja: 日本標準産業分類の細分類のコード
+      en: Japan Standard Industrial Classification detailed group code
   - name: status
-    title: 状態
+    title:
+      ja: 状態
+      en: Status
     description: confirmed / registry_only / closed / official_store / map_only
     dimension: categorical

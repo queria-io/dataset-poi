@@ -5,17 +5,33 @@ columns:
   - name: poi_id
     title: ID
   - name: foursquare_place_id
-    title: Foursquare の ID
+    title:
+      ja: Foursquare の ID
+      en: Foursquare ID
   - name: foursquare_match_rule
-    title: Foursquare との対応の付け方
+    title:
+      ja: Foursquare との対応の付け方
+      en: How the match with Foursquare was made
   - name: foursquare_refreshed_on
-    title: Foursquare が確かめた日
+    title:
+      ja: Foursquare が確かめた日
+      en: Date verified by Foursquare
   - name: foursquare_closed_on
-    title: Foursquare の閉店日
+    title:
+      ja: Foursquare の閉店日
+      en: Foursquare closure date
   - name: foursquare_flags
-    title: Foursquare の未確認の報告
+    title:
+      ja: Foursquare の未確認の報告
+      en: Unverified Foursquare report
   - name: foursquare_category
-    title: Foursquare の分類
-    description: 対応の付いた Foursquare の行の一番目の分類（fsq_category_labels の先頭）。細分類の決め方の 5 段目に使う
+    title:
+      ja: Foursquare の分類
+      en: Foursquare category
+    description:
+      ja: 対応の付いた Foursquare の行の一番目の分類（fsq_category_labels の先頭）。細分類の決め方の 5 段目に使う
+      en: First category of the matched Foursquare row (head of fsq_category_labels). Used in the 5th step of determining the detailed classification
   - name: existence_sources
-    title: 実在の出典
+    title:
+      ja: 実在の出典
+      en: Source of existence

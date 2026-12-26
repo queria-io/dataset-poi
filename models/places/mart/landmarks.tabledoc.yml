@@ -22,47 +22,97 @@ description:
 sources: [places, ksjtmplt-p11, ksjtmplt-w09, gsi-hinanbasho, municipal-aed, wikidata]
 columns:
   - name: source
-    title: 出典の種類
-    description: overture（Overture Maps）/ bus（国土数値情報 バス停留所）/ lake（国土数値情報 湖沼）/ evacuation（国土地理院 指定緊急避難場所）/ aed（自治体の AED設置箇所一覧）/ wikidata（Wikidata）
+    title:
+      ja: 出典の種類
+      en: Source type
+    description:
+      ja: overture（Overture Maps）/ bus（国土数値情報 バス停留所）/ lake（国土数値情報 湖沼）/ evacuation（国土地理院 指定緊急避難場所）/ aed（自治体の AED設置箇所一覧）/ wikidata（Wikidata）
+      en: overture (Overture Maps) / bus (国土数値情報 (National Land Numerical Information) bus stops) / lake (国土数値情報 lakes) / evacuation (国土地理院 (Geospatial Information Authority of Japan) designated emergency evacuation sites) / aed (local government AED設置箇所一覧 (lists of AED locations)) / wikidata (Wikidata)
     dimension: categorical
   - name: source_id
-    title: 出典のコード
-    description: overture は GERS ID、evacuation は共通 ID、aed は queria/municipal_aed の national_key、wikidata は QID。バス停・湖沼は出典にコードが無いので NULL
+    title:
+      ja: 出典のコード
+      en: Source code
+    description:
+      ja: overture は GERS ID、evacuation は共通 ID、aed は queria/municipal_aed の national_key、wikidata は QID。バス停・湖沼は出典にコードが無いので NULL
+      en: GERS ID for overture, common ID for evacuation, national_key of queria/municipal_aed for aed, and QID for wikidata. NULL for bus stops and lakes because the source has no code
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: full_address
-    title: 住所
-    description: Overture の行と AED の行の住所。ほかの一覧の行は NULL
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: Overture の行と AED の行の住所。ほかの一覧の行は NULL
+      en: Address for Overture rows and AED rows. NULL for rows from other lists
   - name: city_code
-    title: 市区町村コード（5 桁）
-    description: 位置が入る区市町村
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
+    description:
+      ja: 位置が入る区市町村
+      en: Ward or municipality containing the location
     entity: city
   - name: local_government_code
-    title: 地方公共団体コード（6 桁）
+    title:
+      ja: 地方公共団体コード（6 桁）
+      en: Local government code (6 digits)
     entity: city
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
-    description: 湖沼は面の中の 1 点
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 湖沼は面の中の 1 点
+      en: For lakes and marshes, one point within the area
   - name: basic_category
-    title: Overture の分類
-    description: Overture の行の basic_category。一覧の行は NULL
+    title:
+      ja: Overture の分類
+      en: Overture category
+    description:
+      ja: Overture の行の basic_category。一覧の行は NULL
+      en: basic_category of the Overture row. NULL for list rows
     dimension: categorical
   - name: unattended_kind
-    title: 人のいない設備の種類
-    description: 人のいない設備のときの種類。atm（ATM）/ parking（駐車場・駐輪場）/ locker（宅配ロッカー）/ kiosk（自動販売機・モバイルバッテリーなどの貸し出しの機械）/ photo_booth（証明写真機）/ aed（AED）/ other。設備でない場所は NULL。地図で設備を既定で出さないときは、この列で絞る
+    title:
+      ja: 人のいない設備の種類
+      en: Type of unstaffed facility
+    description:
+      ja: 人のいない設備のときの種類。atm（ATM）/ parking（駐車場・駐輪場）/ locker（宅配ロッカー）/ kiosk（自動販売機・モバイルバッテリーなどの貸し出しの機械）/ photo_booth（証明写真機）/ aed（AED）/ other。設備でない場所は NULL。地図で設備を既定で出さないときは、この列で絞る
+      en: Type when the place is unattended equipment. atm (ATM) / parking (car parks and bicycle parking) / locker (parcel delivery lockers) / kiosk (vending machines, mobile battery rental machines, and other such machines) / photo_booth (ID photo booths) / aed (AED) / other. NULL for places that are not equipment. To hide equipment by default on a map, filter by this column
     dimension: categorical
   - name: overture_confidence
-    title: Overture の確からしさ
+    title:
+      ja: Overture の確からしさ
+      en: Overture confidence
   - name: license_ids
-    title: ライセンス
-    description: Overture の行は提供元ごとのライセンス、一覧の行は一覧のライセンス
+    title:
+      ja: ライセンス
+      en: License
+    description:
+      ja: Overture の行は提供元ごとのライセンス、一覧の行は一覧のライセンス
+      en: Overture rows have the license of each provider; list rows have the license of the list
   - name: wikidata_id
-    title: Wikidata の QID
-    description: 対応する Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
+    title:
+      ja: Wikidata の QID
+      en: Wikidata QID
+    description:
+      ja: 対応する Wikidata の項目（Q で始まる ID）。queria/wikidata の wikidata.items.items の id と結合できる。対応の無い行は NULL
+      en: Corresponding Wikidata item (ID starting with Q). Joins to id of wikidata.items.items in queria/wikidata. NULL for rows with no match
   - name: located_in_poi_id
-    title: 設置先の店・施設の ID
-    description: AED の設置先の店・施設の `poi_id`。`places.places` の `poi_id` と結合できる。名前が同じで 300m 以内の店・施設が無い行と、AED でない行は NULL
+    title:
+      ja: 設置先の店・施設の ID
+      en: ID of the store or facility where it is installed
+    description:
+      ja: AED の設置先の店・施設の `poi_id`。`places.places` の `poi_id` と結合できる。名前が同じで 300m 以内の店・施設が無い行と、AED でない行は NULL
+      en: '`poi_id` of the shop or facility where the AED is installed. Can be joined with `poi_id` in `places.places`. NULL for rows with no shop or facility of the same name within 300m, and for rows that are not AEDs'
   - name: geometry
-    title: 位置
+    title:
+      ja: 位置
+      en: Position

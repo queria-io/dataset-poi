@@ -17,21 +17,45 @@ description:
     - Shops with a correct answer are limited to those in a registry or list, and their business types are biased toward food service, hair and beauty, lodging, medical care, long-term care, and education.
 columns:
   - name: source
-    title: 決め方
-    description: name（名称の規則）/ alltheplaces（AllThePlaces の分類）/ overture（Overture の分類）/ foursquare（Foursquare の分類）
+    title:
+      ja: 決め方
+      en: Method of determination
+    description:
+      ja: name（名称の規則）/ alltheplaces（AllThePlaces の分類）/ overture（Overture の分類）/ foursquare（Foursquare の分類）
+      en: name (naming rules) / alltheplaces (AllThePlaces category) / overture (Overture category) / foursquare (Foursquare category)
   - name: industry_detail_code
-    title: 産業分類（細分類）
+    title:
+      ja: 産業分類（細分類）
+      en: Industry classification (detailed class)
   - name: industry_detail_name
-    title: 細分類の名前
+    title:
+      ja: 細分類の名前
+      en: Detailed class name
   - name: predicted
-    title: 付けた数
-    description: この決め方がこの細分類を付けた店（正解のある店）の数
+    title:
+      ja: 付けた数
+      en: Number attached
+    description:
+      ja: この決め方がこの細分類を付けた店（正解のある店）の数
+      en: Number of stores (stores with a correct answer) to which this method assigned this detailed category
   - name: predicted_correct
-    title: 当たった数
-    description: predicted のうち、正解と同じだった数
+    title:
+      ja: 当たった数
+      en: Number of matches
+    description:
+      ja: predicted のうち、正解と同じだった数
+      en: Number of predicted that matched the correct answer
   - name: actual
-    title: 正解の数
-    description: 正解がこの細分類の店のうち、この決め方が何かの細分類を付けた数
+    title:
+      ja: 正解の数
+      en: Number of correct answers
+    description:
+      ja: 正解がこの細分類の店のうち、この決め方が何かの細分類を付けた数
+      en: Number of shops whose correct answer is this detailed group to which this determination method assigned any detailed group
   - name: actual_found
-    title: 拾えた数
-    description: actual のうち、この決め方が正解と同じ細分類を付けた数
+    title:
+      ja: 拾えた数
+      en: Number picked up
+    description:
+      ja: actual のうち、この決め方が正解と同じ細分類を付けた数
+      en: Number of actual cases where this decision method assigned the same detailed classification as the correct answer

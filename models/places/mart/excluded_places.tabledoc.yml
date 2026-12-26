@@ -25,66 +25,134 @@ topics:
 columns:
   - name: poi_id
     title: ID
-    description: Overture の ID（out_of_scope・not_public は台帳・一覧の名称と住所）から作った ID。places.places の poi_id と重ならない
+    description:
+      ja: Overture の ID（out_of_scope・not_public は台帳・一覧の名称と住所）から作った ID。places.places の poi_id と重ならない
+      en: ID made from the Overture ID (for out_of_scope and not_public, the name and address in the register or list). Does not overlap with poi_id of places.places
   - name: registry_sources
-    title: 一覧の出典
-    description: out_of_scope・not_public の行の台帳・一覧の出典。ほかの行は NULL
+    title:
+      ja: 一覧の出典
+      en: Source of the list
+    description:
+      ja: out_of_scope・not_public の行の台帳・一覧の出典。ほかの行は NULL
+      en: Source register or list for rows with out_of_scope or not_public. NULL for other rows
   - name: exclude_reason
-    title: 載せなかった理由
-    description: unattended（人のいない設備・証明写真機）/ no_industry / out_of_city / duplicate / low_confidence / closed_signal / not_store（駅・バス停・空港やロビーのラウンジ）/ defunct_brand（ブランドが無くなった店）/ not_in_official_list（全店の一覧があるチェーンの、一覧に無い店）/ out_of_scope / not_public（一般の客が入れない会社の中の売店・食堂）
+    title:
+      ja: 載せなかった理由
+      en: Reason for exclusion
+    description:
+      ja: unattended（人のいない設備・証明写真機）/ no_industry / out_of_city / duplicate / low_confidence / closed_signal / not_store（駅・バス停・空港やロビーのラウンジ）/ defunct_brand（ブランドが無くなった店）/ not_in_official_list（全店の一覧があるチェーンの、一覧に無い店）/ out_of_scope / not_public（一般の客が入れない会社の中の売店・食堂）
+      en: unattended (unmanned equipment, photo booths) / no_industry / out_of_city / duplicate / low_confidence / closed_signal / not_store (stations, bus stops, airport or lobby lounges) / defunct_brand (stores of brands that no longer exist) / not_in_official_list (stores not on the list, for chains that have a list of all stores) / out_of_scope / not_public (shops and cafeterias inside companies that general customers cannot enter)
   - name: duplicate_of
-    title: まとめ先
-    description: exclude_reason が duplicate の行の、まとめ先の poi_id。まとめ先は places.places・公開していない行・この表の行（Overture のデータセットが重複とした元の行が、確からしさが低いなどで除外されたとき）のどれか。元の行が範囲の外の区市町村にあるときは NULL
+    title:
+      ja: まとめ先
+      en: Merge target
+    description:
+      ja: exclude_reason が duplicate の行の、まとめ先の poi_id。まとめ先は places.places・公開していない行・この表の行（Overture のデータセットが重複とした元の行が、確からしさが低いなどで除外されたとき）のどれか。元の行が範囲の外の区市町村にあるときは NULL
+      en: For rows whose exclude_reason is duplicate, the poi_id they were merged into. The target is one of places.places, an unpublished row, or a row of this table (when the original row that the Overture dataset marked as duplicated was excluded, for example for low confidence). NULL when the original row is in a municipality outside the coverage
   - name: duplicate_rule
-    title: まとめ方
-    description: registry（台帳・一覧の店と同じ店とみなせる）/ alltheplaces（AllThePlaces の同じ店）/ brand_alias（チェーンを略称の名前で載せた点を、300m 以内のそのチェーンの一覧の店にまとめた）/ phone（電話番号が同じで名称が同じ店のものとみなせ 200m 以内）/ name（正規化した名称が同じで 100m 以内）。Overture のデータセットが重複とした行は NULL
+    title:
+      ja: まとめ方
+      en: Merge method
+    description:
+      ja: registry（台帳・一覧の店と同じ店とみなせる）/ alltheplaces（AllThePlaces の同じ店）/ brand_alias（チェーンを略称の名前で載せた点を、300m 以内のそのチェーンの一覧の店にまとめた）/ phone（電話番号が同じで名称が同じ店のものとみなせ 200m 以内）/ name（正規化した名称が同じで 100m 以内）。Overture のデータセットが重複とした行は NULL
+      en: registry (can be regarded as the same store as one in a register or list) / alltheplaces (same store in AllThePlaces) / brand_alias (a point listing a chain under an abbreviated name was merged into a store in that chain's list within 300m) / phone (same phone number, names can be regarded as the same store, within 200m) / name (same normalized name, within 100m). NULL for rows that the Overture dataset marked as duplicates
   - name: duplicate_distance_m
-    title: まとめ先との距離（m）
+    title:
+      ja: まとめ先との距離（m）
+      en: Distance to the merge target (m)
   - name: city_code
-    title: 市区町村コード
-    description: 5 桁（検査数字なし）。Overture の位置の市区町村
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁（検査数字なし）。Overture の位置の市区町村
+      en: 5 digits (without check digit). Municipality of the Overture position
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: address_city_code
-    title: 住所の市区町村コード
-    description: Overture の住所（無ければ address_locality）の頭の区市町村名から読んだコード。読めなければ NULL
+    title:
+      ja: 住所の市区町村コード
+      en: Municipality code of address
+    description:
+      ja: Overture の住所（無ければ address_locality）の頭の区市町村名から読んだコード。読めなければ NULL
+      en: Code read from the municipality name at the start of the Overture address (address_locality if absent). NULL if it cannot be read
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: full_address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: websites
-    title: Web サイト
+    title:
+      ja: Web サイト
+      en: Website
   - name: basic_category
-    title: Overture の基本カテゴリ
+    title:
+      ja: Overture の基本カテゴリ
+      en: Overture basic category
   - name: industry_code
-    title: 産業分類（中分類）
+    title:
+      ja: 産業分類（中分類）
+      en: Industry classification (major group)
   - name: category_group
-    title: 分類
+    title:
+      ja: 分類
+      en: Classification
   - name: overture_id
-    title: Overture の GERS ID
+    title:
+      ja: Overture の GERS ID
+      en: Overture GERS ID
   - name: overture_exclude_reason
-    title: Overture のデータセットの除外の理由
-    description: overturemaps.places.place の exclude_reason（low_confidence / duplicate）
+    title:
+      ja: Overture のデータセットの除外の理由
+      en: Reason for exclusion of Overture dataset
+    description:
+      ja: overturemaps.places.place の exclude_reason（low_confidence / duplicate）
+      en: exclude_reason of overturemaps.places.place (low_confidence / duplicate)
   - name: overture_confidence
-    title: Overture の確からしさ
+    title:
+      ja: Overture の確からしさ
+      en: Overture confidence
   - name: overture_operating_status
-    title: Overture の営業状態
+    title:
+      ja: Overture の営業状態
+      en: Overture operating status
   - name: overture_source_licenses
-    title: Overture のライセンス
+    title:
+      ja: Overture のライセンス
+      en: Overture license
   - name: overture_release
-    title: Overture のリリース
+    title:
+      ja: Overture のリリース
+      en: Overture release
   - name: website_status
-    title: Web サイトの状態
+    title:
+      ja: Web サイトの状態
+      en: Website status
   - name: alltheplaces_id
-    title: AllThePlaces の ID
+    title:
+      ja: AllThePlaces の ID
+      en: AllThePlaces ID
   - name: geometry
-    title: ジオメトリ
+    title:
+      ja: ジオメトリ
+      en: Geometry
 hidden: true
