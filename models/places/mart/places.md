@@ -15,9 +15,9 @@
 
 台帳と一覧を軸に Overture Maps の施設と突き合わせ、状態（`status`）を付けています。
 
-- `confirmed`: 台帳・一覧にあり、Overture と対応が付いた店
+- `confirmed`: 台帳・一覧にあり、Overture と対応が付いた店。台帳の一覧が作られた後に許可の期限が来た店も、閉店の手がかりが無ければここに入ります（`permit_expire_date` が過去の日付になります）
 - `registry_only`: 台帳・一覧にあり、Overture に無い店
-- `closed`: 期限切れの許可にだけ対応が付いた Overture の行
+- `closed`: 一覧の時点で期限が切れていた許可か、廃業の届出のある許可にだけ対応が付いた Overture の行と、期限が切れていて閉店の手がかりがある Overture の行
 - `official_store`: 台帳・一覧に無く AllThePlaces の店と対応の付いた Overture の行と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces の値）
 - `map_only`: 台帳・一覧・AllThePlaces のどれにも無い Overture の行。店でないもの・閉店の手がかりがあるもの・重複は `places.excluded_places` に除きます
 

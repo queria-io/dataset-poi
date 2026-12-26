@@ -30,6 +30,10 @@
    - 公共施設は施設の種類が一覧に無いので NULL
    is_retail_chain はコンビニと百貨店・総合スーパーの届出。中で調理して飲食店営業の許可も持つ店を、飲食店ではなく
    食料品小売にするのに使う（int_registry_establishment）。
+   is_expired_after_list は、自治体の一覧（japan_facilities）が作られた後に期限が来た許可。一覧は作られた時点で有効な許可だけを
+   載せるので、一覧が古いと、更新して営業している店の許可も期限切れに見える（令和 3 年 3 月末時点の京都市の一覧など）。
+   一覧の時点（list_as_of）は、一覧の中で最も新しい許可日にする。許可日の無い一覧は、最も早い有効期限にする。
+   渋谷区の一覧は許可日が無く、期限の切れた許可も残しているので、時点を決めない。
    有効期限の列が無い台帳（世田谷区・品川区・多摩・環境衛生）は、載っている許可を有効とみなす。
    同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。
    公的な施設一覧は、同じ施設が別の一覧に名前の書き方を変えて載る（「日野市立日野第一小学校」と「日野第一小学校」）。
@@ -73,7 +77,11 @@
 with permit as (
     select
         *,
-        coalesce(business_type, '') as bt
+        coalesce(business_type, '') as bt,
+        case when registry_source = 'japan_facilities' and source not like '東京都渋谷区%' then coalesce(
+            max(permit_date) filter (where permit_date <= current_date) over (partition by source),
+            min(expire_date) over (partition by source)
+        ) end as list_as_of
     from {{ ref('int_registry') }}
     where city_code is not null and name_norm is not null
 ),
@@ -121,6 +129,7 @@ keyed as (
             registry_kind = 'food' and (bt like '飲食店営業%' or bt like '喫茶店営業%' or business_type is null)
                 and is_store as is_food_service,
             expire_date is null or expire_date >= current_date as is_valid,
+            coalesce(expire_date < current_date and expire_date >= list_as_of, false) as is_expired_after_list,
             coalesce(address_town || ':' || array_to_string(address_numbers, '-'), address, '') as address_key
         from typed
     )

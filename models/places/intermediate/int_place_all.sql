@@ -2,9 +2,12 @@
    （介護サービス事業所・学校・保育所・児童館・子育て施設・公共施設）を芯にして Overture の行を突き合わせた結果を、
    状態（status）ごとに持つ。台帳と一覧を合わせて「台帳」と書く。
    根拠（evidence）のある行を公開の places に、無い行（registry_replaced の台帳の店）を非公開の unverified_places に分ける。
-   - confirmed: 有効な許可があり、Overture と対応が付いた。位置・Web サイトは Overture、名称・住所は台帳
+   - confirmed: 有効な許可があり、Overture と対応が付いた。位置・Web サイトは Overture、名称・住所は台帳。
+     台帳の一覧が作られた後に期限が来た許可（int_registry_establishment の is_expired_after_list）だけの店も、Overture と
+     対応が付いて、Overture の行に閉店の手がかり（int_overture_store の has_closed_signal・not_in_official_list）が無ければ入れる。
+     一覧が古いだけで、許可を更新したかどうかは分からないため
    - registry_only: 有効な許可があり、Overture に無い。位置は台帳の座標
-   - closed: 期限切れの許可にだけ対応が付いた Overture の行
+   - closed: 期限切れの許可にだけ対応が付いた Overture の行（上の confirmed に入るものを除く）
    - official_store: 台帳と対応の付かない Overture の行のうち、AllThePlaces（各社の公式サイトの店舗検索）の店と
      対応の付いたもの（int_alltheplaces_match）と、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店
      （int_alltheplaces_only。位置・名称・分類は AllThePlaces）。台帳・一覧の店と対応の付いた AllThePlaces の店
@@ -91,13 +94,16 @@ registry_row as (
       and r.establishment_id not in (select establishment_id from match where role = 'merged')
 ),
 
-closed_row as (
-    select r.*, m.overture_id, m.match_rule, m.distance_m as match_distance_m, 'closed' as status,
+expired_row as (
+    select r.*, m.overture_id, m.match_rule, m.distance_m as match_distance_m,
+        case when r.is_expired_after_list and not s.has_closed_signal and not s.not_in_official_list
+            then 'confirmed' else 'closed' end as status,
         r.permit_count as total_permit_count, r.business_types as all_business_types,
         r.permit_date_latest as all_permit_date_latest, r.expire_date_latest as all_expire_date_latest,
         r.registry_sources as all_registry_sources, r.registry_license_ids as all_registry_license_ids
     from match as m
     join reg as r using (establishment_id)
+    join {{ ref('int_overture_store') }} as s on s.overture_id = m.overture_id
     where m.role = 'expired'
 ),
 
@@ -123,7 +129,7 @@ registry_gone as (
         columns = {'poi_id': 'varchar', 'status': 'varchar', 'overture_id': 'varchar', 'overture_release': 'varchar'}
     ) as s
     where s.status = 'confirmed'
-      and s.poi_id not in (select md5('registry:' || establishment_id) from reg where is_valid)
+      and s.poi_id not in (select md5('registry:' || establishment_id) from reg where is_valid or is_expired_after_list)
 ),
 
 -- 区市町村ごとに、その区市町村を管轄する保健所の台帳として読んだ種類。台帳の無い区市町村では、飲食店などは
@@ -181,7 +187,7 @@ place as (
         x.overture_id,
         x.match_rule,
         x.match_distance_m
-    from (select * from registry_row union all by name select * from closed_row) as x
+    from (select * from registry_row union all by name select * from expired_row) as x
     union all by name
     select
         md5('overture:' || u.overture_id) as poi_id,

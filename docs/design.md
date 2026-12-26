@@ -189,11 +189,16 @@ reference/places/alltheplaces_category_industry.csv にある。
 
 | 状態 | 中身 | 営業中とみなすか |
 | --- | --- | --- |
-| confirmed | 有効な許可があり、Overture と対応が付いた | する |
+| confirmed | 有効な許可があり、Overture と対応が付いた。台帳の一覧が作られた後に期限が来た許可だけの店も、対応の付いた Overture の行に閉店の手がかりが無ければ入れる | する |
 | registry_only | 有効な許可があり、Overture に無い | する（位置は台帳の座標） |
-| closed | 期限切れか廃止の許可にだけ対応が付いた Overture の行 | しない |
+| closed | 期限切れか廃止の許可にだけ対応が付いた Overture の行（confirmed に入るものを除く） | しない |
 | official_store | 台帳と対応の付かない Overture の行のうち、AllThePlaces の店と対応の付いたものと、Overture の行とも台帳・一覧の店とも対応の付かない AllThePlaces の店（位置・名称・分類は AllThePlaces） | する |
 | map_only | 台帳と対応の付かない Overture の行のうち、除外の理由が無く AllThePlaces とも対応の付かないもの。根拠は map_data | 決めない（is_open は NULL） |
+
+自治体の一覧は、作られた時点で有効な許可だけを載せる。一覧が古いと、その後に許可を更新した店も期限切れに見えるので、
+一覧の時点より後に来た期限は閉店の根拠にしない。一覧の時点は、一覧の中で最も新しい許可日（許可日の無い一覧は最も早い
+有効期限）とする。期限の切れた許可も残している渋谷区の一覧は、期限切れを閉店とみなす。Overture に無い店は、
+今もあることを示す出典が無いので、期限が切れていれば載せない。
 
 台帳・一覧と対応の付かない Overture の行のうち、次の行は載せずに places.excluded_places に理由を付けて残す。
 
