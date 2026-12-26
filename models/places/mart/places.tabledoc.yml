@@ -50,7 +50,7 @@ columns:
     description: 台帳の最新の許可日・確認日から今日までの年数。都の食品の台帳の「更新」の行は当初の許可日で、環境衛生の台帳は開設のときの確認日なので、長く続く店ほど大きい。公開から外す理由には使わない
   - name: is_open
     title: 営業中とみなすか
-    description: status が confirmed・registry_only・official_store なら真、closed なら偽、map_only は NULL。出典の時点の状態で、今の営業を保証しない
+    description: status が confirmed・registry_only・official_store なら真、closed なら偽、map_only は NULL。出典の時点の状態で、今の営業を保証しない。台帳の一覧が作られた後に許可の期限が来た店は、更新したかどうかが一覧から分からないので、地図データに載っていて閉店の手がかりが無ければ真にする（permit_expire_date が過去の日付になる）
   - name: city_code
     title: 市区町村コード
     description: 5 桁（検査数字なし）。台帳・一覧の店はその所在地の、official_store・map_only の行は Overture か AllThePlaces の位置の市区町村
@@ -131,7 +131,7 @@ columns:
     description: 許可日（届出は届出日）のうち最も新しいもの。台帳に許可日の無い区市町村は NULL
   - name: permit_expire_date
     title: 有効期限
-    description: 許可の有効期限のうち最も遅いもの。台帳に有効期限の無い区市町村（世田谷区・品川区・多摩・島しょ）は NULL
+    description: 許可の有効期限のうち最も遅いもの。台帳の一覧が古いと、営業中とみなす店（is_open が真）でも過去の日付になる。台帳に有効期限の無い区市町村（世田谷区・品川区・多摩・島しょ）は NULL
   - name: permit_closed_date
     title: 廃業の届出の日
     description: 食品衛生申請等システムに廃業の届出があった日（廃業年月日）。同じシステムに有効な許可が残る店、食品以外の台帳・一覧に有効な行がある店、廃業の日以後の許可日がある店は NULL。廃業の届出は移転や営業者の変更でも出るので、店が閉まったことの確認ではない。届出の一覧は 2026 年 10 月分から

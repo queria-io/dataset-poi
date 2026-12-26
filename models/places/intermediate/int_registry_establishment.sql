@@ -45,6 +45,7 @@ establishment as (
         arg_min(struct_pack(lat, lon, is_coarse_location), struct_pack(c := is_coarse_location, r := source_rank, lat, lon))
             filter (where lat is not null) as location,
         bool_or(is_valid) as is_valid,
+        bool_or(is_expired_after_list) and max(closed_date) is null as is_expired_after_list,
         nullif(array_to_string(list_sort(list_distinct(list(registry_kind))), ', '), '') as registry_kinds,
         case
             when bool_or(permit_industry_code in ('75', '78', '81', '83', '85')) then min(permit_industry_code) filter (
