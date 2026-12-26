@@ -22,13 +22,9 @@ TITLE = r"（代）|\(代\)|㈹|代表|理事長|組合長|会長|社長|取締�
 
 def model(dbt, session):
     dbt.config(materialized="table")
-    published = session.execute(
-        "select count(*) from information_schema.tables"
-        " where table_catalog = 'poi' and table_schema = 'places' and table_name = 'place_history'"
-    ).fetchone()[0]
     if os.environ.get("POI_HISTORY", "1") == "0":
         session.execute(f"create or replace temp table place_history ({history.COLUMNS})")
-    elif published:
+    elif history.is_published(session, "place_history"):
         session.execute("create or replace temp table place_history as select * from poi.places.place_history")
     else:
         history.rebuild(session)
