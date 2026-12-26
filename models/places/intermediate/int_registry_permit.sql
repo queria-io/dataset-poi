@@ -32,7 +32,8 @@
    食料品小売にするのに使う（int_registry_establishment）。
    is_expired_after_list は、自治体の一覧（japan_facilities）が作られた後に期限が来た許可。一覧は作られた時点で有効な許可だけを
    載せるので、一覧が古いと、更新して営業している店の許可も期限切れに見える（令和 3 年 3 月末時点の京都市の一覧など）。
-   一覧の時点（list_as_of）は、一覧の中で最も新しい許可日にする。許可日の無い一覧は、最も早い有効期限にする。
+   一覧の時点（list_as_of）は、一覧の名前に年月日があればその日、無ければ一覧の中で最も新しい許可日にする。
+   許可日の無い一覧は、最も早い有効期限にする（1 件だけ飛び離れて古い期限があるので、下から 0.1% の値を採る）。
    渋谷区の一覧は許可日が無く、期限の切れた許可も残しているので、時点を決めない。
    有効期限の列が無い台帳（世田谷区・品川区・多摩・環境衛生）は、載っている許可を有効とみなす。
    同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。
@@ -79,8 +80,14 @@ with permit as (
         *,
         coalesce(business_type, '') as bt,
         case when registry_source = 'japan_facilities' and source not like '東京都渋谷区%' then coalesce(
+            try_strptime(nullif(regexp_extract(source, '(20[0-9]{2}年[0-9]+月[0-9]+日)', 1), ''), '%Y年%m月%d日')::date,
+            try_strptime(
+                2018 + try_cast(nullif(regexp_extract(source, '令和([0-9]+)年[0-9]+月[0-9]+日', 1), '') as int)
+                    || regexp_extract(source, '令和[0-9]+(年[0-9]+月[0-9]+日)', 1),
+                '%Y年%m月%d日'
+            )::date,
             max(permit_date) filter (where permit_date <= current_date) over (partition by source),
-            min(expire_date) over (partition by source)
+            quantile_disc(expire_date, 0.001) over (partition by source)
         ) end as list_as_of
     from {{ ref('int_registry') }}
     where city_code is not null and name_norm is not null

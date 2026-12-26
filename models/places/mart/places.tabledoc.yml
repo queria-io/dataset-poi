@@ -102,6 +102,13 @@ columns:
     description:
       ja: この行の区市町村を管轄する保健所の台帳として突き合わせに使った種類（food は食品の営業許可・届出、sanitation は理容所・美容所・クリーニング所・旅館）。NULL の区市町村は台帳が無く、飲食店などは公式の店舗一覧（AllThePlaces）と地図データ（Overture Maps）だけで載せている。都道府県の台帳は、保健所設置市・特別区（独自の保健所を持つ市と東京 23 区）には数えない。台帳で営業を確認した店に絞るときは、この列が NULL でない区市町村を使う
       en: Type of public health center ledger used for matching, for the municipality or special ward of this row (food is food business licenses and notifications, sanitation is barbershops, beauty salons, laundries, and inns). Municipalities and special wards with NULL have no ledger, and restaurants and the like are listed only from official store lists (AllThePlaces) and map data (Overture Maps). Prefecture ledgers are not counted for cities with public health centers or special wards (cities with their own public health center and the 23 wards of Tokyo). To narrow to stores whose operation was confirmed by a ledger, use municipalities and special wards where this column is not NULL
+  - name: city_food_registry_as_of_date
+    title:
+      ja: 食品の台帳の時点
+      en: Food register as-of date
+    description:
+      ja: この行の区市町村の食品の営業許可台帳が、いつの時点の一覧か。一覧の名前に年月日が無い一覧では、一覧の中で最も新しい許可日（許可日が無ければ最も早い有効期限）で表すので、実際の時点と数か月ずれることがある。この日付より後に開いた店は台帳に載っていないので、registry_unlisted が true でも、台帳に無いことは店が無いことを意味しない。NULL は、食品の台帳を読んでいない区市町村か、時点の分からない台帳
+      en: The date the food business permit register of this row's municipality represents. For lists whose name does not state a date, this is the latest permit date in the list (or the earliest expiry date when the list has no permit dates), so it can differ from the actual date by a few months. Shops opened after this date are not in the register, so a registry_unlisted value of true does not mean the shop does not exist. NULL means that no food register was read for the municipality or that its date is unknown
   - name: name
     title:
       ja: 名称
@@ -463,8 +470,8 @@ columns:
       ja: 台帳にない飲食店
       en: Restaurants not in the register
     description:
-      ja: 店の区市町村の食品の営業許可台帳を読んでいて（city_registry_kinds に food を含む）、この店が地図データだけに載る飲食店（publish_basis が map_data、industry_code が 76 か 77）のとき true。それ以外は false
-      en: true when the ward or municipality's food business permit ledger for the shop has been read (city_registry_kinds includes food) and the shop is a food establishment listed only in map data (publish_basis is map_data and industry_code is 76 or 77). Otherwise false
+      ja: 店の区市町村の食品の営業許可台帳を読んでいて（city_registry_kinds に food を含む）、この店が地図データだけに載る飲食店（publish_basis が map_data、industry_code が 76 か 77）のとき true。それ以外は false。台帳が古い区市町村では、台帳の後に開いた店も true になる（台帳の時点は city_food_registry_as_of_date）
+      en: true when the ward or municipality's food business permit ledger for the shop has been read (city_registry_kinds includes food) and the shop is a food establishment listed only in map data (publish_basis is map_data and industry_code is 76 or 77). Otherwise false. Where the register is old, shops opened after it are also true (see city_food_registry_as_of_date)
     dimension: categorical
   - name: existence_source_count
     title:
