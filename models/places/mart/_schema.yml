@@ -82,7 +82,7 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: [karaoke, facility_canteen]
+          values: [karaoke, facility_canteen, food_truck]
   - name: industry_detail_source
     data_tests:
     - accepted_values:

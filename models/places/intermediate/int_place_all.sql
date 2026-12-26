@@ -13,7 +13,7 @@
      （int_overture_disposition）。根拠は地図データ（map_data）だけ。除外した行は excluded_places にある
    registry_replaced は、同じ区画（建物名と号室か階まで同じ住所）に、後から別の店の新規の許可が出た台帳の店
    （int_registry_replaced）。閉店した見込みが高いので、台帳を根拠に数えない。
-   non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen）。
+   non_restaurant_kind は、飲食店営業の許可を持つが客が食事に来る店ではないもの（karaoke / facility_canteen / food_truck）。
    カラオケは産業分類を 80（娯楽）に、施設の中の食堂は産業分類を NULL・分類を「その他」にする。
    名称がドラッグストアのチェーンで、台帳の食肉・乳類の販売業の届出から 58 になった店は 60 にする（industry_code_source は rule）。
    名称がコンビニのチェーンで、台帳の飲食店営業の許可から 76・77 になった店は 58 にする（同じく rule）。
@@ -280,7 +280,25 @@ select
                 then o.industry_code
         end
     {%- endset %}
+    {%- set place_name = "coalesce(p.name, o.name_ja, o.name, '')" %}
     {%- set base_industry = "coalesce(" ~ facility_industry ~ ", p.registry_industry_code, atp_i.industry_code, p.list_industry_code, o.industry_code)" %}
+    {#- 学校・保育所・介護施設・工場などの給食室と食堂。「○○小学校前店」「元○○小学校」「○○保育園カフェ」のように、
+        施設の名前を店の名前に使う店は除く。給食の受託会社の「○○保育園店」「○○号店（○○保育園）」は給食室 -#}
+    {%- set school_or_care_kitchen %}
+        (regexp_matches({{ place_name }}, '(小学校|中学校|保育園|保育所|幼稚園|こども園)(営業)?店$|店[（(][^）)]*(小学校|中学校|保育園|保育所|幼稚園|こども園|給食)')
+            or (regexp_matches(
+                    {{ place_name }},
+                    '保育園|保育所|保育室|こども園|子ども園|幼稚園|小学校|中学校|高等学校|高校($|[ 　]|食堂|校内|学食)|従業員食堂|社食($|[ 　（(）)])|給食(室|センター|部|場|調理|棟|施設|共同)|介護老人|老人保健|老健|特別養護|特養|デイサービス|グループホーム|ケアホーム|学生寮|社員寮|独身寮|女子寮|男子寮|工場内?食堂'
+                )
+                and not regexp_matches({{ place_name }}, '店$|店[（(]|旧|元|跡|廃校|前|カフェ|CAFE|[Cc]afe|喫茶|レストラン|居酒屋|スナック|自動車学校')))
+    {%- endset %}
+    {#- 車で営業する店。営業車のナンバー（「富山800す1234」）を名前に書く台帳がある -#}
+    {%- set food_truck %}
+        regexp_matches(
+            {{ place_name }},
+            'キッチンカー|キッチントラック|移動販売|フードトラック|[0-9０-９]+ ?号車|(^|[^A-Za-z])([Kk]itchen|KITCHEN) ?([Cc]ar|CAR)($|[^A-Za-z])|[一-龠ぁ-んァ-ヶ] ?[0-9０-９]{2,3} ?[ぁ-ん] ?[0-9０-９・･.．-]{1,5}[ 　]*[)）]?$'
+        )
+    {%- endset %}
     {%- set non_restaurant %}
         case
             when {{ base_industry }} in ('76', '77')
@@ -291,6 +309,8 @@ select
                     coalesce(p.name, o.name_ja, o.name),
                     '障害福祉|作業所|就労|社員食堂|職員食堂|学生食堂|事業所$|事業所[　 ]|大学|研究所|病院|老人ホーム|特別支援学校'
                 ) then 'facility_canteen'
+            when {{ base_industry }} in ('76', '77') and {{ school_or_care_kitchen }} then 'facility_canteen'
+            when {{ base_industry }} in ('76', '77') and {{ food_truck }} then 'food_truck'
         end
     {%- endset %}
     {{ non_restaurant }} as non_restaurant_kind,
@@ -320,7 +340,7 @@ select
     {%- endset %}
     case
         when {{ non_restaurant }} = 'karaoke' then '80'
-        when {{ non_restaurant }} = 'facility_canteen' then null
+        when {{ non_restaurant }} in ('facility_canteen', 'food_truck') then null
         when {{ drugstore }} then '60'
         when {{ convenience }} then '58'
         when {{ takeout }} then '77'
@@ -336,7 +356,7 @@ select
     {%- set final_group %}
         case
             when {{ non_restaurant }} = 'karaoke' then '娯楽'
-            when {{ non_restaurant }} = 'facility_canteen' then 'その他'
+            when {{ non_restaurant }} in ('facility_canteen', 'food_truck') then 'その他'
             when {{ drugstore }} then 'その他小売'
             when {{ convenience }} then '食料品小売'
             when {{ takeout }} then '飲食'
