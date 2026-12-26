@@ -56,7 +56,7 @@ def place_counts(run: Run, place: str) -> Rows:
         select left(city_code, 2) as pref, {group_case()} as grp, count(*),
             count(*) filter (where publish_basis <> 'map_data')
         from {place}
-        where not registry_unlisted
+        where not registry_unlisted and status <> 'closed'
         group by 1, 2
         having grp is not null
     """)
