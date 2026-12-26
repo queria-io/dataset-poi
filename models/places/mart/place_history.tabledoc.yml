@@ -40,6 +40,7 @@ columns:
   - name: city_code
     title: 区市町村コード
     description: 地方公共団体コードの上 5 桁
+    entity: city
   - name: latitude
     title: 緯度
     description: 小数 6 桁に丸めた値
