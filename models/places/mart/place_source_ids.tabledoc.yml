@@ -26,13 +26,27 @@ topics:
 columns:
   - name: poi_id
     title: ID
-    description: places.places の poi_id
+    description:
+      ja: places.places の poi_id
+      en: poi_id of places.places
   - name: source
-    title: 出典の種類
-    description: overture（Overture Maps の GERS ID）/ foursquare（Foursquare OS Places の fsq_place_id）/ alltheplaces（AllThePlaces の place_id）/ wikidata（Wikidata の QID）/ 公的な施設一覧の種類（places.places の list_source と同じ値。care・disability・school・medical など）
+    title:
+      ja: 出典の種類
+      en: Source type
+    description:
+      ja: overture（Overture Maps の GERS ID）/ foursquare（Foursquare OS Places の fsq_place_id）/ alltheplaces（AllThePlaces の place_id）/ wikidata（Wikidata の QID）/ 公的な施設一覧の種類（places.places の list_source と同じ値。care・disability・school・medical など）
+      en: 'overture (Overture Maps GERS ID) / foursquare (fsq_place_id of Foursquare OS Places) / alltheplaces (place_id of AllThePlaces) / wikidata (Wikidata QID) / type of public facility list (same values as list_source of places.places: care, disability, school, medical, etc.)'
   - name: source_id
-    title: 出典の ID
-    description: 出典での ID。公的な施設一覧は一覧のコード（事業所番号・学校コードなど。places.places の list_code）
+    title:
+      ja: 出典の ID
+      en: Source ID
+    description:
+      ja: 出典での ID。公的な施設一覧は一覧のコード（事業所番号・学校コードなど。places.places の list_code）
+      en: ID in the source. For public facility lists, the list's code (establishment number, school code, etc.; list_code in places.places)
   - name: is_merged_duplicate
-    title: まとめた重複
-    description: 重複として店にまとめた Overture の行の ID なら true。places.places の列に入っている ID は false
+    title:
+      ja: まとめた重複
+      en: Merged duplicates
+    description:
+      ja: 重複として店にまとめた Overture の行の ID なら true。places.places の列に入っている ID は false
+      en: true if it is the ID of an Overture row merged into a store as a duplicate. false for IDs in columns of places.places

@@ -25,17 +25,37 @@ topics:
   - 名寄せ
 columns:
   - name: previous_poi_id
-    title: 前の ID
-    description: 前のバージョンの places.places にあった poi_id。今の places.places には無い
+    title:
+      ja: 前の ID
+      en: Previous ID
+    description:
+      ja: 前のバージョンの places.places にあった poi_id。今の places.places には無い
+      en: poi_id that was in places.places in an earlier version and is no longer in the current places.places
   - name: poi_id
-    title: 今の ID
-    description: 対応する今の places.places の poi_id
+    title:
+      ja: 今の ID
+      en: Current ID
+    description:
+      ja: 対応する今の places.places の poi_id
+      en: Corresponding poi_id in the current places.places
   - name: sources
-    title: 根拠の出典
-    description: 同じ ID を持っていた出典の種類の一覧。値は places.place_source_ids の source と同じ
+    title:
+      ja: 根拠の出典
+      en: Sources of evidence
+    description:
+      ja: 同じ ID を持っていた出典の種類の一覧。値は places.place_source_ids の source と同じ
+      en: List of the types of sources that had the same ID. The values are the same as source in places.place_source_ids
   - name: is_unique
-    title: 1 つに決まる
-    description: 前の ID に対応する今の店・施設が 1 つだけなら true
+    title:
+      ja: 1 つに決まる
+      en: Uniquely determined
+    description:
+      ja: 前の ID に対応する今の店・施設が 1 つだけなら true
+      en: true if only one current store or facility corresponds to the previous ID
   - name: changed_at
-    title: 変わった日時
-    description: 前の ID が places.places から無くなったビルドの時刻
+    title:
+      ja: 変わった日時
+      en: Date and time of change
+    description:
+      ja: 前の ID が places.places から無くなったビルドの時刻
+      en: Time of the build in which the previous ID was no longer in places.places
