@@ -249,8 +249,20 @@ places.place_source_ids に、店・施設に対応する出典の ID を持つ�
 - 重複として店にまとめた Overture の行（excluded_places の duplicate で、まとめ先が places にある行）の ID も、
   まとめ先の店の行として持つ（is_merged_duplicate）
 - 出典の ID から店を検索する表なので、source・source_id の順に並べる
-- poi_id が変わった店は、前のバージョンのこの表と今の表を source・source_id で結合して対応させる。
-  名称と位置では対応させない
+- poi_id が変わった店は、places.place_id_successors に前の poi_id と今の poi_id の組を持つ
+
+## 前の poi_id からの対応
+
+places.place_id_successors に、places から無くなった poi_id と、その店に対応する今の poi_id の組を持つ
+（1 行が前の poi_id と今の poi_id 1 つの組）。
+
+- ビルドのたびに、公開中の place_source_ids（stg_place_source_ids_previous）と今の place_source_ids を source・source_id で
+  結合し、同じ出典の ID を持つ店を対応させる。根拠にした出典の種類を sources に持つ。名称と位置では対応させない
+- Wikidata の項目と、前のビルドで重複としてまとめた行（is_merged_duplicate）の ID は根拠にしない
+- 1 つの出典の ID が複数の店に対応することがあるので、対応先が複数の行になることがある。1 つに決まる行は is_unique が true
+- 対応先の poi_id がまた変わったときは、今の poi_id に付け替える。poi_id 列はいつも places にある
+- 対応先が places から無くなった行と、前の poi_id が places に戻った行は消す
+- 記録はこの表を初めて作ったビルドから始まる。それより前に変わった poi_id の行は無い
 
 ## 運営会社
 

@@ -39,6 +39,17 @@ def prefectures() -> list[str]:
     return [f"{int(c):02d}" for c in value.split(",") if c.strip()]
 
 
+def is_published(session, table: str) -> bool:
+    """公開中の places スキーマに表があるか。ビルドが同じ名前の表を書き直す前に呼ぶ"""
+    return bool(
+        session.execute(
+            "select count(*) from information_schema.tables"
+            " where table_catalog = 'poi' and table_schema = 'places' and table_name = ?",
+            [table],
+        ).fetchall()[0][0]
+    )
+
+
 def current_sql(table: str, address: str = "full_address", detail: str = "industry_detail_code") -> str:
     """店の表から、1 店 1 行の今の状態を取り出す。位置は 6 桁（約 10cm）に丸め、丸めの揺れを変化に数えない"""
     return f"""

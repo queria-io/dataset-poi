@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 公開中（前のビルド）の places.place_id_successors。
+hidden: true

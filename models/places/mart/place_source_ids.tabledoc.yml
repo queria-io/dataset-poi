@@ -8,7 +8,7 @@ description:
 
     - 出典の ID から店・施設を検索するときは、`source` と `source_id` で絞り、`poi_id` で `places.places` と結合します
     - 1 つの出典の ID が複数の店・施設に対応することがあります（Foursquare・Wikidata など）
-    - `poi_id` は、出典が ID を付け直したときや、別の出典の店と同じだと分かったときに変わります
+    - `poi_id` は、出典が ID を付け直したときや、別の出典の店と同じだと分かったときに変わります。前の `poi_id` からは `places.place_id_successors` で今の店を引けます
 
     ほかの注意は、このテーブルのガイドにあります。
   en: |-
@@ -16,7 +16,7 @@ description:
 
     - To find a shop or facility by a source id, filter on `source` and `source_id`, then join `places.places` on `poi_id`
     - One source id can correspond to several shops or facilities (for example Foursquare and Wikidata ids)
-    - `poi_id` changes when a source reissues its ids, or when the shop is matched to one from another source
+    - `poi_id` changes when a source reissues its ids, or when the shop is matched to one from another source. Use `places.place_id_successors` to find the current shop from a previous `poi_id`
 
     Other notes are in the guide for this table.
 topics:

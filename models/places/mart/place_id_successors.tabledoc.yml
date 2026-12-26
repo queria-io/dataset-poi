@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 前の ID から今の ID への対応
+  en: Previous to current shop and facility ids
+description:
+  ja: |-
+    `places.places` から無くなった `poi_id` と、その店・施設に対応する今の `poi_id` の対応表です。1 行が、前の `poi_id` と今の `poi_id` 1 つの組です。
+
+    - 保存しておいた `poi_id` が `places.places` に無いときは、`previous_poi_id` で絞ると今の `poi_id` が分かります
+    - 出典の ID（Overture Maps・Foursquare・AllThePlaces・公的な施設一覧のコード）が同じ店・施設だけを対応させています。名称と位置では対応させていません
+    - 1 つの前の `poi_id` に今の店・施設が複数対応することがあります。1 つに決まる行は `is_unique` が true です
+    - この表に無い前の `poi_id` は、店・施設が無くなったか、同じ出典の ID を持つ行が見つからなかったものです
+    - 記録はこの表の最初のビルド（2026 年 12 月）から始まります。それより前に変わった `poi_id` は収録していません
+  en: |-
+    A table that maps a `poi_id` no longer in `places.places` to the current `poi_id` of the corresponding shop or facility. One row pairs a previous `poi_id` with one current `poi_id`.
+
+    - When a `poi_id` you stored is not in `places.places`, filter on `previous_poi_id` to find the current one
+    - Only shops and facilities that share a source id (Overture Maps, Foursquare, AllThePlaces, or a public list code) are mapped. Names and locations are not used
+    - One previous `poi_id` can map to several current shops or facilities. `is_unique` is true when there is only one
+    - A previous `poi_id` that is not in this table either belonged to a shop or facility that is gone, or had no current row sharing a source id
+    - Records start with the first build of this table (December 2026). Changes before that are not included
+topics:
+  - POI
+  - 店舗
+  - 名寄せ
+columns:
+  - name: previous_poi_id
+    title: 前の ID
+    description: 前のバージョンの places.places にあった poi_id。今の places.places には無い
+  - name: poi_id
+    title: 今の ID
+    description: 対応する今の places.places の poi_id
+  - name: sources
+    title: 根拠の出典
+    description: 同じ ID を持っていた出典の種類の一覧。値は places.place_source_ids の source と同じ
+  - name: is_unique
+    title: 1 つに決まる
+    description: 前の ID に対応する今の店・施設が 1 つだけなら true
+  - name: changed_at
+    title: 変わった日時
+    description: 前の ID が places.places から無くなったビルドの時刻
