@@ -156,6 +156,18 @@ city_registry as (
     group by r.city_code
 ),
 
+-- 区市町村ごとに、食品の台帳として一番多くの行を読んだ一覧の時点（int_registry_permit の list_as_of、都の台帳は配布元の時点）
+city_food_registry as (
+    select city_code, arg_max_null(as_of, struct_pack(n := row_count, s := source)) as as_of
+    from (
+        select city_code, source, count(*) as row_count, max(coalesce(source_as_of, list_as_of)) as as_of
+        from {{ ref('int_registry_permit') }}
+        where registry_kind = 'food' and registry_source <> 'mhlw'
+        group by city_code, source
+    )
+    group by city_code
+),
+
 place as (
     select
         md5('registry:' || x.establishment_id) as poi_id,
@@ -241,6 +253,7 @@ select
     coalesce(p.city_code, o.city_code) as city_code,
     {{ local_government_code('coalesce(p.city_code, o.city_code)') }} as local_government_code,
     cr.city_registry_kinds,
+    case when contains(cr.city_registry_kinds, 'food') then cf.as_of end as city_food_registry_as_of_date,
     -- 公式の店舗一覧と対応した Overture の行は、一覧のブランドと支店名を名称にする（Overture の名称は「ワークマン」など
     -- ブランドだけのことがある）
     coalesce(
@@ -438,6 +451,7 @@ left join {{ ref('stg_brand_operator') }} as bo on bo.brand_wikidata = atp_h.bra
 left join alltheplaces_industry as atp_i on atp_i.category = atp_r.category_key || '=' || atp_r.category
 left join {{ ref('int_registry_replaced') }} as rr on md5('registry:' || rr.establishment_id) = p.poi_id
 left join city_registry as cr on cr.city_code = coalesce(p.city_code, o.city_code)
+left join city_food_registry as cf on cf.city_code = coalesce(p.city_code, o.city_code)
 order by st_hilbert(
     coalesce(o.longitude, p.registry_longitude, p.list_longitude, 0), coalesce(o.latitude, p.registry_latitude, p.list_latitude, 0),
     {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.0, 'max_y': 46.0}::box_2d
