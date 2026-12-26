@@ -8,6 +8,7 @@
    - 全国の一部: sanitation.registry.facilities（都道府県・市の理容所・美容所・クリーニング所の一覧。座標・区市町村コードは所在地から geocoder で求めたもの）
    - 公的な施設一覧（registry_kind = facility_list）: 介護・学校・医療・障害福祉・公共施設・福祉施設・保育・宅建業者
    legal_entity_number は運営者の法人番号（食品衛生申請等システムの申請者、介護・障害福祉の事業所を運営する法人）。
+   自治体の台帳に廃業日がある行（渋谷区など）も、廃業日を有効期限にする。
    営業者の氏名・住所・電話番号の列は読まない。名称の欄に営業者が入っている一覧（鹿児島県・鹿児島市・豊田市・福島市・高崎市）は、
    法人・団体の名前の行だけ読む #}
 
@@ -35,12 +36,13 @@ wards as (
         address,
         phone,
         business_type,
-        -- 渋谷区は業種が空で、許可番号の「渋保生食届第…」でしか許可と届出を分けられない
+        -- 許可と届出は許可番号の「…食届第…」で分ける
         case when license_no like '%届%' then '届出' else '許可' end as permit_type,
         cast(null as varchar) as application_type,
         license_no,
         license_date as permit_date,
-        expire_date,
+        coalesce(closed_date, expire_date) as expire_date,
+        closed_date,
         cast(null as date) as source_as_of,
         lat,
         lon,
@@ -154,7 +156,8 @@ cities as (
         cast(null as varchar) as application_type,
         license_no,
         license_date as permit_date,
-        expire_date,
+        coalesce(closed_date, expire_date) as expire_date,
+        closed_date,
         cast(null as date) as source_as_of,
         lat,
         lon,

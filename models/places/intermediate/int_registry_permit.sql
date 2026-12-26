@@ -13,10 +13,9 @@
    is_not_public は一般の客が入れない食品の台帳の店。業種から見て店になる許可のうち、名称に「社員」「職員」「社内」
    「統括センター」を含むものと、「事業所」を含み「福祉」「支援」「介護」「障害」「就労」「ホーム」「保育」を含まない
    もの（会社の中の売店・食堂）。福祉の事業所のパン・弁当の部門は一般の客に売るので残す。is_store にせず、excluded_places に not_public で残す
-   渋谷区は業種が空なので、届出を除いた許可をすべて残す（菓子製造業などの許可が混ざる）。
    is_food_service は is_store のうち飲食店営業・喫茶店営業のもの。
    permit_industry_code は業種から決めた日本標準産業分類の中分類（2 桁）。業種から決められないもの
-   （業種が空の渋谷区、包装した食品だけを売る販売業）は NULL。
+   （包装した食品だけを売る販売業）は NULL。
    - 75 宿泊業: 旅館
    - 78 洗濯・理容・美容・浴場業: 理容所・美容所・クリーニング所
    - 77 持ち帰り・配達飲食サービス業: 飲食店営業の弁当屋・仕出し屋
@@ -34,7 +33,7 @@
    載せるので、一覧が古いと、更新して営業している店の許可も期限切れに見える（令和 3 年 3 月末時点の京都市の一覧など）。
    一覧の時点（list_as_of）は、一覧の名前に年月日があればその日、無ければ一覧の中で最も新しい許可日にする。
    許可日の無い一覧は、最も早い有効期限にする（1 件だけ飛び離れて古い期限があるので、下から 0.1% の値を採る）。
-   渋谷区の一覧は許可日が無く、期限の切れた許可も残しているので、時点を決めない。
+   has_closed_dates は、廃業日を載せている一覧（渋谷区など）の行。廃業日の無い行は、期限が切れるまで営業しているとみなせる。
    有効期限の列が無い台帳（世田谷区・品川区・多摩・環境衛生）は、載っている許可を有効とみなす。
    同じ区市町村で、名称（name_norm）と住所（町名と番地）が同じ許可を 1 店とする。
    公的な施設一覧は、同じ施設が別の一覧に名前の書き方を変えて載る（「日野市立日野第一小学校」と「日野第一小学校」）。
@@ -79,7 +78,7 @@ with permit as (
     select
         *,
         coalesce(business_type, '') as bt,
-        case when registry_source = 'japan_facilities' and source not like '東京都渋谷区%' then coalesce(
+        case when registry_source = 'japan_facilities' then coalesce(
             try_strptime(nullif(regexp_extract(source, '(20[0-9]{2}年[0-9]+月[0-9]+日)', 1), ''), '%Y年%m月%d日')::date,
             try_strptime(
                 2018 + try_cast(nullif(regexp_extract(source, '令和([0-9]+)年[0-9]+月[0-9]+日', 1), '') as int)
@@ -88,7 +87,8 @@ with permit as (
             )::date,
             max(permit_date) filter (where permit_date <= current_date) over (partition by source),
             quantile_disc(expire_date, 0.001) over (partition by source)
-        ) end as list_as_of
+        ) end as list_as_of,
+        bool_or(closed_date is not null) over (partition by source) as has_closed_dates
     from {{ ref('int_registry') }}
     where city_code is not null and name_norm is not null
 ),

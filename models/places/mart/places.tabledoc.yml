@@ -270,8 +270,8 @@ columns:
       ja: 廃業の届出の日
       en: Date of notification of business discontinuation
     description:
-      ja: 食品衛生申請等システムに廃業の届出があった日（廃業年月日）。同じシステムに有効な許可が残る店、食品以外の台帳・一覧に有効な行がある店、廃業の日以後の許可日がある店は NULL。廃業の届出は移転や営業者の変更でも出るので、店が閉まったことの確認ではない。届出の一覧は 2026 年 10 月分から
-      en: Date a business closure was notified in the Food Sanitation Application System (date of closure). NULL for stores that still have a valid permit in the same system, stores that have a valid row in a non-food registry or list, and stores with a permit date on or after the closure date. Closure notifications are also filed for relocation or change of operator, so this is not confirmation that the store has closed. The list of notifications starts from October 2026
+      ja: 食品衛生申請等システムの廃業年月日か、自治体の食品の台帳の廃業日。廃業の日を載せている同じ台帳に有効な許可が残る店、食品以外の台帳・一覧に有効な行がある店、廃業の日以後の許可日がある店は NULL。廃業の届出は移転や営業者の変更でも出るので、店が閉まったことの確認ではない。食品衛生申請等システムの廃業は 2026 年 10 月分から。自治体の台帳は廃業日を載せているもの（渋谷区など）だけ
+      en: Closing date in the Food Sanitation Application System or in a municipal food register. NULL for stores that still have a valid permit in a register that records closing dates, stores that have a valid row in a non-food registry or list, and stores with a permit date on or after the closure date. Closure notifications are also filed for relocation or change of operator, so this is not confirmation that the store has closed. Closures in the Food Sanitation Application System start from October 2026. Municipal registers are included only where they record closing dates (such as Shibuya City)
   - name: registry_sources
     title:
       ja: 台帳の出典
@@ -346,8 +346,8 @@ columns:
       ja: 閉店の手がかり
       en: Clues of closure
     description:
-      ja: 立った手がかりを「, 」区切りで持つ。overture_dropped（同じ店に見える Overture の点が最新のリリースから消えた）/ website_not_found（Web サイトが 404・410 か、ドメインが解決できない）/ registry_dropped（前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった）/ permit_closed（食品衛生申請等システムに廃業の届出がある。permit_closed_date が届出の日）。手がかりが立っても status は変えない。domain_changed はブランドやドメインの移行でも立つので手がかりにしない
-      en: Holds the signals that were raised, separated by ", ". overture_dropped (the Overture point that appears to be the same store disappeared from the latest release) / website_not_found (the website returns 404 or 410, or the domain cannot be resolved) / registry_dropped (the registry store matched in the previous build is no longer in the current registry or is no longer valid) / permit_closed (a business closure notification exists in the Food Sanitation Application System; permit_closed_date is the date of the notification). status is not changed even when a signal is raised. domain_changed is also raised by brand or domain migration, so it is not used as a signal
+      ja: 立った手がかりを「, 」区切りで持つ。overture_dropped（同じ店に見える Overture の点が最新のリリースから消えた）/ website_not_found（Web サイトが 404・410 か、ドメインが解決できない）/ registry_dropped（前のビルドで対応していた台帳の店が、今の台帳に無いか有効でなくなった）/ permit_closed（台帳に廃業日がある。permit_closed_date がその日）。手がかりが立っても status は変えない。domain_changed はブランドやドメインの移行でも立つので手がかりにしない
+      en: Holds the signals that were raised, separated by ", ". overture_dropped (the Overture point that appears to be the same store disappeared from the latest release) / website_not_found (the website returns 404 or 410, or the domain cannot be resolved) / registry_dropped (the registry store matched in the previous build is no longer in the current registry or is no longer valid) / permit_closed (a register records a closing date; permit_closed_date is that date). status is not changed even when a signal is raised. domain_changed is also raised by brand or domain migration, so it is not used as a signal
   - name: alltheplaces_id
     title:
       ja: AllThePlaces の ID
