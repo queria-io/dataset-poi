@@ -473,6 +473,13 @@ columns:
       ja: 店の区市町村の食品の営業許可台帳を読んでいて（city_registry_kinds に food を含む）、この店が地図データだけに載る飲食店（publish_basis が map_data、industry_code が 76 か 77）のとき true。それ以外は false。台帳が古い区市町村では、台帳の後に開いた店も true になる（台帳の時点は city_food_registry_as_of_date）
       en: true when the ward or municipality's food business permit ledger for the shop has been read (city_registry_kinds includes food) and the shop is a food establishment listed only in map data (publish_basis is map_data and industry_code is 76 or 77). Otherwise false. Where the register is old, shops opened after it are also true (see city_food_registry_as_of_date)
     dimension: categorical
+  - name: operating_probability
+    title:
+      ja: 営業している見込み
+      en: Probability of operating
+    description:
+      ja: 飲食店（industry_code が 76 か 77）が今も営業している見込み（0〜1）。飲食店の数は、行数ではなくこの列の合計で数える。やめた店は届け出ずに台帳に残ることがあるが 1 店ずつは見分けられないので、根拠の種類ごとの割合で表す。台帳の店は許可からの年数が経つほど小さく（6 年で 0.61）、地図データだけの店は 0.49、公式の店舗一覧か公的な施設一覧に載る店は 1、閉店は 0。飲食店でない店と、registry_unlisted が true の店は NULL。個々の店が営業しているかどうかの判定には使えない
+      en: Probability (0 to 1) that a restaurant (industry_code 76 or 77) is still operating. To count restaurants, sum this column instead of counting rows. Closed restaurants can stay in registers without notice and cannot be identified one by one, so the value is a rate for each type of evidence. For restaurants in a register it falls with the years since the permit (0.61 at 6 years); it is 0.49 for restaurants only in map data, 1 for those in an official store list or a public facility list, and 0 for closed ones. NULL for places that are not restaurants and for rows where registry_unlisted is true. It does not tell whether a particular restaurant is operating
   - name: existence_source_count
     title:
       ja: 実在の出典の数
