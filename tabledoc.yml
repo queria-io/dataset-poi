@@ -76,16 +76,28 @@ description:
     Notice of changes by Queria: For the Foursquare-derived data that the Overture Maps Foundation converted to the Overture schema, Queria extracted records in Japan, selected columns and matched them with the business permit registries.
 image: cover.png
 topics:
-  - POI
-  - 店舗
-  - 飲食店
-  - 理容
-  - 美容
-  - クリーニング
-  - 営業許可
-  - 保健所
-  - 名寄せ
-  - Overture Maps
+  ja:
+    - POI
+    - 店舗
+    - 飲食店
+    - 理容
+    - 美容
+    - クリーニング
+    - 営業許可
+    - 保健所
+    - 名寄せ
+    - Overture Maps
+  en:
+    - POI
+    - stores
+    - restaurants
+    - barbering
+    - hairdressing
+    - dry cleaning
+    - business permits
+    - public health centers
+    - entity resolution
+    - Overture Maps
 language: ja
 licenses:
   - CC-BY-4.0
