@@ -114,10 +114,56 @@
 | --- | --- |
 | `publish_basis` | 載せた根拠。`map_data` を除くと、台帳・一覧のどれかに載る店だけになります |
 | `existence_source_count` | 店を載せている独立した出典の数 |
+| `operating_probability` | 飲食店が今も営業している見込み |
 | `permit_age_years` | 台帳の最新の許可日・確認日からの年数 |
 | `foursquare_closed_date` | Foursquare OS Places が閉店とした日 |
 | `permit_closed_date` | 食品衛生申請等システムか自治体の台帳にある廃業の日 |
 | `closure_signal` | 閉店の手がかり（区画が別の店に替わった など） |
+
+### 飲食店の営業している見込み
+
+飲食店（`industry_code` が 76・77）には、今も営業している見込みを `operating_probability`（0〜1）に持ちます。
+やめた店は届け出ずに台帳に残ることがあり、1 店ずつは見分けられません。そこで根拠の種類ごとの割合を付け、店の数は合計で数えます。どの区市町村にも同じ決まりを使います。
+
+| 店 | 見込み |
+| --- | --- |
+| 公式の店舗一覧か公的な施設一覧に載る店 | 1 |
+| 台帳の店 | 0.61 の（許可からの年数 ÷ 6）乗。6 年より古い許可は 6 年とする |
+| 地図データだけの店 | (0.49 − m) ÷ (1 − m)。m はその区市町村の地図の飲食店のうち、台帳の店と対応した割合。0 より小さければ 0 |
+| 閉店した店 | 0 |
+
+- 0.61 は、廃業日を載せている渋谷区の台帳で、2021 年から 2026 年 6 月までに期限が来た 6 年の飲食店営業の許可のうち、期限の時に店が続いていた割合です
+- 0.49 は、台帳が 2026 年の時点の区市町村で、地図データの飲食店が台帳の店と対応した割合です。台帳に無い店には、台帳の後に開いた店や名前の違う店も入るので、低めの値です
+- 地図データだけの店の式は、どの区市町村でも地図の飲食店の 0.49 が営業しているとみて、台帳と対応しなかった店に残りを等しく割り当てるものです。台帳が一部の店しか載せていない区市町村では、載っていない分だけ見込みが大きくなります
+- 0.61 は渋谷区の実績なので、地域や業態による違いは表していません
+
+```sql
+-- 0.61: 期限の時に店が続いていた割合
+with permit as (
+    select license_no, license_date, expire_date, closed_date,
+        regexp_replace(name, '[\s　]', '', 'g') as name,
+        left(regexp_replace(address, '[\s　]', '', 'g'), 12) as address
+    from japan_facilities.food.permit
+    where source like '東京都渋谷区%' and business_type like '飲食店営業%' and license_no not like '%届%'
+), expired as (
+    select * from permit
+    where expire_date between '2021-01-01' and '2026-06-30'
+        and date_diff('year', license_date, expire_date) = 6
+        and (closed_date is null or closed_date >= expire_date - 30)
+)
+select avg(exists(
+    select 1 from permit as p
+    where p.license_no <> e.license_no and p.address = e.address
+        and (contains(p.name, e.name) or contains(e.name, p.name))
+        and p.license_date between e.expire_date - 400 and e.expire_date + 200
+)::int) from expired as e;
+
+-- 0.49: 地図の飲食店が台帳の店と対応する割合
+select count(*) filter (status = 'confirmed') / count(*)
+from poi.places.places
+where industry_code in ('76', '77') and overture_id is not null and status in ('confirmed', 'map_only')
+    and city_food_registry_as_of_date >= '2026-01-01';
+```
 
 現地で確かめた正解と比べた実在率は、まだ測っていません。
 

@@ -21,6 +21,7 @@ select
             and contains(a.city_registry_kinds, 'food'),
         false
     ) as registry_unlisted,
+    {{ operating_probability() }} as operating_probability,
     len(f.existence_sources) as existence_source_count,
     f.existence_sources,
     f.foursquare_place_id,
