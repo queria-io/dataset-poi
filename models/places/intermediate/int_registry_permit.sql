@@ -7,6 +7,7 @@
    - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・障害福祉サービス等事業所・学校・医療機関・福祉施設・
      保育所・児童館・子育て施設・公共施設。
      食品と環境衛生の台帳の無い区市町村の行も残す
+   業種は自治体ごとに書き方が違うので、standard_business_type でそろえた bt で判定する（business_type は台帳のまま）。
    is_out_of_scope は店舗データの範囲の外の施設。区市町村の公共施設一覧にある土地（用地・市有地・敷地・進入路・
    防火水槽）、公園・緑地・広場・児童遊園、駐車場・駐輪場・車庫・倉庫・トイレ・置場と、もう使っていない施設（名前が
    「旧」で始まる）。is_store にせず、excluded_places に out_of_scope で残す
@@ -77,7 +78,7 @@
 with permit as (
     select
         *,
-        coalesce(business_type, '') as bt,
+        {{ standard_business_type('business_type') }} as bt,
         case when registry_source = 'japan_facilities' then coalesce(
             try_strptime(nullif(regexp_extract(source, '(20[0-9]{2}年[0-9]+月[0-9]+日)', 1), ''), '%Y年%m月%d日')::date,
             try_strptime(

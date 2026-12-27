@@ -4,17 +4,24 @@
    - 台帳の店: 許可の期限まで残った許可のうち、期限の時に店が続いていた割合（food_permit_renewal_rate）を、許可からの年数で
      割り当てる。やめる割合が毎年同じとみて、rate の（年数 / 期限までの年数）乗にする。許可日が無ければ有効期限から
      年数を求め、どちらも無ければ期間の半分とする
-   - 地図データだけの店: 台帳のある区市町村で、地図の飲食店が台帳の店と対応する割合（map_food_match_rate）
-   - 台帳のある区市町村で台帳に無い地図の店（registry_unlisted）は NULL。飲食店でない店も NULL
+   - 地図データだけの店: 地図の飲食店のうち営業しているものの割合を、どの区市町村でも map_food_match_rate とみる。
+     その区市町村で台帳と対応した分（m）を除いた残りを、対応しなかった店に等しく割り当てて (rate - m) / (1 - m) にする。
+     台帳が区市町村の店をほとんど載せていれば 0、一部しか載せていなければその分だけ大きくなる
+   - 飲食店でない店は NULL
    割合の測り方は docs/quality.md。place_rows の a（int_place_all）の列を読む #}
 {% macro operating_probability() -%}
 {%- set term = var("food_permit_term_years") -%}
+{#- 区市町村の地図の飲食店のうち、台帳の店と対応したものの割合。地図データだけの店がある区市町村では 1 にならない -#}
+{%- set matched -%}
+    avg(case when a.industry_code in ('76', '77') and a.overture_id is not null and a.status in ('confirmed', 'map_only')
+        then (a.status = 'confirmed')::int end) over (partition by a.city_code)
+{%- endset -%}
 case
     when a.industry_code is null or a.industry_code not in ('76', '77') then null
     when a.status = 'closed' then 0
     when list_has_any(a.evidence, ['official_store_list', 'public_facility_list']) then 1
     when a.publish_basis = 'map_data' then
-        case when not coalesce(contains(a.city_registry_kinds, 'food'), false) then {{ var("map_food_match_rate") }} end
+        greatest(0, ({{ var("map_food_match_rate") }} - {{ matched }}) / (1 - {{ matched }}))
     else power(
         {{ var("food_permit_renewal_rate") }},
         greatest(0, least({{ term }}, coalesce(
