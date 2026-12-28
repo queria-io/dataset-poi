@@ -6,6 +6,7 @@ main.py が dbt build の後に呼ぶ。店の数はビルドした places を d
 
     uv run python -m pipelines.quality --published   # 公開中の queria/poi で数え直す（ビルドなし）
 
+飲食店は行数でなく、営業している見込み（operating_probability）の合計で数える。
 比べる業種は日本標準産業分類（平成 25 年改定）の中分類で、店の側は industry_detail_code の上 2 桁。
 経済センサスは区市町村・都道府県別に大分類（M・N・P）と小売業の中分類（56〜60）しか無いので、その粒度で比べる。
 """
@@ -43,20 +44,22 @@ Run = Callable[[str], Rows]
 
 
 def group_case() -> str:
+    # 飲食店（operating_probability のある店）は、細分類が無くても数える
     whens = " ".join(
         f"when left(industry_detail_code, 2) in ({', '.join(repr(c) for c in codes)}) then {name!r}"
         for name, codes, _, _ in GROUPS
     )
-    return f"case {whens} end"
+    return f"case when operating_probability is not null then {GROUPS[0][0]!r} {whens} end"
 
 
 def place_counts(run: Run, place: str) -> Rows:
     # (都道府県コード 2 桁, 業種のまとまり, 店の数, 地図データだけの店を除いた数)
     return run(f"""
-        select left(city_code, 2) as pref, {group_case()} as grp, count(*),
-            count(*) filter (where publish_basis <> 'map_data')
+        select left(city_code, 2) as pref, {group_case()} as grp,
+            round(sum(coalesce(operating_probability, 1)))::bigint,
+            round(coalesce(sum(coalesce(operating_probability, 1)) filter (where publish_basis <> 'map_data'), 0))::bigint
         from {place}
-        where not registry_unlisted and status <> 'closed'
+        where status <> 'closed'
         group by 1, 2
         having grp is not null
     """)
