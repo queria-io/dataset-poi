@@ -1,7 +1,7 @@
 {# 範囲の都道府県の台帳（食品営業許可・届出、環境衛生施設）と公的な施設一覧を 1 つの形にしたもの。1 行が許可・届出か一覧の 1 件。
    名称・住所・電話番号の正規化は int_registry が足す。pref_code は住所から区市町村を読むときの都道府県。
    - 23 区: japan_facilities.food.permit のうち区の取得元の行。中野区は業種の列に施設名が入っていて業種も有効期限も読めないので外す
-   - 多摩・島しょ: metro_tokyo.hokenjo（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
+   - 多摩・島しょ: pref_tokyo.public_health_centers（都の保健所の台帳。八王子市・町田市は載っていない）の食品と環境衛生施設
    - 東京都以外: japan_facilities.food.permit のうち、自治体が自分の区域について公開した行。住所の無い行と「市内一円」の行は読まない
    - 全国: mhlw.food.permits（食品衛生申請等システム。電子申請された許可・届出だけ。座標の無い行は所在地から geocoder で求めた座標）。廃業の届出のある行は廃業年月日を有効期限にする。
      permits に載る廃業は直近 1 か月分だけなので、それより前の廃業は mhlw.food.closed_permits（電話番号は無い）から足す
@@ -56,7 +56,7 @@ wards as (
 ),
 tama as (
     select
-        'metro_tokyo' as registry_source,
+        'pref_tokyo' as registry_source,
         'food' as registry_kind,
         '東京都（保健医療局）食品関係営業許可台帳' as source,
         city_code,
@@ -75,11 +75,11 @@ tama as (
         geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location,
         'CC-BY-4.0' as license_id
-    from metro_tokyo.public_health_centers.food_establishments
+    from pref_tokyo.public_health_centers.food_establishments
 ),
 tokyo_sanitation as (
     select
-        'metro_tokyo' as registry_source,
+        'pref_tokyo' as registry_source,
         'sanitation' as registry_kind,
         '東京都（保健医療局）環境衛生施設台帳' as source,
         city_code,
@@ -99,40 +99,32 @@ tokyo_sanitation as (
         geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location,
         'CC-BY-4.0' as license_id
-    from metro_tokyo.public_health_centers.sanitation_facilities
+    from pref_tokyo.public_health_centers.sanitation_facilities
 ),
 tokyo_list as (
-    with ods_preschool as (
-        select substr(org_code, 2, 5) as city_code, name, address, phone_number, facility_type, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level,
-            facility_id
-        from metro_tokyo.ods.preschools
-    ),
-    ods_public as (
-        select substr(org_code, 2, 5) as city_code, name, address, phone_number, geo_latitude as geo_lat, geo_longitude as geo_lon, geo_level, facility_id
-        from metro_tokyo.ods.public_facilities
-    )
     select
         'facility_list' as registry_source, 'facility_list' as registry_kind, 'childcare' as list_group, '13' as pref_code,
         '東京都福祉局 社会福祉施設等一覧' as source, null as city_code, name, address, phone_number as phone,
         '認可保育所' as business_type, null as license_no, geo_latitude as lat, geo_longitude as lon,
         coalesce(geo_level = 'machiaza', false) as is_coarse_location, 'CC-BY-4.0' as license_id
-    from metro_tokyo.childcare.nursery_schools
+    from pref_tokyo.childcare.nursery_schools
     union all
     select
         'facility_list', 'facility_list', 'childcare', '13', '東京都福祉局 社会福祉施設等一覧', null, name, address, phone_number,
         '児童館', null, geo_latitude, geo_longitude, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
-    from metro_tokyo.childcare.children_centers
+    from pref_tokyo.childcare.children_centers
     union all
     select
-        'facility_list', 'facility_list', 'childcare', '13', '区市町村 子育て施設一覧', city_code, name, address, phone_number,
-        '子育て施設(' || coalesce(facility_type, '') || ')', facility_id, geo_lat, geo_lon,
-        coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
-    from ods_preschool
-    union all
-    select
-        'facility_list', 'facility_list', 'public', '13', '区市町村 公共施設一覧', city_code, name, address, phone_number,
-        '公共施設', facility_id, geo_lat, geo_lon, coalesce(geo_level = 'machiaza', false), 'CC-BY-4.0'
-    from ods_public
+        'facility_list', 'facility_list', 'childcare', '13', '区市町村 子育て施設一覧', area.city_code,
+        f.name, f.address, f.phone, '子育て施設(' || coalesce(f.facility_type, '') || ')', f.id, f.lat, f.lon, false, 'CC-BY-4.0'
+    from (
+        select "ID" as id, "名称" as name, nullif("所在地_連結表記", '') as address, nullif("電話番号", '') as phone,
+            "種別" as facility_type, try_cast("緯度" as double) as lat, try_cast("経度" as double) as lon
+        from municipal_preschool.ods.preschool
+        where "名称" <> ''
+    ) as f
+    join {{ poi_area() }} as area on st_contains(area.geometry, st_point(f.lon, f.lat))
+    where area.pref_code = '13' and f.lat between 20 and 46 and f.lon between 122 and 154
 ),
 {% endif %}
 {% if others %}
@@ -308,8 +300,7 @@ facility_list as (
     from nlftp.facility.public_facilities
     where left(city_code, 2) in ({{ poi_codes() }})
     union all
-    -- 区市町村が公開した公共施設一覧（自治体標準オープンデータセット）。座標のある行を載せ、位置で区市町村を決める。
-    -- 東京都の行は metro_tokyo.ods.public_facilities から読むので、ここでは読まない
+    -- 区市町村が公開した公共施設一覧（自治体標準オープンデータセット）。座標のある行を載せ、位置で区市町村を決める
     select
         'facility_list', 'facility_list', 'public', area.pref_code, '区市町村 公共施設一覧', area.city_code,
         f.name, f.address, f.phone, '公共施設', f.national_key, f.lat, f.lon, false, 'CC-BY-4.0'
@@ -320,7 +311,7 @@ facility_list as (
         where "名称" <> ''
     ) as f
     join {{ poi_area() }} as area on st_contains(area.geometry, st_point(f.lon, f.lat))
-    where area.pref_code <> '13' and f.lat between 20 and 46 and f.lon between 122 and 154
+    where f.lat between 20 and 46 and f.lon between 122 and 154
     union all
     -- 国土数値情報の福祉施設。介護サービス・障害福祉サービスの事業所の一覧に載る種類は除く
     select
