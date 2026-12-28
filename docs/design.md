@@ -11,7 +11,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 - 地域: 全国（macros/poi_area.sql の poi_prefectures()、環境変数 POI_PREFECTURES。既定の all は 47 都道府県）。
   公的な施設一覧（介護・医療と薬局・学校）・公式の店舗一覧（AllThePlaces）・地図データ（Overture）は全国にあるので、すべての区市町村を範囲にする。
   店の台帳は次の区市町村だけにあり、台帳のある区市町村は places の city_registry_kinds で分かる
-  - 多摩（八王子市・町田市を除く）: metro_tokyo.public_health_centers.food_establishments（都の台帳、電話番号あり）
+  - 多摩（八王子市・町田市を除く）: pref_tokyo.public_health_centers.food_establishments（都の台帳、電話番号あり）
   - 23 区のうち japan_facilities.food.permit に区の台帳があるところ（中央区・新宿区・港区・台東区・世田谷区・品川区・江東区・渋谷区）
   - 東京都以外: japan_facilities.food.permit のうち、区市町村か都道府県が自分の区域について公開した台帳。福島・熊本・鹿児島・岐阜・沖縄・
     三重はほぼ全域、大阪府は大阪市・堺市・東大阪市・豊中市など、範囲は道府県ごとにまちまち。住所も座標も無い台帳（吹田市・枚方市）は Overture と突き合わせられないので読まない
@@ -25,7 +25,7 @@ Queria の Pro で読めるデータセット（visibility = premium）として
     区と食い違っても、同じ市の区どうしなら区境の近くの書き方の揺れとして out_of_city にしない
 - 業種: 全業種。公開するのは根拠のある行だけ（「公開する行」を参照）
   - 台帳のある業種: 食品の営業許可・届出のうち店のもの（飲食店営業と、コンビニ・スーパー・食料品の販売業・菓子製造業）。
-    多摩・島しょは環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities）の理容所・美容所・クリーニング所・旅館も
+    多摩・島しょは環境衛生施設台帳（pref_tokyo.public_health_centers.sanitation_facilities）の理容所・美容所・クリーニング所・旅館も
   - 公的な施設一覧のある業種: 介護サービス事業所・学校・認可保育所・児童館・区市町村の子育て施設と公共施設
   - 台帳・一覧の無い業種（小売・士業など）: Overture の行を、除外の理由（excluded_places）の無いものだけ公開する。
     根拠は地図データ（map_data）で、AllThePlaces の店と対応が付けば official_store_list
@@ -34,16 +34,16 @@ Queria の Pro で読めるデータセット（visibility = premium）として
 
 | 材料 | 使う列 | ライセンス |
 | --- | --- | --- |
-| 区・都の営業許可台帳（japan_facilities、metro_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
+| 区・都の営業許可台帳（japan_facilities、pref_tokyo 経由） | 名称・所在地・電話番号・許可日・有効期限・座標 | 各自治体の利用規約（CC BY 4.0 など。行ごとに license 列） |
 | 食品衛生申請等システムの営業許可・届出（mhlw.food.permits） | 名称・所在地・電話番号・業種と業態・許可日・有効期限・廃業年月日・座標。直近 1 か月より前の廃業は mhlw.food.closed_permits | 公共データ利用規約（JP-PDL 1.0） |
 | 理容所・美容所・クリーニング所の一覧（sanitation.registry.facilities） | 施設名・所在地・電話番号・確認年月日 | 配布元ごと（CC BY など。行ごとに license 列） |
-| 東京都の環境衛生施設台帳（metro_tokyo.public_health_centers.sanitation_facilities） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
+| 東京都の環境衛生施設台帳（pref_tokyo.public_health_centers.sanitation_facilities） | 施設名・所在地・建物名・電話番号・確認日・座標 | CC BY 4.0 |
 | 介護サービス事業所（mhlw.long_term_care.establishments） | 事業所名・所在地・電話番号・サービスの種類・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 医療機関・薬局（mhlw.medical_facilities.facilities、医療情報ネット） | 施設名・所在地・種類（病院・診療所・歯科診療所・助産所・薬局）・座標 | 公共データ利用規約（JP-PDL 1.0） |
 | 学校（nlftp.facility.schools） | 学校名・所在地・学校分類・座標 | CC BY 4.0 |
-| 認可保育所・児童館（metro_tokyo.childcare）、区市町村の子育て施設・公共施設（metro_tokyo.ods） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
+| 認可保育所・児童館（pref_tokyo.childcare）、区市町村の子育て施設（municipal_preschool） | 施設名・所在地・電話番号・種別・座標 | CC BY 4.0 |
 | Overture Maps places（overturemaps.places.place） | 位置・分類・電話番号・Web サイト・ブランド・GERS ID | CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0（Foursquare 由来は NOTICE を付ける） |
-| 東京都以外の区市町村の公共施設一覧（municipal_public_facility.ods.public_facility） | 名称・所在地・電話番号・座標・識別子。座標のある行だけ | CC BY 4.0 |
+| 区市町村の公共施設一覧（municipal_public_facility.ods.public_facility） | 名称・所在地・電話番号・座標・識別子。座標のある行だけ | CC BY 4.0 |
 | AED設置箇所一覧（municipal_aed.ods.aed） | 名称・所在地・座標・識別子 | CC BY 4.0 |
 | AllThePlaces（alltheplaces.places） | チェーン店の位置・ブランド | CC0-1.0 |
 
