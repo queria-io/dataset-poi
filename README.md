@@ -14,6 +14,8 @@ Web サイトが開くことと Overture の確からしさは根拠にせず、
 `places.places` の行は、保健所の台帳・公的な施設一覧・各社の公式の店舗一覧・地図データ（Overture Maps）のどれかに載っている店・施設です。
 今も営業していることは保証しません。どの行も出典の時点の情報で、実際の営業の状況と合わないことがあります。
 
+どこまで載っていて、どこまで確かかは、[店舗データの品質レポート](https://queria.io/reports/queria/store-data-quality)に最新の数字があります。
+
 - 根拠の種類は `publish_basis` と `evidence` で、根拠の古さは `permit_age_years`（台帳の最新の許可日・確認日からの年数）で絞れます
 - `publish_basis` が `map_data`（`status` が `map_only`）の行は、地図データに載っているだけの店です。台帳や一覧で営業を確かめておらず、
   ほかの根拠の行より閉店した店が混じりやすくなります。`is_open` は NULL です。営業の確かな店だけを使うときは、この行を除いてください
@@ -43,7 +45,6 @@ Foursquare OS Places にある店は、その ID と、Foursquare が最後に�
 （publish_basis が map_data）は、台帳や一覧で営業を確かめておらず、ほかの行より閉店した店が混じりやすくなります。
 業種を地図データの分類から当てた行（industry_code_source が overture）は、業種に誤りを含みます。誤りに気づいたら、
 queria.io のこのデータセットのページから通報してください。
-どこまで載っていて、どこまで確かかは、品質レポート（https://queria.io/reports/queria/store-data-quality）で見られます。
 
 範囲は全国の区市町村。公的な施設一覧・公式の店舗一覧・地図データはすべての区市町村にあり、店の台帳は一部の区市町村にだけある。
 台帳を読んだ区市町村は city_registry_kinds 列が NULL でない行で判定できる。台帳の無い区市町村の飲食店などは、公式の店舗一覧と

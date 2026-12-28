@@ -9,6 +9,8 @@ description:
 
     今も営業していることは保証しません。根拠の種類（publish_basis）と、許可日からの年数（permit_age_years）で絞れます。店の台帳があるのは一部の区市町村です。収録する出典と範囲は README に書いています。
 
+    どこまで載っていて、どこまで確かかは、[店舗データの品質レポート](https://queria.io/reports/queria/store-data-quality)に最新の数字があります。
+
     出典:
     - 食品営業許可台帳: Japan Food Facilities（各自治体が公開する食品営業許可オープンデータを加工して作成）https://food.japan-facilities.com/attribution.html
       取得元ごとの出典は各行の registry_sources 列にある
@@ -43,6 +45,8 @@ description:
     A dataset that matches health center business permit registries, public facility lists, official store lists of companies, and map data (Overture Maps), and holds shops and facilities across Japan at one row per shop.
 
     It does not guarantee that a shop is open today. You can filter by the kind of evidence (publish_basis) and by the years since the permit date (permit_age_years). Shop registries cover only some municipalities. The sources and the coverage are in the README.
+
+    For current figures on coverage and accuracy, see the [store data quality report](https://queria.io/reports/queria/store-data-quality) (in Japanese).
 
     Source:
     - Food business permit registries: Japan Food Facilities (created by processing the food business permit open data published by each local government) https://food.japan-facilities.com/attribution.html
