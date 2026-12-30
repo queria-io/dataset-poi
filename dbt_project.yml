@@ -42,3 +42,5 @@ vars:
   food_permit_term_years: 6
   # 地図の飲食店のうち営業しているものの割合。台帳のある区市町村で台帳の店と対応した割合を使う
   map_food_match_rate: 0.49
+  # 台帳がほとんどの店を載せる県の、地図の飲食店 1 件あたりの台帳の飲食店の数（営業している見込みの合計）
+  food_stores_per_map_place: 0.93

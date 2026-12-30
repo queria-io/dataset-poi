@@ -37,7 +37,7 @@
 読むときの注意:
 
 - 経済センサスは 2021 年 6 月 1 日時点の事業所の数で、店でない事業所（事務所・作業所など）も入ります。比が 100% を超えても、すべての店が載っているとは言えません
-- 飲食店の数は、今も営業している見込み（`operating_probability`）の合計です
+- 店の数は、数えるときの重み（`count_weight`）の合計です。飲食店のほかは、行数と同じになります
 - 飲食店のほかの業種は、細分類の付いた店だけを数えます。細分類の無い店は数えないので、比は小さめに出ます
 - 許可の期限が切れて閉店とみなした店（`status` が `closed`）と、学校・施設の給食室やキッチンカー（`non_restaurant_kind`）は数えません
 - 宿泊・飲食、医療・福祉、洗濯・理美容・娯楽、教育・学習支援の分母は大分類（M・P・N・O）全体です。医療・福祉には保健衛生（84）、教育・学習支援には学校教育（81）も入ります
@@ -115,6 +115,7 @@
 | `publish_basis` | 載せた根拠。`map_data` を除くと、台帳・一覧のどれかに載る店だけになります |
 | `existence_source_count` | 店を載せている独立した出典の数 |
 | `operating_probability` | 飲食店が今も営業している見込み |
+| `count_weight` | 店の数を数えるときに合計する値 |
 | `permit_age_years` | 台帳の最新の許可日・確認日からの年数 |
 | `foursquare_closed_date` | Foursquare OS Places が閉店とした日 |
 | `permit_closed_date` | 食品衛生申請等システムか自治体の台帳にある廃業の日 |
@@ -123,7 +124,7 @@
 ### 飲食店の営業している見込み
 
 飲食店（`industry_code` が 76・77）には、今も営業している見込みを `operating_probability`（0〜1）に持ちます。
-やめた店は届け出ずに台帳に残ることがあり、1 店ずつは見分けられません。そこで根拠の種類ごとの割合を付け、店の数は合計で数えます。どの区市町村にも同じ決まりを使います。
+やめた店は届け出ずに台帳に残ることがあり、1 店ずつは見分けられません。そこで根拠の種類ごとの割合を付けます。どの区市町村にも同じ決まりを使います。
 
 | 店 | 見込み |
 | --- | --- |
@@ -165,6 +166,32 @@ where industry_code in ('76', '77') and overture_id is not null and status in ('
     and city_food_registry_as_of_date >= '2026-01-01';
 ```
 
+### 飲食店の数え方
+
+店の数は `count_weight` の合計で数えます。台帳の店と一覧の店は `operating_probability` と同じ値です。
+地図データだけの店の `operating_probability` を合計しても、地図にも台帳にも無い店が抜けるので、台帳の無い地域だけ少なくなります。そこで `count_weight` では、地図データだけの店に、台帳に載っていない店の数を割り当てます。
+
+地図データだけの店の `count_weight` = 0.93 × (1 − m ÷ 0.49) ÷ (1 − m)。m ÷ 0.49 が 1 を超えるときは 0
+
+- 0.93 は、台帳の飲食店の `operating_probability` の合計を、地図の飲食店の数で割った値です。台帳の飲食店の数が公的な許可数（令和 2 年度衛生行政報告例）の 6 割を超える 9 県（富山・石川・福井・三重・香川・愛媛・熊本・大分・沖縄）で測りました
+- m と 0.49 は、上の表と同じです。m ÷ 0.49 で、台帳がその区市町村の店のどれだけを載せているかを表します
+
+この 9 県で台帳を隠し、地図の飲食店だけから数えて、台帳で数えた数と比べた誤差です。0.93 は、測る県を除いた残りの 8 県で求め直して当てています（0.92〜0.95）。
+
+| 地図の飲食店 1 件の重み | 合計のずれ | 県ごとの誤差 | 区市町村ごとの誤差 |
+| --- | ---: | ---: | ---: |
+| 0.49（`operating_probability`） | −47% | 47% | 48% |
+| 0.93（`count_weight`） | 0% | 8% | 15% |
+
+誤差は、差の絶対値の合計を台帳で数えた数の合計で割ったものです。台帳で数えた数を正解とみた比較です。
+
+台帳で数えた数が多すぎないかは、同じ 9 県で別に確かめました（2026 年 12 月）。
+
+- 飲食の 28 チェーンでは、台帳の店が 2,530 件、公式の店舗一覧の店が 2,492 件で、二重の数えはほとんどありません。台帳の店の 89% が公式の店舗一覧にも載っています。個人の店では確かめていません
+- 地図の店と対応した台帳の飲食店のうち 11〜12% は、地図の分類がスーパーや専門店など飲食店ではないものです。業種に居酒屋やカフェと書かれた店でも 6% あるので、飲食が本業でない店の分だけ 5〜11% 多い可能性があります
+
+国の統計との比は、台帳のある県でも 100% を超えます。この分を除いても差は残り、理由は分かっていません。
+
 現地で確かめた正解と比べた実在率は、まだ測っていません。
 
 ## 数字の出し方
@@ -189,8 +216,8 @@ with census as (
             when left(industry_detail_code, 2) in ('81', '82') then 'O'
             else left(industry_detail_code, 2)
         end as industry_code,
-        round(sum(coalesce(operating_probability, 1))) as places,
-        round(sum(coalesce(operating_probability, 1)) filter (where publish_basis <> 'map_data')) as places_with_registry_or_list
+        round(sum(count_weight)) as places,
+        round(sum(count_weight) filter (where publish_basis <> 'map_data')) as places_with_registry_or_list
     from poi.places.places
     where (industry_detail_code is not null or operating_probability is not null) and status <> 'closed'
     group by all
