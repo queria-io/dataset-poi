@@ -22,6 +22,7 @@ select
         false
     ) as registry_unlisted,
     {{ operating_probability() }} as operating_probability,
+    {{ count_weight() }} as count_weight,
     len(f.existence_sources) as existence_source_count,
     f.existence_sources,
     f.foursquare_place_id,

@@ -6,7 +6,7 @@ main.py が dbt build の後に呼ぶ。店の数はビルドした places を d
 
     uv run python -m pipelines.quality --published   # 公開中の queria/poi で数え直す（ビルドなし）
 
-飲食店は行数でなく、営業している見込み（operating_probability）の合計で数える。
+店の数は行数でなく、count_weight の合計で数える。
 比べる業種は日本標準産業分類（平成 25 年改定）の中分類で、店の側は industry_detail_code の上 2 桁。
 経済センサスは区市町村・都道府県別に大分類（M・N・P）と小売業の中分類（56〜60）しか無いので、その粒度で比べる。
 """
@@ -56,8 +56,8 @@ def place_counts(run: Run, place: str) -> Rows:
     # (都道府県コード 2 桁, 業種のまとまり, 店の数, 地図データだけの店を除いた数)
     return run(f"""
         select left(city_code, 2) as pref, {group_case()} as grp,
-            round(sum(coalesce(operating_probability, 1)))::bigint,
-            round(coalesce(sum(coalesce(operating_probability, 1)) filter (where publish_basis <> 'map_data'), 0))::bigint
+            round(sum(count_weight))::bigint,
+            round(coalesce(sum(count_weight) filter (where publish_basis <> 'map_data'), 0))::bigint
         from {place}
         where status <> 'closed'
         group by 1, 2

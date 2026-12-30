@@ -2,7 +2,9 @@
    is_store は店（客が来る場所）の許可・届出。次のものを残す。
    - 食品: 飲食店営業（旧法の喫茶店営業を含む）と、店で売る販売業（コンビニ・百貨店とスーパー・食肉・魚介類・
      乳類・野菜果物・弁当・米穀類・その他の食料・飲料販売業）と菓子製造業（パン屋・菓子屋の製造小売）。
-     集団給食・自動車（キッチンカー）・露店・屋台・仮設・臨時の営業・自動販売機・行商・菓子以外の製造業は除く
+     集団給食・自動車（キッチンカー）・露店・屋台・仮設・臨時の営業・自動販売機・行商・菓子以外の製造業は除く。
+     業種に自動車や露店と書かない台帳でも、住所に番地ではなく営業する区域（「市内一円」「県内全域」「保健所管内」）を
+     書いた許可は、決まった場所の無い営業なので除く（no_fixed_place）
    - 環境衛生: 理容所・美容所・クリーニング所・旅館。店を持たないクリーニングの無店舗取次店は除く
    - 公的な施設一覧（registry_kind = facility_list）: 介護サービス事業所・障害福祉サービス等事業所・学校・医療機関・福祉施設・
      保育所・児童館・子育て施設・公共施設。
@@ -60,9 +62,16 @@
     ), false)
 {%- endset %}
 
+{%- set no_fixed_place -%}
+    coalesce(registry_kind = 'food' and regexp_matches(
+        address, '^[^0-9０-９]*(一円|[都道府県市区町]内|管内|全域)([ 　（(、及]|$)'
+    ), false)
+{%- endset %}
+
 {#- 業種から見て店になる許可。範囲の外と一般の客が入れないものを除く前の判定 -#}
 {%- set store_rule -%}
     (case
+        when {{ no_fixed_place }} then false
         when registry_kind = 'facility_list' then true
         when registry_kind = 'sanitation' then bt not like '%無店舗取次店%'
         when business_type is null then permit_type = '許可'
