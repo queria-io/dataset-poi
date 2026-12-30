@@ -1,0 +1,8 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 一覧に無い地図データの店
+  en: Map stores not in the public lists
+description:
+  ja: 公的な一覧に無い Overture Maps と AllThePlaces の店を、同じ店ごとにまとめた途中の表です。
+  en: Intermediate table that groups Overture Maps and AllThePlaces rows not in the public lists by store.
+hidden: true

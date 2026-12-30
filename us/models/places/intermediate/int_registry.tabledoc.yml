@@ -1,0 +1,8 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 照合用の公的な一覧の店
+  en: Listed stores for matching
+description:
+  ja: 公的な一覧の店に、照合に使う正規化した名称・住所を付けた途中の表です。
+  en: Intermediate table of stores in the public lists with normalized names and addresses for matching.
+hidden: true
