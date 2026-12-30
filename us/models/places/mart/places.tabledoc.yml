@@ -1,19 +1,19 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: ニューヨーク市の飲食店・食料品店
-  en: Restaurants and food stores in New York City
+  ja: ニューヨーク市とロサンゼルス郡の飲食店・食料品店
+  en: Restaurants and food stores in New York City and Los Angeles County
 description:
   ja: |-
-    ニューヨーク市の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
+    ニューヨーク市とロサンゼルス郡の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
 
     - 店の数は `publish_basis <> 'map_data'` で絞って数えます。地図データだけの行は、閉店した店や店でないものを多く含みます
-    - 市の一覧にあっても、開店前の店のことがあります。`is_open` が NULL の行がそれにあたります
+    - ロサンゼルス郡のロングビーチ市・パサデナ市・バーノン市は、市が自分で衛生の許可を出すので郡の一覧に載りません。この 3 市の飲食店は、公的な一覧では数えられません
     - 今も営業していることは保証しません。飲食店と食料品店のほかに、食料品を扱う薬局や量販店も載ります
   en: |-
-    Restaurants and food stores in New York City, one row per store, built by matching public lists, official store lists of companies and map data.
+    Restaurants and food stores in New York City and Los Angeles County, one row per store, built by matching public lists, official store lists of companies and map data.
 
     - To count stores, filter with `publish_basis <> 'map_data'`. Rows found only in map data include many closed stores and entries that are not stores
-    - A restaurant in the city list may not have opened yet. `is_open` is NULL for such rows
+    - Long Beach, Pasadena and Vernon in Los Angeles County issue their own health permits and are not in the county list. Restaurants in these three cities cannot be counted from the public lists
     - Rows do not guarantee that a store is open today. Pharmacies and general stores that sell food are also included
 primary_key: [poi_id]
 columns:
@@ -50,8 +50,8 @@ columns:
       ja: "営業中とみなすか"
       en: "Regarded as open"
     description:
-      ja: "公的な一覧か公式の店舗一覧にあれば true。地図データだけの店と、市の検査がまだで他の出典に無い店は NULL"
-      en: "true when in a public or official list. NULL if only in map data, or not yet inspected and in no other source"
+      ja: "公的な一覧か公式の店舗一覧にあれば true。地図データだけの店と、ニューヨーク市の検査がまだで他の出典に無い店は NULL"
+      en: "true when in a public or official list. NULL if only in map data, or not yet inspected by New York City and in no other source"
   - name: name
     title:
       ja: "店の名前"
@@ -144,8 +144,8 @@ columns:
       ja: "最後の検査日"
       en: "Last inspection date"
     description:
-      ja: "市の飲食店の検査を最後に受けた日"
-      en: "Date of the last inspection by the city"
+      ja: "ニューヨーク市の飲食店の検査を最後に受けた日"
+      en: "Date of the last inspection by New York City"
   - name: snap_authorized_date
     title:
       ja: "SNAP の登録日"

@@ -1,4 +1,4 @@
-{# AllThePlaces（各社の公式の店舗一覧）の、ニューヨーク市の飲食店と食料品店に、郡・業種と照合のキーを足す #}
+{# AllThePlaces（各社の公式の店舗一覧）の、範囲の中の飲食店と食料品店に、郡・業種と照合のキーを足す #}
 
 select
     p.place_id as alltheplaces_id,
