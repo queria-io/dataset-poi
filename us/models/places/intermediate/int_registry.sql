@@ -1,0 +1,27 @@
+{# 今の一覧に載っている店。市場・移動販売・卸・共同購入は店でないので除く #}
+
+select
+    source || ':' || source_id as registry_id,
+    source,
+    source_id,
+    case source when 'nyc_restaurants' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
+    name,
+    category,
+    full_address,
+    county_code,
+    {{ postal_key('postal_code') }} as postal_code,
+    latitude,
+    longitude,
+    phone,
+    last_inspected_date,
+    authorized_date,
+    source_url,
+    row_number() over (order by source_rank, last_inspected_date desc nulls last, source_id) as registry_rank,
+    {{ name_key('name') }} as name_key,
+    {{ name_core('name') }} as name_core,
+    {{ address_key('full_address', 'postal_code') }} as address_key,
+    {{ phone_key('phone') }} as phone_key,
+    case source when 'nyc_restaurants' then '7225' when 'snap_retailers' then {{ snap_industry_code('category') }} end as industry_code
+from {{ ref('int_establishment') }}
+where is_listed
+    and coalesce(category, '') not in ('Farmers'' Market', 'Farmers and Markets', 'Delivery Route', 'Food Buying Co-op', 'Wholesaler', 'Military Commissary')

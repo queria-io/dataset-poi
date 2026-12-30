@@ -1,0 +1,49 @@
+us_poi:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: ":memory:"
+      database: us_poi
+      schema: main
+      threads: 1
+      extensions:
+        - httpfs
+        - ducklake
+        - spatial
+      # ビルドが公開ストレージを読むときの名乗り。shared/scripts/build-fdl.sh が渡す
+      config_options:
+        custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
+      # fdl checkout が作った作業場のカタログ (SQLite) に書く。新しいデータファイルは
+      # FDL_DATA_PATH に書き、fdl commit が上げる (shared/scripts/build-fdl.sh)
+      attach:
+        - path: "ducklake:{{ env_var('FDL_WORKING') }}"
+          alias: us_poi
+          is_ducklake: true
+          options:
+            DATA_PATH: "{{ env_var('FDL_DATA_PATH') }}"
+            OVERRIDE_DATA_PATH: true
+            META_TYPE: "'sqlite'"
+            DATA_INLINING_ROW_LIMIT: 0
+        # 照合の材料にする公開データセット。UPSTREAM_<名前> は main.py が決める、ビルドの始めの公開中のバージョン
+        - path: "ducklake:https://data.queria.io/datasets/queria/overturemaps/{{ env_var('UPSTREAM_OVERTUREMAPS', '') }}metadata.db"
+          alias: overturemaps
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/overturemaps/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/alltheplaces/{{ env_var('UPSTREAM_ALLTHEPLACES', '') }}metadata.db"
+          alias: alltheplaces
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/alltheplaces/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/us_census/{{ env_var('UPSTREAM_US_CENSUS', '') }}metadata.db"
+          alias: us_census
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/us_census/tables/"
+            OVERRIDE_DATA_PATH: true

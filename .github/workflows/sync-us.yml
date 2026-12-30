@@ -1,0 +1,35 @@
+name: Apply us
+
+# アメリカの店舗（us/、データセット us_poi）を作る。日本の poi（sync.yml）とは別に動き、
+# 片方が失敗してももう片方は公開する
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "us/**"
+      - ".github/workflows/sync-us.yml"
+  schedule:
+    # 毎週土曜 07:00 JST。材料の AllThePlaces の毎週の更新（金曜 04:00 JST）のあと
+    - cron: "0 22 * * 5"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-us
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria のトークンを GitHub Actions の OIDC で取る (dataset-shared の scripts/queria_token.py)
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: us_poi
+      working_directory: us
+      create_dataset: public
+      # 日本の poi の Apply を待たせない
+      concurrency_group: us_poi
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

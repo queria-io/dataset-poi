@@ -1,0 +1,95 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: us_poi
+title:
+  ja: アメリカの店舗
+  en: Stores in the United States
+description:
+  ja: |-
+    アメリカの店を 1 行 1 店で持つデータセットです。公的な一覧・各社の公式の店舗一覧・地図データを照合して作ります。今の範囲は、ニューヨーク市の飲食店と食料品店です。
+
+    出典:
+    - NYC Department of Health and Mental Hygiene, DOHMH New York City Restaurant Inspection Results（NYC Open Data、https://data.cityofnewyork.us/d/43nn-pn8j ）
+    - New York State Department of Agriculture and Markets, Retail Food Stores（data.ny.gov、https://data.ny.gov/d/9a8c-vfzj ）
+    - USDA Food and Nutrition Service, SNAP Retailer Locator（https://www.fna.usda.gov/snap/retailer-locator/data ）
+    - Overture Maps Foundation, overturemaps.org（https://docs.overturemaps.org/attribution/ ）
+    - AllThePlaces（https://www.alltheplaces.xyz/ 、CC0）
+    - U.S. Census Bureau の郡の境界
+    Queria が上の出典を抽出し、名前と住所をそろえて照合したもので、各機関が作成・承認したものではありません。市と州の一覧の取得日時は food.source_files にあります。
+
+    出典の利用条件: Overture Maps の列は提供元ごとにライセンスが違い、行ごとに overture_source_licenses 列に載せています。Foursquare の行には次の NOTICE が適用されます（https://opensource.foursquare.com/places-notice-txt/ ）。
+    © 2026 Foursquare Labs, Inc. All rights reserved.
+    The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+    As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+    You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+    Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria はニューヨーク市の行の抽出、列の選択、ほかの出典との照合を行いました。
+  en: |-
+    Stores in the United States, one row per store, built by matching public lists, official store lists of companies and map data. It currently covers restaurants and food stores in New York City.
+
+    Source:
+    - NYC Department of Health and Mental Hygiene, DOHMH New York City Restaurant Inspection Results (NYC Open Data, https://data.cityofnewyork.us/d/43nn-pn8j )
+    - New York State Department of Agriculture and Markets, Retail Food Stores (data.ny.gov, https://data.ny.gov/d/9a8c-vfzj )
+    - USDA Food and Nutrition Service, SNAP Retailer Locator (https://www.fna.usda.gov/snap/retailer-locator/data )
+    - Overture Maps Foundation, overturemaps.org (https://docs.overturemaps.org/attribution/ )
+    - AllThePlaces (https://www.alltheplaces.xyz/ , CC0)
+    - County boundaries of the U.S. Census Bureau
+    Queria extracted these sources, normalized names and addresses, and matched them. The dataset is not produced or endorsed by these organizations. food.source_files has the retrieval times of the city and state lists.
+
+    Overture Maps columns have different licenses by provider, given for each row in overture_source_licenses. The following NOTICE applies to rows from Foursquare (https://opensource.foursquare.com/places-notice-txt/ ).
+
+    © 2026 Foursquare Labs, Inc. All rights reserved.
+    The Foursquare OS Places dataset (the "Data") is licensed under the Apache License, Version 2.0 (the "License"). You may not use, modify, or distribute the Data except in compliance with the License.
+    As set forth more fully in the License, if you use, modify, or distribute the Data, you must: provide recipients with a copy of the License; if applicable, include prominent notices to the extent you've changed the Data; preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+    You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+    Notice of changes by Queria: from the Foursquare data converted to the Overture schema by the Overture Maps Foundation, Queria extracted the rows in New York City, selected columns, and matched them with the other sources.
+topics:
+  ja: [アメリカ, 米国, ニューヨーク, POI, 店舗, 飲食店, 食料品店, 名寄せ, Overture Maps]
+  en: [United States, New York City, POI, stores, restaurants, grocery stores, entity resolution, Overture Maps]
+language: en
+licenses:
+  - CDLA-Permissive-2.0
+  - Apache-2.0
+  - CC0-1.0
+  - CC-BY-4.0
+
+sources:
+  - id: nyc-restaurants
+    title: DOHMH New York City Restaurant Inspection Results
+    url: https://data.cityofnewyork.us/d/43nn-pn8j
+  - id: ny-food-stores
+    title: Retail Food Stores (New York State)
+    url: https://data.ny.gov/d/9a8c-vfzj
+  - id: snap-retailers
+    title: SNAP Retailer Locator
+    url: https://www.fna.usda.gov/snap/retailer-locator/data
+  - id: overturemaps
+    title: Overture Maps places
+    url: https://docs.overturemaps.org/guides/places/
+  - id: alltheplaces
+    title: AllThePlaces
+    url: https://www.alltheplaces.xyz/
+  - id: us-census
+    title: Cartographic Boundary Files (U.S. Census Bureau)
+    url: https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+
+contributors:
+  - id: overturemaps
+    title: Overture Maps Foundation
+    url: https://overturemaps.org/
+    roles: [rightsHolder]
+  - id: os-places
+    title: Foursquare Labs, Inc.
+    url: https://opensource.foursquare.com/os-places/
+    roles: [rightsHolder]
+
+spatial_coverage: [US]
+update_frequency: weekly
+schemas:
+  - name: places
+    title:
+      ja: 店
+      en: Stores
+  - name: food
+    title:
+      ja: 飲食店・食料品店の公的な一覧
+      en: Public lists of food establishments
