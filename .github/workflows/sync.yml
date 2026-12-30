@@ -3,6 +3,10 @@ name: Apply
 on:
   push:
     branches: [main]
+    paths-ignore:
+      # アメリカの店舗は sync-us.yml が作る
+      - "us/**"
+      - ".github/workflows/sync-us.yml"
   schedule:
     # 毎週土曜 05:00 JST。材料の AllThePlaces の毎週の更新（金曜 04:00 JST）のあと。
     # places.place_history に週ごとの状態を残す

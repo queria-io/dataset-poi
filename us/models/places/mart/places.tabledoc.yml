@@ -1,0 +1,258 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ニューヨーク市の飲食店・食料品店
+  en: Restaurants and food stores in New York City
+description:
+  ja: |-
+    ニューヨーク市の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
+
+    - 店の数は `publish_basis <> 'map_data'` で絞って数えます。地図データだけの行は、閉店した店や店でないものを多く含みます
+    - 市の一覧にあっても、開店前の店のことがあります。`is_open` が NULL の行がそれにあたります
+    - 今も営業していることは保証しません。飲食店と食料品店のほかに、食料品を扱う薬局や量販店も載ります
+  en: |-
+    Restaurants and food stores in New York City, one row per store, built by matching public lists, official store lists of companies and map data.
+
+    - To count stores, filter with `publish_basis <> 'map_data'`. Rows found only in map data include many closed stores and entries that are not stores
+    - A restaurant in the city list may not have opened yet. `is_open` is NULL for such rows
+    - Rows do not guarantee that a store is open today. Pharmacies and general stores that sell food are also included
+primary_key: [poi_id]
+columns:
+  - name: poi_id
+    title:
+      ja: "店の ID"
+      en: "Store ID"
+    description:
+      ja: "公的な一覧の番号から作る。一覧に無い店は AllThePlaces か Overture の ID から作る"
+      en: "Made from the ID in the public list, or from the AllThePlaces or Overture ID for other stores"
+  - name: status
+    title:
+      ja: "状態"
+      en: "Status"
+    description:
+      ja: "confirmed（公的な一覧とほかの出典）、registry_only（公的な一覧だけ）、official_store、map_only"
+      en: "confirmed (public list and another source), registry_only, official_store or map_only"
+  - name: publish_basis
+    title:
+      ja: "載せた根拠"
+      en: "Basis for inclusion"
+    description:
+      ja: "registry（公的な一覧）> official_store_list（公式の店舗一覧）> map_data（地図データ）の順で決める"
+      en: "The first that applies of registry (public list), official_store_list and map_data"
+  - name: evidence
+    title:
+      ja: "根拠の一覧"
+      en: "All bases"
+    description:
+      ja: "この店が載っている出典の種類のすべて"
+      en: "All kinds of sources that have the store"
+  - name: is_open
+    title:
+      ja: "営業中とみなすか"
+      en: "Regarded as open"
+    description:
+      ja: "公的な一覧か公式の店舗一覧にあれば true。地図データだけの店と、市の検査がまだで他の出典に無い店は NULL"
+      en: "true when in a public or official list. NULL if only in map data, or not yet inspected and in no other source"
+  - name: name
+    title:
+      ja: "店の名前"
+      en: "Store name"
+    description:
+      ja: "公的な一覧の名前。無ければ公式の店舗一覧、Overture の順"
+      en: "Name in the public list, else in the official store list, else in Overture"
+  - name: full_address
+    title:
+      ja: "番地と通り"
+      en: "Street address"
+  - name: county_code
+    title:
+      ja: "郡コード"
+      en: "County code"
+    description:
+      ja: "5 桁の FIPS コード。ニューヨーク市の区は郡にあたる"
+      en: "5-digit FIPS code. Each borough of New York City is a county"
+  - name: county
+    title:
+      ja: "郡の名前"
+      en: "County name"
+    description:
+      ja: "New York County はマンハッタン、Kings County はブルックリン"
+      en: "New York County is Manhattan and Kings County is Brooklyn"
+  - name: state_code
+    title:
+      ja: "州コード"
+      en: "State code"
+    description:
+      ja: "2 桁の FIPS コード"
+      en: "2-digit FIPS code"
+  - name: postal_code
+    title:
+      ja: "郵便番号"
+      en: "ZIP code"
+  - name: latitude
+    title:
+      ja: "緯度"
+      en: "Latitude"
+  - name: longitude
+    title:
+      ja: "経度"
+      en: "Longitude"
+  - name: location_source
+    title:
+      ja: "位置の出典"
+      en: "Source of location"
+    description:
+      ja: "registry、alltheplaces、overture のどれか"
+      en: "registry, alltheplaces or overture"
+  - name: phone
+    title:
+      ja: "電話番号"
+      en: "Phone number"
+  - name: website
+    title:
+      ja: "Web サイト"
+      en: "Website"
+  - name: industry_code
+    title:
+      ja: "産業分類"
+      en: "Industry code"
+    description:
+      ja: "NAICS 2022 の 4 桁。7225 は飲食店、7224 は酒場、4451 は食料品店・コンビニ。決まらなければ NULL"
+      en: "4-digit NAICS 2022 code. 7225 restaurants, 7224 bars, 4451 grocery and convenience. NULL if unknown"
+  - name: industry_code_source
+    title:
+      ja: "産業分類の出典"
+      en: "Source of industry code"
+    description:
+      ja: "registry、alltheplaces、overture、name（店の名前の語）のどれか"
+      en: "registry, alltheplaces, overture or name (words in the store name)"
+  - name: registry_category
+    title:
+      ja: "一覧での業種"
+      en: "Category in the list"
+    description:
+      ja: "公的な一覧に書かれた業種"
+      en: "Category as given in the public list"
+  - name: registry_sources
+    title:
+      ja: "載っている公的な一覧"
+      en: "Public lists"
+    description:
+      ja: "`food.establishments` の source の値"
+      en: "Values of source in `food.establishments`"
+  - name: last_inspected_date
+    title:
+      ja: "最後の検査日"
+      en: "Last inspection date"
+    description:
+      ja: "市の飲食店の検査を最後に受けた日"
+      en: "Date of the last inspection by the city"
+  - name: snap_authorized_date
+    title:
+      ja: "SNAP の登録日"
+      en: "SNAP authorization date"
+  - name: registry_unlisted
+    title:
+      ja: "一覧に無い飲食店か"
+      en: "Restaurant not in lists"
+    description:
+      ja: "地図データだけに載る飲食店・酒場なら true"
+      en: "true for restaurants and bars found only in map data"
+  - name: existence_sources
+    title:
+      ja: "実在の出典"
+      en: "Sources of existence"
+    description:
+      ja: "registry、official_store_list、overture、foursquare。Overture が Foursquare から取り込んだ行は foursquare だけに数える"
+      en: "registry, official_store_list, overture, foursquare. Overture rows from Foursquare count only as foursquare"
+  - name: existence_source_count
+    title:
+      ja: "実在の出典の数"
+      en: "Number of sources"
+    description:
+      ja: "`existence_sources` の数"
+      en: "Number of `existence_sources`"
+  - name: overture_id
+    title:
+      ja: "Overture の ID"
+      en: "Overture ID"
+    description:
+      ja: "対応する行が複数あるときは代表の 1 つ。すべての ID は `places.place_source_ids` にある"
+      en: "A representative one when several match. All IDs are in `places.place_source_ids`"
+  - name: overture_name
+    title:
+      ja: "Overture の名前"
+      en: "Overture name"
+  - name: basic_category
+    title:
+      ja: "Overture の基本の分類"
+      en: "Overture basic category"
+  - name: taxonomy_primary
+    title:
+      ja: "Overture の細かい分類"
+      en: "Overture taxonomy"
+  - name: overture_confidence
+    title:
+      ja: "Overture の確からしさ"
+      en: "Overture confidence"
+    description:
+      ja: "0〜1。提供元によって値の付き方が違う"
+      en: "0 to 1. How it is assigned differs by data provider"
+  - name: overture_operating_status
+    title:
+      ja: "Overture の営業状態"
+      en: "Overture operating status"
+  - name: overture_source_licenses
+    title:
+      ja: "Overture の行の利用条件"
+      en: "Overture row licenses"
+    description:
+      ja: "代表の行の提供元ごとのライセンス"
+      en: "Licenses of the providers of the representative row"
+  - name: overture_count
+    title:
+      ja: "まとめた Overture の行数"
+      en: "Merged Overture rows"
+  - name: match_rule
+    title:
+      ja: "照合の決め手"
+      en: "Matching rule"
+    description:
+      ja: "公的な一覧と Overture の行を結んだ決め手。address（住所と名前）、phone（電話番号）、nearby（位置と名前）"
+      en: "How the public list and Overture were matched: address, phone or nearby, each with other conditions"
+  - name: match_distance_m
+    title:
+      ja: "照合の距離"
+      en: "Matching distance"
+    description:
+      ja: "公的な一覧と Overture の位置の差。単位はメートル"
+      en: "Distance in meters between the public list and Overture locations"
+  - name: alltheplaces_id
+    title:
+      ja: "AllThePlaces の ID"
+      en: "AllThePlaces ID"
+  - name: alltheplaces_brand
+    title:
+      ja: "ブランド名"
+      en: "Brand name"
+  - name: brand_wikidata
+    title:
+      ja: "ブランドの Wikidata ID"
+      en: "Wikidata ID of the brand"
+  - name: opening_hours
+    title:
+      ja: "営業時間"
+      en: "Opening hours"
+    description:
+      ja: "公式の店舗一覧の値。OpenStreetMap の opening_hours の書き方"
+      en: "From the official store list, in the OpenStreetMap opening_hours format"
+  - name: source_url
+    title:
+      ja: "出典の URL"
+      en: "Source URL"
+    description:
+      ja: "公的な一覧のその 1 件を返す URL"
+      en: "URL that returns the entry in the public list"
+  - name: geometry
+    title:
+      ja: "位置"
+      en: "Location"
