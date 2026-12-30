@@ -1,0 +1,8 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 一覧の今の行
+  en: Current rows of the lists
+description:
+  ja: 3 つの公的な一覧の今の行をまとめた、途中の表です。
+  en: Intermediate table with the current rows of the three public lists.
+hidden: true
