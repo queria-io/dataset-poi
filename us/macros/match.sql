@@ -75,7 +75,7 @@
 {%- endmacro %}
 
 {% macro distance_m(a, b) -%}
-    sqrt(pow(({{ a }}.latitude - {{ b }}.latitude) * 111320, 2) + pow(({{ a }}.longitude - {{ b }}.longitude) * 84400, 2))
+    111320 * sqrt(pow({{ a }}.latitude - {{ b }}.latitude, 2) + pow(({{ a }}.longitude - {{ b }}.longitude) * cos(radians({{ a }}.latitude)), 2))
 {%- endmacro %}
 
 {# 約 200m の升目。隣の升目と合わせて近くの店を探す #}

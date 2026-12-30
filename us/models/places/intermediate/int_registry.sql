@@ -4,7 +4,7 @@ select
     source || ':' || source_id as registry_id,
     source,
     source_id,
-    case source when 'nyc_restaurants' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
+    case source when 'nyc_restaurants' then 1 when 'la_food_facilities' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
     name,
     category,
     full_address,
@@ -21,7 +21,10 @@ select
     {{ name_core('name') }} as name_core,
     {{ address_key('full_address', 'postal_code') }} as address_key,
     {{ phone_key('phone') }} as phone_key,
-    case source when 'nyc_restaurants' then '7225' when 'snap_retailers' then {{ snap_industry_code('category') }} end as industry_code
+    case
+        when source = 'nyc_restaurants' or category like 'RESTAURANT (%' then '7225'
+        when source = 'snap_retailers' then {{ snap_industry_code('category') }}
+    end as industry_code
 from {{ ref('int_establishment') }}
 where is_listed
     and coalesce(category, '') not in ('Farmers'' Market', 'Farmers and Markets', 'Delivery Route', 'Food Buying Co-op', 'Wholesaler', 'Military Commissary')

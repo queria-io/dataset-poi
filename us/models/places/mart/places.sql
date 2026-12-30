@@ -91,7 +91,8 @@ select
     coalesce(main.full_address, a.full_address, o.full_address) as full_address,
     coalesce(main.county_code, a.county_code, o.county_code) as county_code,
     split_part(c.county_name, ',', 1) as county,
-    '36' as state_code,
+    {# 郡が空なのは、市の一覧で区が分からない店だけ #}
+    coalesce(left(coalesce(main.county_code, a.county_code, o.county_code), 2), '36') as state_code,
     coalesce(main.postal_code, a.postal_code, o.postal_code) as postal_code,
     lat as latitude,
     lon as longitude,

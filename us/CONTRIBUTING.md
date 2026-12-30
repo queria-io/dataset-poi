@@ -4,13 +4,14 @@
 
 ## 構成
 
-- `pipelines/food.py`: 3 つの公的な一覧を `data/food/` に取得する
+- `pipelines/food.py`: 4 つの公的な一覧を `data/food/` に取得する
 - `models/food/`: 一覧を 1 つの形にそろえる
 - `models/places/`: 一覧どうし、一覧と Overture・AllThePlaces、残った地図の行どうしの順に照合し、1 行 1 店にする
 - `macros/match.sql`・`macros/pairs.sql`: 照合のキーと、同じ店とみなす条件
+- `macros/area.sql`・`models/places/stg/stg_county.sql`: 範囲。地域を足すときは両方に足す
 - `macros/industry.sql`: 業種の語と産業分類（NAICS 2022）の対応
 
-`food.establishments` だけは差分更新です。市と州の一覧には営業中の店しか載らないので、消えた店を残すには前のビルドの行が要ります。
+`food.establishments` だけは差分更新です。市・州・郡の一覧には営業中の店しか載らないので、消えた店を残すには前のビルドの行が要ります。
 
 店の ID は一覧の番号から作ります。作り方を変えると ID が変わるので、変えないでください。
 

@@ -27,8 +27,8 @@ columns:
       ja: "出典"
       en: "Source"
     description:
-      ja: "nyc_restaurants、ny_food_stores、snap_retailers、overture、alltheplaces"
-      en: "nyc_restaurants, ny_food_stores, snap_retailers, overture or alltheplaces"
+      ja: "nyc_restaurants、ny_food_stores、la_food_facilities、snap_retailers、overture、alltheplaces"
+      en: "nyc_restaurants, ny_food_stores, la_food_facilities, snap_retailers, overture or alltheplaces"
   - name: source_id
     title:
       ja: "出典の ID"

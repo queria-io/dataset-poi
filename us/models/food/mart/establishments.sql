@@ -1,4 +1,4 @@
-{# 一覧から消えた店を残すため、前のビルドの行を引き継ぐ。ニューヨーク市と州の一覧には営業中の店しか載らない #}
+{# 一覧から消えた店を残すため、前のビルドの行を引き継ぐ。市・州・郡の一覧には営業中の店しか載らない #}
 {{ config(materialized = 'incremental', incremental_strategy = 'delete+insert', unique_key = ['source', 'source_id']) }}
 
 with retrieved as (

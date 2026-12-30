@@ -39,7 +39,8 @@ def dbt_build():
 
 def main():
     logger.info("1/2: food (飲食店と食料品店の一覧)")
-    logger.info("  SNAP %d rows", download_food())
+    for name, rows in download_food().items():
+        logger.info("  %s: %d rows", name, rows)
 
     logger.info("2/2: dbt build")
     dbt_build()

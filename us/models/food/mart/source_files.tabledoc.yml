@@ -4,9 +4,9 @@ title:
   en: Retrieved files
 description:
   ja: |-
-    公的な一覧を取得したファイルの記録です。1 行が 1 つのファイルです。SNAP の今の一覧は API から分けて取得するので、載せていません。
+    公的な一覧を取得したファイルの記録です。1 行が 1 つのファイルです。SNAP の今の一覧とロサンゼルス郡の一覧は API から分けて取得するので、載せていません。
   en: |-
-    Files retrieved from the public lists. Each row is one file. The current SNAP list is retrieved in pages from an API and is not included.
+    Files retrieved from the public lists. Each row is one file. The current SNAP list and the Los Angeles County list are retrieved in pages from APIs and are not included.
 primary_key: [file_name]
 columns:
   - name: file_name
