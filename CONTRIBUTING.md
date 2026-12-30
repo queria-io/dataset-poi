@@ -4,6 +4,7 @@
 
 ## 構成
 
+- `us/`: アメリカの店舗のデータセット（`us_poi`）。別に作るので、`us/.tabledoc-export` を置いて、直下の `tabledoc` の読む範囲から外す。国のフォルダを足すときも同じファイルを置く
 - `profiles.yml`: 材料の公開データセットを読むだけで ATTACH する。他のデータセットの表は raw とみなし、stg で読む（dataset-shared の README「層の切り方」）
   - 範囲: 環境変数 `POI_PREFECTURES`（カンマ区切りの都道府県コード、既定の `all` は全国）。`macros/poi_area.sql` が範囲の区域・区市町村・外接矩形を作る
 - `models/places/raw/`: ファイルを読むモデル
