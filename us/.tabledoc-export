@@ -1,0 +1,1 @@
+リポジトリの直下の tabledoc に us/ を読ませないための印。us/ は別のデータセット（us_poi）で、us/tabledoc.yml から読む。
