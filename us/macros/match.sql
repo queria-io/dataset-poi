@@ -29,7 +29,7 @@
 
 {# 通りの名前の始めの語。方角・「Street」・序数の語尾を除く #}
 {% macro street_key(address) -%}
-    regexp_extract(regexp_replace(regexp_replace(regexp_replace(regexp_replace(lower(trim({{ address }})), '^\d+(-\d+)?[a-z]?\s+', ''), 'avenue of the americas|ave of the americas', '6'), '\b(n|s|e|w|north|south|east|west|saint|street|st)\b\.?\s*', '', 'g'), '(\d+)\s*(st|nd|rd|th)\b', '\1', 'g'), '[a-z0-9]+')
+    regexp_extract(regexp_replace(regexp_replace(regexp_replace(regexp_replace(lower(trim({{ address }})), '^\d+(-\d+)?[a-z]?\s+', ''), 'avenue of the americas|ave of the americas', '6'), '\b(n|s|e|w|ne|nw|se|sw|north|south|east|west|saint|street|st)\b\.?\s*', '', 'g'), '(\d+)\s*(st|nd|rd|th)\b', '\1', 'g'), '[a-z0-9]+')
 {%- endmacro %}
 
 {# 番地と通りと郵便番号。番地が無ければ NULL #}

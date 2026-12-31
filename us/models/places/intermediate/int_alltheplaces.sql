@@ -1,4 +1,5 @@
-{# AllThePlaces（各社の公式の店舗一覧）の、範囲の中の対象の業種の店に、郡・業種と照合のキーを足す #}
+{# AllThePlaces（各社の公式の店舗一覧）の、範囲の中の対象の業種の店に、郡・業種と照合のキーを足す。
+   郵便番号の欄が空のときは、住所の終わりから取る #}
 
 select
     p.place_id as alltheplaces_id,
@@ -23,8 +24,11 @@ select
     {{ phone_key('p.phone') }} as phone_key,
     coalesce(
         {{ alltheplaces_industry_code('p.category') }},
-        case when c.county_code = '06075' then {{ alltheplaces_other_code('p.category') }} end
+        case when {{ has_other_trades('c.county_code') }} then {{ alltheplaces_other_code('p.category') }} end
     ) as industry_code
-from {{ ref('stg_alltheplaces') }} as p
+from (
+    select * replace (coalesce(postal_code, nullif(regexp_extract(full_address, '\b(\d{5})(-\d{4})?\s*$', 1), '')) as postal_code)
+    from {{ ref('stg_alltheplaces') }}
+) as p
 join {{ ref('stg_county') }} as c on st_contains(c.geometry, st_point(p.longitude, p.latitude))
 where industry_code is not null

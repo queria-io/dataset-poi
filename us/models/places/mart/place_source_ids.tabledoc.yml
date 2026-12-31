@@ -27,12 +27,12 @@ columns:
       ja: "出典"
       en: "Source"
     description:
-      ja: "nyc_restaurants、ny_food_stores、la_food_facilities、sf_businesses、snap_retailers、overture、alltheplaces"
-      en: "nyc_restaurants, ny_food_stores, la_food_facilities, sf_businesses, snap_retailers, overture or alltheplaces"
+      ja: "公的な一覧（nyc_restaurants、sf_businesses、seattle_businesses など。README に一覧がある）か、overture、alltheplaces"
+      en: "A public list such as nyc_restaurants or seattle_businesses, overture or alltheplaces"
   - name: source_id
     title:
       ja: "出典の ID"
       en: "ID in the source"
     description:
-      ja: "公的な一覧の番号。飲食店と食料品店は `food.establishments` の source_id と同じ"
-      en: "ID in the public list. For food businesses, the same as source_id in `food.establishments`"
+      ja: "公的な一覧の番号。`food.establishments` にある一覧は、その source_id と同じ"
+      en: "ID in the public list. For lists in `food.establishments`, the same as its source_id"
