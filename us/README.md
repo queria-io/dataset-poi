@@ -1,6 +1,6 @@
 # アメリカの店舗
 
-アメリカの店を 1 行 1 店で持つデータセットです。公的な一覧、各社の公式の店舗一覧、地図データを照合して作ります。今の範囲は、ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店と、サンフランシスコ市の美容・クリーニング・自動車修理・歯科です。
+アメリカの店を 1 行 1 店で持つデータセットです。公的な一覧、各社の公式の店舗一覧、地図データを照合して作ります。今の範囲は、ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店と、サンフランシスコ市の小売・美容・クリーニング・自動車修理・歯科です。
 
 ## テーブル
 
@@ -23,12 +23,12 @@ GROUP BY county
 ORDER BY restaurants DESC;
 ```
 
-サンフランシスコ市の美容・クリーニング・自動車修理・歯科の店を数える:
+サンフランシスコ市の飲食以外の店を、産業分類ごとに数える:
 
 ```sql
 SELECT industry_code, count(*) AS stores
 FROM us_poi.places.places
-WHERE county_code = '06075' AND publish_basis <> 'map_data' AND industry_code IN ('8121', '8123', '8111', '6212')
+WHERE county_code = '06075' AND publish_basis <> 'map_data' AND industry_code NOT IN ('7223', '7224', '7225', '4451', '4452', '3118')
 GROUP BY industry_code
 ORDER BY stores DESC;
 ```
@@ -46,7 +46,7 @@ WHERE s.source = 'nyc_restaurants' AND s.source_id = '50188755';
 
 - 店の数は `publish_basis <> 'map_data'` で絞って数えてください。地図データだけの行には、閉店した店や店でないものが多く含まれます
 - ロサンゼルス郡のロングビーチ市・パサデナ市・バーノン市は、市が自分で衛生の許可を出すので郡の一覧に載りません。この 3 市の飲食店は、公的な一覧では数えられません
-- サンフランシスコ市の美容・クリーニング・自動車修理・歯科は、市の事業者の登録と地図データの両方にある店を `registry` にします。登録は自宅や事務所も含み、業種も本人の申告なので、登録だけの事業者は載せていません。歯科は、登録と地図で名前が違うことが多く、少なめになります
+- サンフランシスコ市の小売・美容・クリーニング・自動車修理・歯科は、市の事業者の登録と地図データの両方にある店を `registry` にします。登録は自宅や事務所も含み、業種も本人の申告なので、登録だけの事業者は載せていません。歯科は、登録と地図で名前が違うことが多く、少なめになります。画廊・卸・ショッピングモールは対象にしていません
 - `is_open` は、ニューヨーク市の検査をまだ受けていない店のうち、ほかの出典に無い店でも NULL です。開店前の店のことがあります
 - 食料品店の範囲は、州の食料品の免許か、郡や市の許可を持つ店と、SNAP の取扱店です。食料品を扱う薬局や量販店も載るので、`industry_code` で絞ってください
 - 飲食店の行には、球場の売店や会社の食堂のように、市や郡が別々に許可を出している店も 1 行ずつあります
@@ -59,7 +59,7 @@ WHERE s.source = 'nyc_restaurants' AND s.source_id = '50188755';
 | `nyc_restaurants` | 市の検査の対象の飲食店 | [NYC Open Data](https://data.cityofnewyork.us/d/43nn-pn8j) |
 | `ny_food_stores` | 州の免許を持つ食料品店 | [data.ny.gov](https://data.ny.gov/d/9a8c-vfzj) |
 | `la_food_facilities` | 郡の許可を持つ飲食店と食料品店（四半期ごとに更新） | [County of Los Angeles Enterprise GIS](https://egis-lacounty.hub.arcgis.com/search?q=Environmental%20Health%20Restaurant%20and%20Market%20Inventory)（[利用条件](https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)） |
-| `sf_businesses` | 市に登録された事業所のうち、飲食店か食料品店の許可を持つものと、地図の美容・クリーニング・自動車修理・歯科の店と一致するもの | [DataSF](https://data.sf.gov/d/g8m3-pdis) |
+| `sf_businesses` | 市に登録された事業所のうち、飲食店か食料品店の許可を持つものと、地図の小売・美容・クリーニング・自動車修理・歯科の店と一致するもの | [DataSF](https://data.sf.gov/d/g8m3-pdis) |
 | `snap_retailers` | 連邦政府の SNAP の取扱店 | [USDA Food and Nutrition Service](https://www.fna.usda.gov/snap/retailer-locator/data) |
 
 このほかに [Overture Maps](https://overturemaps.org/)、[AllThePlaces](https://www.alltheplaces.xyz/)、米国国勢調査局の郡の境界を、Queria の `overturemaps`・`alltheplaces`・`us_census` から読みます。利用条件はデータセットの説明にあります。

@@ -23,7 +23,7 @@ select
     {{ phone_key('p.phone') }} as phone_key,
     coalesce(
         {{ alltheplaces_industry_code('p.category') }},
-        case when c.county_code = '06075' then {{ alltheplaces_service_code('p.category') }} end
+        case when c.county_code = '06075' then {{ alltheplaces_other_code('p.category') }} end
     ) as industry_code
 from {{ ref('stg_alltheplaces') }} as p
 join {{ ref('stg_county') }} as c on st_contains(c.geometry, st_point(p.longitude, p.latitude))

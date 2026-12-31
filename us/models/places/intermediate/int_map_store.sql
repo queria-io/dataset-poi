@@ -6,14 +6,14 @@ with recursive item as (
     select 'overture:' || overture_id as item_id,
         1 + (operating_status is distinct from 'open')::int + (not list_contains(source_datasets, 'meta'))::int as source_rank,
         confidence, latitude, longitude, full_address, name_key, name_core, address_key, phone_key,
-        industry_code in ('6212', '8111', '8121', '8123') as is_service
+        industry_code not in {{ food_codes() }} as is_other
     from {{ ref('int_overture') }}
-    where industry_code in ('7223', '7224', '7225', '4451', '4452', '3118', '6212', '8111', '8121', '8123')
+    where (industry_code in {{ food_codes() }} or (county_code = '06075' and industry_code is not null))
         and operating_status is distinct from 'permanently_closed'
         and overture_id not in (select overture_id from {{ ref('int_registry_overture') }})
     union all
     select 'alltheplaces:' || alltheplaces_id, 0, 1, latitude, longitude, full_address, name_key, name_core, address_key, phone_key,
-        industry_code in ('6212', '8111', '8121', '8123')
+        industry_code not in {{ food_codes() }}
     from {{ ref('int_alltheplaces') }}
     where alltheplaces_id not in (select alltheplaces_id from {{ ref('int_registry_alltheplaces') }})
 ),
@@ -21,7 +21,7 @@ ranked as (
     select *, row_number() over (order by source_rank, confidence desc, item_id) as item_rank from item
 ),
 pair as (
-    {{ pairs('ranked', 'item_id', 'ranked', 'item_id', on='a.item_rank > b.item_rank and a.is_service = b.is_service') }}
+    {{ pairs('ranked', 'item_id', 'ranked', 'item_id', on='a.item_rank > b.item_rank and a.is_other = b.is_other') }}
 ),
 parent as (
     select p.a_id, p.b_id

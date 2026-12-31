@@ -1,15 +1,20 @@
 {# 今の一覧に載っている店。市場・移動販売・卸・共同購入は店でないので除く #}
 
 with listed as (
-    select * from {{ ref('int_establishment') }}
+    select *, false as is_other from {{ ref('int_establishment') }}
     union all by name
-    select * from {{ ref('int_sf_service_business') }}
+    select *, true as is_other from {{ ref('int_sf_other_business') }}
 )
 select
     source || ':' || source_id as registry_id,
     source,
     source_id,
-    case source when 'nyc_restaurants' then 1 when 'la_food_facilities' then 1 when 'sf_businesses' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
+    case
+        when is_other then 4
+        when source in ('nyc_restaurants', 'la_food_facilities', 'sf_businesses') then 1
+        when source = 'ny_food_stores' then 2
+        else 3
+    end as source_rank,
     name,
     category,
     full_address,
