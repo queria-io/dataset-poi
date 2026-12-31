@@ -1,16 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: ニューヨーク市とロサンゼルス郡の飲食店・食料品店
-  en: Restaurants and food stores in New York City and Los Angeles County
+  ja: ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店・食料品店
+  en: Restaurants and food stores in New York City, Los Angeles County and San Francisco
 description:
   ja: |-
-    ニューヨーク市とロサンゼルス郡の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
+    ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
 
     - 店の数は `publish_basis <> 'map_data'` で絞って数えます。地図データだけの行は、閉店した店や店でないものを多く含みます
     - ロサンゼルス郡のロングビーチ市・パサデナ市・バーノン市は、市が自分で衛生の許可を出すので郡の一覧に載りません。この 3 市の飲食店は、公的な一覧では数えられません
     - 今も営業していることは保証しません。飲食店と食料品店のほかに、食料品を扱う薬局や量販店も載ります
   en: |-
-    Restaurants and food stores in New York City and Los Angeles County, one row per store, built by matching public lists, official store lists of companies and map data.
+    Restaurants and food stores in New York City, Los Angeles County and San Francisco, one row per store, built by matching public lists, official store lists of companies and map data.
 
     - To count stores, filter with `publish_basis <> 'map_data'`. Rows found only in map data include many closed stores and entries that are not stores
     - Long Beach, Pasadena and Vernon in Los Angeles County issue their own health permits and are not in the county list. Restaurants in these three cities cannot be counted from the public lists

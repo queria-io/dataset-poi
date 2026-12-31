@@ -1,4 +1,4 @@
-{# SNAP の今の取扱店（pipelines/food.py がニューヨーク市とロサンゼルス郡の分だけを取得する） #}
+{# SNAP の今の取扱店（pipelines/food.py がニューヨーク市・ロサンゼルス郡・サンフランシスコ市の分だけを取得する） #}
 
 select *
 from read_json('data/food/snap_current.ndjson', format = 'newline_delimited', columns = {

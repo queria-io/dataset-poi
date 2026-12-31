@@ -1,4 +1,4 @@
-{# AllThePlaces（各社の公式の店舗一覧）の行のうち、ニューヨーク市かロサンゼルス郡を囲む範囲にあるもの。閉店日のある行と開店前の行は除く #}
+{# AllThePlaces（各社の公式の店舗一覧）の行のうち、対象の地域を囲む範囲にあるもの。閉店日のある行と開店前の行は除く #}
 
 select place_id, name, brand_name, brand_wikidata, branch, category, full_address, locality, postal_code, latitude, longitude,
     phone, website, opening_hours, source_url
