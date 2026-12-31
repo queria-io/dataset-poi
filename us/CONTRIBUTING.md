@@ -9,6 +9,7 @@
 - `models/places/`: 一覧どうし、一覧と Overture・AllThePlaces、残った地図の行どうしの順に照合し、1 行 1 店にする
 - `macros/match.sql`・`macros/pairs.sql`: 照合のキーと、同じ店とみなす条件
 - `macros/area.sql`・`models/places/stg/stg_county.sql`: 範囲。地域を足すときは両方に足す
+- `models/places/intermediate/int_sf_service_business.sql`: サンフランシスコ市の登録から、地図の美容・クリーニング・自動車修理・歯科の店と一致するものを選ぶ。登録にしか無い事業者は、自宅や個人の氏名を含むので、公開する表に入れない
 - `macros/industry.sql`: 業種の語と産業分類（NAICS 2022）の対応
 
 `food.establishments` だけは差分更新です。市・州・郡の一覧には営業中の店しか載らないので、消えた店を残すには前のビルドの行が要ります。

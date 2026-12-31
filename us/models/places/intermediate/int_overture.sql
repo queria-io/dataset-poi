@@ -21,6 +21,9 @@ select
     {{ name_core('p.name') }} as name_core,
     {{ address_key('p.full_address', 'p.postal_code') }} as address_key,
     {{ phone_key('p.phones[1]') }} as phone_key,
-    {{ overture_industry_code('p.basic_category', 'p.taxonomy_primary') }} as industry_code
+    coalesce(
+        {{ overture_industry_code('p.basic_category', 'p.taxonomy_primary') }},
+        case when c.county_code = '06075' then {{ overture_service_code('p.basic_category', 'p.taxonomy_primary') }} end
+    ) as industry_code
 from {{ ref('stg_overture') }} as p
 join {{ ref('stg_county') }} as c on st_contains(c.geometry, st_point(p.longitude, p.latitude))

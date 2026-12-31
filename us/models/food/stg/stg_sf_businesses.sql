@@ -28,6 +28,6 @@ select
         when category like '%BAKERIES%' then '3118'
         when category like '%BARS/TAVERNS%' then '7224'
     end as industry_code,
-    'https://data.sf.gov/resource/g8m3-pdis.json?$select=uniqueid,dba_name,full_business_address,business_zip,self_reported_naics_code,lic_code_descriptions_list&uniqueid=' || uniqueid as source_url
+    {{ sf_business_url('uniqueid') }} as source_url
 from business
-where latitude is null or {{ in_san_francisco('latitude', 'longitude') }}
+where category <> '' and (latitude is null or {{ in_san_francisco('latitude', 'longitude') }})

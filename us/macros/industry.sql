@@ -34,3 +34,26 @@
         when {{ category }} = 'Restaurant Meals Program' then '7225'
     end
 {%- endmacro %}
+
+{# 飲食店・食料品店のほかの業種。美容（8121）・クリーニング（8123）・自動車修理（8111）・歯科（6212）。
+   今はサンフランシスコ市だけで使う #}
+{% macro overture_service_code(basic_category, taxonomy) -%}
+    case
+        when {{ basic_category }} = 'dental_clinic' then '6212'
+        when {{ basic_category }} = 'laundry_service' then '8123'
+        when {{ basic_category }} = 'automotive_service'
+            and {{ taxonomy }} not in ('automobile_registration_service', 'car_buyer', 'towing_service', 'emergency_roadside_service') then '8111'
+        when {{ basic_category }} = 'personal_or_beauty_service'
+            and {{ taxonomy }} not in ('life_coach', 'matchmaker', 'image_consultant', 'shoe_repair', 'shoe_shining_service') then '8121'
+        when {{ taxonomy }} in ('spa', 'day_spa', 'health_spa', 'massage_therapy') then '8121'
+    end
+{%- endmacro %}
+
+{% macro alltheplaces_service_code(category) -%}
+    case
+        when {{ category }} = 'dentist' then '6212'
+        when {{ category }} in ('laundry', 'dry_cleaning') then '8123'
+        when {{ category }} in ('car_repair', 'car_wash') then '8111'
+        when {{ category }} in ('hairdresser', 'beauty', 'massage', 'tattoo') then '8121'
+    end
+{%- endmacro %}

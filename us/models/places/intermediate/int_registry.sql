@@ -1,5 +1,10 @@
 {# 今の一覧に載っている店。市場・移動販売・卸・共同購入は店でないので除く #}
 
+with listed as (
+    select * from {{ ref('int_establishment') }}
+    union all by name
+    select * from {{ ref('int_sf_service_business') }}
+)
 select
     source || ':' || source_id as registry_id,
     source,
@@ -26,6 +31,6 @@ select
         when source = 'snap_retailers' then {{ snap_industry_code('category') }}
         else industry_code
     end as industry_code
-from {{ ref('int_establishment') }}
+from listed
 where is_listed
     and coalesce(category, '') not in ('Farmers'' Market', 'Farmers and Markets', 'Delivery Route', 'Food Buying Co-op', 'Wholesaler', 'Military Commissary')

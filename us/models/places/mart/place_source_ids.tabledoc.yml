@@ -34,5 +34,5 @@ columns:
       ja: "出典の ID"
       en: "ID in the source"
     description:
-      ja: "公的な一覧の番号は `food.establishments` の source_id と同じ"
-      en: "For public lists, the same as source_id in `food.establishments`"
+      ja: "公的な一覧の番号。飲食店と食料品店は `food.establishments` の source_id と同じ"
+      en: "ID in the public list. For food businesses, the same as source_id in `food.establishments`"
