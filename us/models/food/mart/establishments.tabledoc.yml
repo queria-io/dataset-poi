@@ -4,13 +4,13 @@ title:
   en: Food establishments in public lists
 description:
   ja: |-
-    ニューヨーク市とロサンゼルス郡の飲食店と食料品店を、市・州・郡・連邦政府の 4 つの公的な一覧から集めたものです。1 行が一覧の 1 件です。
+    ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店を、市・州・郡・連邦政府の 5 つの公的な一覧から集めたものです。1 行が一覧の 1 件です。
 
     - 1 つの店が複数の一覧に載るので、店の数は `places.places` で数えます。市・州・郡の一覧には営業中の店だけが載ります。一覧から消えた店は、`is_listed` を false にして残します
     - 郡の一覧は、スーパーの肉売り場のような売り場ごとの許可を、施設の 1 行にまとめています。フードコートや球場の、別の名前の店は 1 行ずつです
     - 州と郡の一覧の店の名前が個人の氏名とみられるときは、`name` を NULL にしています
   en: |-
-    Restaurants and food stores in New York City and Los Angeles County, collected from four public lists of city, state, county and federal governments. Each row is one entry in a list.
+    Restaurants and food stores in New York City, Los Angeles County and San Francisco, collected from five public lists of city, state, county and federal governments. Each row is one entry in a list.
 
     - A store can be in more than one list. Count stores in `places.places`. The city, state and county lists only have stores in operation. A store that leaves a list stays here with `is_listed` set to false
     - In the county list, permits for departments of a store, such as the meat counter of a supermarket, are combined into one row per facility. Stores with other names in a food hall or stadium have their own rows
@@ -22,15 +22,15 @@ columns:
       ja: "一覧"
       en: "List"
     description:
-      ja: "nyc_restaurants（市の飲食店）、ny_food_stores（州の食料品店）、la_food_facilities（郡の許可）、snap_retailers（SNAP の取扱店）"
-      en: "nyc_restaurants, ny_food_stores, la_food_facilities or snap_retailers (federal SNAP)"
+      ja: "nyc_restaurants、ny_food_stores、la_food_facilities、sf_businesses、snap_retailers（連邦政府の SNAP）"
+      en: "nyc_restaurants, ny_food_stores, la_food_facilities, sf_businesses or snap_retailers (federal SNAP)"
   - name: source_id
     title:
       ja: "一覧での番号"
       en: "ID in the list"
     description:
-      ja: "市の CAMIS、州の免許番号、郡の施設の番号（FACILITY_ID。施設の中の別の店は RECORD_ID）、SNAP の Record ID"
-      en: "CAMIS for the city, license number for the state, FACILITY_ID for the county (RECORD_ID for a separate store in a facility), Record ID for SNAP"
+      ja: "市の CAMIS、州の免許番号、郡の施設の番号（FACILITY_ID。施設の中の別の店は RECORD_ID）、サンフランシスコ市の uniqueid、SNAP の Record ID"
+      en: "CAMIS for the city, license number for the state, FACILITY_ID for the county (RECORD_ID for a separate store in a facility), uniqueid for San Francisco, Record ID for SNAP"
   - name: name
     title:
       ja: "店の名前"
@@ -40,8 +40,8 @@ columns:
       ja: "一覧での業種"
       en: "Category in the list"
     description:
-      ja: "市は料理の種類、郡は飲食店か食料品店かと広さ、SNAP は店の種類。市の一覧でまだ検査を受けていない店は NULL"
-      en: "Cuisine for the city list, restaurant or food market with its size for the county list, and store type for SNAP. NULL for restaurants in the city list not yet inspected"
+      ja: "ニューヨーク市は料理の種類、ロサンゼルス郡とサンフランシスコ市は許可の種類、SNAP は店の種類。市の一覧でまだ検査を受けていない店は NULL"
+      en: "Cuisine for New York City, permit type for Los Angeles County and San Francisco, and store type for SNAP. NULL for restaurants in the city list not yet inspected"
   - name: full_address
     title:
       ja: "番地と通り"

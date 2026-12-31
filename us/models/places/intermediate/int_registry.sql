@@ -4,7 +4,7 @@ select
     source || ':' || source_id as registry_id,
     source,
     source_id,
-    case source when 'nyc_restaurants' then 1 when 'la_food_facilities' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
+    case source when 'nyc_restaurants' then 1 when 'la_food_facilities' then 1 when 'sf_businesses' then 1 when 'ny_food_stores' then 2 else 3 end as source_rank,
     name,
     category,
     full_address,
@@ -24,6 +24,7 @@ select
     case
         when source = 'nyc_restaurants' or category like 'RESTAURANT (%' then '7225'
         when source = 'snap_retailers' then {{ snap_industry_code('category') }}
+        else industry_code
     end as industry_code
 from {{ ref('int_establishment') }}
 where is_listed

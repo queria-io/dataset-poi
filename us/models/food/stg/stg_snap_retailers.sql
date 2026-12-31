@@ -1,9 +1,9 @@
-{# SNAP の取扱店のうち、ニューヨーク市とロサンゼルス郡の分。履歴（2025 年末まで）と今の一覧を店の番号でつなぐ。
+{# SNAP の取扱店のうち、ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の分。履歴（2025 年末まで）と今の一覧を店の番号でつなぐ。
    業種は細かく分かれている履歴の値を使い、履歴に無い新しい店は今の一覧の値にする #}
 
 with counties(state, county, county_code) as (
     values ('NY', 'NEW YORK', '36061'), ('NY', 'KINGS', '36047'), ('NY', 'QUEENS', '36081'), ('NY', 'BRONX', '36005'), ('NY', 'RICHMOND', '36085'),
-        ('CA', 'LOS ANGELES', '06037')
+        ('CA', 'LOS ANGELES', '06037'), ('CA', 'SAN FRANCISCO', '06075')
 ),
 history as (
     select

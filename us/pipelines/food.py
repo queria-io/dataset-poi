@@ -3,6 +3,7 @@
 - ニューヨーク市の飲食店の検査結果（営業中の店だけが載る）
 - ニューヨーク州の食料品店の免許
 - ロサンゼルス郡の飲食店と食料品店の許可（四半期ごとに新しい URL で公開される）
+- サンフランシスコ市の事業者の登録のうち、飲食店と食料品店の許可を持つもの
 - 米国農務省の SNAP の取扱店（今の一覧と、2005 年からの履歴）
 """
 
@@ -20,10 +21,10 @@ FOLDER = Path("data/food")
 SNAP_LAYER = (
     "https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0"
 )
-# 範囲はニューヨーク市とロサンゼルス郡。SNAP の County の列は市の区ではなく郡の名前
+# 範囲はニューヨーク市・ロサンゼルス郡・サンフランシスコ市。SNAP の County の列は市の区ではなく郡の名前
 SNAP_WHERE = (
     "(State='NY' AND County IN ('NEW YORK','KINGS','QUEENS','BRONX','RICHMOND'))"
-    " OR (State='CA' AND County='LOS ANGELES')"
+    " OR (State='CA' AND County IN ('LOS ANGELES','SAN FRANCISCO'))"
 )
 
 LA_TITLE = "Environmental Health Restaurant and Market Inventory"
@@ -35,6 +36,23 @@ LA_FIELDS = (
 )
 
 PAGE_SIZE = 1000
+
+# 許可の名前に出てくる語。社員食堂・移動販売・球場の売店・家庭での製造は含めない
+SF_PERMITS = (
+    "RESTAURANT",
+    "RETAIL MKTS",
+    "SUPERMARKETS",
+    "BARS/TAVERNS",
+    "TAKE-OUTS",
+    "RETAIL BAKERIES",
+    "FAST FOOD OUTLETS",
+)
+SF_WHERE = (
+    "location_end_date IS NULL AND dba_end_date IS NULL AND administratively_closed IS NULL"
+    " AND city = 'San Francisco' AND ("
+    + " OR ".join(f"lic_code_descriptions_list LIKE '%{permit}%'" for permit in SF_PERMITS)
+    + ")"
+)
 
 FILES = {
     "nyc_restaurants.csv": (
@@ -52,6 +70,19 @@ FILES = {
     "ny_food_stores.csv": (
         "https://data.ny.gov/resource/9a8c-vfzj.csv?" + urlencode({"$order": ":id", "$limit": 1_000_000}),
         "https://data.ny.gov/Economic-Development/Retail-Food-Stores/9a8c-vfzj",
+    ),
+    "sf_businesses.csv": (
+        "https://data.sf.gov/resource/g8m3-pdis.csv?"
+        + urlencode(
+            {
+                "$select": "uniqueid,dba_name,full_business_address,business_zip,self_reported_naics_code,"
+                "lic_code_descriptions_list,location",
+                "$where": SF_WHERE,
+                "$order": ":id",
+                "$limit": 100_000,
+            }
+        ),
+        "https://data.sf.gov/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis",
     ),
     "snap_history.zip": (
         "https://www.fna.usda.gov/sites/default/files/resource-files/snap-retailer-locator-data2005-2025.zip",

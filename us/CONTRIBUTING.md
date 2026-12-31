@@ -4,7 +4,7 @@
 
 ## 構成
 
-- `pipelines/food.py`: 4 つの公的な一覧を `data/food/` に取得する
+- `pipelines/food.py`: 5 つの公的な一覧を `data/food/` に取得する
 - `models/food/`: 一覧を 1 つの形にそろえる
 - `models/places/`: 一覧どうし、一覧と Overture・AllThePlaces、残った地図の行どうしの順に照合し、1 行 1 店にする
 - `macros/match.sql`・`macros/pairs.sql`: 照合のキーと、同じ店とみなす条件
