@@ -1,9 +1,9 @@
-"""飲食店と食料品店の公的な一覧を取得する。
+"""店の公的な一覧を取得する。
 
 - ニューヨーク市の飲食店の検査結果（営業中の店だけが載る）
 - ニューヨーク州の食料品店の免許
 - ロサンゼルス郡の飲食店と食料品店の許可（四半期ごとに新しい URL で公開される）
-- サンフランシスコ市の事業者の登録のうち、飲食店と食料品店の許可を持つもの
+- サンフランシスコ市の事業者の登録
 - 米国農務省の SNAP の取扱店（今の一覧と、2005 年からの履歴）
 """
 
@@ -37,21 +37,9 @@ LA_FIELDS = (
 
 PAGE_SIZE = 1000
 
-# 許可の名前に出てくる語。社員食堂・移動販売・球場の売店・家庭での製造は含めない
-SF_PERMITS = (
-    "RESTAURANT",
-    "RETAIL MKTS",
-    "SUPERMARKETS",
-    "BARS/TAVERNS",
-    "TAKE-OUTS",
-    "RETAIL BAKERIES",
-    "FAST FOOD OUTLETS",
-)
+# 閉店の届けが無い事業所。どの業種を使うかは stg で決める
 SF_WHERE = (
-    "location_end_date IS NULL AND dba_end_date IS NULL AND administratively_closed IS NULL"
-    " AND city = 'San Francisco' AND ("
-    + " OR ".join(f"lic_code_descriptions_list LIKE '%{permit}%'" for permit in SF_PERMITS)
-    + ")"
+    "location_end_date IS NULL AND dba_end_date IS NULL AND administratively_closed IS NULL AND city = 'San Francisco'"
 )
 
 FILES = {
@@ -75,11 +63,11 @@ FILES = {
         "https://data.sf.gov/resource/g8m3-pdis.csv?"
         + urlencode(
             {
-                "$select": "uniqueid,dba_name,full_business_address,business_zip,self_reported_naics_code,"
+                "$select": "uniqueid,ownership_name,dba_name,full_business_address,business_zip,self_reported_naics_code,"
                 "lic_code_descriptions_list,location",
                 "$where": SF_WHERE,
                 "$order": ":id",
-                "$limit": 100_000,
+                "$limit": 1_000_000,
             }
         ),
         "https://data.sf.gov/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis",

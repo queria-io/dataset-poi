@@ -10,3 +10,8 @@
 {% macro in_san_francisco(latitude, longitude) -%}
     ({{ latitude }} between 37.70 and 37.84 and {{ longitude }} between -122.53 and -122.35)
 {%- endmacro %}
+
+{# サンフランシスコ市の事業者の登録の 1 件を返す URL。所有者の名前は含めない #}
+{% macro sf_business_url(id) -%}
+    'https://data.sf.gov/resource/g8m3-pdis.json?$select=uniqueid,dba_name,full_business_address,business_zip,self_reported_naics_code,lic_code_descriptions_list&uniqueid=' || {{ id }}
+{%- endmacro %}

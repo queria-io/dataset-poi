@@ -1,6 +1,6 @@
 """アメリカの店舗のデータパイプライン。
 
-1. food: 飲食店と食料品店の公的な一覧を取得する
+1. food: 店の公的な一覧を取得する
 2. dbt: 一覧の表と、地図データなどと照合した 1 行 1 店の表をビルドする
 """
 
@@ -38,7 +38,7 @@ def dbt_build():
 
 
 def main():
-    logger.info("1/2: food (飲食店と食料品店の一覧)")
+    logger.info("1/2: food (店の公的な一覧)")
     for name, rows in download_food().items():
         logger.info("  %s: %d rows", name, rows)
 

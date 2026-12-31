@@ -1,20 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店・食料品店
-  en: Restaurants and food stores in New York City, Los Angeles County and San Francisco
+  ja: ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の店
+  en: Stores in New York City, Los Angeles County and San Francisco
 description:
   ja: |-
-    ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
+    ニューヨーク市・ロサンゼルス郡・サンフランシスコ市の飲食店と食料品店、サンフランシスコ市の美容・クリーニング・自動車修理・歯科の店を、公的な一覧・各社の公式の店舗一覧・地図データを照合して 1 行 1 店にしたものです。
 
     - 店の数は `publish_basis <> 'map_data'` で絞って数えます。地図データだけの行は、閉店した店や店でないものを多く含みます
     - ロサンゼルス郡のロングビーチ市・パサデナ市・バーノン市は、市が自分で衛生の許可を出すので郡の一覧に載りません。この 3 市の飲食店は、公的な一覧では数えられません
-    - 今も営業していることは保証しません。飲食店と食料品店のほかに、食料品を扱う薬局や量販店も載ります
+    - 今も営業していることは保証しません。食料品を扱う薬局や量販店も載ります。サンフランシスコ市の飲食以外の店は、市の登録と地図データの両方にあるものを registry にします
   en: |-
-    Restaurants and food stores in New York City, Los Angeles County and San Francisco, one row per store, built by matching public lists, official store lists of companies and map data.
+    Restaurants and food stores in New York City, Los Angeles County and San Francisco, and beauty, laundry, auto repair and dental businesses in San Francisco, one row per store, built by matching public lists, official store lists of companies and map data.
 
     - To count stores, filter with `publish_basis <> 'map_data'`. Rows found only in map data include many closed stores and entries that are not stores
     - Long Beach, Pasadena and Vernon in Los Angeles County issue their own health permits and are not in the county list. Restaurants in these three cities cannot be counted from the public lists
-    - Rows do not guarantee that a store is open today. Pharmacies and general stores that sell food are also included
+    - Rows do not guarantee that a store is open today. Pharmacies and general stores that sell food are also included. In San Francisco, businesses other than food are registry only when both the city registry and map data have them
 primary_key: [poi_id]
 columns:
   - name: poi_id
@@ -116,8 +116,8 @@ columns:
       ja: "産業分類"
       en: "Industry code"
     description:
-      ja: "NAICS 2022 の 4 桁。7225 は飲食店、7224 は酒場、4451 は食料品店・コンビニ。決まらなければ NULL"
-      en: "4-digit NAICS 2022 code. 7225 restaurants, 7224 bars, 4451 grocery and convenience. NULL if unknown"
+      ja: "NAICS 2022 の 4 桁。7225 飲食店、7224 酒場、4451 食料品店、8121 美容、8123 クリーニング、8111 自動車修理、6212 歯科。不明は NULL"
+      en: "4-digit NAICS 2022. 7225 food, 7224 bars, 4451 grocery, 8121 beauty, 8123 laundry, 8111 auto, 6212 dental"
   - name: industry_code_source
     title:
       ja: "産業分類の出典"
@@ -137,8 +137,8 @@ columns:
       ja: "載っている公的な一覧"
       en: "Public lists"
     description:
-      ja: "`food.establishments` の source の値"
-      en: "Values of source in `food.establishments`"
+      ja: "`places.place_source_ids` の source の値"
+      en: "Values of source in `places.place_source_ids`"
   - name: last_inspected_date
     title:
       ja: "最後の検査日"
