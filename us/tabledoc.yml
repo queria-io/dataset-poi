@@ -55,7 +55,12 @@ licenses:
   - Apache-2.0
   - CC0-1.0
   - CC-BY-4.0
-  - PDDL-1.0
+  - id: PDDL-1.0
+    title: Open Data Commons Public Domain Dedication and License 1.0
+    url: https://opendatacommons.org/licenses/pddl/1-0/
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
 
 sources:
   - id: nyc-restaurants
