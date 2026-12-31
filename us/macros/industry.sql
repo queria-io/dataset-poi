@@ -41,7 +41,7 @@
 {%- endmacro %}
 
 {# 飲食店と食料品店のほかの業種。小売（44-45）・自動車修理（8111）・美容（8121）・クリーニング（8123）・歯科（6212）。
-   今はサンフランシスコ市だけで使う。画廊・卸・市場・ショッピングモールは店と決められないので含めない #}
+   has_other_trades の地域だけで使う。画廊・卸・市場・ショッピングモールは店と決められないので含めない #}
 {% macro overture_other_code(basic_category, taxonomy) -%}
     case
         when {{ basic_category }} = 'dental_clinic' then '6212'

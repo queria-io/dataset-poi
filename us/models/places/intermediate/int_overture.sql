@@ -23,7 +23,7 @@ select
     {{ phone_key('p.phones[1]') }} as phone_key,
     coalesce(
         {{ overture_industry_code('p.basic_category', 'p.taxonomy_primary') }},
-        case when c.county_code = '06075' then {{ overture_other_code('p.basic_category', 'p.taxonomy_primary') }} end
+        case when {{ has_other_trades('c.county_code') }} then {{ overture_other_code('p.basic_category', 'p.taxonomy_primary') }} end
     ) as industry_code
 from {{ ref('stg_overture') }} as p
 join {{ ref('stg_county') }} as c on st_contains(c.geometry, st_point(p.longitude, p.latitude))

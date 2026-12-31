@@ -39,7 +39,7 @@ store as (
         a.poi_id is not null as in_official_list,
         o.poi_id is not null as in_map,
         list_filter(r.rows, lambda x: x.name is not null)[1].name as registry_name,
-        list_filter(r.rows, lambda x: x.latitude is not null)[1] as located,
+        list_filter(r.rows, lambda x: x.latitude is not null and not x.has_map_location)[1] as located,
         list_filter(r.rows, lambda x: x.phone is not null)[1].phone as registry_phone,
         list_filter(r.rows, lambda x: x.industry_code is not null)[1].industry_code as registry_industry_code,
         r.*  exclude (poi_id),

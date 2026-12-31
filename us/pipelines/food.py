@@ -4,6 +4,7 @@
 - ニューヨーク州の食料品店の免許
 - ロサンゼルス郡の飲食店と食料品店の許可（四半期ごとに新しい URL で公開される）
 - サンフランシスコ市の事業者の登録
+- シアトル市の事業免許
 - 米国農務省の SNAP の取扱店（今の一覧と、2005 年からの履歴）
 """
 
@@ -21,10 +22,11 @@ FOLDER = Path("data/food")
 SNAP_LAYER = (
     "https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0"
 )
-# 範囲はニューヨーク市・ロサンゼルス郡・サンフランシスコ市。SNAP の County の列は市の区ではなく郡の名前
+# 範囲はニューヨーク市・ロサンゼルス郡・サンフランシスコ市・シアトル市（市の外の行は int_establishment で除く）。SNAP の County の列は市の区ではなく郡の名前
 SNAP_WHERE = (
     "(State='NY' AND County IN ('NEW YORK','KINGS','QUEENS','BRONX','RICHMOND'))"
     " OR (State='CA' AND County IN ('LOS ANGELES','SAN FRANCISCO'))"
+    " OR (State='WA' AND County='KING')"
 )
 
 LA_TITLE = "Environmental Health Restaurant and Market Inventory"
@@ -71,6 +73,18 @@ FILES = {
             }
         ),
         "https://data.sf.gov/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis",
+    ),
+    "seattle_businesses.csv": (
+        "https://data.seattle.gov/resource/wnbq-64tb.csv?"
+        + urlencode(
+            {
+                "$select": "city_account_number,business_legal_name,trade_name,naics_code,street_address,zip",
+                "$where": "city = 'SEATTLE'",
+                "$order": ":id",
+                "$limit": 1_000_000,
+            }
+        ),
+        "https://data.seattle.gov/City-Administration/Active-Business-License-Tax-Certificate/wnbq-64tb",
     ),
     "snap_history.zip": (
         "https://www.fna.usda.gov/sites/default/files/resource-files/snap-retailer-locator-data2005-2025.zip",

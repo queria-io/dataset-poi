@@ -3,7 +3,7 @@
 with listed as (
     select *, false as is_other from {{ ref('int_establishment') }}
     union all by name
-    select *, true as is_other from {{ ref('int_sf_other_business') }}
+    select *, true as is_other from {{ ref('int_registered_business') }}
 )
 select
     source || ':' || source_id as registry_id,
@@ -22,6 +22,7 @@ select
     {{ postal_key('postal_code') }} as postal_code,
     latitude,
     longitude,
+    coalesce(has_map_location, false) as has_map_location,
     phone,
     last_inspected_date,
     authorized_date,
