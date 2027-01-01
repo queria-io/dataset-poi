@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_place_source_ids_previous
+description: 公開中（前のビルド）の places.place_source_ids。
+hidden: true

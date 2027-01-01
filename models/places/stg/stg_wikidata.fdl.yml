@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_wikidata
+description: raw_wikidata に、名前を比べる形と、places.landmarks に足してよい種類かの印を足したビュー。
+hidden: true

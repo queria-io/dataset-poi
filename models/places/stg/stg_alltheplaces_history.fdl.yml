@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_alltheplaces_history
+description: AllThePlaces の place_id ごとの、その施設（facility_id）が履歴で初めて実行に現れた日。
+hidden: true

@@ -1,0 +1,38 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_place_foursquare
+description: 店ごとの実在の裏付け。同じ店とみなした Foursquare の行と、独立した出典の一覧。places と unverified_places が poi_id で結合する。
+hidden: true
+columns:
+  - name: poi_id
+    title: ID
+  - name: foursquare_place_id
+    title:
+      ja: Foursquare の ID
+      en: Foursquare ID
+  - name: foursquare_match_rule
+    title:
+      ja: Foursquare との対応の付け方
+      en: How the match with Foursquare was made
+  - name: foursquare_refreshed_on
+    title:
+      ja: Foursquare が確かめた日
+      en: Date verified by Foursquare
+  - name: foursquare_closed_on
+    title:
+      ja: Foursquare の閉店日
+      en: Foursquare closure date
+  - name: foursquare_flags
+    title:
+      ja: Foursquare の未確認の報告
+      en: Unverified Foursquare report
+  - name: foursquare_category
+    title:
+      ja: Foursquare の分類
+      en: Foursquare category
+    description:
+      ja: 対応の付いた Foursquare の行の一番目の分類（fsq_category_labels の先頭）。細分類の決め方の 5 段目に使う
+      en: First category of the matched Foursquare row (head of fsq_category_labels). Used in the 5th step of determining the detailed classification
+  - name: existence_sources
+    title:
+      ja: 実在の出典
+      en: Source of existence

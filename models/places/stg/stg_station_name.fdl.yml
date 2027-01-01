@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_station_name
+description: 都道府県ごとの、名称から外す駅名（国土数値情報の駅）。
+hidden: true

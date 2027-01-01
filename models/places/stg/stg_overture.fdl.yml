@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_overture
+description: overturemaps.places.place の範囲の都道府県の行に、産業分類（中分類）を付けたもの。
+hidden: true

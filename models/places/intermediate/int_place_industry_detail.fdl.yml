@@ -1,0 +1,15 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_place_industry_detail
+description: 店ごとの日本標準産業分類の細分類（平成 25 年改定）。細分類の決まった店だけの行。places と unverified_places が poi_id で結合する。
+hidden: true
+columns:
+  - name: poi_id
+    title: ID
+  - name: industry_detail_code
+    title:
+      ja: 産業分類（細分類）
+      en: Industry classification (detailed class)
+  - name: industry_detail_source
+    title:
+      ja: 細分類の出典
+      en: Source of detailed class

@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_overture_history
+description: Overture Maps の過去のリリースの範囲の都道府県の点。
+hidden: true

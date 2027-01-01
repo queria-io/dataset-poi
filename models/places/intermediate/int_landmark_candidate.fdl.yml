@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_landmark_candidate
+description: places.landmarks の元になる行（Overture の店でない場所と、公的な一覧の場所）。landmark_key は Wikidata の項目との対応に使うキー。
+hidden: true
