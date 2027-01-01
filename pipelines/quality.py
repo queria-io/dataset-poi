@@ -162,13 +162,22 @@ def write_document(run_place: Run, place: str, run_census: Run) -> None:
 
 
 def queria_runner() -> Run:
-    import queria
-    from queria.auth import resolve_token
+    import duckdb
+    from shared.scripts.project_catalog import catalogs
 
-    # トークンがあればレート制限が上がる。無ければ匿名で読む（経済センサスは公開のデータセット）
-    token, _ = resolve_token()
-    conn = queria.connect(token=token)
-    return lambda sql: [tuple(row) for row in conn.sql(sql).fetchall()]
+    conn = duckdb.connect()
+    conn.execute("LOAD ducklake; LOAD httpfs")
+    attached = set()
+
+    def run(sql):
+        for name in ("e_stat", "poi"):
+            if name not in attached and f"{name}." in sql:
+                url, data = next(catalogs(name))
+                conn.execute(f"ATTACH 'ducklake:{url}' AS {name} (DATA_PATH '{data}', OVERRIDE_DATA_PATH true, READ_ONLY)")
+                attached.add(name)
+        return conn.sql(sql).fetchall()
+
+    return run
 
 
 def dbt_runner() -> Run:

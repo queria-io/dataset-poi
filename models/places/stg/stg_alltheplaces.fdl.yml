@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_alltheplaces
+description: AllThePlaces の店のうち、位置が範囲の都道府県の区市町村に入る行。
+hidden: true

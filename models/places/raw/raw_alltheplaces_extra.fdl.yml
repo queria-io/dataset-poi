@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.raw_alltheplaces_extra
+description: data/alltheplaces_extra/ に置いた AllThePlaces のスパイダーの出力（GeoJSON）を、alltheplaces.places.place と同じ列名（brand_name・full_address・latitude・longitude など）にしたもの。
+hidden: true

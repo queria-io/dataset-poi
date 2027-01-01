@@ -1,0 +1,54 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: food.source_files
+title:
+  ja: 取得したファイル
+  en: Retrieved files
+description:
+  ja: |-
+    公的な一覧を取得したファイルの記録です。1 行が 1 つのファイルです。SNAP の今の一覧とロサンゼルス郡の一覧は API から分けて取得するので、載せていません。
+  en: |-
+    Files retrieved from the public lists. Each row is one file. The current SNAP list and the Los Angeles County list are retrieved in pages from APIs and are not included.
+primary_key: [file_name]
+columns:
+  - name: file_name
+    title:
+      ja: "ファイル名"
+      en: "File name"
+  - name: url
+    title:
+      ja: "取得した URL"
+      en: "Retrieved URL"
+  - name: page_url
+    title:
+      ja: "配布ページ"
+      en: "Distribution page"
+  - name: sha256
+    title:
+      ja: "SHA-256"
+      en: "SHA-256"
+  - name: bytes
+    title:
+      ja: "サイズ"
+      en: "Size"
+    description:
+      ja: "単位はバイト"
+      en: "In bytes"
+  - name: media_type
+    title:
+      ja: "メディアタイプ"
+      en: "Media type"
+  - name: retrieved_at
+    title:
+      ja: "取得日時"
+      en: "Retrieved at"
+  - name: etag
+    title:
+      ja: "ETag"
+      en: "ETag"
+  - name: last_modified
+    title:
+      ja: "最終更新"
+      en: "Last modified"
+    description:
+      ja: "配布元が返した値"
+      en: "Value returned by the publisher"

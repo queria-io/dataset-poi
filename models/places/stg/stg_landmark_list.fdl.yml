@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.stg_landmark_list
+description: 店でない場所の公的な一覧（バス停・湖沼・指定緊急避難場所・AED）のうち、範囲の区市町村にある行。
+hidden: true

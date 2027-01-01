@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_address_lookup
+description: 住所の値ごとの、区市町村コードと突き合わせに使う正規化の列。
+hidden: true

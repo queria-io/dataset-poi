@@ -1,0 +1,9 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_alltheplaces
+title:
+  ja: 照合用の AllThePlaces の店
+  en: AllThePlaces stores for matching
+description:
+  ja: AllThePlaces の店に、照合に使う正規化した名称・住所・電話番号を付けた途中の表です。
+  en: Intermediate table of AllThePlaces stores with normalized names, addresses and phone numbers for matching.
+hidden: true

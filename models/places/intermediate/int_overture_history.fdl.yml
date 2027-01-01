@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.int_overture_history
+description: Overture の過去のリリースの点に、正規化した名称の列を足したもの。
+hidden: true

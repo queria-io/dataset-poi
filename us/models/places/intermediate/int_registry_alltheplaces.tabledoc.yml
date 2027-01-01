@@ -1,8 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-title:
-  ja: 公的な一覧と AllThePlaces の対応
-  en: Matches between the public lists and AllThePlaces
-description:
-  ja: 公的な一覧の店と AllThePlaces の店の対応を持つ途中の表です。
-  en: Intermediate table of matches between stores in the public lists and AllThePlaces stores.
-hidden: true
